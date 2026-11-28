@@ -321,6 +321,15 @@ void UI_OnlineLobbyMenu::Sync()
     if (local >= 0) {
         if (m_pendingPlayers > 0)
             --m_pendingPlayers;
+        //(none: the host's, a game of CPUs here; a joiner's, it watches the matches)
+        if (m_playersItemsFor != (host ? 1 : 0)) {
+            m_playersItemsFor = host ? 1 : 0;
+            miLocalPlayers->clear();
+            miLocalPlayers->add(host ? "0 (CPUs only)" : "0 (watch)", 0);
+            for (short n = 1; n <= rollback::MAX_LOCAL_PLAYERS; n++)
+                miLocalPlayers->add(std::to_string(n), n);
+            miLocalPlayers->setCurrentValue(static_cast<short>(lobby->peer(local).localPlayers));
+        }
         if (m_pendingPlayers == 0 && !miLocalPlayers->IsModifying())
             miLocalPlayers->setCurrentValue(static_cast<short>(lobby->peer(local).localPlayers));
         miLocalPlayers->Disable(!inLobby);
@@ -453,6 +462,10 @@ void UI_OnlineLobbyMenu::Sync()
                 status = canStart ? "Everyone is ready. Select Continue" : capitalized(why);
                 tone = canStart ? Tone::Good : Tone::Warn;
             }
+        } else if (lobby->peer(local).localPlayers == 0) {
+            //(watching: no character to pick, nothing to get ready for)
+            status = lobby->matchBeingPlayed() ? "Watching the match..." : "You're watching: set My players in Options to play";
+            tone = Tone::Info;
         } else {
             const bool ready = lobby->peer(local).ready;
             status = ready ? "Waiting for the host to start the match" : "Pick your character and team, then get ready";
@@ -481,6 +494,25 @@ void UI_OnlineLobbyMenu::Sync()
         }
     }
     m_statusLine = status;
+
+    //The connection at a glance (the worst of everyone's round trips, and how much it wavers): Good, OK,
+    //Laggy, at the right of the title bar; nobody else here, or a game on this machine: nothing
+    {
+        bool others = false;
+        for (int p = 0; p < rollback::net::MAX_PEERS; p++)
+            others |= p != local && lobby->peer(p).present;
+        float rtt = 0.0f, jitter = 0.0f;
+        lobby->worstRtt(rtt, jitter);
+        if (!others || localGame || joining || rtt <= 0.0f) {
+            miScene->SetConnection({}, -1);
+        } else if (rtt <= 80.0f && jitter <= 12.0f) {
+            miScene->SetConnection("Good", 30);
+        } else if (rtt <= 160.0f && jitter <= 30.0f) {
+            miScene->SetConnection("OK", 100);
+        } else {
+            miScene->SetConnection("Laggy", 250);
+        }
+    }
 
     std::string hint;
     if (m_dialog == Dialog::None && m_page == Page::Team && !joining) {

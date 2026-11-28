@@ -186,6 +186,11 @@ class MenuState : public GameState
         // Watching a replay together (NetGame's THEATER): the host picks it in the match history; a
         // joiner's starts once the host's replay is here (true: it did, the theater is up)
         bool mOnlineTheaterPick = false;
+        // Who joined or left the lobby: a notice over whatever menu is up, for a few seconds
+        std::string mOnlineToast;
+        bool mOnlineToastGood = true;
+        int mOnlineToastFrames = 0;
+        int mOnlineToastPeer = -1;    // a join's: its name looked up as it's shown (it comes after the join)
         bool StartWatchingTheater();
         bool OpenLobby(rollback::LobbyAccess access, LobbyOrigin origin, std::string& error);
         void StartLocalFromLobby();

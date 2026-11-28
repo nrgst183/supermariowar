@@ -501,6 +501,9 @@ private:
     int m_lateHostFrame = 0;                          // ... how many it had confirmed when it sent the last ones
     bool m_spectating = false;
     bool m_lateWantsPlay = true;
+    // WATCHING: a joiner with no players of its own isn't in the matches; it watches each, as one joined
+    // late watches (the host's confirmed ticks), from its start
+    void watchMatchInProgress();
     uint8_t m_handApplied = 0;    // handovers whose player's name and skin are shown
 
     static constexpr int MAX_PREDICTION = 10;   // frames the match may run ahead of the confirmed inputs

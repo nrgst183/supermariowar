@@ -26,7 +26,9 @@ extern int lastThreat[4];      // the nearest threat at the last think (its obje
 extern int lastThreatTick[4];
 extern char lastThink[4][8][160];  // (SMW_AIDEATHLOG) what the CPU decided at its last 8 thinks
 extern int lastThinkAt[4];
-extern int hazardDeaths[256];  // "other" deaths by the threat that was near (lastThreat within a second)
+extern int hazardDeaths[256];
+extern int lastActionOf[4];     // each player's action at its last think (Action)
+extern int hazardDeathsEvading; // of the hazard deaths, those while evading  // "other" deaths by the threat that was near (lastThreat within a second)
 void countDeath(int player, int x, int y);
 extern int styleKills[32];
 extern int stuck[4];
@@ -38,6 +40,7 @@ extern int airThinks[4];     // turns in the air
 extern int reversals[4];     // turns that reversed the direction         // turns pushing left/right without moving
 extern int navTried[3];     // path moves: jump, drop, walk
 extern int navReached[3];
+extern int boxJumps[2];      // jumps at a ? block from under it: hit (it gave its power-up), missed
 void reset();
 void print();
 }
@@ -182,7 +185,8 @@ protected:
     bool improved() const;
     bool improvedFighting() const;
     bool smarter() const;
-    bool safer() const;    // the safety changes: the cannons' Bullet Bills seen, the careful landing (--at-ai-safe-off)
+    bool safer() const;
+    bool newest() const;    // the newest changes (look-ahead evasion, box jumps seen through): --at-ai-new-off    // the safety changes: the cannons' Bullet Bills seen, the careful landing (--at-ai-safe-off)
     bool smarterItems() const;    // the item modes where going for the items by the way there helps
     bool NeedsPathToItem(int x, int y) const;
     int lastAction = 0;    // (the bench's death log) the last think's action
@@ -193,6 +197,22 @@ protected:
 
 private:
     short iFallDanger = 0;
+    // The nearest threat at the last think (its place and the tick): how it moves, for the evasion
+    const CObject* lastThreatObject = nullptr;
+    float lastThreatX = 0.0f, lastThreatY = 0.0f;
+    int lastThreatSeen = -1;
+    // The hazards near us at the last thinks (by their network id): where each was, and the tick
+    struct SeenHazard {
+        int id;
+        float x, y;
+        int tick;
+    };
+    std::vector<SeenHazard> seenHazards;
+    // A jump at a ? block (from under it) in progress: the block, and the tick of the jump; kept at
+    // until we're down again (switching to a player mid-jump let go of jump: short, a miss)
+    CObject* boxJumpBlock = nullptr;
+    int boxJumpTick = -1;
+    int boxJumpSpotRow = -1;
     // The path move in progress (AINav): kept while we're in the air
     short navCol = -1;
     short navRow = -1;

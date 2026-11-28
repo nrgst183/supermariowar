@@ -412,6 +412,21 @@ TEST_CASE("Joiners fill the places left to right, the CPUs move over; a team set
     CHECK(host.lobby->slot(1).team == 0);
 }
 
+TEST_CASE("The Map Maker: one player may start, alone or all on one team") {
+    LobbyNet net;
+    Node& host = net.add(true);
+    net.settle();
+    std::string why;
+    CHECK_FALSE(host.lobby->canStart(why));    //(a match: two players at least)
+    host.lobby->setSoloAllowed(true);
+    CHECK(host.lobby->canStart(why));
+    host.lobby->addCpu();
+    host.lobby->setSlotTeam(1, host.lobby->slot(0).team);
+    CHECK(host.lobby->canStart(why));          //(building together: one team is fine)
+    host.lobby->setSoloAllowed(false);
+    CHECK_FALSE(host.lobby->canStart(why));
+}
+
 TEST_CASE("CPUs only: the host may have no players of its own, for a game on its machine") {
     LobbyNet net;
     Node& host = net.add(true);
@@ -426,13 +441,17 @@ TEST_CASE("CPUs only: the host may have no players of its own, for a game on its
     std::string why;
     CHECK(host.lobby->canStart(why));
 
-    //One who joins plays: its players can't be none
+    //One who joins with no players watches: the CPUs' game can still start, nobody to wait for
     Node& a = net.add(false);
     net.settle();
     a.lobby->setLocalPlayers(0);
-    CHECK(a.lobby->peer(a.lobby->localPeer()).localPlayers == 1);
+    net.step(10);
+    CHECK(a.lobby->peer(a.lobby->localPeer()).localPlayers == 0);
+    CHECK(host.lobby->peer(1).localPlayers == 0);
+    CHECK(host.lobby->canStart(why));
 
-    //With someone else in, the host's players are needed in the match too
+    //Someone else playing: the host's players are needed in the match too
+    a.lobby->setLocalPlayers(1);
     host.lobby->setCpuCount(1);
     a.lobby->setReady(true);
     net.step(80);

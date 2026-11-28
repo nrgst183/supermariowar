@@ -81,7 +81,8 @@ NetLobby::NetLobby(IMeshTransport& transport, const Options& options, uint32_t n
     , m_lastChunkMs(nowMs)
 {
     //(the host may have none: CPUs only, a game on this machine; one who joins plays)
-    m_options.localPlayers = std::clamp(m_options.localPlayers, m_mesh.isHost() ? 0 : 1, MAX_LOCAL_PLAYERS);
+    //(none: the host's, a game of CPUs on its machine; a joiner's, it watches the matches)
+    m_options.localPlayers = std::clamp(m_options.localPlayers, 0, MAX_LOCAL_PLAYERS);
     m_options.name = cleanName(m_options.name);
     if (m_mesh.isHost()) {
         m_phase = Phase::Lobby;
@@ -351,7 +352,7 @@ void NetLobby::setName(const std::string& name)
 void NetLobby::setLocalPlayers(int count)
 {
     //(the host may have none: CPUs only, a game on this machine; one who joins plays)
-    m_options.localPlayers = std::clamp(count, isHost() ? 0 : 1, MAX_LOCAL_PLAYERS);
+    m_options.localPlayers = std::clamp(count, 0, MAX_LOCAL_PLAYERS);
     if (localPeer() < 0)
         return;
     LobbyPeer& self = m_peers[static_cast<size_t>(localPeer())];
@@ -700,7 +701,8 @@ bool NetLobby::everyoneReady(std::string& why) const
     }
     for (int p = 1; p < net::MAX_PEERS; p++) {
         const LobbyPeer& peer = m_peers[static_cast<size_t>(p)];
-        if (!peer.present)
+        //(no players of its own: it watches, nothing to wait for)
+        if (!peer.present || peer.localPlayers == 0)
             continue;
         if (!peer.ready) {
             why = "waiting for " + peer.name + " to be ready";
@@ -746,20 +748,21 @@ bool NetLobby::canStart(std::string& why) const
         else if (s.team != firstTeam)
             twoTeams = true;
     }
-    if (players < 2) {
-        why = "at least two players are needed (add a CPU player?)";
+    if (players < (m_soloAllowed ? 1 : 2)) {
+        why = m_soloAllowed ? "nobody to play" : "at least two players are needed (add a CPU player?)";
         return false;
     }
     //(CPUs only: a game on this machine; a match with others needs the host's players in it too)
     if (localPeer() >= 0 && m_peers[static_cast<size_t>(localPeer())].localPlayers == 0) {
         for (int p = 0; p < net::MAX_PEERS; p++) {
-            if (p != localPeer() && m_peers[static_cast<size_t>(p)].present) {
+            //(those watching don't count: they play no part)
+            if (p != localPeer() && m_peers[static_cast<size_t>(p)].present && m_peers[static_cast<size_t>(p)].localPlayers > 0) {
                 why = "set My players to 1 or more to play with the others (CPUs only is for a game here)";
                 return false;
             }
         }
     }
-    if (!twoTeams) {
+    if (!twoTeams && !m_soloAllowed) {
         why = "all players are on the same team";
         return false;
     }
@@ -1070,7 +1073,8 @@ void NetLobby::onPeerInfo(int peer, ByteReader& r)
         if (q != peer && m_peers[static_cast<size_t>(q)].present)
             others += m_peers[static_cast<size_t>(q)].localPlayers;
     }
-    localPlayers = std::clamp(localPlayers, 1, std::max(1, std::min(MAX_LOCAL_PLAYERS, LOBBY_SLOTS - others)));
+    //(0: it watches)
+    localPlayers = std::clamp(localPlayers, 0, std::max(0, std::min(MAX_LOCAL_PLAYERS, LOBBY_SLOTS - others)));
 
     p.name = name.empty() ? defaultName(peer) : name;
     p.localPlayers = localPlayers;

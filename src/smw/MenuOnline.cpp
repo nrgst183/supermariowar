@@ -475,6 +475,24 @@ void MenuState::HandleOnlineEvents()
                 mOnlineLobbyMenu->SetNotice(event.text.empty() ? "The match was aborted" : event.text);
                 break;
 
+            //(who comes and goes: a notice for a few seconds, over whatever menu is up)
+            case Type::PeerJoined:
+                if (event.peer != lobby->localPeer()) {
+                    mOnlineToast = (event.text.empty() ? std::string("A player") : event.text) + " joined";
+                    mOnlineToastPeer = event.peer;
+                    mOnlineToastGood = true;
+                    mOnlineToastFrames = 240;
+                }
+                break;
+            case Type::PeerLeft:
+                if (event.peer != lobby->localPeer()) {
+                    mOnlineToast = event.text.empty() ? std::string("A player left") : event.text;
+                    mOnlineToastPeer = -1;
+                    mOnlineToastGood = false;
+                    mOnlineToastFrames = 240;
+                }
+                break;
+
             case Type::ReturnedToLobby:
                 //A single game over (or the host ended it): everyone back to the match settings, the host to
                 //choose the next one, the others to see it
@@ -638,6 +656,8 @@ void MenuState::SyncOnlineSettings()
         ApplyOnlineSettingRequests();
         //(the others follow us to the settings screens and back)
         lobby->setHostOnSettings(mOnlineSetup);
+        //(the Map Maker: one player may build alone, no other team needed)
+        lobby->setSoloAllowed(mGameSettingsMenu->MapMakerSession());
 
         // The lobby shows the mode, goal and map the host picks as it picks them
         if (mOnlineSetup && mCurrentMenu == mGameSettingsMenu.get() && mOnlineSeriesType == MatchType::SingleGame && !mOnlineMinigame) {

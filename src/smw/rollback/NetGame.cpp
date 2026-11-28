@@ -188,7 +188,7 @@ bool NetGame::open(bool asHost, uint16_t port, const std::string& joinHost, uint
     options.mesh.buildId = GIT_REVISION;
     options.mesh.dataHash = simulationDataHash();
     options.name = args.name;
-    options.localPlayers = 1;
+    options.localPlayers = cmd::g_net.watch && !asHost ? 0 : 1;    //(--net-watch: a joiner that watches)
     options.bots = args.bot;
     options.downloadDirs = mapDownloadDirs();
     options.mapSlowdown = args.slowMap;
@@ -483,6 +483,10 @@ void NetGame::pump()
         updateSkins(now);
         updateMapCheck();
         updateTheater(now);
+        //(no players of ours: the matches are watched, each from its start or when we came)
+        if (!isHost() && m_lobby->localPeer() >= 0 && m_lobby->peer(m_lobby->localPeer()).localPlayers == 0 && !inMatch()
+            && m_late == Late::None && m_lobby->matchBeingPlayed() && m_lobby->phase() == NetLobby::Phase::Lobby)
+            watchMatchInProgress();
         //Joiner: a config that arrived while the previous match was still ending
         //(or while the world map still has ticks to run before it)
         if (m_pendingConfig && !inMatch() && !(m_world.active() && m_world.pending() > 0))
@@ -1413,6 +1417,17 @@ void NetGame::processConfig()
         returnToLobby("The match config is malformed");
         return;
     }
+    //(no players of ours in it: we watch it instead, as soon as it's being played (pump))
+    if (m_config.series.empty()) {
+        bool ours = false;
+        for (const MatchSlot& slot : m_config.slots)
+            ours |= slot.control == 1 && slot.peer == localPeer();
+        if (!ours) {
+            printf("netplay: match %d has no players of ours: watching it\n", m_matchId);
+            returnToLobby("");
+            return;
+        }
+    }
     if (!m_config.series.empty()) {
         //Our own series state, to compare with the host's when the match starts
         m_world.end();
@@ -1595,6 +1610,18 @@ void NetGame::beginMatch()
 }
 
 // ---- joining a match in progress (RollbackSession's JOINING)
+
+void NetGame::watchMatchInProgress()
+{
+    if (!m_lobby || isHost() || inMatch() || !m_lobby->matchBeingPlayed() || m_lobby->phase() != NetLobby::Phase::Lobby || m_late != Late::None)
+        return;
+    m_late = Late::Asked;
+    m_lateWantsPlay = false;
+    const uint8_t message = static_cast<uint8_t>(net::MsgType::LateJoin);
+    m_lobby->sendGameMessage(0, &message, 1);
+    m_lobby->setStatus("Watching the match...");
+    printf("netplay: watching the match being played\n");
+}
 
 void NetGame::joinMatchInProgress()
 {

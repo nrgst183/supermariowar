@@ -221,6 +221,51 @@ bool createDevice(SDL_Renderer* renderer)
 
 SDL_FRect g_dst {0, 0, 0, 0};    // the present's quad (w 0: the whole screen)
 
+// An HD mode's sharp scaling: the 640 x 480 picture doubled first, each pixel a 2 x 2 block (point
+// sampled: the pixels stay square and even), into this texture; then only the rest of the way
+// (720 lines: 0.75 of it, 1080: 1.125) filtered. Filtering all the way from 480 lines blurs every
+// pixel; doubling alone can't fit. 2.4 MB; none (out of memory): filtered all the way, as before
+constexpr int k_sharp_w = k_screen_w * 2, k_sharp_h = k_screen_h * 2;
+D3DTexture* g_sharp = nullptr;
+D3DSurface* g_sharpSurface = nullptr;
+bool g_sharpTried = false;
+
+bool sharpTarget()
+{
+    if (!g_sharpTried) {
+        g_sharpTried = true;
+        g_sharp = D3DDevice_CreateTexture2(k_sharp_w, k_sharp_h, 1, 1, D3DUSAGE_RENDERTARGET, D3DFMT_LIN_R5G6B5, D3DRTYPE_TEXTURE);
+        if (g_sharp)
+            g_sharpSurface = D3DTexture_GetSurfaceLevel2(g_sharp, 0);
+        if (!g_sharpSurface)
+            sdlx_log("[xbox] No room for the sharp scaling's texture: the picture filtered all the way\n");
+    }
+    return g_sharpSurface != nullptr;
+}
+
+void drawTextured(D3DTexture* texture, float x0, float y0, float x1, float y1, float u1, float v1)
+{
+    const QuadVertex quad[4] = {
+        {x0, y0, 0.0f, 1.0f, 0.0f, 0.0f},
+        {x1, y0, 0.0f, 1.0f, u1, 0.0f},
+        {x1, y1, 0.0f, 1.0f, u1, v1},
+        {x0, y1, 0.0f, 1.0f, 0.0f, v1},
+    };
+    D3DDevice_SetTexture(0, reinterpret_cast<D3DBaseTexture*>(texture));
+    D3DDevice_DrawVerticesUP(D3DPT_QUADLIST, 4, quad, sizeof(QuadVertex));
+    D3DDevice_SetTexture(0, NULL);
+}
+
+void setViewport(int w, int h)
+{
+    D3DVIEWPORT8 vp;
+    ZeroMemory(&vp, sizeof(vp));
+    vp.Width = static_cast<DWORD>(w);
+    vp.Height = static_cast<DWORD>(h);
+    vp.MaxZ = 1.0f;
+    D3DDevice_SetViewport(&vp);
+}
+
 void drawQuad(D3DTexture* texture)
 {
     // One quad over the screen; -0.5 lines the texels up with the pixels. A smaller one (a TV's
@@ -239,17 +284,26 @@ void drawQuad(D3DTexture* texture)
         D3DDevice_SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
     }
     const float u1 = static_cast<float>(k_screen_w), v1 = static_cast<float>(k_screen_h);
-    const QuadVertex quad[4] = {
-        {x0, y0, 0.0f, 1.0f, 0.0f, 0.0f},
-        {x1, y0, 0.0f, 1.0f, u1, 0.0f},
-        {x1, y1, 0.0f, 1.0f, u1, v1},
-        {x0, y1, 0.0f, 1.0f, 0.0f, v1},
-    };
 
     D3DDevice_BeginScene();
-    D3DDevice_SetTexture(0, reinterpret_cast<D3DBaseTexture*>(texture));
-    D3DDevice_DrawVerticesUP(D3DPT_QUADLIST, 4, quad, sizeof(QuadVertex));
-    D3DDevice_SetTexture(0, NULL);
+    if (hd && sharpTarget()) {
+        //(doubled, point sampled, into the texture; then from it, filtered, onto the screen)
+        D3DSurface* screen = D3DDevice_GetRenderTarget2();
+        D3DDevice_SetRenderTarget(g_sharpSurface, NULL);
+        setViewport(k_sharp_w, k_sharp_h);
+        D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_POINT);
+        D3DDevice_SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_POINT);
+        drawTextured(texture, -0.5f, -0.5f, static_cast<float>(k_sharp_w) - 0.5f, static_cast<float>(k_sharp_h) - 0.5f, u1, v1);
+        D3DDevice_SetRenderTarget(screen, NULL);
+        if (screen)
+            D3DResource_Release(reinterpret_cast<D3DResource*>(screen));
+        setViewport(g_out_w, g_out_h);
+        D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
+        D3DDevice_SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
+        drawTextured(g_sharp, x0, y0, x1, y1, static_cast<float>(k_sharp_w), static_cast<float>(k_sharp_h));
+    } else {
+        drawTextured(texture, x0, y0, x1, y1, u1, v1);
+    }
     D3DDevice_EndScene();
     if (scaled) {
         D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_POINT);

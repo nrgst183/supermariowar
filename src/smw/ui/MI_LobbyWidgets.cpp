@@ -826,6 +826,13 @@ void MI_LobbyScene::Draw()
     // The header bar, as on every menu of the game
     UI_Menu::drawTitleBarBack();
     rm->menu_font_large.drawCentered(320, 5, m_title);
+    //(the connection, at the right of the title: the bars, then the word)
+    if (!m_connection.empty() && !m_joining) {
+        const int wordW = rm->menu_font_small.getWidth(m_connection);
+        const int right = 632;
+        rm->menu_font_small.drawRightJustified(right, 8, m_connection);
+        theme::signalSmall(right - wordW - 28, 4, m_connectionPing);
+    }
 
     using prompts::Pad;
     if (m_joining) {

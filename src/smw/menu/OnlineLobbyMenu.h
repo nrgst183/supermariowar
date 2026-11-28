@@ -88,6 +88,7 @@ private:
     MI_SelectField<short>* miKickWho = nullptr;
     MI_LobbyButton* miKickButton = nullptr;
     MI_LobbyButton* miTheaterButton = nullptr;    // the host: watch a replay together
+    int m_playersItemsFor = -1;                   // My players' items: the host's (1), a joiner's (0)
     MI_LockTag* miHostTag[4] {};
 
     MI_DialogBox* miDialogImage = nullptr;
