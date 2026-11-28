@@ -1144,7 +1144,7 @@ void NetLobby::onLobbyState(ByteReader& r)
     for (int p = 0; p < net::MAX_PEERS; p++) {
         LobbyPeer& mine = m_peers[static_cast<size_t>(p)];
         LobbyPeer& theirs = peers[static_cast<size_t>(p)];
-        if (theirs.present && !mine.present && p != localPeer())
+        if (theirs.present && !mine.present && p != localPeer() && m_gotLobbyState)
             addEvent(LobbyEvent::Type::PeerJoined, p, theirs.name);
         if (p == localPeer()) {
             //Our own name and ready flag are what we last sent
@@ -1157,6 +1157,7 @@ void NetLobby::onLobbyState(ByteReader& r)
         mine = std::move(theirs);
     }
     m_slots = slots;
+    m_gotLobbyState = true;
 }
 
 bool NetLobby::onMapBegin(ByteReader& r, LobbyGameEvent& event)

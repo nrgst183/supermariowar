@@ -573,6 +573,7 @@ private:
     bool m_dirty = false;
     uint32_t m_lastStateMs = 0;
     bool m_peerInfoDirty = false;
+    bool m_gotLobbyState = false;   // a joiner: the host's lobby state came (who was there when we came isn't news)
     std::string m_mapRef;
     uint64_t m_mapHash = 0;
     uint64_t m_lackedMap = 0;

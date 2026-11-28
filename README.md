@@ -1,4 +1,4 @@
-![In-game screenshots](docs/gfx/screenshots.png)
+![The main menu; a bomb going off on Big Tree; the Mixed River world map; and four players by the waterfall on Mountain Waterfall](docs/gfx/screenshots.png)
 
 # Super Mario War
 
@@ -33,7 +33,7 @@ Super Mario War is a fan-made multiplayer Super Mario Bros. style deathmatch gam
 
 ### Online multiplayer
 
-![The games list with three games found on the network, one of them a map editor session being edited; the lobby's options (two players on this computer and two CPUs); the lobby every game starts from, open to the LAN; and a match on Airshipz](docs/gfx/fork/online.png)
+![The games list with three games found on the network, on Lake Paradox, Bonus Paradise and Haunted Temple; the lobby's options (two players on this computer and two CPUs); a lobby just joined, showing what the host has chosen; and a match on Lake Paradox](docs/gfx/fork/online.png)
 
 - **Rollback netcode** for up to four players: everybody connects directly to each other, no server. Inputs that arrive late are predicted and corrected, so the game stays responsive with lag.
 - **A full online lobby**: pick your character and team, see everyone's ping, add CPU players, and play tournaments, tours and worlds online. Missing maps and custom skins are sent to the players who don't have them.
@@ -56,7 +56,7 @@ See [docs/netplay.md](docs/netplay.md) for how to play and how it works.
 
 ### Theater: replays of every match
 
-![A replay playing in the theater with its timeline, the match history (five matches, each with its mode, map and winner), the theater's controls, and the end of the replay](docs/gfx/fork/theater.png)
+![A replay on Jungle Bridge playing in the theater with its timeline; the match history (five matches, each with its mode, map and winner, and the chosen one's map and scores); the camera zoomed in on a followed player, at a kill; and the theater's controls](docs/gfx/fork/theater.png)
 
 - Every match is saved as a small replay (the inputs, not a video), with the skins, the music and the players' pings. **Main menu, History** lists your matches.
 - The **theater** plays them back with a timeline (score changes and kills marked on it), pause, frame stepping, fast forward and rewind, smooth slow motion, a camera that follows any player, and jumping to any moment, with a controller or the mouse and keyboard.
@@ -65,7 +65,7 @@ See [docs/HistoryReplaysEditors.md](docs/HistoryReplaysEditors.md).
 
 ### Improvements
 
-![Four CPU players with random skins on Boo's Mansion, The Arctic, Airshipz and Mushroom Valley](docs/gfx/fork/gameplay.png)
+![Four CPU players with random skins on Bonus Paradise, Haunted Temple, Watery Day and Destroyed Planet](docs/gfx/fork/gameplay.png)
 
 - **Smarter CPU players** that find their way around a map: running jumps, warp pipes, ? blocks and power-ups, and better fighting.
 - **50 more classic community maps**.

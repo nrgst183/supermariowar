@@ -2419,7 +2419,7 @@ MenuCodeEnum MenuState::ShotsMenuUpdate()
             case 1:
                 if (t == 1)
                     return MENU_CODE_TO_HISTORY_MENU;
-                if (t == 20)
+                if (t == 90)    //(its map's picture drawn by then)
                     shot("h1_history");
                 //(later: long names partway and all the way through their scrolling)
                 if (t == 700)
