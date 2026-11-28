@@ -385,6 +385,9 @@ bool NetGame::init(const cmd::NetArgs& args)
     m_cliDone = true;
 
     std::string error;
+    //(a lobby hosted from the command line: --at-map picks its map)
+    if (args.hostPort > 0 && !cmd::g_autotest.map.empty() && maplist)
+        maplist->findexact(cmd::g_autotest.map.c_str(), false);
     const bool ok = args.hostPort > 0 ? open(true, static_cast<uint16_t>(args.hostPort), "", 0, LobbyAccess::Internet, error)
                                       : open(false, 0, args.joinHost, static_cast<uint16_t>(args.joinPort), LobbyAccess::Internet, error);
     if (!ok)

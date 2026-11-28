@@ -946,11 +946,14 @@ void GameplayState::updateReplay()
     //The song recorded for this moment (after playing on, or a jump)
     replay::syncMusic();
 
-    //--at-role theater (screenshots): follow, pause, the help, jump near the end
+    //--at-role theater (screenshots): the middle of the match, follow, pause, the help, jump near the end
     if (cmd::g_autotest.enabled && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Shots && cmd::g_autotest.shotsRole == "theater") {
         static int demo = 0;
         ++demo;
-        if (demo == 30) { th.follow = nextFollow(-1); showUi(); }
+        if (demo == 10) { seekTo(status.total * 2 / 5); showUi(); }
+        if (demo == 55)
+            showUi();
+        if (demo == 70) { th.follow = nextFollow(-1); showUi(); }
         if (demo == 96)
             th.shot = true;    //(the screenshot button: the picture saved without the bar)
         if (demo == 108) { prompts::setLastDevice(prompts::Device::Controller); jumpToMoment(1); showUi(); }
@@ -960,7 +963,7 @@ void GameplayState::updateReplay()
         if (demo == 155) th.help = true;
         if (demo == 165) { th.help = false; prompts::setLastDevice(prompts::Device::Keyboard); }
         if (demo == 180) { seekTo(status.total - 90); th.paused = false; th.speed = 3; showUi(); }
-        g_theaterShot = demo == 100 ? "t1_playing_following" : demo == 114 ? "t1b_next_moment" : demo == 150 ? "t2_paused_controller" :
+        g_theaterShot = demo == 60 ? "t0_playing" : demo == 100 ? "t1_playing_following" : demo == 114 ? "t1b_next_moment" : demo == 150 ? "t2_paused_controller" :
                         demo == 160 ? "t4_help" : demo == 170 ? "t5_paused_keyboard" : demo == 175 ? "t6_leave_asks" : "";
     }
 
