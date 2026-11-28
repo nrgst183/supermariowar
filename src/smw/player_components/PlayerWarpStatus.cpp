@@ -1,5 +1,8 @@
 #include "PlayerWarpStatus.h"
 
+#include "ai.h"
+#include "CmdArgs.h"
+
 #include "IO_Block.h"
 #include "GameValues.h"
 #include "map.h"
@@ -88,6 +91,8 @@ void PlayerWarpStatus::update(CPlayer& player) {
 void PlayerWarpStatus::enterWarp(CPlayer& player, Warp* warp)
 {
     assert(warp->direction != WARP_UNDEFINED);
+    if (cmd::g_autotest.aiBench && player.globalID >= 0 && player.globalID < 4)
+        aibench::pipesTaken[player.globalID]++;
 
     switch (warp->direction) {
         case WARP_DOWN:

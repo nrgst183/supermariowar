@@ -32,7 +32,18 @@ struct Edge {
     uint8_t cost;
     Move move;
     BoardKind board = BoardNone;
+    uint8_t entrance = 0xff;    // Warp, WarpUp, WarpSide: the pipe we go in at (its exit's index: it's
+                                // shut while that's locked, CMap::checkforwarp)
 };
+
+// A pipe we can't go in at now: locked after someone came out of it (or its whole connection)
+bool entranceLocked(const Edge& e)
+{
+    if (e.entrance == 0xff || e.entrance >= g_map->warpExitCount())
+        return false;
+    const WarpExit& exit = g_map->warpExit(e.entrance);
+    return exit.locktimer > 0 || (exit.connection >= 0 && exit.connection < 10 && g_map->isconnectionlocked(exit.connection));
+}
 
 // A point of a moving platform's way: where its middle is then, and how it's moving
 struct Point {
@@ -325,6 +336,11 @@ void addWarps(std::vector<std::vector<Edge>>& extra)
         else if (cx >= App::screenWidth)
             cx -= App::screenWidth;
         c = wrapCol(cx / TILESIZE);
+        //(out of the screen's bottom: the game puts us at its top, falling)
+        if (y + PH >= H * TILESIZE) {
+            r = landing(c, -1);
+            return r < 0 ? -1 : node(c, r);
+        }
         r = (y + PH - 1) / TILESIZE;
         if (r < 0 || r >= H)
             return -1;
@@ -355,7 +371,7 @@ void addWarps(std::vector<std::vector<Edge>>& extra)
                     const int to = exitSpot(e);
                     if (to < 0 || to == node(c, r))
                         continue;
-                    extra[node(c, r)].push_back(Edge {static_cast<uint16_t>(to), 8, Move::Warp});
+                    extra[node(c, r)].push_back(Edge {static_cast<uint16_t>(to), 8, Move::Warp, BoardNone, static_cast<uint8_t>(w->id)});
                 }
             }
             //A pipe over us, entered from below (a jump straight up into it, jump held): within a
@@ -370,12 +386,42 @@ void addWarps(std::vector<std::vector<Edge>>& extra)
                         const int to = exitSpot(e);
                         if (to < 0 || to == node(c, r))
                             continue;
-                        extra[node(c, r)].push_back(Edge {static_cast<uint16_t>(to), static_cast<uint8_t>(8 + up), Move::WarpUp});
+                        extra[node(c, r)].push_back(Edge {static_cast<uint16_t>(to), static_cast<uint8_t>(8 + up), Move::WarpUp, BoardNone, static_cast<uint8_t>(w->id)});
                     }
                     break;
                 }
                 if (!passable(c, r - up))
                     break;
+            }
+            //A pipe's side over our floor, beside us: jumping straight up from our column, then
+            //pushing into it once we're all in its rows, the game takes us in
+            //(CPlayer::mapcolldet_moveHorizontally). Up to 3 tiles: the top of a jump is about 100 pixels.
+            for (int side : {-1, 1}) {
+                //(not off ice: sliding, we can't take off slow enough to stay beside it)
+                if (g_map->map(c, r + 1) & tile_flag_ice)
+                    break;
+                const int wc = wrapCol(c + side);
+                const WarpEnterDirection want = side < 0 ? WARP_LEFT : WARP_RIGHT;
+                const Warp* level = g_map->warp(static_cast<short>(wc), static_cast<short>(r));
+                if (level && level->connection >= 0 && level->direction == want)
+                    continue;    //(walked into: above)
+                for (int up = 1; up <= 3 && r - up >= 0; up++) {
+                    if (!passable(c, r - up))
+                        break;
+                    const Warp* w = g_map->warp(static_cast<short>(wc), static_cast<short>(r - up));
+                    if (w && w->connection >= 0 && w->direction == want) {
+                        for (int k = 0; k < g_map->warpExitCount(); k++) {
+                            const WarpExit& e = g_map->warpExit(k);
+                            if (e.connection != w->connection || e.id == w->id)
+                                continue;
+                            const int to = exitSpot(e);
+                            if (to < 0 || to == node(c, r))
+                                continue;
+                            extra[node(c, r)].push_back(Edge {static_cast<uint16_t>(to), static_cast<uint8_t>(9 + up), Move::WarpSide, BoardNone, static_cast<uint8_t>(w->id)});
+                        }
+                        break;
+                    }
+                }
             }
         }
     }
@@ -1055,6 +1101,8 @@ int search(int start, const std::array<int, 4>& goalNodes, int goals, int& dista
         }
         for (uint32_t i = g_graph.first[u]; i < g_graph.first[u + 1]; i++) {
             const Edge& e = g_graph.edges[i];
+            if (e.entrance != 0xff && entranceLocked(e))
+                continue;
             const int nd = dist[u] + e.cost;
             if (nd < dist[e.to]) {
                 dist[e.to] = nd;
@@ -1095,6 +1143,17 @@ Step stepFor(int edge, int col, int row, int distance)
         const Warp* wr = g_map->warp(static_cast<short>(wrapCol(col + 1)), static_cast<short>(row));
         if (result.dir == 0 && wr && wr->direction == WARP_RIGHT)
             result.dir = 1;
+    } else if (e.move == Move::WarpSide) {
+        //(the side the pipe is on, and its lowest row over our floor: as addWarps found it)
+        for (int up = 1; up <= 3 && row - up >= 0 && result.pipeRow < 0; up++) {
+            for (int side : {-1, 1}) {
+                const Warp* w = g_map->warp(static_cast<short>(wrapCol(col + side)), static_cast<short>(row - up));
+                if (w && w->connection >= 0 && w->direction == (side < 0 ? WARP_LEFT : WARP_RIGHT) && result.pipeRow < 0) {
+                    result.dir = side;
+                    result.pipeRow = row - up;
+                }
+            }
+        }
     }
     return result;
 }

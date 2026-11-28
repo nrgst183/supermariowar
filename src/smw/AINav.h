@@ -29,6 +29,9 @@ enum class Move : unsigned char {
     Board,  // onto a moving platform: wait beside its way until it's in reach (BoardNow), then walk,
             // jump or drop onto it (board)
     Ride,   // stay on the platform we're on (it carries us toward where we get off)
+    WarpSide, // into the side of a warp pipe up to 3 tiles over our floor, beside us (dir: its side): a
+              // jump straight up from our column (slow: not off ice), pushing into it once we're level with it
+              // (pipeRow); out of one of its exits
 };
 
 // How a Board move gets onto the platform
@@ -44,11 +47,12 @@ struct Step {
     int toCol = -1;      // the spot the move leads to (Board, Ride: none)
     int toRow = -1;
     int dir = 0;         // -1 left, 1 right, 0 straight up/down (shortest way around the screen); RunJump: the run's
-                         // way; Warp: into the pipe (0: down)
+                         // way; Warp, WarpSide: into the pipe (0: down)
     int distance = 0;    // path cost to the target (rough number of moves)
     int platform = -1;   // Board, Ride: which platform (an index of ours, for BoardNow and PlatformAim)
     int point = -1;      // Board: the point of its way the path gets on at
     BoardKind board = BoardNone;
+    int pipeRow = -1;    // WarpSide: the pipe's lowest row over our floor
 };
 
 // The spot a player at (ix,iy) (top left) stands on, or lands on; false when none

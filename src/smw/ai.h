@@ -40,6 +40,8 @@ extern int airThinks[4];     // turns in the air
 extern int reversals[4];     // turns that reversed the direction         // turns pushing left/right without moving
 extern int navTried[3];     // path moves: jump, drop, walk
 extern int navReached[3];
+extern int pipesTaken[4];    // times each player went into a warp pipe
+extern int warpJumps[2];     // jumps into a pipe's side over our floor (WarpSide): went in, tried
 extern int boxJumps[2];      // jumps at a ? block from under it: hit (it gave its power-up), missed
 void reset();
 void print();
@@ -220,6 +222,8 @@ private:
     short navLastCol = -1;    // where we stood when we chose that move
     short navLastRow = -1;
     short navPlatform = -1;   // Board, Ride: the platform (AINav's index)
+    short navDir = 0;         // WarpSide: the pipe's side, and its lowest row over our floor
+    short navPipeRow = -1;
     bool navActive = false;   // this think followed a path
     // Stabilize(): where we were last turn, and getting unstuck
     short lastIx = -1000;
