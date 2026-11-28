@@ -1075,6 +1075,19 @@ void MenuState::update()
                 menupanel::footer(menupanel::standardPrompts(mCurrentMenu->ChangingValue(), "back"));
         }
         DrawOnlineSeriesNotice();
+        //(who joined or left the lobby)
+        if (mOnlineToastFrames > 0) {
+            --mOnlineToastFrames;
+            const rollback::NetLobby* toastLobby = rollback::NetGame::instance().lobby();
+            if (toastLobby && mOnlineToastPeer >= 0 && toastLobby->peer(mOnlineToastPeer).present && !toastLobby->peer(mOnlineToastPeer).name.empty())
+                mOnlineToast = toastLobby->peer(mOnlineToastPeer).name + " joined";
+            if (toastLobby && !mOnlineToast.empty()) {
+                const bool good = mOnlineToastGood;
+                theme::announce(App::screenWidth / 2, 384, mOnlineToast, [good](int ix, int iy) {
+                    theme::statusIcon(ix + 8, iy + 8, good ? theme::Status::Good : theme::Status::Warn);
+                });
+            }
+        }
         DrawDeterminismReport();
     }
     //(the determinism test's result, on the Xbox: a button quits)

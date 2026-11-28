@@ -214,6 +214,13 @@ public:
     }
     /// The line "Settings: host only" at the bottom right of the header bar
     void SetSettingsNote(std::string note) { m_note = std::move(note); }
+    // The connection at a glance, at the right of the title bar: a word ("Good", "OK", "Laggy") and
+    // signal bars for that ping (ms); "": not shown (nobody else, a game on this machine)
+    void SetConnection(std::string word, int pingForBars)
+    {
+        m_connection = std::move(word);
+        m_connectionPing = pingForBars;
+    }
     /// The buttons row (y 352): the controller's buttons or the keys of what can be done
     void SetPrompts(std::vector<prompts::Prompt> row) { m_prompts = std::move(row); }
     /// The options page: a panel under its fields
@@ -224,6 +231,8 @@ private:
     std::string m_status;
     std::string m_hint;
     std::string m_note;
+    std::string m_connection;
+    int m_connectionPing = -1;
     Tone m_tone = Tone::Info;
     std::vector<prompts::Prompt> m_prompts;
     bool m_joining = false;

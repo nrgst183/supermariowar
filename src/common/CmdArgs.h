@@ -31,6 +31,8 @@ struct AutoTestArgs {
     int cpuLevel = -1;       // CPU difficulty 0-4; -1 = keep the configured one
     int aiLegacyMask = 0;    // bit k: player k uses the original CPU logic (for comparing AI versions)
     int aiPlainMask = 0;     // --at-ai-plain: players whose bit is set don't use the newest AI changes (A/B tests)
+    int aiNewOffMask = 0;    // --at-ai-new-off: players whose bit is set don't use the newest changes (the look-ahead
+                             // evasion, the ? block jump seen through)
     int aiSafeOffMask = 0;   // --at-ai-safe-off: players whose bit is set don't use the safety changes (the cannons' Bullet Bills
                              // seen, the careful landing): A/B tests of those alone
     bool aiBench = false;    // print kills/deaths per player at the end of each match
@@ -94,6 +96,7 @@ struct NetArgs {
     int statsInterval = 300;   // --net-stats N: print statistics every N frames (0: off)
     int timeoutMs = 5000;      // --net-timeout MS: a silent peer is gone after this long
     int quitAt = 0;            // --net-quit-at F: leave the match at frame F (disconnect test)
+    bool watch = false;        // --net-watch 1: join with no players of this machine's (watching the matches)
     std::string theater;       // --net-theater FILE: the host watches this replay with whoever joins (once one has), as a
                                // test: plays, pauses, plays on at 4x, jumps, 1x, 1/2x, then leaves (everyone back)
     int endAt = 0;             // --net-end-at F: the host ends the match for everyone at frame F (its End the match)

@@ -136,7 +136,9 @@ void drawOnlinePanel()
     for (int peer = 0; peer < rollback::net::MAX_PEERS; peer++)
         ping = std::max(ping, net.peerPingMs(peer));
     const int delay = net.inputDelay();
-    const int ahead = runAheadSetting(game_values.runahead, delay);
+    //(never past the input delay: GameplayState::runAheadFrames)
+    const int wanted = runAheadSetting(game_values.runahead, delay);
+    const int ahead = std::min(wanted, std::max(0, delay));
     const int late = std::max(0, delay - ahead);
 
     //(the Map Maker: its rows under the run-ahead's, the players' right to build and the host's Save)
@@ -162,7 +164,8 @@ void drawOnlinePanel()
     //Ours: the input delay holds them back, the run-ahead wins that back
     const std::string own = "Input delay " + std::to_string(delay) + ": your buttons answer " + (late == 0 ? "at once" : framesText(late) + " late");
     rm->menu_font_small.drawCentered(320, y + 112, own);
-    const char* note = ahead > delay ? "Past the input delay it only guesses: more corrections"
+    const char* note = delay <= 0 && game_values.runahead != 0 ? "No input delay to hide: it waits until there is some"
+        : wanted > ahead ? "Only as far as the input delay: past it, it would only guess"
         : game_values.runahead < 0 ? "Auto: as much run-ahead as input delay"
         : "Each frame of it costs one more tick of work";
     rm->menu_font_small.drawCentered(320, y + 132, note);

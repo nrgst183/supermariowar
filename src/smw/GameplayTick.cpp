@@ -119,8 +119,12 @@ int GameplayState::runAheadFrames() const
 {
     if (rollback::NetGame::instance().spectating())
         return 0;    //(watching: nothing of ours to show sooner)
-    const int setting = cmd::g_autotest.enabled ? cmd::g_autotest.runahead : game_values.runahead;
-    return runAheadSetting(setting, rollback::NetGame::instance().inputDelay());
+    //(never past the input delay: there it would only guess the others' moves; no delay, none.
+    //Tests: the setting exactly, to check that running ahead changes nothing)
+    if (cmd::g_autotest.enabled)
+        return runAheadSetting(cmd::g_autotest.runahead, rollback::NetGame::instance().inputDelay());
+    const int delay = rollback::NetGame::instance().inputDelay();
+    return std::min(runAheadSetting(game_values.runahead, delay), std::max(0, delay));
 }
 
 void GameplayState::leaveRunAhead()

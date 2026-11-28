@@ -442,6 +442,8 @@ public:
     void setMatchInfo(const std::string& mode, const std::string& map);
     // Host: the mode's id, goal and what the goal counts (shown in the lobby, never played from)
     void setMatchDetail(int modeId, int goal, const std::string& goalName);
+    // Host: one player is enough (the Map Maker: building alone), no other team needed
+    void setSoloAllowed(bool solo) { m_soloAllowed = solo; }
     // Host: the CPU players' skins (cpuSkinName); passed on with the lobby's state
     void setCpuSkins(const std::array<std::string, net::MAX_PEERS>& names);
     // Host: the rules and options its menus have (opaque bytes, MatchConfig.h's captureLobbySettings),
@@ -550,7 +552,8 @@ private:
     std::array<HumanSettings, net::MAX_PEERS> m_human {};
     int m_cpuCount = 0;
     uint8_t m_cpuTeam[LOBBY_SLOTS] = {};
-    bool m_layoutSet = false;    // host: a team or color set that isn't its place's (rebuildSlots keeps the layout then)
+    bool m_layoutSet = false;
+    bool m_soloAllowed = false;    // host: one player may start (setSoloAllowed)    // host: a team or color set that isn't its place's (rebuildSlots keeps the layout then)
     uint8_t m_cpuColor[LOBBY_SLOTS] = {};
     std::string m_modeName;
     std::string m_mapName;

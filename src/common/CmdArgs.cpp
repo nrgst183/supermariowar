@@ -181,6 +181,7 @@ Args parse_args(int argc, char* argv[])
             else if (arg == "--at-ai-bench") at.aiBench = atoi(val.c_str()) != 0;
             else if (arg == "--at-ai-plain") at.aiPlainMask = atoi(val.c_str());
             else if (arg == "--at-ai-safe-off") at.aiSafeOffMask = atoi(val.c_str());
+            else if (arg == "--at-ai-new-off") at.aiNewOffMask = atoi(val.c_str());
             else if (arg == "--at-replay-seeks") at.replaySeeks = atoi(val.c_str());
             else if (arg == "--at-prompts") at.prompts = atoi(val.c_str());
             else if (arg == "--at-pad") at.pad = atoi(val.c_str()) != 0;
@@ -255,6 +256,7 @@ Args parse_args(int argc, char* argv[])
             else if (arg == "--net-quit-at") net.quitAt = atoi(val.c_str());
             else if (arg == "--net-end-at") net.endAt = atoi(val.c_str());
             else if (arg == "--net-theater") net.theater = val;
+            else if (arg == "--net-watch") net.watch = atoi(val.c_str()) != 0;
             else if (arg == "--net-cut-at") {
                 net.cutAt = atoi(val.c_str());
                 const size_t comma = val.find(',');

@@ -60,6 +60,8 @@ bool byPlayer = false;
 int lastThreat[4] = {-1, -1, -1, -1};
 int lastThreatTick[4] = {};
 int hazardDeaths[256] = {};
+int lastActionOf[4] = {};
+int hazardDeathsEvading = 0;
 char lastThink[4][8][160] = {};
 int lastThinkAt[4] = {};
 
@@ -113,6 +115,8 @@ void countDeath(int player, int x, int y)
     }
     const int kind = lastThreat[player] >= 0 && static_cast<int>(g_sim.tick) - lastThreatTick[player] < 62 ? lastThreat[player] : 255;
     hazardDeaths[kind & 255]++;
+    if (kind != 255 && lastActionOf[player] == 2)
+        hazardDeathsEvading++;
     //(SMW_AIDEATHLOG: a death with no threat seen, what was round it: the objects within 96 pixels)
     static const bool log = getenv("SMW_AIDEATHLOG") != nullptr;
     if (log && kind == 255) {
@@ -150,6 +154,7 @@ int airThinks[4] = {};
 int reversals[4] = {};
 int navTried[3] = {};
 int navReached[3] = {};
+int boxJumps[2] = {};
 
 void reset()
 {
@@ -177,8 +182,12 @@ void print()
             itemUses[k][g] = 0;
     }
     printf("aibench: nav jump %d/%d drop %d/%d walk %d/%d\n", navReached[0], navTried[0], navReached[1], navTried[1], navReached[2], navTried[2]);
+    printf("aibench: box jumps hit %d missed %d\n", boxJumps[0], boxJumps[1]);
+    boxJumps[0] = boxJumps[1] = 0;
     for (int k = 0; k < 3; k++)
         navTried[k] = navReached[k] = 0;
+    printf("aibench: hazard deaths while evading %d\n", hazardDeathsEvading);
+    hazardDeathsEvading = 0;
     printf("aibench: hazards");
     for (int k = 0; k < 256; k++) {
         if (hazardDeaths[k])
@@ -211,6 +220,12 @@ bool CPlayerAI::smarter() const
 
 // The safety changes (the cannons' Bullet Bills seen as threats; the careful landing prediction): on
 // unless an AI comparison leaves them out for this player (--at-ai-safe-off)
+bool CPlayerAI::newest() const
+{
+    //(the fighting modes: in Coins it fought better but took fewer coins, holding back from them)
+    return safer() && improvedFighting() && !(cmd::g_autotest.aiNewOffMask & (1 << pPlayer->globalID));
+}
+
 bool CPlayerAI::safer() const
 {
     return smarter() && !(cmd::g_autotest.aiSafeOffMask & (1 << pPlayer->globalID));
@@ -425,8 +440,32 @@ void CPlayerAI::Think(COutputControl * playerKeys)
         int& to;
         ~SaveAction() { to = static_cast<int>(from); }
     } saveAction {actionType, lastAction};
+    struct SaveBench {
+        const Action& from;
+        int player;
+        ~SaveBench() { if (player >= 0 && player < 4) aibench::lastActionOf[player] = static_cast<int>(from); }
+    } saveBench {actionType, pPlayer->globalID};
+    //A jump at a ? block under way: how it went (it gave its power-up: hit; we're down again: missed),
+    //and until then, kept at (unless something to evade): its block the goal still
+    if (boxJumpBlock) {
+        IO_Block* block = static_cast<IO_Block*>(boxJumpBlock);
+        const int since = static_cast<int>(g_sim.tick) - boxJumpTick;
+        if (block->GetState() != 0) {
+            aibench::boxJumps[0] += cmd::g_autotest.aiBench ? 1 : 0;
+            boxJumpBlock = nullptr;
+        } else if ((!pPlayer->inair && since > 6) || since > 90) {
+            aibench::boxJumps[1] += cmd::g_autotest.aiBench ? 1 : 0;
+            boxJumpBlock = nullptr;
+        }
+    }
+    const bool boxJumpOn = boxJumpBlock && newest() && pPlayer->inair;
     if (nearestObjects.threat && nearestObjects.threatdistance < 14400 && !pPlayer->isInvincible()) {
         actionType = ACTION_EVADE;
+    } else if (boxJumpOn) {
+        nearestObjects.goal = boxJumpBlock;
+        nearestObjects.goalIsBlock = true;
+        nearestObjects.goalSpotRow = boxJumpSpotRow;
+        actionType = ACTION_GOAL;
     } else if (nearestObjects.stomp && nearestObjects.stompdistance < 14400) {
         actionType = ACTION_STOMP;
     } else if (nearestObjects.goal && nearestObjects.teammate) {
@@ -740,7 +779,15 @@ int platformTileAt(const std::vector<MovingPlatform*>& platforms, int x, int y, 
 // choice is deadly only if even that can't save it, and a landing is safe only once it has stopped on it
 constexpr int HOLD_TICKS = 5;
 
-int predictLanding(const LandingState& p, int dirHeld, bool jumpHeld, bool canJump)
+// (track) where the player is after each of the first TRACK_TICKS ticks (the buttons held all the way:
+// the evasion's look ahead); after it stops (landed, off the bottom), it stays there
+constexpr int TRACK_TICKS = 24;
+struct Track {
+    float x[TRACK_TICKS], y[TRACK_TICKS];
+    int filled = 0;
+};
+
+int predictLanding(const LandingState& p, int dirHeld, bool jumpHeld, bool canJump, Track* track = nullptr)
 {
     const int ahead = p.careful ? 1 : 0;    //(times the tick: the platforms' moves taken into account)
     float x = p.x, y = p.y;
@@ -748,7 +795,30 @@ int predictLanding(const LandingState& p, int dirHeld, bool jumpHeld, bool canJu
     bool air = p.air;
     const std::vector<MovingPlatform*>& platforms = *p.platforms;
     const bool edges = ainav::CanCrossEdge(static_cast<int>(p.y), static_cast<int>(p.y));
+    //(the track: the place after each tick so far, and to its end the last one when we stop early)
+    struct Fill {
+        Track* track;
+        const float& x;
+        const float& y;
+        ~Fill()
+        {
+            if (!track)
+                return;
+            for (int k = track->filled; k < TRACK_TICKS; k++) {
+                track->x[k] = x;
+                track->y[k] = y;
+            }
+            track->filled = TRACK_TICKS;
+        }
+    } fill {track, x, y};
     for (int t = 0; t < 120; t++) {
+        if (track && t > 0 && t <= TRACK_TICKS) {
+            track->x[t - 1] = x;
+            track->y[t - 1] = y;
+            track->filled = t;
+        }
+        if (track && t >= TRACK_TICKS && !p.careful)
+            return 0;    //(only the track wanted)
         int dir = dirHeld;
         bool jump = jumpHeld;
         if (p.careful && t >= HOLD_TICKS) {
@@ -1165,8 +1235,15 @@ void CPlayerAI::HitGoalBlock(COutputControl * playerKeys, short ix, short iy)
                 playerKeys->game_left.fDown = true;     //brake
             else if (v < -1.0f)
                 playerKeys->game_right.fDown = true;
-            else
+            else {
                 playerKeys->game_jump.fDown = !pPlayer->lockjump;
+                //(the jump at it: seen through, see Think)
+                if (!pPlayer->lockjump && boxJumpBlock != block) {
+                    boxJumpBlock = block;
+                    boxJumpTick = static_cast<int>(g_sim.tick);
+                    boxJumpSpotRow = nearestObjects.goalSpotRow;
+                }
+            }
         } else if (dx < 0) {
             playerKeys->game_left.fDown = true;
         } else {
@@ -1267,6 +1344,102 @@ void CPlayerAI::GoForGoal(COutputControl * playerKeys, short ix, short iy, MO_Ca
 void CPlayerAI::EvadeThreat(COutputControl * playerKeys, short ix, short iy)
 {
     CObject * threat = nearestObjects.threat;
+
+    //(safer: looking ahead. How the threat moves (since the last think: a fire bar's turn, a Bullet Bill's
+    //flight), and where each choice of buttons takes us (the moves of PlayerMovement, walls, floors):
+    //the choice that keeps furthest from it over the next TRACK_TICKS ticks. What lands in lava or on
+    //spikes is put right after (AvoidDeadlyLanding))
+    if (newest() && !pPlayer->flying) {
+        const float tx = static_cast<float>(threat->x() + threat->w() / 2), ty = static_cast<float>(threat->y() + threat->h() / 2);
+        float tvx = 0.0f, tvy = 0.0f;
+        const int now = static_cast<int>(g_sim.tick);
+        if (lastThreatObject == threat && lastThreatSeen >= 0 && now > lastThreatSeen && now - lastThreatSeen <= 8) {
+            tvx = (tx - lastThreatX) / static_cast<float>(now - lastThreatSeen);
+            tvy = (ty - lastThreatY) / static_cast<float>(now - lastThreatSeen);
+            //(across the screen's edge: not a move)
+            if (std::fabs(tvx) > 32.0f)
+                tvx = 0.0f;
+        }
+        lastThreatObject = threat;
+        lastThreatX = tx;
+        lastThreatY = ty;
+        lastThreatSeen = now;
+
+        //Every hazard near us, not only the nearest (dodging one into another was most of the deaths
+        //while evading): the map's hazards (fire bars, rotodiscs, the cannons' Bullet Bills: the
+        //second container), each moving as it did since we last saw it
+        struct Danger {
+            float x, y, vx, vy, reach;
+        };
+        std::vector<Danger> dangers;
+        dangers.push_back({tx, ty, tvx, tvy, static_cast<float>(threat->w() + PW) * 0.5f + 6.0f});
+        std::vector<SeenHazard> seen;
+        const float px = static_cast<float>(pPlayer->ix + PW / 2), py = static_cast<float>(pPlayer->iy + PH / 2);
+        for (const std::unique_ptr<CObject>& obj : g_sim.objectcontainer[1].list()) {
+            if (!obj || obj.get() == threat || obj->isDead())
+                continue;
+            const float ox = static_cast<float>(obj->x() + obj->w() / 2), oy = static_cast<float>(obj->y() + obj->h() / 2);
+            float dx = ox - px;
+            if (dx > App::screenWidth / 2)
+                dx -= static_cast<float>(App::screenWidth);
+            else if (dx < -App::screenWidth / 2)
+                dx += static_cast<float>(App::screenWidth);
+            const float dy = oy - py;
+            if (dx * dx + dy * dy > 200.0f * 200.0f)
+                continue;
+            float ovx = 0.0f, ovy = 0.0f;
+            for (const SeenHazard& h : seenHazards) {
+                if (h.id == obj->networkId() && now > h.tick && now - h.tick <= 8) {
+                    ovx = (ox - h.x) / static_cast<float>(now - h.tick);
+                    ovy = (oy - h.y) / static_cast<float>(now - h.tick);
+                    if (std::fabs(ovx) > 32.0f)
+                        ovx = 0.0f;
+                    break;
+                }
+            }
+            seen.push_back({obj->networkId(), ox, oy, now});
+            dangers.push_back({ox, oy, ovx, ovy, static_cast<float>(obj->w() + PW) * 0.5f + 6.0f});
+        }
+        seenHazards = std::move(seen);
+
+        const LandingState state {static_cast<float>(pPlayer->ix), static_cast<float>(pPlayer->iy), pPlayer->velx, pPlayer->vely,
+                                 pPlayer->inair, &g_map->platforms, false, false};
+        const bool canJump = !pPlayer->lockjump && !pPlayer->inair;
+        struct Choice { int dir; bool jump; };
+        const Choice choices[] = {{0, false}, {-1, false}, {1, false}, {0, true}, {-1, true}, {1, true}};
+        float best = -1.0f;
+        Choice chosen {0, false};
+        for (const Choice& ch : choices) {
+            if (ch.jump && !canJump)
+                continue;
+            Track track;
+            predictLanding(state, ch.dir, ch.jump, canJump, &track);
+            //(the closest it comes, the early ticks counting most: a hit soon can't be dodged later)
+            float worst = 1.0e9f;
+            for (int k = 0; k < TRACK_TICKS; k++) {
+                for (const Danger& z : dangers) {
+                    float dx = track.x[k] + PW * 0.5f - (z.x + z.vx * static_cast<float>(k + 1));
+                    if (dx > App::screenWidth / 2)
+                        dx -= static_cast<float>(App::screenWidth);
+                    else if (dx < -App::screenWidth / 2)
+                        dx += static_cast<float>(App::screenWidth);
+                    const float dy = track.y[k] + PH * 0.5f - (z.y + z.vy * static_cast<float>(k + 1));
+                    const float d = std::sqrt(dx * dx + dy * dy) - z.reach;
+                    worst = std::min(worst, d + static_cast<float>(k) * 0.75f);
+                }
+            }
+            if (worst > best) {
+                best = worst;
+                chosen = ch;
+            }
+        }
+        playerKeys->game_turbo.fDown = true;
+        playerKeys->game_left.fDown = chosen.dir < 0;
+        playerKeys->game_right.fDown = chosen.dir > 0;
+        playerKeys->game_jump.fDown = chosen.jump || (pPlayer->inair && pPlayer->vely < 0.0f && chosen.dir != 0);
+        playerKeys->game_down.fDown = false;
+        return;
+    }
 
     //If threat, always use turbo
     playerKeys->game_turbo.fDown = true;
