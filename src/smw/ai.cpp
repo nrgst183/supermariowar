@@ -155,6 +155,8 @@ int reversals[4] = {};
 int navTried[3] = {};
 int navReached[3] = {};
 int boxJumps[2] = {};
+int warpJumps[2] = {};
+int pipesTaken[4] = {};
 
 void reset()
 {
@@ -184,6 +186,11 @@ void print()
     printf("aibench: nav jump %d/%d drop %d/%d walk %d/%d\n", navReached[0], navTried[0], navReached[1], navTried[1], navReached[2], navTried[2]);
     printf("aibench: box jumps hit %d missed %d\n", boxJumps[0], boxJumps[1]);
     boxJumps[0] = boxJumps[1] = 0;
+    printf("aibench: pipe side jumps %d/%d\n", warpJumps[0], warpJumps[1]);
+    warpJumps[0] = warpJumps[1] = 0;
+    printf("aibench: pipes taken %d %d %d %d\n", pipesTaken[0], pipesTaken[1], pipesTaken[2], pipesTaken[3]);
+    for (int& n : pipesTaken)
+        n = 0;
     for (int k = 0; k < 3; k++)
         navTried[k] = navReached[k] = 0;
     printf("aibench: hazard deaths while evading %d\n", hazardDeathsEvading);
@@ -350,8 +357,9 @@ void CPlayerAI::Think(COutputControl * playerKeys)
     playerKeys->game_right.fDown = false;
 
     //A percentage of the time the cpu will do nothing based on the difficulty level (not in the
-    //middle of a running jump: half done, it would only bump its head on the ledge)
-    const bool committed = navMove == static_cast<short>(ainav::Move::RunJump) && navActive;
+    //middle of a running jump: half done, it would only bump its head on the ledge; nor of a jump
+    //into a pipe's side: it lets go of jump at the right height)
+    const bool committed = (navMove == static_cast<short>(ainav::Move::RunJump) || navMove == static_cast<short>(ainav::Move::WarpSide)) && navActive;
     if (aiRandom().getBoolean(100, iDecisionPercentage[game_values.cpudifficulty]) && pPlayer->isready() && !committed)
         return;
 
@@ -362,6 +370,19 @@ void CPlayerAI::Think(COutputControl * playerKeys)
 
     if (pPlayer->isdead() || pPlayer->isspawning())
         return;
+
+    int warpedCols = (pPlayer->ix + PW / 2) / TILESIZE - navLastCol;
+    warpedCols = warpedCols < 0 ? -warpedCols : warpedCols;
+    warpedCols = std::min(warpedCols, MAPWIDTH - warpedCols);
+    if (navMove == static_cast<short>(ainav::Move::WarpSide) && (pPlayer->iswarping() || warpedCols > 2)) {
+        // Through the pipe we jumped at (we don't think in it: out of it, somewhere else): done
+        // with that move
+        if (cmd::g_autotest.aiBench) {
+            aibench::warpJumps[0]++;
+            aibench::warpJumps[1]++;
+        }
+        navMove = 0;
+    }
 
     navActive = false;
 
@@ -975,8 +996,10 @@ void CPlayerAI::AvoidJumpingIntoDeath(COutputControl * playerKeys, short iy, sho
         int ttLeftTile = g_map->map(iDeathX1, iDeathY);
         int ttRightTile = g_map->map(iDeathX2, iDeathY);
 
+        //(not when jumping into a pipe's side: the pipe's lip is that tile)
+        const bool pipeSideJump = navMove == static_cast<short>(ainav::Move::WarpSide) && navActive;
         if (heightlimit == 2 && (ttLeftTile & tile_flag_solid || ttRightTile & tile_flag_solid) &&
-            !g_map->checkforwarp(iDeathX1, iDeathX2, iDeathY, 2)) //Avoid jumping wildly in 1 tile high gaps
+            !g_map->checkforwarp(iDeathX1, iDeathX2, iDeathY, 2) && !pipeSideJump) //Avoid jumping wildly in 1 tile high gaps
             playerKeys->game_jump.fDown = false;
 
         if ((ttLeftTile & tile_flag_solid && (ttLeftTile & tile_flag_death_on_bottom) == 0) ||
@@ -1586,6 +1609,71 @@ bool CPlayerAI::NavigateTo(COutputControl * playerKeys, int x, int y)
         } else if (navMove == static_cast<short>(ainav::Move::WarpUp)) {
             // Up into the pipe over us: jump held (the pipe takes us only then), straight up
             playerKeys->game_jump.fDown = true;
+        } else if (navMove == static_cast<short>(ainav::Move::WarpSide)) {
+            // Straight up at our column's edge, then sideways into the pipe while we're level with it.
+            // The game takes us in when we move into its column with both our top and our feet in its
+            // rows (CPlayer::mapcolldet_moveHorizontally: rows by truncation, so in the top row a top
+            // a little over the screen still counts; all of us over the screen: no collisions at all).
+            // We think every 4th frame and the keys stay as they are in between: so we look 4 frames
+            // ahead.
+            const int dir = navDir < 0 ? -1 : 1;
+            const int wc = (navLastCol + dir + MAPWIDTH) % MAPWIDTH;
+            const int q = navPipeRow;
+            int qt = q;    //(the pipe's top row)
+            for (;;) {
+                const Warp* below = g_map->warp(static_cast<short>(wc), static_cast<short>(q));
+                const Warp* above = qt > 0 ? g_map->warp(static_cast<short>(wc), static_cast<short>(qt - 1)) : nullptr;
+                if (!below || !above || above->id != below->id || above->direction != below->direction)
+                    break;
+                qt--;
+            }
+            auto level = [&](float y) {
+                const short sy = static_cast<short>(y);
+                const int ty = sy / TILESIZE, ty2 = (sy + PH) / TILESIZE;
+                return y + PH >= 0.0f && ty >= qt && ty <= q && ty2 >= qt && ty2 <= q;
+            };
+            // Where our feet should top out: the middle of that span
+            const int feetLow = qt == 0 ? 0 : qt * TILESIZE + PH;
+            const int feetHigh = (q + 1) * TILESIZE - 1;
+            const float want = static_cast<float>(feetLow + feetHigh) * 0.5f;
+            const float feet = pPlayer->fy + PH;
+            if (pPlayer->vely < 0.0f) {
+                // Let go when the rest of the rise (capped at VELSTOPJUMP then) gets us there
+                float v = std::min(-pPlayer->vely, VELSTOPJUMP), rise = 0.0f;
+                while (v > 0.0f) {
+                    rise += v;
+                    v -= GRAVITATION;
+                }
+                playerKeys->game_jump.fDown = feet - rise > want;
+            }
+            // Pushing in for the next 4 frames: do we get into its column, and level with it then?
+            const float boundary = static_cast<float>(dir > 0 ? (navLastCol + 1) * TILESIZE : navLastCol * TILESIZE);
+            float x = pPlayer->fx, y = pPlayer->fy, vx = pPlayer->velx, vy = pPlayer->vely;
+            int cross = 0;    //(1 in it level with it, -1 not level)
+            bool levelSoon = false;
+            for (int f = 0; f < 4 && cross == 0; f++) {
+                vx = std::max(-VELMOVING, std::min(VELMOVING, vx + VELMOVINGADD * static_cast<float>(dir)));
+                x += vx;
+                if (dir > 0 ? x + PW >= boundary : x < boundary)
+                    cross = level(y) ? 1 : -1;
+                if (!playerKeys->game_jump.fDown && vy < -VELSTOPJUMP)
+                    vy = -VELSTOPJUMP;
+                vy += GRAVITATION;
+                y += vy;
+                levelSoon = levelSoon || level(y);
+            }
+            if (cross > 0 || (cross == 0 && levelSoon)) {
+                if (dir < 0)
+                    left = true;
+                else
+                    right = true;
+            } else if (pPlayer->velx * static_cast<float>(dir) > 0.3f) {
+                // Not yet (or we'd go over it, or under): stop short of it
+                if (dir < 0)
+                    right = true;
+                else
+                    left = true;
+            }
         } else if (navMove == static_cast<short>(ainav::Move::Jump)) {
             // Rise straight up until our feet are above the floor we're jumping onto, then steer
             const int floorTop = (navRow + 1) * TILESIZE;
@@ -1648,6 +1736,8 @@ bool CPlayerAI::NavigateTo(COutputControl * playerKeys, int x, int y)
         aibench::navTried[k]++;
         if (col == navCol && row == navRow)
             aibench::navReached[k]++;
+        if (navMove == static_cast<short>(ainav::Move::WarpSide))
+            aibench::warpJumps[1]++;    //(down again, not in it)
     }
     if (step.move == ainav::Move::None) {
         navMove = 0;
@@ -1661,6 +1751,8 @@ bool CPlayerAI::NavigateTo(COutputControl * playerKeys, int x, int y)
     navRow = static_cast<short>(step.toRow);
     navMove = static_cast<short>(step.move);
     navPlatform = static_cast<short>(step.platform);
+    navDir = static_cast<short>(step.dir);
+    navPipeRow = static_cast<short>(step.pipeRow);
 
     switch (step.move) {
         case ainav::Move::Ride: {
@@ -1718,6 +1810,42 @@ bool CPlayerAI::NavigateTo(COutputControl * playerKeys, int x, int y)
                     steerTo(col);
                 else
                     playerKeys->game_down.fDown = true;
+            }
+            break;
+        }
+        case ainav::Move::WarpSide: {
+            // All in our column (anywhere in it: the air's, above, moves us over when we're level
+            // with the pipe) and slow (at a run we'd overshoot, under the pipe): a fresh press of jump.
+            // We think every 4th frame (the keys stay as they are in between): the key that gets us
+            // there slow, 4 frames on.
+            const int lo = col * TILESIZE, hi = (col + 1) * TILESIZE - PW;
+            const bool inColumn = px >= lo - 1 && px <= hi + 1;
+            if (inColumn && std::fabs(pPlayer->velx) <= 1.5f) {
+                playerKeys->game_jump.fDown = !pPlayer->lockjump;
+            } else {
+                // The key (left, none, right) that has us in the column and slowest 4 frames from now
+                int best = 0;
+                float bestScore = 1.0e9f;
+                const float add = pPlayer->onice ? VELMOVINGADDICE : VELMOVINGADD;
+                const float friction = pPlayer->onice ? VELICEFRICTION : VELMOVINGFRICTION;
+                for (int key : {0, -1, 1}) {
+                    float x = pPlayer->fx, v = pPlayer->velx;
+                    for (int f = 0; f < 4; f++) {
+                        if (key != 0)
+                            v = std::max(-VELMOVING, std::min(VELMOVING, v + add * static_cast<float>(key)));
+                        else
+                            v = v > 0.0f ? std::max(0.0f, v - friction) : std::min(0.0f, v + friction);
+                        x += v;
+                    }
+                    const float out = x < static_cast<float>(lo) ? static_cast<float>(lo) - x : x > static_cast<float>(hi) ? x - static_cast<float>(hi) : 0.0f;
+                    const float score = out * 4.0f + std::fabs(v);
+                    if (score < bestScore) {
+                        bestScore = score;
+                        best = key;
+                    }
+                }
+                left = best < 0;
+                right = best > 0;
             }
             break;
         }
