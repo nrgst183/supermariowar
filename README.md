@@ -33,7 +33,7 @@ Super Mario War is a fan-made multiplayer Super Mario Bros. style deathmatch gam
 
 ### Online multiplayer
 
-![The games list with three games found on the network, on Lake Paradox, Bonus Paradise and Haunted Temple; the lobby's options (two players on this computer and two CPUs); a lobby just joined, showing what the host has chosen; and a match on Lake Paradox](docs/gfx/fork/online.png)
+![The games list with three games found on the network, on Lake Paradox, Bonus Paradise and Haunted Temple; the lobby's options (two players on this computer and two CPUs); a full lobby just joined, with each player's ping bars and the connection rated Good; and an online match on Lake Paradox, the other players' ping bars on their scoreboard portraits](docs/gfx/fork/online.png)
 
 - **Rollback netcode** for up to four players: everybody connects directly to each other, no server. Inputs that arrive late are predicted and corrected, so the game stays responsive with lag.
 - **A full online lobby**: pick your character and team, see everyone's ping, add CPU players, and play tournaments, tours and worlds online. Missing maps and custom skins are sent to the players who don't have them.
