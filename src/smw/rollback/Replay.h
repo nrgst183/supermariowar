@@ -145,6 +145,8 @@ bool nextTick(InputFrame& input, uint8_t& cpuMask);
 void checkTick();
 // The recorded song of the current tick plays (after a start, a step, a jump)
 void syncMusic();
+// A replay starting: its first recorded song loaded and played (false: none recorded, or it isn't here)
+bool startMusic();
 // An online replay: a player's average ping at the current tick, as recorded (-1: none)
 int pingAt(int slot);
 

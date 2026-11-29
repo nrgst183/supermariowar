@@ -837,7 +837,8 @@ void start_gameplay()
     SetGameModeSettingsFromMenu();
     game_values.appstate = AppState::Game;
 
-    if (game_values.music) {
+    //(a replay: the song it recorded first, from the start; not one of the map's first, then that)
+    if (game_values.music && !replay::startMusic()) {
         musiclist->setRandomMusic(static_cast<MusicCategory>(g_map->musicCategoryID), "", "");
         rm->backgroundmusic[0] = sfxMusic(musiclist->currentMusic());
         rm->backgroundmusic[0].play(game_values.playnextmusic, false);
@@ -1333,7 +1334,16 @@ void GameplayState::render(float alpha)
 
         matchedit::syncVisuals();    //(the Map Maker: the layer pictures follow the map)
         drawEverything(g_sim.countdownState, iScoreTextOffset);
-        drawEditMode();    //(the Map Maker's builders' cursors and palettes)
+        {
+            //(the Map Maker's builders' cursors and palettes: over the match, not shaking with it; its
+            //boxes are filled without the shake, and its letters, pictures, shook inside them)
+            const short shakeX = x_shake, shakeY = y_shake;
+            x_shake = y_shake = 0;
+            drawEditMode();
+            x_shake = shakeX;
+            y_shake = shakeY;
+        }
+        theaterNoteDrawn();    //(the theater: where the players were drawn, for its camera and name tag)
 
         correctionSmoother.restore();
         if (smooth)

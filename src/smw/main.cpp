@@ -375,7 +375,7 @@ void create_globals()
     worldgraphicspacklist = new GraphicsList();
     gamegraphicspacklist = new GraphicsList();
 
-    announcerlist->setCurrentIndex(0);
+    //(the announcer: its list's default, the Unreal one: AnnouncerList)
     musiclist->setCurrent(0);
     worldmusiclist->setCurrent(0);
     menugraphicspacklist->setCurrentIndex(0);

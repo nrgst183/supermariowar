@@ -111,6 +111,10 @@ struct Theater {
     int follow = -1;           // the followed slot, -1: nobody
     //The view zoomed in on the followed player: how far (1 none, eased toward 2 while following), its
     //middle (eased after the player), and the picture of the match it's made from
+    //Where each player was drawn this frame (the smooth motion's place between ticks, not the tick's):
+    //the zoom's camera and the followed player's name follow that, not jumping a tick at a time
+    SDL_Point drawn[4] {};
+    bool drawnValid[4] {};
     float zoom = 1.0f;
     float viewX = App::screenWidth / 2.0f;
     float viewY = App::screenHeight / 2.0f;
@@ -1030,6 +1034,22 @@ void GameplayState::updateReplay()
 // the way there is the fraction of a tick played since (carry), plus the time
 // since the update at this speed; and as at full speed it doesn't depend on
 // the frame rate. False: draw the latest tick as it is (paused, just jumped).
+void GameplayState::theaterNoteDrawn()
+{
+    Theater& th = g_theater;
+    for (bool& valid : th.drawnValid)
+        valid = false;
+    if (!replay::playing())
+        return;
+    for (const CPlayer* player : g_sim.players) {
+        const int id = player ? player->getGlobalID() : -1;
+        if (id < 0 || id >= 4)
+            continue;
+        th.drawn[id] = {player->leftX(), player->topY()};
+        th.drawnValid[id] = true;
+    }
+}
+
 bool GameplayState::theaterAlpha(float& alpha) const
 {
     const Theater& th = g_theater;
@@ -1057,6 +1077,15 @@ constexpr float ZOOM_EASE = 0.12f;     // (a frame's part of the way: the zoom a
 
 // The match's picture zoomed in on the followed player (the theater's own drawing comes after, on top,
 // not zoomed): the part around them stretched over the screen
+// A player's place as drawn this frame (its tick's when it wasn't noted)
+SDL_Point drawnAt(const Theater& th, const CPlayer& player)
+{
+    const int id = player.getGlobalID();
+    if (id >= 0 && id < 4 && th.drawnValid[id])
+        return th.drawn[id];
+    return {player.leftX(), player.topY()};
+}
+
 void zoomOnFollowed(Theater& th)
 {
     const CPlayer* followed = nullptr;
@@ -1068,8 +1097,9 @@ void zoomOnFollowed(Theater& th)
     if (std::fabs(th.zoom - wanted) < 0.01f)
         th.zoom = wanted;
     if (followed) {
-        th.viewX += (followed->leftX() + 16 - th.viewX) * ZOOM_EASE * 2;
-        th.viewY += (followed->topY() + 16 - th.viewY) * ZOOM_EASE * 2;
+        const SDL_Point at = drawnAt(th, *followed);
+        th.viewX += (at.x + 16 - th.viewX) * ZOOM_EASE * 2;
+        th.viewY += (at.y + 16 - th.viewY) * ZOOM_EASE * 2;
     }
     const int w = static_cast<int>(App::screenWidth / th.zoom + 0.5f), h = static_cast<int>(App::screenHeight / th.zoom + 0.5f);
     th.viewArea = {std::clamp(static_cast<int>(th.viewX) - w / 2, 0, App::screenWidth - w),
@@ -1124,7 +1154,8 @@ void GameplayState::drawReplayOverlay()
             if (player->getGlobalID() != th.follow)
                 continue;
             //(with the screen's shake, like the player under it)
-            const SDL_Point head = inView(th, player->leftX() + 16 + x_shake, player->topY() + y_shake);
+            const SDL_Point drawnHere = drawnAt(th, *player);
+            const SDL_Point head = inView(th, drawnHere.x + 16 + x_shake, drawnHere.y + y_shake);
             const int cx = head.x;
             const SDL_Color c = slotColor(th.follow);
             const int ay = std::max(22, head.y - 14);
