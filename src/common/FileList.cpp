@@ -199,7 +199,13 @@ bool SimpleFileList::find(const std::string& name)
 
 AnnouncerList::AnnouncerList()
     : SimpleFileList(convertPath("sfx/announcer/"), ".txt")
-{}
+{
+    //The default: the Unreal announcer, if there is one (saved options keep their own)
+    for (size_t k = 0; k < m_filelist.size(); k++) {
+        if (m_filelist[k].stem().string() == "Unreal")
+            m_index = k;
+    }
+}
 
 GraphicsList::GraphicsList()
     : SimpleDirectoryList(convertPath("gfx/packs/"))

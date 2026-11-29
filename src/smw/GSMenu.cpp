@@ -1494,7 +1494,8 @@ void MenuState::LaunchMatch()
         //Allows all players to start the game
         game_values.singleplayermode = -1;
 
-        if (game_values.music) {
+        //(a replay: the song it recorded first, from the start; not one of the map's first, then that)
+        if (game_values.music && !replay::startMusic()) {
             musiclist->setRandomMusic(static_cast<MusicCategory>(g_map->musicCategoryID), sShortMapName.c_str(), g_map->szBackgroundFile);
             rm->backgroundmusic[0] = sfxMusic(musiclist->currentMusic());
             rm->backgroundmusic[0].play(game_values.playnextmusic, false);

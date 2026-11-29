@@ -85,6 +85,7 @@ class GameplayState : public GameState
         void theaterEvent(const union SDL_Event& event);
         void resetTheater();
         bool theaterAlpha(float& alpha) const;
+        void theaterNoteDrawn();
         void autoTestDecideSeriesMatch();
         bool updateMatchTransition();
 

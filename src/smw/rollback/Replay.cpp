@@ -1003,6 +1003,25 @@ void syncMusic()
         rm->backgroundmusic[0].play(game_values.playnextmusic, false);
 }
 
+bool startMusic()
+{
+    if (!g_play.active || !game_values.music || g_play.replay.music.empty())
+        return false;
+    //(the song at its first tick, as syncMusic picks it: the last change there)
+    const auto& music = g_play.replay.music;
+    auto it = std::upper_bound(music.begin(), music.end(), 0u, [](uint32_t tick, const auto& change) { return tick < change.first; });
+    const std::string& song = it == music.begin() ? music.front().second : std::prev(it)->second;
+    const std::filesystem::path path = songPath(song);
+    std::error_code ec;
+    if (!std::filesystem::is_regular_file(path, ec))
+        return false;
+    g_play.musicNow = song;
+    rm->backgroundmusic[0].stop();
+    rm->backgroundmusic[0] = sfxMusic(path);
+    rm->backgroundmusic[0].play(game_values.playnextmusic, false);
+    return true;
+}
+
 bool playing()
 {
     return g_play.active;

@@ -159,10 +159,18 @@ if(XBOXOG)
 		file(REMOVE "${smw_xbox_disc_dir}/smw_args.txt" "${CMAKE_CURRENT_BINARY_DIR}/XISO/supermariowar.iso")
 		file(REMOVE_RECURSE "${smw_xbox_disc_dir}/xboxtest" "${smw_xbox_disc_dir}/determinism")
 	endif()
+	# The dashboard's icon for it (the title image) and its saves' (the default save image): the Windows
+	# icon's (platform/xbox/make_title_images.py makes them from resources/icons/smw.ico)
+	set(smw_xbox_image_build "${CMAKE_CURRENT_BINARY_DIR}/imagebuild.json")
+	file(WRITE "${smw_xbox_image_build}" "{\n"
+		"  \"titleImage\": \"${PROJECT_SOURCE_DIR}/platform/xbox/smw-titleimage.xbx\",\n"
+		"  \"defaultSaveImage\": \"${PROJECT_SOURCE_DIR}/platform/xbox/smw-saveimage.xbx\"\n"
+		"}\n")
 	rxdk_add_xbe(smw
 		TITLE_NAME "Super Mario War"
 		TITLE_ID 0x534D0001
 		STACK 1048576
+		IMAGE_BUILD_JSON "${smw_xbox_image_build}"
 		ISO
 		ISO_NAME supermariowar
 		DEPLOY ${smw_xbox_deploy}
