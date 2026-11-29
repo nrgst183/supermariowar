@@ -287,8 +287,8 @@ void MI_LanGameList::drawRow(int x, int y, const Game& game, bool selected) cons
     const bool joinable = game.sameBuild && !full;
     menupanel::row(x, y, ROW_W, ROW_H, selected, !joinable);
 
-    //Left: the host, and under it what they play
-    rm->menu_font_large.drawScrolling(x + 14, y + 4, 300, game.name.empty() ? game.address : game.name, selected);
+    //Left: the host, and under it what they play (both lines clear of a chosen row's white rim)
+    rm->menu_font_large.drawScrolling(x + 14, y + 2, 300, game.name.empty() ? game.address : game.name, selected);
     std::string what;
     if (!game.sameBuild)
         what = "Another version of the game";
@@ -312,16 +312,16 @@ void MI_LanGameList::drawRow(int x, int y, const Game& game, bool selected) cons
         theme::icon(tagX + 3, y + 6, game.activity == 2 ? theme::Icon::Star : theme::Icon::QuestionBlock);
         rm->menu_font_small.draw(tagX + 22, y + 8, tag.c_str());
     }
-    rm->menu_font_small.drawScrolling(x + 14, y + 26, 360, what, selected);
+    rm->menu_font_small.drawScrolling(x + 14, y + 21, 360, what, selected);
 
     //Right: the connection, and how many are in
     theme::signal(x + ROW_W - 34, y + 6, game.pingMs);
     const std::string in = std::to_string(game.members) + "/" + std::to_string(game.maxMembers);
-    rm->menu_font_large.drawRightJustified(x + ROW_W - 44, y + 4, in);
+    rm->menu_font_large.drawRightJustified(x + ROW_W - 44, y + 2, in);
     std::string under = full ? "full" : game.players > 0 ? std::to_string(game.players) + (game.players == 1 ? " player" : " players") : "in lobby";
     if (!full && game.editor())
         under = std::to_string(game.members) + (game.members == 1 ? " person" : " people");
-    rm->menu_font_small.drawRightJustified(x + ROW_W - 44, y + 26, under);
+    rm->menu_font_small.drawRightJustified(x + ROW_W - 44, y + 21, under);
 }
 
 void MI_LanGameList::drawEmpty() const

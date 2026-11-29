@@ -56,7 +56,7 @@ See [docs/netplay.md](docs/netplay.md) for how to play and how it works.
 
 ### Theater: replays of every match
 
-![A replay on Jungle Bridge playing in the theater with its timeline; the match history (five matches, each with its mode, map and winner, and the chosen one's map and scores); the camera zoomed in on a followed player, at a kill; and the theater's controls](docs/gfx/fork/theater.png)
+![The match history (five matches, each with its mode, map and winner, and the chosen one's map and scores); its replay on Jungle Bridge playing in the theater with its timeline; the camera zoomed in on a followed player, at a kill; and the end of the replay](docs/gfx/fork/theater.png)
 
 - Every match is saved as a small replay (the inputs, not a video), with the skins, the music and the players' pings. **Main menu, History** lists your matches.
 - The **theater** plays them back with a timeline (score changes and kills marked on it), pause, frame stepping, fast forward and rewind, smooth slow motion, a camera that follows any player, and jumping to any moment, with a controller or the mouse and keyboard.
