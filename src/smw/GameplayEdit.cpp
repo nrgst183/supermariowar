@@ -3514,42 +3514,99 @@ bool s_layerViewDirty = true;
 bool s_layerViewOn = false;    // drawn this frame (the map's front picture see-through, from the next)
 void drawLayerView(int layer)
 {
-    static SDL_Surface* veil = nullptr;
-    static SDL_Surface* front = nullptr;
-    static int frontOf = -1;
+    //(every frame it's up, so cheap: the screen darkened in place; the layer and the ones in front of it
+    //kept as pictures in the screen's own pixel format (the Xbox's 16 bits: a 32-bit picture blended onto
+    //it took the slowest way, pixel by pixel, the whole screen twice a frame), each put back only where
+    //it has tiles)
+    static SDL_Surface* veil = nullptr;     // (only where the screen can't be darkened in place)
+    static SDL_Surface* mid = nullptr;      // the layer in use
+    static SDL_Surface* front = nullptr;    // the layers in front of it
+    static SDL_Rect midRect {}, frontRect {};
+    static int pictureOf = -1;
+    SDL_Surface* const screen = blitdest;
+    if (!screen)
+        return;
     const int w = MAPWIDTH * TILESIZE, h = MAPHEIGHT * TILESIZE;
-    if (!veil) {
-        veil = SDL_CreateSurface(w, h, SDL_PIXELFORMAT_ARGB8888);
-        front = SDL_CreateSurface(w, h, SDL_PIXELFORMAT_ARGB8888);
-        if (!veil || !front)
+    if (!mid || mid->format != screen->format) {
+        for (SDL_Surface** s : {&veil, &mid, &front}) {
+            if (*s)
+                SDL_DestroySurface(*s);
+            *s = nullptr;
+        }
+        mid = SDL_CreateSurface(w, h, screen->format);
+        front = SDL_CreateSurface(w, h, screen->format);
+        if (!mid || !front)
             return;
-        SDL_FillSurfaceRect(veil, nullptr, SDL_MapSurfaceRGBA(veil, 0, 0, 0, 255));
-        SDL_SetSurfaceBlendMode(veil, SDL_BLENDMODE_BLEND);
-        SDL_SetSurfaceAlphaMod(veil, 110);
+        SDL_SetSurfaceBlendMode(mid, SDL_BLENDMODE_BLEND);
         SDL_SetSurfaceBlendMode(front, SDL_BLENDMODE_BLEND);
         SDL_SetSurfaceAlphaMod(front, 90);
+        pictureOf = -1;
     }
-    auto tiles = [](SDL_Surface* target, int l) {
+    //(a layer's tiles drawn on a picture; where they are, the rectangle round them)
+    auto tiles = [](SDL_Surface* target, int l, SDL_Rect& box) {
+        int x0 = MAPWIDTH, y0 = MAPHEIGHT, x1 = -1, y1 = -1;
         for (short x = 0; x < MAPWIDTH; x++) {
             for (short y = 0; y < MAPHEIGHT; y++) {
                 const TilesetTile& tile = *g_map->tileAt(x, y, static_cast<short>(l));
-                if (tile.iID >= 0)
-                    g_tilesetmanager->Draw(target, tile.iID, DrawSize::Ingame, tile.iCol, tile.iRow, x, y);
+                if (tile.iID < 0)
+                    continue;
+                g_tilesetmanager->Draw(target, tile.iID, DrawSize::Ingame, tile.iCol, tile.iRow, x, y);
+                x0 = std::min<int>(x0, x), y0 = std::min<int>(y0, y), x1 = std::max<int>(x1, x), y1 = std::max<int>(y1, y);
             }
         }
+        if (x1 < 0)
+            return;
+        const SDL_Rect r {x0 * TILESIZE, y0 * TILESIZE, (x1 - x0 + 1) * TILESIZE, (y1 - y0 + 1) * TILESIZE};
+        box = box.w > 0 ? SDL_Rect {std::min(box.x, r.x), std::min(box.y, r.y), std::max(box.x + box.w, r.x + r.w) - std::min(box.x, r.x),
+                                    std::max(box.y + box.h, r.y + r.h) - std::min(box.y, r.y)}
+                        : r;
     };
-    if (s_layerViewDirty || frontOf != layer) {
+    if (s_layerViewDirty || pictureOf != layer) {
+        SDL_FillSurfaceRect(mid, nullptr, SDL_MapSurfaceRGBA(mid, 0, 0, 0, 0));
         SDL_FillSurfaceRect(front, nullptr, SDL_MapSurfaceRGBA(front, 0, 0, 0, 0));
+        midRect = frontRect = {};
+        tiles(mid, layer, midRect);
         for (int l = layer + 1; l < MAPLAYERS; l++)
-            tiles(front, l);
-        frontOf = layer;
+            tiles(front, l, frontRect);
+        pictureOf = layer;
         s_layerViewDirty = false;
     }
-    SDL_BlitSurface(veil, nullptr, blitdest, nullptr);
-    tiles(blitdest, layer);
+    //(the Xbox's 16-bit screen: each channel halved, two pixels a 32-bit word, a few operations each;
+    //darkening by a fraction looked each channel up, pixel by pixel, the whole screen every frame)
+    bool darkened = false;
+    if (screen->format == SDL_PIXELFORMAT_ARGB1555 && (screen->w & 1) == 0 && (screen->pitch & 3) == 0 && SDL_LockSurface(screen)) {
+        Uint8* const pixels = static_cast<Uint8*>(screen->pixels);
+        const int words = screen->w / 2;
+        for (int y = 0; y < screen->h; y++) {
+            Uint32* const row = reinterpret_cast<Uint32*>(pixels + static_cast<ptrdiff_t>(y) * screen->pitch);
+            for (int x = 0; x < words; x++) {
+                const Uint32 p = row[x];
+                row[x] = ((p >> 1) & 0x3DEF3DEFu) | (p & 0x80008000u);
+            }
+        }
+        SDL_UnlockSurface(screen);
+        darkened = true;
+    }
+    if (!darkened && !gfx_darken(screen, 110)) {
+        if (!veil) {
+            veil = SDL_CreateSurface(w, h, screen->format);
+            if (!veil)
+                return;
+            SDL_FillSurfaceRect(veil, nullptr, SDL_MapSurfaceRGBA(veil, 0, 0, 0, 255));
+            SDL_SetSurfaceBlendMode(veil, SDL_BLENDMODE_BLEND);
+            SDL_SetSurfaceAlphaMod(veil, 110);
+        }
+        SDL_BlitSurface(veil, nullptr, screen, nullptr);
+    }
+    if (midRect.w > 0) {
+        SDL_Rect to = midRect;
+        SDL_BlitSurface(mid, &midRect, screen, &to);
+    }
     s_layerViewOn = true;
-    if (layer < MAPLAYERS - 1)
-        SDL_BlitSurface(front, nullptr, blitdest, nullptr);
+    if (frontRect.w > 0) {
+        SDL_Rect to = frontRect;
+        SDL_BlitSurface(front, &frontRect, screen, &to);
+    }
 }
 
 // The toolbar: a builder's brush (its picture, its name; a tile's layer under it), its recent brushes
@@ -5476,55 +5533,113 @@ void GameplayState::drawEditMode()
     using prompts::Pad;
     using prompts::menuKey;
     //(always at the bottom (the screen's things don't move about); a cursor under it: the bar see-through,
-    //the cells behind it showing: drawn on a layer of its own, put over the map faded)
+    //the cells behind it showing, put over the map faded)
     const int barY = App::screenHeight - 24;
     const bool barShown = any && local && !palette;
     const SDL_Rect barRect {0, barY - TOOLBAR_H, App::screenWidth, App::screenHeight - (barY - TOOLBAR_H)};
-    static SDL_Surface* barLayer = nullptr;
     SDL_Surface* const screen = blitdest;
     const bool underBar = lowest * TILESIZE + TILESIZE > barRect.y;
-    if (barShown && underBar && screen && !barLayer)
-        barLayer = SDL_CreateSurface(App::screenWidth, App::screenHeight, SDL_PIXELFORMAT_ARGB8888);
-    const bool seeThrough = barShown && underBar && screen && barLayer;
-    if (seeThrough) {
-        SDL_FillSurfaceRect(barLayer, &barRect, SDL_MapSurfaceRGBA(barLayer, 0, 0, 0, 0));
-        SDL_SetSurfaceBlendMode(barLayer, SDL_BLENDMODE_BLEND);
-        SDL_SetSurfaceAlphaMod(barLayer, 120);
-        blitdest = barLayer;
-    }
-    if (barShown) {
-        theme::statusBar(0, barY, App::screenWidth, 24);
-        //(this machine's builder's toolbar: the first of them)
-        for (int slot = 0; slot < SLOTS; slot++) {
-            if (building(slot) && localHuman(slot)) {
-                drawBrushCard(slot, m.builders[slot], barY, barY == 0);
-                break;
-            }
+    int barSlot = -1;    //(this machine's builder's toolbar: the first of them)
+    for (int slot = 0; slot < SLOTS && barShown; slot++) {
+        if (building(slot) && localHuman(slot)) {
+            barSlot = slot;
+            break;
         }
-        //(only the main ones; the rest on the controls sheet. The mouse's buttons if it was used last, else
-        //the keys)
-        const bool mouse = s_mouse.active;
-        std::vector<prompts::Prompt> row {{{Pad::A}, {mouse ? "LMB" : menuKey(prompts::MENU_SELECT)}, lowestTool == 1 ? "rectangle" : lowestTool == 2 ? "fill"
-                : lowestTool == 3 ? "copy" : lowestTool == 4 ? "paste" : "paint"},
-            {{Pad::B}, {mouse ? "RMB" : "Del"}, "erase"},
-            {{Pad::X}, {mouse ? "MMB" : menuKey(prompts::MENU_RANDOM)}, "parts"},
-            {{Pad::RB}, {"Bksp"}, "undo"}, {{Pad::LB, Pad::Up}, {"Tab"}, "play here"},
-            {{Pad::Start}, {"F1"}, "all controls"}};
-        //(the tips done (paint, the parts, undo: known): only these two, the rest on the controls sheet)
-        if (tipsDone() == (1 << TIPS) - 1)
-            row = {row[4], row[5]};
-        int gap = 14;
-        const int room = App::screenWidth - 8;
-        if (prompts::promptsWidth(row, gap) > room)
-            gap = 8;
-        if (prompts::promptsWidth(row, gap) > room && row.size() > 5)
-            row[5].label = "help";
-        prompts::drawPrompts(App::screenWidth / 2, barY + 2, row, gap);
     }
-    if (seeThrough) {
-        blitdest = screen;
-        SDL_Rect to = barRect;
-        SDL_BlitSurface(barLayer, &barRect, screen, &to);
+    auto drawBar = [&]() {
+            theme::statusBar(0, barY, App::screenWidth, 24);
+            //(this machine's builder's toolbar: the first of them)
+            for (int slot = 0; slot < SLOTS; slot++) {
+                if (building(slot) && localHuman(slot)) {
+                    drawBrushCard(slot, m.builders[slot], barY, barY == 0);
+                    break;
+                }
+            }
+            //(only the main ones; the rest on the controls sheet. The mouse's buttons if it was used last, else
+            //the keys)
+            const bool mouse = s_mouse.active;
+            std::vector<prompts::Prompt> row {{{Pad::A}, {mouse ? "LMB" : menuKey(prompts::MENU_SELECT)}, lowestTool == 1 ? "rectangle" : lowestTool == 2 ? "fill"
+                    : lowestTool == 3 ? "copy" : lowestTool == 4 ? "paste" : "paint"},
+                {{Pad::B}, {mouse ? "RMB" : "Del"}, "erase"},
+                {{Pad::X}, {mouse ? "MMB" : menuKey(prompts::MENU_RANDOM)}, "parts"},
+                {{Pad::RB}, {"Bksp"}, "undo"}, {{Pad::LB, Pad::Up}, {"Tab"}, "play here"},
+                {{Pad::Start}, {"F1"}, "all controls"}};
+            //(the tips done (paint, the parts, undo: known): only these two, the rest on the controls sheet)
+            if (tipsDone() == (1 << TIPS) - 1)
+                row = {row[4], row[5]};
+            int gap = 14;
+            const int room = App::screenWidth - 8;
+            if (prompts::promptsWidth(row, gap) > room)
+                gap = 8;
+            if (prompts::promptsWidth(row, gap) > room && row.size() > 5)
+                row[5].label = "help";
+            prompts::drawPrompts(App::screenWidth / 2, barY + 2, row, gap);
+    };
+    //The bar kept as a picture (in the screen's own pixel format: put over it the fast way, not pixel by
+    //pixel), drawn again when what it shows changes and every few frames (the parts' pictures that move):
+    //its hundreds of little squares, letters and icons were most of the Map Maker's drawing, every frame
+    //(drawn as it is when the mouse is over it: the tooltips)
+    static SDL_Surface* barPicture = nullptr;
+    static uint64_t barKey = 0;
+    static int barAge = 0;
+    static SDL_Rect barToolbarRect {};
+    if (barPicture && screen && barPicture->format != screen->format) {
+        SDL_DestroySurface(barPicture);
+        barPicture = nullptr;
+    }
+    if (barShown && barSlot >= 0 && screen && !barPicture) {
+        barPicture = SDL_CreateSurface(App::screenWidth, App::screenHeight, screen->format);
+        if (barPicture)
+            SDL_SetSurfaceBlendMode(barPicture, SDL_BLENDMODE_BLEND);
+        barKey = 0;
+    }
+    if (barShown && barSlot >= 0 && barPicture) {
+        const MapMakerBuilder& b = m.builders[barSlot];
+        const bool hover = barSlot == mouseSlot() && s_mouse.active && inRect(SDL_Point {s_mouse.x, s_mouse.y}, barToolbarRect);
+        //(what the bar shows, as one number)
+        uint64_t key = 1469598103934665603ull;
+        auto mix = [&key](uint64_t v) { key = (key ^ v) * 1099511628211ull; };
+        const std::string name = brushName(b);
+        for (char c : name)
+            mix(static_cast<uint8_t>(c));
+        const SDL_Color color = slotColor(barSlot);
+        for (const uint64_t v : {static_cast<uint64_t>(barSlot), static_cast<uint64_t>(b.brush), static_cast<uint64_t>(static_cast<uint16_t>(b.tile.iID)),
+                 static_cast<uint64_t>(static_cast<uint16_t>(b.tile.iCol)), static_cast<uint64_t>(static_cast<uint16_t>(b.tile.iRow)),
+                 static_cast<uint64_t>(static_cast<uint16_t>(brushPieceIndex(b))), static_cast<uint64_t>(b.recentCount), static_cast<uint64_t>(b.tool),
+                 static_cast<uint64_t>(b.layer), static_cast<uint64_t>(color.r) << 16 | static_cast<uint64_t>(color.g) << 8 | color.b,
+                 static_cast<uint64_t>(mouseSlot() == barSlot), static_cast<uint64_t>(s_mouse.active), static_cast<uint64_t>(prompts::lastDevice()),
+                 static_cast<uint64_t>(lowestTool), static_cast<uint64_t>(tipsDone()), static_cast<uint64_t>(barY)})
+            mix(v);
+        for (int k = 0; k < MAP_MAKER_RECENT; k++) {
+            const MapMakerRecent& r = b.recent[k];
+            mix(static_cast<uint64_t>(r.brush) | static_cast<uint64_t>(r.flags) << 8 | static_cast<uint64_t>(static_cast<uint16_t>(r.a)) << 16
+                | static_cast<uint64_t>(static_cast<uint16_t>(r.b)) << 32 | static_cast<uint64_t>(static_cast<uint16_t>(r.c)) << 48);
+            mix(r.mix);
+        }
+        if (hover) {
+            //(drawn as it is, straight on the screen: its tooltips go over the map above it; into the picture
+            //again once the mouse leaves)
+            drawBar();
+            barToolbarRect = s_toolbarRect;
+            barKey = 0;
+        } else if (key != barKey || ++barAge >= 8) {
+            blitdest = barPicture;
+            SDL_FillSurfaceRect(barPicture, &barRect, SDL_MapSurfaceRGBA(barPicture, 0, 0, 0, 0));
+            drawBar();
+            blitdest = screen;
+            barToolbarRect = s_toolbarRect;
+            barKey = key;
+            barAge = 0;
+        } else {
+            s_toolbarRect = barToolbarRect;    //(where the mouse's clicks on it go)
+        }
+        if (!hover) {
+            SDL_SetSurfaceAlphaMod(barPicture, underBar ? 120 : 255);
+            SDL_Rect to = barRect;
+            SDL_BlitSurface(barPicture, &barRect, screen, &to);
+        }
+    } else if (barShown && barSlot >= 0) {
+        drawBar();    //(no picture: as before, straight on the screen)
     }
     //A first-time hint (the first not done yet), at the top: what to press, for this machine's builder
     if (barShown && tipsDone() != (1 << TIPS) - 1) {
