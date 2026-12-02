@@ -45,8 +45,8 @@ void CPlayer::triggerPowerup()
         break;
     }
     case PowerupType::Fire: {
-        powerup = -1;
-        SetPowerup(1);
+        powerup = PowerNone;
+        SetPowerup(PowerFire);
         break;
     }
     case PowerupType::Star: {
@@ -59,9 +59,9 @@ void CPlayer::triggerPowerup()
         break;
     }
     case PowerupType::Bobomb: {
-        powerup = -1;
+        powerup = PowerNone;
         bobomb = false;
-        SetPowerup(0);
+        SetPowerup(PowerBobomb);
         break;
     }
     case PowerupType::Pow: {
@@ -79,8 +79,8 @@ void CPlayer::triggerPowerup()
         break;
     }
     case PowerupType::Hammer: {
-        powerup = -1;
-        SetPowerup(2);
+        powerup = PowerNone;
+        SetPowerup(PowerHammer);
         break;
     }
     case PowerupType::ShellGreen: {
@@ -116,8 +116,8 @@ void CPlayer::triggerPowerup()
         break;
     }
     case PowerupType::Feather: {
-        powerup = -1;
-        SetPowerup(3);
+        powerup = PowerNone;
+        SetPowerup(PowerFeather);
         break;
     }
     case PowerupType::MysteryMushroom: {
@@ -125,8 +125,8 @@ void CPlayer::triggerPowerup()
         break;
     }
     case PowerupType::Boomerang: {
-        powerup = -1;
-        SetPowerup(4);
+        powerup = PowerNone;
+        SetPowerup(PowerBoomerang);
         break;
     }
     case PowerupType::Tanooki: {
@@ -134,8 +134,8 @@ void CPlayer::triggerPowerup()
         break;
     }
     case PowerupType::IceWand: {
-        powerup = -1;
-        SetPowerup(5);
+        powerup = PowerNone;
+        SetPowerup(PowerIceWand);
         break;
     }
     case PowerupType::Podobo: {
@@ -151,18 +151,18 @@ void CPlayer::triggerPowerup()
         break;
     }
     case PowerupType::Bomb: {
-        powerup = -1;
-        SetPowerup(6);
+        powerup = PowerNone;
+        SetPowerup(PowerBomb);
         break;
     }
     case PowerupType::Leaf: {
-        powerup = -1;
-        SetPowerup(7);
+        powerup = PowerNone;
+        SetPowerup(PowerLeaf);
         break;
     }
     case PowerupType::PWings: {
-        powerup = -1;
-        SetPowerup(8);
+        powerup = PowerNone;
+        SetPowerup(PowerPWings);
         break;
     }
     case PowerupType::JailKey: {
@@ -241,31 +241,31 @@ void CPlayer::useSpecialPowerup()
         if (bobomb) { //If we're a bob-omb, explode
             action = PlayerAction::Bobomb;
         } else {
-            if (powerup == 1 && projectiles < 2) {
+            if (powerup == PowerFire && projectiles < 2) {
                 if (game_values.fireballlimit == 0 || projectilelimit > 0) {
                     action = PlayerAction::Fireball;
                 }
-            } else if (powerup == 2 && projectiles < 2 && hammertimer == 0) {
+            } else if (powerup == PowerHammer && projectiles < 2 && hammertimer == 0) {
                 if (game_values.hammerlimit == 0 || projectilelimit > 0) {
                     action = PlayerAction::Hammer;
                 }
-            } else if (powerup == 3 && !spin.isSpinInProgress() && !kuriboshoe.is_on()) {
+            } else if (powerup == PowerFeather && !spin.isSpinInProgress() && !kuriboshoe.is_on()) {
                 if (game_values.featherlimit == 0 || projectilelimit > 0) {
                     action = PlayerAction::SpinCape;
                 }
-            } else if (powerup == 4 && projectiles < 1) { //only allow one boomerang
+            } else if (powerup == PowerBoomerang && projectiles < 1) { //only allow one boomerang
                 if (game_values.boomeranglimit == 0 || projectilelimit > 0) {
                     action = PlayerAction::Boomerang;
                 }
-            } else if (powerup == 5 && projectiles < 1) {
+            } else if (powerup == PowerIceWand && projectiles < 1) {
                 if (game_values.wandlimit == 0 || projectilelimit > 0) {
                     action = PlayerAction::Iceblast;
                 }
-            } else if (powerup == 6 && projectiles < 2 && hammertimer == 0) {
+            } else if (powerup == PowerBomb && projectiles < 2 && hammertimer == 0) {
                 if (game_values.bombslimit == 0 || projectilelimit > 0) {
                     action = PlayerAction::Bomb;
                 }
-            } else if (powerup == 7 && !spin.isSpinInProgress() && !kuriboshoe.is_on()) { //Racoon tail spin
+            } else if (powerup == PowerLeaf && !spin.isSpinInProgress() && !kuriboshoe.is_on()) { //Racoon tail spin
                 if (game_values.leaflimit == 0 || projectilelimit > 0) {
                     action = PlayerAction::SpinTail;
                 }
@@ -385,7 +385,7 @@ void CPlayer::SetPowerup(short iPowerup)
         return;
     }
 
-    if (iPowerup == 0) {
+    if (iPowerup == PowerBobomb) {
         if (bobomb)
             SetStoredPowerup(PowerupType::Bobomb);
         else {
@@ -393,29 +393,29 @@ void CPlayer::SetPowerup(short iPowerup)
             eyecandy[2].emplace<EC_SingleAnimation>(&rm->spr_poof, ix + HALFPW - 24, iy + HALFPH - 24, 4, 5);
             bobomb = true;
         }
-    } else if (iPowerup == 9) {
+    } else if (iPowerup == PowerTanooki) {
         if (tanookisuit.isOn())
             SetStoredPowerup(PowerupType::Tanooki);
         else
             tanookisuit.onPickup();
-    } else if (iPowerup >= 10) {
-        if (iPowerup == 10)
+    } else if (iPowerup >= PowerPow) {
+        if (iPowerup == PowerPow)
             SetStoredPowerup(PowerupType::Pow);
-        else if (iPowerup == 11)
+        else if (iPowerup == PowerMod)
             SetStoredPowerup(PowerupType::Mod);
-        else if (iPowerup == 12)
+        else if (iPowerup == PowerBulletBill)
             SetStoredPowerup(PowerupType::BulletBill);
-        else if (iPowerup == 13)
+        else if (iPowerup == PowerPodobo)
             SetStoredPowerup(PowerupType::Podobo);
-        else if (iPowerup >= 14)
+        else if (iPowerup >= PowerShellGreen)
             SetStoredPowerup(iPowerup - 2); //Storing shells
     } else {
-        if (iPowerup == 3 || iPowerup == 7 || iPowerup == 8) {
+        if (iPowerup == PowerFeather || iPowerup == PowerLeaf || iPowerup == PowerPWings) {
             eyecandy[2].emplace<EC_SingleAnimation>(&rm->spr_fireballexplosion, ix + HALFPW - 16, iy + HALFPH - 16, 3, 8);
         }
 
         if (powerup != iPowerup) {
-            if (iPowerup == 3)
+            if (iPowerup == PowerFeather)
                 ifSoundOnPlay(rm->sfx_collectfeather);
             else
                 ifSoundOnPlay(rm->sfx_collectpowerup);
@@ -423,21 +423,21 @@ void CPlayer::SetPowerup(short iPowerup)
 
         ClearPowerupStates();
 
-        if (powerup == 1)
+        if (powerup == PowerFire)
             SetStoredPowerup(PowerupType::Fire);
-        else if (powerup == 2)
+        else if (powerup == PowerHammer)
             SetStoredPowerup(PowerupType::Hammer);
-        else if (powerup == 3)
+        else if (powerup == PowerFeather)
             SetStoredPowerup(PowerupType::Feather);
-        else if (powerup == 4)
+        else if (powerup == PowerBoomerang)
             SetStoredPowerup(PowerupType::Boomerang);
-        else if (powerup == 5)
+        else if (powerup == PowerIceWand)
             SetStoredPowerup(PowerupType::IceWand);
-        else if (powerup == 6)
+        else if (powerup == PowerBomb)
             SetStoredPowerup(PowerupType::Bomb);
-        else if (powerup == 7)
+        else if (powerup == PowerLeaf)
             SetStoredPowerup(PowerupType::Leaf);
-        else if (powerup == 8)
+        else if (powerup == PowerPWings)
             SetStoredPowerup(PowerupType::PWings);
 
         powerup = iPowerup;
@@ -445,35 +445,35 @@ void CPlayer::SetPowerup(short iPowerup)
 
         flying = false;
 
-        if (powerup == 1) {
+        if (powerup == PowerFire) {
             if (game_values.fireballlimit > 0)
                 projectilelimit = game_values.fireballlimit;
-        } else if (powerup == 2) {
+        } else if (powerup == PowerHammer) {
             if (game_values.hammerlimit > 0)
                 projectilelimit = game_values.hammerlimit;
-        } else if (powerup == 3) {
+        } else if (powerup == PowerFeather) {
             if (game_values.featherlimit > 0)
                 projectilelimit = game_values.featherlimit;
-        } else if (powerup == 4) {
+        } else if (powerup == PowerBoomerang) {
             if (game_values.boomeranglimit > 0)
                 projectilelimit = game_values.boomeranglimit;
-        } else if (powerup == 5) {
+        } else if (powerup == PowerIceWand) {
             if (game_values.wandlimit > 0)
                 projectilelimit = game_values.wandlimit;
-        } else if (powerup == 6) {
+        } else if (powerup == PowerBomb) {
             if (game_values.bombslimit > 0)
                 projectilelimit = game_values.bombslimit;
-        } else if (powerup == 7) {
+        } else if (powerup == PowerLeaf) {
             if (game_values.leaflimit > 0)
                 projectilelimit = game_values.leaflimit;
-        } else if (powerup == 8) {
+        } else if (powerup == PowerPWings) {
             if (game_values.pwingslimit > 0)
                 projectilelimit = game_values.pwingslimit;
         }
     }
 
     //Minor fix for becoming caped to draw animation correctly
-    if (iPowerup == 3)
+    if (iPowerup == PowerFeather)
         cape.restart_animation(*this);
 }
 
@@ -503,7 +503,7 @@ void CPlayer::DecreaseProjectileLimit()
 {
     if (--projectilelimit <= 0) {
         projectilelimit = 0;
-        powerup = -1;
+        powerup = PowerNone;
         ifSoundOnPlay(rm->sfx_powerdown);
     }
 }

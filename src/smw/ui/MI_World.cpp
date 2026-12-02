@@ -532,7 +532,7 @@ MenuCodeEnum MI_World::SendInput(CPlayerInput * playerInput)
     //(a click: its key, pressed by the controlling team's players here)
     if (m_mouseKey != 0) {
         for (short iPlayer = 0; iPlayer < 4; iPlayer++) {
-            if (game_values.playercontrol[iPlayer] != 1 || LookupTeamID(iPlayer) != iControllingTeam)
+            if (game_values.playercontrol[iPlayer] != ControlHuman || LookupTeamID(iPlayer) != iControllingTeam)
                 continue;
             COutputControl& keys = game_values.playerInput.outputControls[iPlayer];
             CKeyState& key = m_mouseKey == 1 ? keys.menu_up : m_mouseKey == 2 ? keys.menu_down : m_mouseKey == 3 ? keys.menu_left
@@ -655,7 +655,7 @@ MenuCodeEnum MI_World::SendInput(CPlayerInput * playerInput)
         short iTeamId = LookupTeamID(iPlayer);
 
         if (iState == -1 && iNumPopups == 0 && iPopupFlag[0] == false && iPopupFlag[1] == false && iPopupFlag[2] == false && iPopupFlag[3] == false) {
-            if (iControllingTeam == LookupTeamID(iPlayer) && iPlayerState == 0 && game_values.playercontrol[iPlayer] > 0) { //if this player is player or cpu
+            if (iControllingTeam == LookupTeamID(iPlayer) && iPlayerState == 0 && game_values.playercontrol[iPlayer] != ControlNone) { //if this player is player or cpu
                 WorldMapTile * tile = &g_worldmap.getTile(iPlayerCurrentTile.x, iPlayerCurrentTile.y);
 
                 short iTemp; //Just a temp value so we can call the GetVehicleInPlayerTile method
@@ -825,7 +825,7 @@ MenuCodeEnum MI_World::SendInput(CPlayerInput * playerInput)
                 }
             }
 
-            if (iTeamId >= 0 && (game_values.playercontrol[iPlayer] == 1 || fNoInterestingMoves) && (iPopupFlag[iTeamId] || playerKeys->menu_random.fPressed ||
+            if (iTeamId >= 0 && (game_values.playercontrol[iPlayer] == ControlHuman || fNoInterestingMoves) && (iPopupFlag[iTeamId] || playerKeys->menu_random.fPressed ||
                     (iPlayer != 0 && playerInput->inputControls[iPlayer]->iDevice == DEVICE_KEYBOARD_ID && playerKeys->menu_cancel.fPressed))) {
                 iPopupFlag[iTeamId] = true;
 

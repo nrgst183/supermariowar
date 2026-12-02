@@ -211,7 +211,7 @@ void GameplayState::applyTickInput(const InputFrame& input)
         //CPU players play by input too (CpuDriver.h); one that thinks inside the simulation (it took
         //over a human, or an old replay) keeps the keys its AI holds down
         //(a CPU player taken over by someone who joined the match: a human's buttons)
-        const bool human = (game_values.playercontrol[iPlayer] == 1 || (g_sim.humanTakeover & (1u << iPlayer))) && !(g_sim.cpuTakeover & (1u << iPlayer));
+        const bool human = (game_values.playercontrol[iPlayer] == ControlHuman || (g_sim.humanTakeover & (1u << iPlayer))) && !(g_sim.cpuTakeover & (1u << iPlayer));
         if (human)
             applyInputByte(input.players[iPlayer], g_sim.previousInput[iPlayer], keys);
         else if (cpudriver::playsByInput(iPlayer))
@@ -246,7 +246,7 @@ void GameplayState::handOverToHumans(uint8_t slotMask)
             continue;
         }
         //(only a CPU player still playing by its input; its keys let go, the human presses their own)
-        if (game_values.playercontrol[iPlayer] != 2)
+        if (game_values.playercontrol[iPlayer] != ControlCpu)
             continue;
         g_sim.humanTakeover |= bit;
         g_sim.playerKeys[iPlayer] = COutputControl {};
@@ -258,7 +258,7 @@ void GameplayState::takeOverByCpu(uint8_t slotMask)
     for (short iPlayer = 0; iPlayer < 4; iPlayer++) {
         const uint8_t bit = static_cast<uint8_t>(1u << iPlayer);
         //(online, the host's CPU players too: they played by its input)
-        if (!(slotMask & bit) || (g_sim.cpuTakeover & bit) || game_values.playercontrol[iPlayer] == 0)
+        if (!(slotMask & bit) || (g_sim.cpuTakeover & bit) || game_values.playercontrol[iPlayer] == ControlNone)
             continue;
         g_sim.cpuTakeover |= bit;
         g_sim.humanTakeover &= static_cast<uint8_t>(~bit);    //(a joiner who left: the CPU again)

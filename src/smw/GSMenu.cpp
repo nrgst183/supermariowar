@@ -873,7 +873,7 @@ void MenuState::FollowControllers()
     //(the main menu's players: humans first, the CPUs kept; two at least, as the main menu has)
     int cpus = 0;
     for (int k = 0; k < 4; k++)
-        cpus += game_values.playercontrol[k] == 2;
+        cpus += game_values.playercontrol[k] == ControlCpu;
     cpus = std::min(cpus, 4 - players);
     if (players + cpus < 2)
         cpus = 2 - players;

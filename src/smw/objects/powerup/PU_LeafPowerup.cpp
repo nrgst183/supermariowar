@@ -13,7 +13,7 @@ PU_LeafPowerup::PU_LeafPowerup(gfxSprite* nspr, Vec2s pos, short iNumSpr, short 
 bool PU_LeafPowerup::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(7);
+        player->SetPowerup(PowerLeaf);
         dead = true;
     }
 

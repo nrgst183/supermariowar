@@ -70,13 +70,13 @@ void MI_TeamSelect::Draw()
             rm->spr_menu_boxed_numbers.draw(iTeam * 96 + 44 + m_pos.x, iTeamItem * 36 + 72 + m_pos.y, {iPlayerID * 16, game_values.colorids[iPlayerID] * 16, 16, 16});
         }
 
-        if (game_values.playercontrol[iTeam] > 0) {
+        if (game_values.playercontrol[iTeam] != ControlNone) {
             rm->spr_player_select_ready.draw(iTeam * 160 + 16, 368, {0, 0, 128, 96});
 
             rm->spr_menu_boxed_numbers.draw(iTeam * 160 + 32, 388, {iTeam * 16, game_values.colorids[iTeam] * 16, 16, 16});
             rm->menu_font_small.drawChopRight(iTeam * 160 + 52, 404 - rm->menu_font_small.getHeight(), 80, game_values.randomskin[iTeam] ? "Random" : skinlist->at(game_values.skinids[iTeam]).name.c_str());
 
-            rm->spr_player_select_ready.draw(iTeam * 160 + 64, 408, {128, (!fReady[iTeam] ? 0 : (game_values.playercontrol[iTeam] == 1 ? 32 : 64)), 34, 32});
+            rm->spr_player_select_ready.draw(iTeam * 160 + 64, 408, {128, (!fReady[iTeam] ? 0 : (game_values.playercontrol[iTeam] == ControlHuman ? 32 : 64)), 34, 32});
         }
     }
 
@@ -92,7 +92,7 @@ MenuCodeEnum MI_TeamSelect::SendInput(CPlayerInput * playerInput)
     for (short iPlayer = 0; iPlayer < 4; iPlayer++) {
         COutputControl * playerKeys = &game_values.playerInput.outputControls[iPlayer];
 
-        if (game_values.playercontrol[iPlayer] > 0 && !fReady[iPlayer]) { //if this player is player or cpu
+        if (game_values.playercontrol[iPlayer] != ControlNone && !fReady[iPlayer]) { //if this player is player or cpu
             if (playerKeys->menu_left.fPressed) {
                 if (playerKeys->menu_right.fDown)
                     game_values.randomskin[iPlayer] = !game_values.randomskin[iPlayer];
@@ -201,7 +201,7 @@ MenuCodeEnum MI_TeamSelect::SendInput(CPlayerInput * playerInput)
         }
 
         if (playerInput->outputControls[iPlayer].menu_cancel.fPressed) {
-            if (game_values.playercontrol[iPlayer] > 0 && fReady[iPlayer]) {
+            if (game_values.playercontrol[iPlayer] != ControlNone && fReady[iPlayer]) {
                 fReady[iPlayer] = false;
                 fAllReady = false;
             } else {
@@ -300,7 +300,7 @@ void MI_TeamSelect::Reset()
 
         if (fFound) {
             //Need to remove the player
-            if (game_values.playercontrol[iPlayer] == 0) {
+            if (game_values.playercontrol[iPlayer] == ControlNone) {
                 iTeamCounts[iTeamID]--;
 
                 if (iTeamCounts[iTeamID] > iSlotID) {
@@ -311,7 +311,7 @@ void MI_TeamSelect::Reset()
             }
         } else {
             //A new player was added so find a spot for him
-            if (game_values.playercontrol[iPlayer] > 0) {
+            if (game_values.playercontrol[iPlayer] != ControlNone) {
                 short iLookForNewTeam = iPlayer;
 
                 while (iTeamCounts[iLookForNewTeam] >= 3) {
@@ -362,7 +362,7 @@ void MI_TeamSelect::Reset()
         iFastScroll[iPlayer] = 0;
         iFastScrollTimer[iPlayer] = 0;
 
-        if (game_values.playercontrol[iPlayer] == 1) {
+        if (game_values.playercontrol[iPlayer] == ControlHuman) {
             fReady[iPlayer] = false;
             fAllReady = false;
         } else {
@@ -375,7 +375,7 @@ void MI_TeamSelect::Reset()
         fAllReady = true;
 #endif
 
-        if (game_values.playercontrol[iPlayer] == 0)
+        if (game_values.playercontrol[iPlayer] == ControlNone)
             continue;
 
         if (game_values.teamcolors)

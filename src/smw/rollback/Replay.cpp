@@ -169,7 +169,7 @@ Recording g_rec;
 
 std::string skinPathOf(int slot)
 {
-    const short cpu = game_values.playercontrol[slot] == 2 ? rollback::cpuSkin(slot) : -1;
+    const short cpu = game_values.playercontrol[slot] == ControlCpu ? rollback::cpuSkin(slot) : -1;
     const short id = cpu >= 0 ? cpu : game_values.skinids[slot];
     if (skinlist && id >= 0 && static_cast<size_t>(id) < skinlist->count())
         return skinlist->at(static_cast<size_t>(id)).path.string();
@@ -429,7 +429,7 @@ void restoreMenu(const MenuBackup& b)
     rollback::setMatchSkinOverride(nullptr);
     //The players' own skins again (a replay loaded its players')
     for (int k = 0; k < 4; k++) {
-        if (game_values.playercontrol[k] > 0)
+        if (game_values.playercontrol[k] != ControlNone)
             rm->spr_player[k] = rm->LoadFullSkin(rollback::matchSkinId(k), game_values.colorids[k]);
     }
     RandomNumberGenerator::gameplay().seedFromTime();
@@ -697,10 +697,10 @@ void beginLocal(const std::string& mapPath)
     Replay replay;
     replay.config = config.serialize();
     for (int k = 0; k < INPUT_MAX_PLAYERS; k++) {
-        if (game_values.playercontrol[k] == 0)
+        if (game_values.playercontrol[k] == ControlNone)
             continue;
         replay.skins[static_cast<size_t>(k)] = skinPathOf(k);
-        replay.names[static_cast<size_t>(k)] = game_values.playercontrol[k] == 1 ? "Player " + std::to_string(k + 1) : "CPU";
+        replay.names[static_cast<size_t>(k)] = game_values.playercontrol[k] == ControlHuman ? "Player " + std::to_string(k + 1) : "CPU";
     }
     startRecording(std::move(replay), false);
 }

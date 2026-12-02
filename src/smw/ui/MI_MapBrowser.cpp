@@ -144,7 +144,7 @@ MenuCodeEnum MI_MapBrowser::SendInput(CPlayerInput * playerInput)
     for (int iPlayer = 0; iPlayer < 4; iPlayer++) {
         //Only allow the controlling team to control the menu (if there is one)
         if (iControllingTeam != -1) {
-            if (iControllingTeam != LookupTeamID(iPlayer) || game_values.playercontrol[iPlayer] != 1)
+            if (iControllingTeam != LookupTeamID(iPlayer) || game_values.playercontrol[iPlayer] != ControlHuman)
                 continue;
         }
 

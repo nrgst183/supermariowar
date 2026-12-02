@@ -15,7 +15,7 @@ PU_Tanooki::PU_Tanooki(Vec2s pos)
 bool PU_Tanooki ::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(9);
+        player->SetPowerup(PowerTanooki);
         dead = true;
     }
 

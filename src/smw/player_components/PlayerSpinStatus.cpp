@@ -17,7 +17,7 @@ void PlayerSpinStatus::update(CPlayer& player) {
             if (state == 6 || state == 12) {
                 state = 0;
 
-                if (player.powerup == 3 && game_values.featherlimit > 0)
+                if (player.powerup == PowerFeather && game_values.featherlimit > 0)
                     player.DecreaseProjectileLimit();
 
             }

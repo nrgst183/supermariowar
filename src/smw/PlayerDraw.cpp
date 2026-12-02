@@ -202,13 +202,13 @@ void CPlayer::updateTail()
     if (state == PlayerState::Waiting || state == PlayerState::Spawning)
         return;
 
-    if (tanookisuit.isStatue() || kuriboshoe.is_on() || powerup == 3 || powerup == 8)
+    if (tanookisuit.isStatue() || kuriboshoe.is_on() || powerup == PowerFeather || powerup == PowerPWings)
         return;
 
     auto* gmChicken = dynamic_cast<CGM_Chicken*>(game_values.gamemode);
     const bool isChicken = gmChicken && gmChicken->chicken() == this;
 
-    if (powerup == 7 || (powerup == -1 && isChicken && game_values.gamemodesettings.chicken.glide))
+    if (powerup == PowerLeaf || (powerup == PowerNone && isChicken && game_values.gamemodesettings.chicken.glide))
         tail.update(*this);
 }
 
@@ -269,12 +269,12 @@ void CPlayer::draw()
 
     //Don't allow cape, tail, wings to be used with shoe
     if (!kuriboshoe.is_on()) {
-        if (powerup == 3)
+        if (powerup == PowerFeather)
             cape.draw(*this);
-        else if (powerup == 8)
+        else if (powerup == PowerPWings)
             wings.draw(*this);
         //This has to come last otherwise chickens with glide option won't be able to use cape or wings
-        else if (powerup == 7 || (powerup == -1 && chicken == this && game_values.gamemodesettings.chicken.glide))
+        else if (powerup == PowerLeaf || (powerup == PowerNone && chicken == this && game_values.gamemodesettings.chicken.glide))
             tail.draw(*this);
     }
 

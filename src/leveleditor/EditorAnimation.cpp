@@ -33,7 +33,7 @@ int editor_animation()
             case SDL_EVENT_KEY_DOWN: {
                 if (event.key.key == SDLK_ESCAPE || event.key.key == SDLK_A) {
                     if (!set_tile_drag) {
-                            edit_mode = 8;
+                            edit_mode = LevelModeAnimatedTiles;
                             editor_animation_initialized = false;
                             return EDITOR_EDIT;
                         }
@@ -92,7 +92,7 @@ int editor_animation()
                             set_tile_rows = set_tile_end_y - set_tile_start_y + 1;
 
                             set_tile_drag = false;
-                            edit_mode = 8;  //change to edit mode using tiles
+                            edit_mode = LevelModeAnimatedTiles;  //change to edit mode using tiles
                             editor_animation_initialized = false;
                             return EDITOR_EDIT;
                         }

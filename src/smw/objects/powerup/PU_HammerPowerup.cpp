@@ -14,7 +14,7 @@ PU_HammerPowerup::PU_HammerPowerup(gfxSprite* nspr, Vec2s pos, short iNumSpr, bo
 bool PU_HammerPowerup::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(2);
+        player->SetPowerup(PowerHammer);
         dead = true;
     }
 

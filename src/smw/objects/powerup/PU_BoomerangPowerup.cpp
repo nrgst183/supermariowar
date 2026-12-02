@@ -14,7 +14,7 @@ PU_BoomerangPowerup::PU_BoomerangPowerup(gfxSprite* nspr, Vec2s pos, short iNumS
 bool PU_BoomerangPowerup::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(4);
+        player->SetPowerup(PowerBoomerang);
         dead = true;
     }
 

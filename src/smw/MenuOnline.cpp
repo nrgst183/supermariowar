@@ -328,8 +328,8 @@ bool MenuState::OpenLobby(rollback::LobbyAccess access, LobbyOrigin origin, std:
         setup = {};
         setup.localPlayers = 0;
         for (int k = 0; k < 4; k++) {
-            setup.localPlayers += game_values.playercontrol[k] == 1;
-            setup.cpus += game_values.playercontrol[k] == 2;
+            setup.localPlayers += game_values.playercontrol[k] == ControlHuman;
+            setup.cpus += game_values.playercontrol[k] == ControlCpu;
         }
         //(the main menu's last players: CPUs only too; nobody at all, one player)
         setup.localPlayers = std::clamp(setup.localPlayers, 0, rollback::MAX_LOCAL_PLAYERS);
@@ -434,7 +434,7 @@ void MenuState::LeaveOnlineLobbyNow()
             game_values.playercontrol[k] = k < players ? 1 : k < players + cpus ? 2 : 0;
         //(two at least, as the main menu always had)
         if (players + cpus < 2)
-            game_values.playercontrol[1] = 2;
+            game_values.playercontrol[1] = ControlCpu;
     }
     LeaveLobbyQuietly();
     LeaveOnlineLobby({});

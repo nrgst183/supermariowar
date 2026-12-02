@@ -218,7 +218,7 @@ int editor_blocks()
                     return EDITOR_QUIT;
 
                 case SDL_EVENT_KEY_DOWN:
-                    edit_mode = 0;
+                    edit_mode = LevelModeBlocks;
                     return EDITOR_EDIT;
                 break;
 
@@ -248,7 +248,7 @@ int editor_blocks()
                             set_block = set_block_x + 20;
                         }
 
-                        edit_mode = 0;
+                        edit_mode = LevelModeBlocks;
 
                         //The user must release the mouse button before trying to add a tile
                         ignoreclick = true;
@@ -304,7 +304,7 @@ int editor_mapitems()
                     return EDITOR_QUIT;
 
                 case SDL_EVENT_KEY_DOWN:
-                    edit_mode = 7;
+                    edit_mode = LevelModeMapItems;
                     return EDITOR_EDIT;
                 break;
 
@@ -317,7 +317,7 @@ int editor_mapitems()
                     if (set_item_y == 0 && set_item_x >= 0 && set_item_x <= 5) {
                             set_mapitem = set_item_x;
 
-                            edit_mode = 7;
+                            edit_mode = LevelModeMapItems;
 
                             //The user must release the mouse button before trying to add a tile
                             ignoreclick = true;

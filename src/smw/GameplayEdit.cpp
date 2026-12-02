@@ -219,7 +219,7 @@ bool building(int slot)
 // A player at the controls of this machine (not a CPU, not another machine's)
 bool localHuman(int slot)
 {
-    if (slot < 0 || slot >= SLOTS || game_values.playercontrol[slot] != 1 || !playerOf(slot))
+    if (slot < 0 || slot >= SLOTS || game_values.playercontrol[slot] != ControlHuman || !playerOf(slot))
         return false;
     rollback::NetGame& net = rollback::NetGame::instance();
     return !net.inMatch() || net.isLocalSlot(slot);
@@ -233,7 +233,7 @@ int deviceOf(int slot)
         return slot;
     int device = 0;
     for (int s = 0; s < slot; s++)
-        if (net.isLocalSlot(s) && game_values.playercontrol[s] == 1)
+        if (net.isLocalSlot(s) && game_values.playercontrol[s] == ControlHuman)
             device++;
     return device;
 }
@@ -320,7 +320,15 @@ constexpr int ANIMATIONS_ACROSS = 32, ANIMATIONS_DOWN = 8;    // the animated ti
 constexpr int WEATHERS = 7;                                  // CMap::eyecandy's bits
 const char* const WEATHER_NAMES[WEATHERS] = {"Clouds", "Ghosts", "Leaves", "Snow", "Fish", "Rain", "Bubbles"};
 const char* const WEATHER_LAYERS[3] = {"behind everything", "behind the players", "in front of everything"};
-constexpr int TOOLS = 5;    // pencil, rectangle, fill, copy, paste
+// A builder's tool (MapMakerBuilder::tool): what A (or B) does on the map
+enum MakerTool : int {
+    ToolPencil = 0,       // a cell at a time
+    ToolRectangle = 1,    // a rectangle, from where it's pressed to where it's let go
+    ToolFill = 2,         // the same tiles around
+    ToolCopy = 3,         // a rectangle copied
+    ToolPaste = 4,        // what was copied, here
+};
+constexpr int TOOLS = 5;
 const char* const TOOL_NAMES[TOOLS] = {"Pencil: a cell at a time", "Rectangle: A (or B) here, let go there", "Fill: the same tiles around",
     "Copy: A here, let go there (10 by 8 at most)", "Paste: what was copied, here"};
 
@@ -608,7 +616,7 @@ void defaultBlockSettings(MapBlock& block, short contents, uint32_t mix = 0, boo
 {
     //(as the level editor sets them: a ? block's powerups the default preset's, an item set's, the
     //mix's evenly, or the one chosen alone; a switch's on)
-    if (block.iType == 1 || block.iType == 15) {
+    if (block.iType == MapBlock_Powerup || block.iType == MapBlock_View) {
         for (short iSetting = 0; iSetting < NUM_BLOCK_SETTINGS; iSetting++) {
             short weight;
             if (contents >= 0)
@@ -621,7 +629,7 @@ void defaultBlockSettings(MapBlock& block, short contents, uint32_t mix = 0, boo
                 weight = defaultPowerupSetting(0, iSetting);
             block.iSettings[iSetting] = weight;
         }
-    } else if (block.iType >= 11 && block.iType <= 14) {
+    } else if (block.iType >= MapBlock_SwitchBlockRed && block.iType <= MapBlock_SwitchBlockBlue) {
         block.iSettings[0] = on ? 1 : 0;
     }
 }
@@ -803,9 +811,9 @@ void paint(CGM_MapMaker& m, const MapMakerBuilder& b)
         defaultBlockSettings(wanted, b.contents, b.mix, b.blockOn);
         const bool hidden = b.blockHidden && hideable(b.block);
         //(an on/off block: the map's switch of its color starts as it says)
-        const bool toggle = b.block >= 7 && b.block <= 10;
+        const bool toggle = b.block >= MapBlock_SwitchToggleRed && b.block <= MapBlock_SwitchToggleBlue;
         const short state = b.blockOn ? 1 : 0;
-        const bool switchChanged = toggle && m.switches[b.block - 7] != state;
+        const bool switchChanged = toggle && m.switches[b.block - MapBlock_SwitchToggleRed] != state;
         if (!switchChanged && block->iType == b.block && block->fHidden == hidden
             && std::equal(std::begin(block->iSettings), std::end(block->iSettings), std::begin(wanted.iSettings)))
             return;
@@ -813,7 +821,7 @@ void paint(CGM_MapMaker& m, const MapMakerBuilder& b)
         block->fHidden = hidden;
         std::copy(std::begin(wanted.iSettings), std::end(wanted.iSettings), std::begin(block->iSettings));
         if (switchChanged)
-            setSwitchStart(m, b.block - 7, state);
+            setSwitchStart(m, b.block - MapBlock_SwitchToggleRed, state);
         SetMapBlockAt(b.cx, b.cy);
         g_map->refreshSpawnAreas();
     } else if (b.brush == BrushHazard) {
@@ -1051,7 +1059,7 @@ void setSwitchStart(CGM_MapMaker& m, int color, short state)
     g_map->switches()[color] = state;
     for (short x = 0; x < MAPWIDTH; x++)
         for (short y = 0; y < MAPHEIGHT; y++)
-            if (g_map->blockat(x, y)->iType == 7 + color)
+            if (g_map->blockat(x, y)->iType == MapBlock_SwitchToggleRed + color)
                 SetMapBlockAt(x, y);
 }
 
@@ -1316,11 +1324,11 @@ bool pickBrush(const CGM_MapMaker& m, MapMakerBuilder& b)
         b.blockHidden = block.fHidden;
         b.contents = -1;
         b.mix = 0;
-        if (block.iType >= 7 && block.iType <= 10)
-            b.blockOn = m.switches[block.iType - 7] != 0;
-        else if (block.iType >= 11 && block.iType <= 14)
+        if (block.iType >= MapBlock_SwitchToggleRed && block.iType <= MapBlock_SwitchToggleBlue)
+            b.blockOn = m.switches[block.iType - MapBlock_SwitchToggleRed] != 0;
+        else if (block.iType >= MapBlock_SwitchBlockRed && block.iType <= MapBlock_SwitchBlockBlue)
             b.blockOn = block.iSettings[0] != 0;
-        else if (block.iType == 1 || block.iType == 15)
+        else if (block.iType == MapBlock_Powerup || block.iType == MapBlock_View)
             blockContentsOf(block, b.contents, b.mix);
         return true;
     }
@@ -2452,7 +2460,7 @@ void builderTick(CGM_MapMaker& m, MapMakerBuilder& b, uint8_t byte, uint8_t prev
             const short powerup = POWERUP_ORDER[b.px % NUM_POWERUPS];
             b.mix ^= 1u << powerup;
             b.brush = BrushBlock;
-            b.block = 1;
+            b.block = MapBlock_Powerup;
             int count = 0, only = -1;
             for (int k = 0; k < NUM_POWERUPS; k++) {
                 if ((b.mix >> k) & 1) {
@@ -2512,7 +2520,7 @@ void builderTick(CGM_MapMaker& m, MapMakerBuilder& b, uint8_t byte, uint8_t prev
             } else if (onContentsPage(b)) {
                 //(an item set: the mix forgotten)
                 b.brush = BrushBlock;
-                b.block = 1;    //(a ? block)
+                b.block = MapBlock_Powerup;    //(a ? block)
                 b.contents = static_cast<short>(b.px == 0 ? -1 : -10 - ITEM_SETS[b.px - 1]);
                 b.mix = 0;
             } else if (onItemsPage(b)) {
@@ -2547,30 +2555,30 @@ void builderTick(CGM_MapMaker& m, MapMakerBuilder& b, uint8_t byte, uint8_t prev
     const bool shapes = b.brush == BrushTile || b.brush == BrushBlock;
     if (b.anchoring) {
         if (!(byte & (b.anchorErase ? B_ERASE : B_PAINT))) {
-            if (b.tool == 3)
+            if (b.tool == ToolCopy)
                 copyRectangle(b);
             else
                 paintRectangle(m, b, slot);
             b.anchoring = false;
         }
-    } else if (b.tool == 3 && pressed(B_PAINT)) {
+    } else if (b.tool == ToolCopy && pressed(B_PAINT)) {
         b.anchoring = true;
         b.anchorErase = false;
         b.ax = b.cx;
         b.ay = b.cy;
-    } else if (b.tool == 4 && pressed(B_PAINT)) {
+    } else if (b.tool == ToolPaste && pressed(B_PAINT)) {
         if (b.clipW > 0)
             pasteClip(m, b, slot);
     } else if (b.tool >= 3) {
         //(copy and paste: the press, not the hold)
-    } else if (b.tool == 1 && shapes && (pressed(B_PAINT) || pressed(B_ERASE))) {
+    } else if (b.tool == ToolRectangle && shapes && (pressed(B_PAINT) || pressed(B_ERASE))) {
         b.anchoring = true;
         b.anchorErase = !pressed(B_PAINT);
         b.ax = b.cx;
         b.ay = b.cy;
-    } else if (b.tool == 2 && b.brush == BrushTile && (pressed(B_PAINT) || pressed(B_ERASE))) {
+    } else if (b.tool == ToolFill && b.brush == BrushTile && (pressed(B_PAINT) || pressed(B_ERASE))) {
         fillAround(m, b, slot, !pressed(B_PAINT));
-    } else if (b.tool != 0 && shapes) {
+    } else if (b.tool != ToolPencil && shapes) {
         //(the rectangle's and the fill's: the press, not the hold)
     } else if (byte & B_PAINT) {
         editCell(m, b, slot, true);
@@ -2681,7 +2689,7 @@ void drawToolIcon(int tool, int x, int y, SDL_Color cuff = {200, 200, 216, 255})
         prompts::fill(cx, cy - (dy < 0 ? 6 : 0), 2, 7, white);
     };
     switch (tool % TOOLS) {
-    case 0: {
+    case ToolPencil: {
         //(the pencil: drawn as the blocks are, in their doubled pixels: black outline, their yellows for its
         //body, a white shine)
         static const std::vector<const char*> PENCIL = {"................", "............KKK.", "..........KPPPRK", ".........KPPRRK.", "........KWWSGK..", ".......KWSSGK...", "......KYYMDK....", ".....KYWMDK.....", "....KYYMDK......", "...KYYMDK.......", "..KYYMDK........", ".KTTTUK.........", "KTUK............", "KK..............", "................", "................"};
@@ -2691,7 +2699,7 @@ void drawToolIcon(int tool, int x, int y, SDL_Color cuff = {200, 200, 216, 255})
         prompts::art(x, y, PENCIL, INKS, 2);
         break;
     }
-    case 1:
+    case ToolRectangle:
         //(the rectangle: three by three small bricks, a drag's four corners round them)
         for (int r = 0; r < 3; r++)
             for (int c = 0; c < 3; c++)
@@ -2701,7 +2709,7 @@ void drawToolIcon(int tool, int x, int y, SDL_Color cuff = {200, 200, 216, 255})
         corner(x + 1, y + 29, 1, -1);
         corner(x + 29, y + 29, -1, -1);
         break;
-    case 2: {
+    case ToolFill: {
         //(the fill: a round patch of small bricks, the glove pressing in its middle)
         static const char* const PATCH[4] = {".XX.", "XXXX", "XXXX", ".XX."};
         for (int r = 0; r < 4; r++)
@@ -2711,13 +2719,13 @@ void drawToolIcon(int tool, int x, int y, SDL_Color cuff = {200, 200, 216, 255})
         glove(x + 12, y + 12);
         break;
     }
-    case 3:
+    case ToolCopy:
         //(copy: a ? block, and the same again)
         question(x + 2, y + 2);
         prompts::fill(x + 12, y + 12, 18, 18, black);
         question(x + 14, y + 14);
         break;
-    case 4:
+    case ToolPaste:
         //(paste: a white arrow down, a ? block where it points)
         prompts::fill(x + 12, y + 1, 8, 10, black);
         prompts::fill(x + 6, y + 9, 20, 4, black);
@@ -3320,7 +3328,7 @@ void drawStrip(int slot, const MapMakerBuilder& b)
             paletteHit(slot, i * TILESIZE, rows, TILESIZE, TILESIZE, i, 0);
             if (i > 0)
                 rm->menu_font_small.drawRightJustified(i * TILESIZE + TILESIZE - 1, rows + TILESIZE - 14, std::to_string(i).c_str());
-            const bool chosen = b.brush == BrushBlock && b.block == 1 && (i == 0 ? b.contents == -1 : b.contents == -10 - ITEM_SETS[i - 1]);
+            const bool chosen = b.brush == BrushBlock && b.block == MapBlock_Powerup && (i == 0 ? b.contents == -1 : b.contents == -10 - ITEM_SETS[i - 1]);
             if (chosen)
                 prompts::fill(i * TILESIZE + 2, rows + 2, 6, 6, SDL_Color {248, 200, 40, 255});
         }
@@ -3457,13 +3465,13 @@ std::string brushName(const MapMakerBuilder& b)
     switch (b.brush) {
     case BrushBlock: {
         std::string name = BLOCK_NAMES[b.block % 30];
-        if (b.block >= 7 && b.block <= 14)
+        if (b.block >= MapBlock_SwitchToggleRed && b.block <= MapBlock_SwitchBlockBlue)
             name += b.blockOn ? ", on" : ", off";
-        if (b.block == 1 && b.contents >= 0)
+        if (b.block == MapBlock_Powerup && b.contents >= 0)
             name += ": one powerup";
-        else if (b.block == 1 && b.contents == -2)
+        else if (b.block == MapBlock_Powerup && b.contents == -2)
             name += ": a mix";
-        else if (b.block == 1 && b.contents <= -10)
+        else if (b.block == MapBlock_Powerup && b.contents <= -10)
             name += std::string(": ") + ITEM_SET_NAMES[std::clamp(-b.contents - 10 - ITEM_SETS[0], 0, ITEM_SET_CELLS - 2)];
         if (hideable(b.block) && b.blockHidden)
             name += " (hidden)";
@@ -3865,7 +3873,7 @@ int hostSlot()
     //(the first player of the host's machine; here, the first player at the controls)
     rollback::NetGame& net = rollback::NetGame::instance();
     for (int slot = 0; slot < SLOTS; slot++) {
-        if (game_values.playercontrol[slot] == 1 && (!net.inMatch() || net.slotPeer(slot) == 0))
+        if (game_values.playercontrol[slot] == ControlHuman && (!net.inMatch() || net.slotPeer(slot) == 0))
             return slot;
     }
     return 0;
@@ -4520,7 +4528,7 @@ void simulate(const InputFrame& input)
         m->started = true;
         if (game_values.mapmaker.start == 0) {
             for (int slot = 0; slot < SLOTS; slot++)
-                if (m->rights[slot] && game_values.playercontrol[slot] == 1)
+                if (m->rights[slot] && game_values.playercontrol[slot] == ControlHuman)
                     setBuilding(*m, slot, true);
         }
     }
@@ -4604,7 +4612,7 @@ void simulate(const InputFrame& input)
                     m->history.size() < historyBefore || m->redo.size() < redoBefore,
                     !sameRecent(brushBefore, recentOf(b)));
             }
-        } else if (!mouseCommand(byte) && !jumpByte(byte) && (byte & B_PALETTE) && !(prev & B_PALETTE) && game_values.playercontrol[slot] == 1) {
+        } else if (!mouseCommand(byte) && !jumpByte(byte) && (byte & B_PALETTE) && !(prev & B_PALETTE) && game_values.playercontrol[slot] == ControlHuman) {
             setBuilding(*m, slot, true);
         }
     }
@@ -4749,7 +4757,7 @@ void hostPanelInput(bool left, bool right, bool down, bool select)
         }
         if (s_rightsSlot == m->hostSlot)
             s_rightsSlot = (s_rightsSlot + 1) % SLOTS;
-        if (select && game_values.playercontrol[s_rightsSlot] == 1 && playerOf(s_rightsSlot)) {
+        if (select && game_values.playercontrol[s_rightsSlot] == ControlHuman && playerOf(s_rightsSlot)) {
             s_wantRights[s_rightsSlot] = !shownRight(*m, s_rightsSlot);
             s_wantPending[s_rightsSlot] = true;
         }
@@ -5048,8 +5056,8 @@ void drawPauseMenu()
             for (int slot = 0; slot < SLOTS; slot++) {
                 const int cx = cx0 + slot * cell;
                 s_pauseChipRect[slot] = {cx + 3, ry + 4, cell - 6, rh - 8};
-                const bool person = game_values.playercontrol[slot] == 1 && playerOf(slot);
-                const bool cpu = game_values.playercontrol[slot] == 2;
+                const bool person = game_values.playercontrol[slot] == ControlHuman && playerOf(slot);
+                const bool cpu = game_values.playercontrol[slot] == ControlCpu;
                 const bool may = person && m && (host ? shownRight(*m, slot) : m->rights[slot]);
                 SDL_Color ink = person ? slotColor(slot) : SDL_Color {70, 76, 92, 255};
                 if (person && !may)
@@ -5143,7 +5151,7 @@ void drawPauseRights(int y, bool withSave)
     const int x0 = App::screenWidth / 2 - cell * 2;
     for (int slot = 0; slot < SLOTS; slot++) {
         const int x = x0 + slot * cell;
-        const bool present = game_values.playercontrol[slot] == 1 && playerOf(slot);
+        const bool present = game_values.playercontrol[slot] == ControlHuman && playerOf(slot);
         const SDL_Color ink = present ? slotColor(slot) : SDL_Color {90, 96, 110, 255};
         prompts::fill(x + 6, y, cell - 12, 24, ink);
         const bool may = m && (host ? shownRight(*m, slot) : m->rights[slot]);
@@ -5407,7 +5415,7 @@ void GameplayState::drawEditMode()
             const int w = (std::abs(b.ax - b.cx) + 1) * TILESIZE, h = (std::abs(b.ay - b.cy) + 1) * TILESIZE;
             cellFrame(x0, y0, w, h, b.anchorErase ? SDL_Color {232, 64, 48, 255} : slotColor(slot));
         }
-        if (b.tool == 4 && b.clipW > 0)
+        if (b.tool == ToolPaste && b.clipW > 0)
             cellFrame(x, y, std::min(b.clipW, static_cast<short>(MAPWIDTH - b.cx)) * TILESIZE, std::min(b.clipH, static_cast<short>(MAPHEIGHT - b.cy)) * TILESIZE,
                 SDL_Color {248, 248, 248, 255});
         (void)bright;
@@ -5504,7 +5512,7 @@ void GameplayState::drawEditMode()
             const uint8_t was = g_sim.previousInput[slot];
             if (was != B_UNDO && (mouseButtons(was) & B_ERASE))
                 cellFrame(cell.x + 3, cell.y + 3, TILESIZE - 6, TILESIZE - 6, SDL_Color {232, 64, 48, 255});
-            if (b.tool % TOOLS != 0) {
+            if (b.tool % TOOLS != ToolPencil) {
                 prompts::fill(cell.x + TILESIZE - 2, cell.y - 14, 18, 18, SDL_Color {0, 0, 0, 255});
                 drawToolBadge(b.tool, cell.x + TILESIZE - 1, cell.y - 13, 1);
             }
@@ -5558,8 +5566,8 @@ void GameplayState::drawEditMode()
             //(only the main ones; the rest on the controls sheet. The mouse's buttons if it was used last, else
             //the keys)
             const bool mouse = s_mouse.active;
-            std::vector<prompts::Prompt> row {{{Pad::A}, {mouse ? "LMB" : menuKey(prompts::MENU_SELECT)}, lowestTool == 1 ? "rectangle" : lowestTool == 2 ? "fill"
-                    : lowestTool == 3 ? "copy" : lowestTool == 4 ? "paste" : "paint"},
+            std::vector<prompts::Prompt> row {{{Pad::A}, {mouse ? "LMB" : menuKey(prompts::MENU_SELECT)}, lowestTool == ToolRectangle ? "rectangle" : lowestTool == ToolFill ? "fill"
+                    : lowestTool == ToolCopy ? "copy" : lowestTool == ToolPaste ? "paste" : "paint"},
                 {{Pad::B}, {mouse ? "RMB" : "Del"}, "erase"},
                 {{Pad::X}, {mouse ? "MMB" : menuKey(prompts::MENU_RANDOM)}, "parts"},
                 {{Pad::RB}, {"Bksp"}, "undo"}, {{Pad::LB, Pad::Up}, {"Tab"}, "play here"},
@@ -5674,6 +5682,75 @@ void GameplayState::drawEditMode()
         matchedit::drawControlsSheet();
 }
 
+// --at-role matchedit's script (autoTestEditScript): a step is the builder's input byte (0..255), or
+// one of these: a screenshot, the computer's keys and mouse as their events would be, a check printed
+enum ScriptOp : int {
+    ScriptShot = 256,               // + n: screenshot e<n> (a name after it for some)
+    ScriptBackspacePress = 512,     // Backspace down, ...
+    ScriptBackspaceRelease = 513,   // ... up
+    ScriptKeyEnter = 514,           // Enter, P, Escape: pressed and let go
+    ScriptKeyP = 515,
+    ScriptKeyEscape = 516,
+    ScriptPrintKeys = 517,          // keytest: paused, quitting, building
+    ScriptCheckAllUndone = 518,     // undotest: undone all the way, the map as it began
+    ScriptMarkRecent = 519,         // the brush and the map, kept for the checks after
+    ScriptCheckRecent = 520,        // recenttest: the brush as it was
+    ScriptMarkPick = 521,           // (as ScriptMarkRecent)
+    ScriptCheckPicked = 522,        // picktest: the eyedropper's brush painted again, the map unchanged
+    ScriptPrintCleared = 523,       // cleartest: what's left on the map after Clear map
+    ScriptCheckClearUndone = 524,   // cleartest: Clear map undone, the map as before
+    ScriptPanelRights = 525,        // the host's panel: its rights row, pressed
+    ScriptPanelClose = 526,         // the host's panel closed
+    ScriptCheckGrabbed = 528,       // grabtest: the part picked up, gone from its cell
+    ScriptCheckGrabUndone = 529,    // grabtest: the map as before
+    ScriptPause = 530,              // the pause menu: opened, ...
+    ScriptPauseRowPress = 531,      // ... its row pressed, ...
+    ScriptPauseRowDown = 532,       // ... a row down
+    ScriptMarkBuilt = 533,          // the map as built, kept for ...
+    ScriptCheckRedone = 534,        // ... redotest: redone all the way, the map as built
+    ScriptPcMark = 535,             // the computer's keys and mouse (pctest): the map kept, ...
+    ScriptPcCheckUndoRedo = 536,    // ... undone and redone: as it was
+    ScriptPcMarkTool = 537,         // the tool kept, ...
+    ScriptPcCheckTool = 538,        // ... T: the next tool
+    ScriptPcMarkFourth = 539,       // the strip's fourth part kept, ...
+    ScriptPcCtrlY = 540,            // Ctrl+Y (redo)
+    ScriptPcKeyT = 541,             // T (the next tool)
+    ScriptPcKey4 = 542,             // 4 (the strip's fourth part)
+    ScriptPcMouseBack = 543,        // the mouse's back button (undo), ...
+    ScriptPcMouseForward = 544,     // ... its forward button (redo)
+    ScriptPcCheckFourth = 545,      // ... the brush: the strip's fourth
+    ScriptPcCheckUndone = 546,      // undone: the map changed
+    ScriptCheckJump = 548,          // jumptest: the cursor where the mouse jumped it
+    ScriptPrintToolLayer = 549,     // tooltest: the tool and the layer
+    ScriptClickRectangleTool = 550, // the toolbar's rectangle tool clicked, ...
+    ScriptCheckRectangleTool = 551, // ... toolbartest: the tool, the map unchanged
+    ScriptShotBuilding = 560,       // the README's screenshots: building, ...
+    ScriptShotPalette = 561,        // ... the palette, ...
+    ScriptOpenControls = 562,       // ... the controls sheet opened, ...
+    ScriptShotControls = 563,       // ... shot, ...
+    ScriptCloseControls = 564,      // ... shut
+    ScriptShiftPress = 570,         // the layer keys' test: Left Shift down, ...
+    ScriptShiftRelease = 571,       // ... up; Up, Down the same
+    ScriptUpPress = 572,
+    ScriptUpRelease = 573,
+    ScriptDownPress = 574,
+    ScriptDownRelease = 575,
+    ScriptPrintLayerKeys = 576,     // layerkeys: the layer
+    ScriptNothing = 577,            // (nothing: the builder's keys read as a person's)
+    ScriptMouseToCell = 600,        // + a cell (x + y * MAPWIDTH): the mouse moved over it
+    ScriptMouseLeftPress = 900,     // the mouse's left button down, up; the right's
+    ScriptMouseLeftRelease = 901,
+    ScriptMouseRightPress = 902,
+    ScriptMouseRightRelease = 903,
+    ScriptMouseMiddleClick = 904,   // the middle button clicked (the palette)
+    ScriptMouseStill = 906,         // the mouse left where it is (a frame of nothing)
+    ScriptPrintLayer = 907,         // layertest: the layer
+    ScriptMouseToLayerButton = 908, // + a layer: the mouse onto the toolbar's layer button
+    ScriptClickTab = 920,           // + a tab: the palette's tab clicked
+    ScriptClickPaletteCell = 950,   // + n: the palette's n-th cell clicked
+    ScriptMouseEnd = 1000,          // (the mouse's ops: ScriptMouseToCell up to here)
+};
+
 // --at-role matchedit: a Map Maker match (started from the menus: MenuAutoTest); player 1 builds (Back) while the others play: a row
 // of tiles, a tile from the palette, ? blocks, a spring; done (Back), it plays; the pause screen, Save.
 // It plays the builder's input bytes (s_scriptByte), as a person's would be. Screenshots e0..e7.
@@ -5704,7 +5781,7 @@ bool GameplayState::autoTestEditScript(int f)
         return false;
     //The builder's input, a byte a frame, as a person's would be: a row of tiles; the palette, a tile two
     //rows down taken and painted; the palette paged to the blocks, a ? block taken, a row of them; the
-    //items' page, a spring. (256 + k: screenshot k there.)
+    //items' page, a spring. (ScriptShot + k: screenshot k there.)
     static std::vector<int> steps;
     static size_t step = 0;
     //(--at-pace N: each byte held N frames, a person's pace to watch; the pause and Save then follow
@@ -5726,20 +5803,20 @@ bool GameplayState::autoTestEditScript(int f)
         };
         add({0}, 18);
         if (cmd::g_autotest.mmDemo == 3) {
-            //(--at-mm-demo 3, the layer button: the mouse onto it (908), its tooltip read, clicked (907 prints
+            //(--at-mm-demo 3, the layer button: the mouse onto it (ScriptMouseToLayerButton), its tooltip read, clicked (ScriptPrintLayer prints
             //the layer), a tile painted on it a row down; four times round)
             add({0}, 170);    //(the "Map Maker" title gone first)
             for (int k = 0; k < MAPLAYERS; k++) {
-                add({908 + k});
-                add({906}, 60);
+                add({ScriptMouseToLayerButton + k});
+                add({ScriptMouseStill}, 60);
                 if (k == 0)
-                    add({560});    //(a shot: the layer view, on the layer it started on)
-                add({900, 906, 906, 901, 906, 907});
-                add({906}, 60);
-                add({600 + 6 + k * 2 + 12 * MAPWIDTH});
-                add({906}, 20);
-                add({900, 906, 906, 901});
-                add({906}, 40);
+                    add({ScriptShotBuilding});    //(a shot: the layer view, on the layer it started on)
+                add({ScriptMouseLeftPress, ScriptMouseStill, ScriptMouseStill, ScriptMouseLeftRelease, ScriptMouseStill, ScriptPrintLayer});
+                add({ScriptMouseStill}, 60);
+                add({ScriptMouseToCell + 6 + k * 2 + 12 * MAPWIDTH});
+                add({ScriptMouseStill}, 20);
+                add({ScriptMouseLeftPress, ScriptMouseStill, ScriptMouseStill, ScriptMouseLeftRelease});
+                add({ScriptMouseStill}, 40);
             }
             add({0}, 60);
             return false;
@@ -5747,8 +5824,8 @@ bool GameplayState::autoTestEditScript(int f)
         if (cmd::g_autotest.mmDemo == 2) {
             //(--at-mm-demo 2, the README's: each part put on its cell (the cursor's jumps; the palette's tabs
             //straight): a spring on the wooden block, a fire bar between the big blocks (its length changed
-            //in the palette: 561, the shot), a row of ? blocks in the sky; the cursor resting on one, its name
-            //over it (560); the controls sheet (563))
+            //in the palette: ScriptShotPalette, the shot), a row of ? blocks in the sky; the cursor resting on one, its name
+            //over it (ScriptShotBuilding); the controls sheet (ScriptShotControls))
             auto at = [&](int x, int y) { add({jumpTo(x), 0, jumpTo(JUMP_ROWS_AT + y), 0}); };
             add({0}, 170);    //(the "Map Maker" title gone first)
             add({B_PALETTE, 0, mouseTabByte(PageItems + 1), 0, B_PAINT, 0});
@@ -5756,7 +5833,7 @@ bool GameplayState::autoTestEditScript(int f)
             add({B_PAINT, 0});
             add({B_PALETTE, 0, mouseTabByte(PageHazards + 1), 0, B_DOWN, 0, B_PAINT, 0, B_LEFT, 0});
             add({0}, 50);
-            add({561, B_PAINT, 0, B_UP, 0, B_ERASE, 0});
+            add({ScriptShotPalette, B_PAINT, 0, B_UP, 0, B_ERASE, 0});
             at(11, 6);
             add({B_PAINT, 0});
             add({B_PALETTE, 0, mouseTabByte(PageBlocks + 1), 0, B_RIGHT, 0, B_PAINT, 0});
@@ -5765,18 +5842,18 @@ bool GameplayState::autoTestEditScript(int f)
             add({B_PAINT, 0});
             at(11, 2);
             add({0}, 70);
-            add({560});
+            add({ScriptShotBuilding});
             add({0}, 4);
-            add({562});
+            add({ScriptOpenControls});
             add({0}, 6);
-            add({563, 564});
+            add({ScriptShotControls, ScriptCloseControls});
             add({0}, 30);
             return false;
         }
         if (cmd::g_autotest.mmDemo) {
             //(--at-mm-demo: a few things painted, so there are recent parts; on through them and back; the
-            //eyedropper; the pause menu's Clear map, pressed twice; one undo: the map back. 530 pauses, 532
-            //the row below, 531 presses it)
+            //eyedropper; the pause menu's Clear map, pressed twice; one undo: the map back. ScriptPause pauses, ScriptPauseRowDown
+            //the row below, ScriptPauseRowPress presses it)
             add({B_DOWN, 0}, 3);
             add({B_PAINT | B_RIGHT, B_PAINT}, 6);
             add({B_PALETTE, 0, B_DOWN, 0, B_DOWN, 0, B_PAINT, 0});
@@ -5807,26 +5884,26 @@ bool GameplayState::autoTestEditScript(int f)
             add({B_RIGHT, 0}, 3);
             add({B_PAINT, 0});
             add({0}, 8);
-            add({530});
+            add({ScriptPause});
             add({0}, 6);
-            add({532, 0, 0, 532, 0, 0, 532});
+            add({ScriptPauseRowDown, 0, 0, ScriptPauseRowDown, 0, 0, ScriptPauseRowDown});
             add({0}, 6);
-            add({531});
+            add({ScriptPauseRowPress});
             add({0}, 12);
-            add({531});
+            add({ScriptPauseRowPress});
             add({0}, 16);
             add({B_UNDO, 0});
             add({0}, 20);
             return false;
         }
         //(the keyboard's keys while building: Enter doesn't pause, Escape does, and goes back)
-        add({514, 0, 0, 517, 516, 0, 0, 517, 516, 0, 0, 517});
-        add({256 + 1});
+        add({ScriptKeyEnter, 0, 0, ScriptPrintKeys, ScriptKeyEscape, 0, 0, ScriptPrintKeys, ScriptKeyEscape, 0, 0, ScriptPrintKeys});
+        add({ScriptShot + 1});
         add({B_DOWN, 0}, 3);
         add({B_PAINT | B_RIGHT, B_PAINT}, 10);
-        add({256 + 2});
+        add({ScriptShot + 2});
         add({B_PALETTE, 0, B_DOWN, 0, B_DOWN, 0});
-        add({256 + 3});
+        add({ScriptShot + 3});
         add({B_PAINT, 0});
         add({B_UP, 0}, 3);
         add({B_PAINT, B_PAINT, 0});
@@ -5838,10 +5915,10 @@ bool GameplayState::autoTestEditScript(int f)
         //button: it's back; the pencil again, the cursor where it was)
         //(the tools: the toolbar's, clicked)
         add({B_UP, 0}, 4);
-        add({jumpTo(JUMP_TOOL_AT + 1), 0, 256 + 27});
-        add({B_PAINT, B_PAINT | B_RIGHT, B_PAINT, B_PAINT | B_RIGHT, B_PAINT, B_PAINT | B_DOWN, B_PAINT, B_PAINT | B_DOWN, B_PAINT, 0, 256 + 17});
-        add({jumpTo(JUMP_TOOL_AT + 2), 0, B_ERASE, 0, 256 + 18});
-        add({512, 513, 0, 0, 256 + 19});
+        add({jumpTo(JUMP_TOOL_AT + 1), 0, ScriptShot + 27});
+        add({B_PAINT, B_PAINT | B_RIGHT, B_PAINT, B_PAINT | B_RIGHT, B_PAINT, B_PAINT | B_DOWN, B_PAINT, B_PAINT | B_DOWN, B_PAINT, 0, ScriptShot + 17});
+        add({jumpTo(JUMP_TOOL_AT + 2), 0, B_ERASE, 0, ScriptShot + 18});
+        add({ScriptBackspacePress, ScriptBackspaceRelease, 0, 0, ScriptShot + 19});
         add({jumpTo(JUMP_TOOL_AT), 0, B_LEFT, 0, B_LEFT, 0, B_DOWN, 0, B_DOWN, 0});
         add({B_DOWN, 0}, 2);
         //(the old level editor's: each page as a person would use it. The palette opens on the brush's
@@ -5857,19 +5934,19 @@ bool GameplayState::autoTestEditScript(int f)
         add({B_RIGHT, 0}, 4);
         add({B_PAINT, 0});
         open = extra(PageTypes);
-        add({B_PAINT, B_PAINT | B_RIGHT, B_PAINT, 0, 256 + 20});
+        add({B_PAINT, B_PAINT | B_RIGHT, B_PAINT, 0, ScriptShot + 20});
         go(extra(PageSpawns));
         add({B_RIGHT, 0, B_PAINT, 0});
         open = extra(PageSpawns);
-        add({B_DOWN, 0, B_PAINT, B_PAINT | B_LEFT, B_PAINT, 0, 256 + 21});
+        add({B_DOWN, 0, B_PAINT, B_PAINT | B_LEFT, B_PAINT, 0, ScriptShot + 21});
         //(an animated tile; snow in the middle layer)
         go(extra(PageAnimated));
         add({B_RIGHT, 0, B_RIGHT, 0, B_DOWN, 0, B_PAINT, 0});
         open = extra(PageAnimated);
-        add({B_DOWN, 0, B_PAINT, 0, 256 + 22});
+        add({B_DOWN, 0, B_PAINT, 0, ScriptShot + 22});
         go(extra(PageWeather));
         add({B_RIGHT, 0}, 3);
-        add({B_DOWN, 0, B_PAINT, 0, 256 + 23, B_ERASE, 0});
+        add({B_DOWN, 0, B_PAINT, 0, ScriptShot + 23, B_ERASE, 0});
         //(race goal 1 placed)
         go(extra(PageModeObjects));
         add({B_PAINT, 0});
@@ -5882,7 +5959,7 @@ bool GameplayState::autoTestEditScript(int f)
         add({B_RIGHT, 0, B_PAINT, 0});
         go(extra(PageBlocks));
         add({B_UP, 0, B_UP, 0, B_RIGHT, 0, B_LAYER, 0, B_PAINT, 0});
-        add({B_RIGHT, 0, B_PAINT, 0, 256 + 24});
+        add({B_RIGHT, 0, B_PAINT, 0, ScriptShot + 24});
         //(a platform of the map's tiles there, two tall: Height, then Made of; taken; made two cells up)
         go(extra(PagePlatforms));
         open = extra(PagePlatforms);
@@ -5896,8 +5973,8 @@ bool GameplayState::autoTestEditScript(int f)
         add({B_PAINT, B_PAINT | B_RIGHT, B_PAINT, B_PAINT | B_RIGHT, B_PAINT, B_PAINT | B_DOWN, B_PAINT, 0});
         add({jumpTo(JUMP_TOOL_AT + 4), 0});
         add({B_RIGHT, 0}, 4);
-        add({B_PAINT, 0, 256 + 25});
-        add({512, 513, 0, 0, 256 + 26});
+        add({B_PAINT, 0, ScriptShot + 25});
+        add({ScriptBackspacePress, ScriptBackspaceRelease, 0, 0, ScriptShot + 26});
         //(back: the pencil; a tile of the brush's tileset, its first: the next steps open there)
         add({jumpTo(JUMP_TOOL_AT), 0});
         go(page);
@@ -5911,26 +5988,26 @@ bool GameplayState::autoTestEditScript(int f)
         //(the ? block's page: the third powerup there, a ? block of it a row down)
         add({B_PALETTE, 0, B_PALETTE, 0, B_DOWN, 0});
         add({B_RIGHT, 0}, 2);
-        add({B_PAINT, 0, 256 + 9, B_ERASE, 0});
+        add({B_PAINT, 0, ScriptShot + 9, B_ERASE, 0});
         add({B_DOWN, 0, B_PAINT, 0, B_UP, 0});
         add({B_PALETTE, 0, B_PALETTE, 0, B_PALETTE, 0, B_PAINT, 0});    //(the palette on the blocks; past the ? block's page: the items; the spring)
         add({B_DOWN, 0}, 2);
         add({B_PAINT, 0});
         //(the warps' page after the items: a warp two wide, its other end further along)
-        add({B_PALETTE, 0, B_PALETTE, 0, 256 + 11, B_PAINT, 0});
+        add({B_PALETTE, 0, B_PALETTE, 0, ScriptShot + 11, B_PAINT, 0});
         add({B_UP, 0}, 2);
         add({B_PAINT | B_RIGHT, B_PAINT}, 2);
         add({B_RIGHT, 0}, 6);
         add({B_PAINT | B_RIGHT, B_PAINT}, 2);
-        add({256 + 10});
+        add({ScriptShot + 10});
         //(the hazards' page after the warps: the fire bar, its length (A, right twice: 7, A), painted; two
         //cells down, a flame cannon facing up (its facing: A, right twice, A))
-        add({B_PALETTE, 0, B_PALETTE, 0, B_DOWN, 0, B_PAINT, 0, B_RIGHT, 0, B_RIGHT, 0, 256 + 12, B_PAINT, 0, B_ERASE, 0});
+        add({B_PALETTE, 0, B_PALETTE, 0, B_DOWN, 0, B_PAINT, 0, B_RIGHT, 0, B_RIGHT, 0, ScriptShot + 12, B_PAINT, 0, B_ERASE, 0});
         add({B_PAINT, 0});
         //(the brush's settings set back to the fire bar's first; the eyedropper on it: its length (7) again,
-        //painted, the same fire bar (522))
-        add({521, B_PALETTE, 0, B_DOWN, 0, B_PAINT, 0, B_LEFT, 0, B_LEFT, 0, B_PAINT, 0, B_ERASE, 0});
-        add({commandByte(CMD_PICK), 0, B_PAINT, 0, 0, 522});
+        //painted, the same fire bar (ScriptCheckPicked))
+        add({ScriptMarkPick, B_PALETTE, 0, B_DOWN, 0, B_PAINT, 0, B_LEFT, 0, B_LEFT, 0, B_PAINT, 0, B_ERASE, 0});
+        add({commandByte(CMD_PICK), 0, B_PAINT, 0, 0, ScriptCheckPicked});
         add({B_DOWN, 0}, 2);
         add({B_LEFT, 0}, 4);
         add({B_PALETTE, 0, B_RIGHT, 0, B_RIGHT, 0, B_RIGHT, 0, B_DOWN, 0, B_DOWN, 0, B_PAINT, 0, B_RIGHT, 0, B_RIGHT, 0, B_PAINT, 0, B_ERASE, 0});
@@ -5939,16 +6016,16 @@ bool GameplayState::autoTestEditScript(int f)
         //tile, mid-map up high; then six cells on, one in a circle 2 tiles across)
         add({B_LEFT, 0}, 11);
         add({B_UP, 0}, 2);
-        add({B_PALETTE, 0, B_PALETTE, 0, 256 + 13, B_PAINT, 0, B_PAINT, 0});
+        add({B_PALETTE, 0, B_PALETTE, 0, ScriptShot + 13, B_PAINT, 0, B_PAINT, 0});
         add({B_RIGHT, 0}, 6);
         add({B_PALETTE, 0, B_RIGHT, 0, B_RIGHT, 0, B_DOWN, 0, B_DOWN, 0, B_PAINT, 0, B_LEFT, 0, B_PAINT, 0, B_UP, 0, B_UP, 0, B_PAINT, 0});
         add({B_PAINT, 0});
         add({0}, 30);
-        add({256 + 14});
+        add({ScriptShot + 14});
         //(the undo button, Backspace (a real key event), twice: the two platforms taken back)
-        add({512, 513, 0, 0, 256 + 15, 512, 513, 0, 0});
+        add({ScriptBackspacePress, ScriptBackspaceRelease, 0, 0, ScriptShot + 15, ScriptBackspacePress, ScriptBackspaceRelease, 0, 0});
         add({0}, 4);
-        add({256 + 16});
+        add({ScriptShot + 16});
         //(the palette again, on the platforms: the next page, the backgrounds, the fourth taken; then the
         //music's page, the third category)
         add({B_PALETTE, 0, B_PALETTE, 0});
@@ -5956,69 +6033,69 @@ bool GameplayState::autoTestEditScript(int f)
         add({B_PAINT, 0});
         add({B_PALETTE, 0, B_PALETTE, 0, B_PALETTE, 0});    //(it opens on the platforms: the backgrounds, the music)
         add({B_RIGHT, 0}, 2);
-        add({256 + 8});
+        add({ScriptShot + 8});
         add({B_PAINT, 0});
-        add({256 + 4});
-        //(the mouse (600 + a cell: it moves there; 900/901 its left button down/up, 902/903 the right's,
-        //904 the middle's click; 906 a tick of it alone): dragged, a row of the brush; the right button
+        add({ScriptShot + 4});
+        //(the mouse (ScriptMouseToCell + a cell: it moves there; ScriptMouseLeftPress/Release, the right's,
+        //ScriptMouseMiddleClick; ScriptMouseStill, a tick of it alone): dragged, a row of the brush; the right button
         //dragged, a gap in it; the middle button, the palette; a tab clicked, a cell; the right button)
-        add({0, 0, 904});
-        add({906}, 8);
-        add({920, 906, 906, 906, 920, 906, 906, 906, 920, 906, 906, 906, 950 + 2});    //(the tiles' tab (its arrow, till it's seen), a tile)
-        add({906}, 10);
-        add({600 + 3 + 11 * MAPWIDTH});
-        add({906}, 24);
-        add({900, 906, 906, 600 + 9 + 11 * MAPWIDTH});
-        add({906}, 10);
-        add({901, 906, 906, 600 + 5 + 11 * MAPWIDTH});
-        add({906}, 6);
-        add({902, 906, 906, 600 + 6 + 11 * MAPWIDTH});
-        add({906}, 4);
-        add({903, 906, 906, 256 + 28, 904});
-        add({906}, 8);
-        add({920 + PageItems + 1, 906, 906, 906, 906, 256 + 29, 950 + 2});
-        add({906}, 10);
-        add({600 + 12 + 9 * MAPWIDTH});
-        add({906}, 12);
-        add({900, 906, 906, 901, 906, 906, 906, 256 + 30});
-        //(the recent brushes: on one and back, the brush as it was (519, 520); the eyedropper where the
-        //cursor is, painted there again: the map as it was (521, 522); the host's Clear map (the online
-        //panel's, pressed twice: 525), the map empty (523); undone once, all back (524))
-        add({0, 0, 519, 256 + 32, commandByte(CMD_RECENT_NEXT), 0, 256 + 33, commandByte(CMD_RECENT_PREV), 0, 520});
+        add({0, 0, ScriptMouseMiddleClick});
+        add({ScriptMouseStill}, 8);
+        add({ScriptClickTab, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptClickTab, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptClickTab, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptClickPaletteCell + 2});    //(the tiles' tab (its arrow, till it's seen), a tile)
+        add({ScriptMouseStill}, 10);
+        add({ScriptMouseToCell + 3 + 11 * MAPWIDTH});
+        add({ScriptMouseStill}, 24);
+        add({ScriptMouseLeftPress, ScriptMouseStill, ScriptMouseStill, ScriptMouseToCell + 9 + 11 * MAPWIDTH});
+        add({ScriptMouseStill}, 10);
+        add({ScriptMouseLeftRelease, ScriptMouseStill, ScriptMouseStill, ScriptMouseToCell + 5 + 11 * MAPWIDTH});
+        add({ScriptMouseStill}, 6);
+        add({ScriptMouseRightPress, ScriptMouseStill, ScriptMouseStill, ScriptMouseToCell + 6 + 11 * MAPWIDTH});
+        add({ScriptMouseStill}, 4);
+        add({ScriptMouseRightRelease, ScriptMouseStill, ScriptMouseStill, ScriptShot + 28, ScriptMouseMiddleClick});
+        add({ScriptMouseStill}, 8);
+        add({ScriptClickTab + PageItems + 1, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptShot + 29, ScriptClickPaletteCell + 2});
+        add({ScriptMouseStill}, 10);
+        add({ScriptMouseToCell + 12 + 9 * MAPWIDTH});
+        add({ScriptMouseStill}, 12);
+        add({ScriptMouseLeftPress, ScriptMouseStill, ScriptMouseStill, ScriptMouseLeftRelease, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptShot + 30});
+        //(the recent brushes: on one and back, the brush as it was (ScriptMarkRecent, ScriptCheckRecent); the eyedropper where the
+        //cursor is, painted there again: the map as it was (ScriptMarkPick, ScriptCheckPicked); the host's Clear map (the online
+        //panel's, pressed twice: ScriptPanelRights), the map empty (ScriptPrintCleared); undone once, all back (ScriptCheckClearUndone))
+        add({0, 0, ScriptMarkRecent, ScriptShot + 32, commandByte(CMD_RECENT_NEXT), 0, ScriptShot + 33, commandByte(CMD_RECENT_PREV), 0, ScriptCheckRecent});
         add({B_LEFT, 0}, 3);
-        add({521, commandByte(CMD_PICK), 0, 256 + 34, B_PAINT, 0, 0, 522});
+        add({ScriptMarkPick, commandByte(CMD_PICK), 0, ScriptShot + 34, B_PAINT, 0, 0, ScriptCheckPicked});
         //(Clear map first: the picking up after it changes the map, so the clear's redo goes)
-        add({525, 525, 0, 0, 0, 523, 256 + 35, B_UNDO, 0, 0, 524, 256 + 36, 526});
-        //(picked up (to move it): gone from there, two cells on (528); back, put down: as it was; undone
-        //twice (the putting down, the picking up), as it was too (529))
-        add({521, commandByte(CMD_GRAB), 0, B_RIGHT, 0, B_RIGHT, 0, 528, B_LEFT, 0, B_LEFT, 0, B_PAINT, 0, 0, 529});
-        add({B_UNDO, 0, 0, B_UNDO, 0, 0, 529});
+        add({ScriptPanelRights, ScriptPanelRights, 0, 0, 0, ScriptPrintCleared, ScriptShot + 35, B_UNDO, 0, 0, ScriptCheckClearUndone, ScriptShot + 36, ScriptPanelClose});
+        //(picked up (to move it): gone from there, two cells on (ScriptCheckGrabbed); back, put down: as it was; undone
+        //twice (the putting down, the picking up), as it was too (ScriptCheckGrabUndone))
+        add({ScriptMarkPick, commandByte(CMD_GRAB), 0, B_RIGHT, 0, B_RIGHT, 0, ScriptCheckGrabbed, B_LEFT, 0, B_LEFT, 0, B_PAINT, 0, 0, ScriptCheckGrabUndone});
+        add({B_UNDO, 0, 0, B_UNDO, 0, 0, ScriptCheckGrabUndone});
         //(the computer's keys and buttons, as real events: Backspace undoes, Ctrl+Y redoes; the mouse's
-        //back button undoes, its forward redoes (536: the map as it was, each); T the next tool (538); 4,
-        //the strip's fourth (539, 545))
-        add({535, 512, 513, 0, 0, 0, 546, 540, 0, 0, 0, 536});
-        add({543, 906, 906, 906, 906, 546, 544, 906, 906, 906, 906, 536});
-        //(the mouse across the map, no button: the cursor there at once, a tick a column then a row (548))
-        add({600 + 2 + 13 * MAPWIDTH, 906, 906, 906, 906, 906, 906, 906, 906, 906, 906});
-        add({600 + 18 + 1 * MAPWIDTH, 906, 906, 906, 548});
-        add({537, 541, 0, 0, 0, 538, 541, 541, 0, 0});
-        add({539, 542, 0, 0, 0, 0, 0, 0, 0, 0, 545});
-        add({jumpTo(JUMP_TOOL_AT + 2), 0, jumpTo(JUMP_LAYER_AT + 3), 0, 0, 549, jumpTo(JUMP_TOOL_AT), 0, jumpTo(JUMP_LAYER_AT + 1), 0});
-        //(the layer key, as real key events (570..575: Shift, Up, Down, down and up): held, Up twice, Up at
+        //back button undoes, its forward redoes (ScriptPcCheckUndoRedo: the map as it was, each); T the next tool (ScriptPcCheckTool); 4,
+        //the strip's fourth (ScriptPcMarkFourth, ScriptPcCheckFourth))
+        add({ScriptPcMark, ScriptBackspacePress, ScriptBackspaceRelease, 0, 0, 0, ScriptPcCheckUndone, ScriptPcCtrlY, 0, 0, 0, ScriptPcCheckUndoRedo});
+        add({ScriptPcMouseBack, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptPcCheckUndone, ScriptPcMouseForward, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptPcCheckUndoRedo});
+        //(the mouse across the map, no button: the cursor there at once, a tick a column then a row (ScriptCheckJump))
+        add({ScriptMouseToCell + 2 + 13 * MAPWIDTH, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill});
+        add({ScriptMouseToCell + 18 + 1 * MAPWIDTH, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptCheckJump});
+        add({ScriptPcMarkTool, ScriptPcKeyT, 0, 0, 0, ScriptPcCheckTool, ScriptPcKeyT, ScriptPcKeyT, 0, 0});
+        add({ScriptPcMarkFourth, ScriptPcKey4, 0, 0, 0, 0, 0, 0, 0, 0, ScriptPcCheckFourth});
+        add({jumpTo(JUMP_TOOL_AT + 2), 0, jumpTo(JUMP_LAYER_AT + 3), 0, 0, ScriptPrintToolLayer, jumpTo(JUMP_TOOL_AT), 0, jumpTo(JUMP_LAYER_AT + 1), 0});
+        //(the layer key, as real key events (ScriptShiftPress..ScriptDownRelease): held, Up twice, Up at
         //the top (no wrapping), Down: 2 to 3; let go, no "next" (it stepped); tapped twice: 4, then 1 round
-        //(576 prints it; 577: a tick with no scripted byte, the keys read as a person's))
-        add({0, 570, 577, 577, 572, 577, 573, 577, 572, 577, 573, 577, 572, 577, 573, 577, 574, 577, 575, 577, 571, 577, 577, 576});
-        add({570, 577, 577, 571, 577, 577, 576, 570, 577, 577, 571, 577, 577, 576});
-        add({550, 906, 906, 906, 906, 906, 906, 551});
-        //(undo, again and again, past everything built: the map as it began, 518 checks)
-        add({0, 0, 533});
+        //(ScriptPrintLayerKeys prints it; ScriptNothing: a tick with no scripted byte, the keys read as a person's))
+        add({0, ScriptShiftPress, ScriptNothing, ScriptNothing, ScriptUpPress, ScriptNothing, ScriptUpRelease, ScriptNothing, ScriptUpPress, ScriptNothing, ScriptUpRelease, ScriptNothing, ScriptUpPress, ScriptNothing, ScriptUpRelease, ScriptNothing, ScriptDownPress, ScriptNothing, ScriptDownRelease, ScriptNothing, ScriptShiftRelease, ScriptNothing, ScriptNothing, ScriptPrintLayerKeys});
+        add({ScriptShiftPress, ScriptNothing, ScriptNothing, ScriptShiftRelease, ScriptNothing, ScriptNothing, ScriptPrintLayerKeys, ScriptShiftPress, ScriptNothing, ScriptNothing, ScriptShiftRelease, ScriptNothing, ScriptNothing, ScriptPrintLayerKeys});
+        add({ScriptClickRectangleTool, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptMouseStill, ScriptCheckRectangleTool});
+        //(undo, again and again, past everything built: the map as it began, ScriptCheckAllUndone checks)
+        add({0, 0, ScriptMarkBuilt});
         add({B_UNDO, 0}, 250);
-        add({518, 256 + 31});
-        //(redo, again and again: the map as it was built (534); undone all the way again (518))
+        add({ScriptCheckAllUndone, ScriptShot + 31});
+        //(redo, again and again: the map as it was built (ScriptCheckRedone); undone all the way again (ScriptCheckAllUndone))
         add({commandByte(CMD_REDO), 0}, 250);
-        add({534});
+        add({ScriptCheckRedone});
         add({B_UNDO, 0}, 250);
-        add({518});
+        add({ScriptCheckAllUndone});
     }
     if (f > 70 && (step < steps.size() || hold > 0)) {
         if (hold > 0) {
@@ -6032,7 +6109,7 @@ bool GameplayState::autoTestEditScript(int f)
             return false;
         }
         int byte = steps[step++];
-        if (byte >= 600 && byte < 1000) {
+        if (byte >= ScriptMouseToCell && byte < ScriptMouseEnd) {
             //(the mouse: as its events would be, in the screen's pixels; the builder's byte not the script's)
             static int mx = 0, my = 0;
             auto send = [&](SDL_EventType type, Uint8 button) {
@@ -6065,7 +6142,7 @@ bool GameplayState::autoTestEditScript(int f)
                     break;
                 }
             };
-            if (byte >= 908 && byte < 908 + MAPLAYERS) {
+            if (byte >= ScriptMouseToLayerButton && byte < ScriptMouseToLayerButton + MAPLAYERS) {
                 //(the mouse onto the toolbar's layer button: its rectangle, the next layer's)
                 for (const SDL_Rect& r : s_layerRect) {
                     if (r.w > 0) {
@@ -6074,55 +6151,55 @@ bool GameplayState::autoTestEditScript(int f)
                     }
                 }
                 send(SDL_EVENT_MOUSE_MOTION, 0);
-            } else if (byte == 907) {
+            } else if (byte == ScriptPrintLayer) {
                 printf("layertest: layer %d\n", m->builders[0].layer + 1);
-            } else if (byte < 900) {
-                mx = ((byte - 600) % MAPWIDTH) * TILESIZE + TILESIZE / 2;
-                my = ((byte - 600) / MAPWIDTH) * TILESIZE + TILESIZE / 2;
+            } else if (byte < ScriptMouseLeftPress) {
+                mx = ((byte - ScriptMouseToCell) % MAPWIDTH) * TILESIZE + TILESIZE / 2;
+                my = ((byte - ScriptMouseToCell) / MAPWIDTH) * TILESIZE + TILESIZE / 2;
                 send(SDL_EVENT_MOUSE_MOTION, 0);
-            } else if (byte <= 903) {
-                send(byte % 2 == 0 ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP, byte < 902 ? SDL_BUTTON_LEFT : SDL_BUTTON_RIGHT);
-            } else if (byte == 904) {
+            } else if (byte <= ScriptMouseRightRelease) {
+                send(byte % 2 == 0 ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP, byte < ScriptMouseRightPress ? SDL_BUTTON_LEFT : SDL_BUTTON_RIGHT);
+            } else if (byte == ScriptMouseMiddleClick) {
                 send(SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_BUTTON_MIDDLE);
                 send(SDL_EVENT_MOUSE_BUTTON_UP, SDL_BUTTON_MIDDLE);
-            } else if (byte >= 950) {
-                clickHit(false, byte - 950);
-            } else if (byte >= 920) {
-                clickHit(true, byte - 920);
+            } else if (byte >= ScriptClickPaletteCell) {
+                clickHit(false, byte - ScriptClickPaletteCell);
+            } else if (byte >= ScriptClickTab) {
+                clickHit(true, byte - ScriptClickTab);
             }
             byte = -1;
-        } else if (byte >= 560 && byte <= 564) {
+        } else if (byte >= ScriptShotBuilding && byte <= ScriptCloseControls) {
             //(the README's screenshots: building, the palette; the controls sheet opened, shot, shut)
-            if (byte == 560)
+            if (byte == ScriptShotBuilding)
                 shot("s1_building");
-            else if (byte == 561)
+            else if (byte == ScriptShotPalette)
                 shot("s2_palette");
-            else if (byte == 562)
+            else if (byte == ScriptOpenControls)
                 s_helpOpen = true;
-            else if (byte == 563)
+            else if (byte == ScriptShotControls)
                 shot("s3_controls");
             else
                 s_helpOpen = false;
             byte = -1;
-        } else if (byte >= 530 && byte <= 532) {
+        } else if (byte >= ScriptPause && byte <= ScriptPauseRowDown) {
             //(the demo's pause menu: paused; a row down; that row pressed)
-            if (byte == 530)
+            if (byte == ScriptPause)
                 game_values.flags.pausegame = true;
-            else if (byte == 532)
+            else if (byte == ScriptPauseRowDown)
                 s_menuRow = std::min(s_menuRow + 1, static_cast<int>(matchedit::RowQuit));
             else
                 matchedit::pauseMenuPress(s_menuRow);
             byte = -1;
-        } else if (byte == 526) {
+        } else if (byte == ScriptPanelClose) {
             matchedit::setPanelRow(-1);
             byte = 0;
-        } else if (byte == 525) {
+        } else if (byte == ScriptPanelRights) {
             matchedit::setPanelRow(2);
             matchedit::hostPanelInput(false, false, false, true);
             byte = 0;
-        } else if (byte == 528 || byte == 529) {
+        } else if (byte == ScriptCheckGrabbed || byte == ScriptCheckGrabUndone) {
             const MapMakerBuilder& b = m->builders[0];
-            if (byte == 528) {
+            if (byte == ScriptCheckGrabbed) {
                 MapMakerBuilder here = b;
                 here.cx = static_cast<short>(b.cx - 2);
                 const bool still = pickBrush(*m, here) && sameRecent(recentOf(here), recentOf(b));
@@ -6132,17 +6209,17 @@ bool GameplayState::autoTestEditScript(int f)
                 printf("grabtest: the map %s as before\n", builtMapHash(*m) == s_markHash ? "is" : "is NOT");
             }
             byte = 0;
-        } else if (byte >= 519 && byte <= 524) {
+        } else if (byte >= ScriptMarkRecent && byte <= ScriptCheckClearUndone) {
             const MapMakerBuilder& b = m->builders[0];
-            if (byte == 519 || byte == 521) {
+            if (byte == ScriptMarkRecent || byte == ScriptMarkPick) {
                 s_markRecent = b.recent[0];
                 s_markHash = builtMapHash(*m);
-            } else if (byte == 520) {
+            } else if (byte == ScriptCheckRecent) {
                 printf("recenttest: %d recent, the brush %s as it was\n", b.recentCount, sameRecent(b.recent[0], s_markRecent) ? "is" : "is NOT");
-            } else if (byte == 522) {
+            } else if (byte == ScriptCheckPicked) {
                 printf("picktest: picked brush %d, painted again: the map %s\n", b.brush, builtMapHash(*m) == s_markHash ? "unchanged" : "CHANGED");
                 s_markHash = builtMapHash(*m);
-            } else if (byte == 523) {
+            } else if (byte == ScriptPrintCleared) {
                 int cells = 0;
                 for (int x = 0; x < MAPWIDTH; x++)
                     for (int y = 0; y < MAPHEIGHT; y++)
@@ -6156,7 +6233,7 @@ bool GameplayState::autoTestEditScript(int f)
                 printf("cleartest: undone, the map %s as before\n", builtMapHash(*m) == s_markHash ? "is" : "is NOT");
             }
             byte = 0;
-        } else if (byte >= 535 && byte <= 546) {
+        } else if (byte >= ScriptPcMark && byte <= ScriptPcCheckUndone) {
             //(the computer's keys and mouse buttons: as their events would be)
             const MapMakerBuilder& b = m->builders[0];
             static short toolBefore = 0;
@@ -6182,39 +6259,39 @@ bool GameplayState::autoTestEditScript(int f)
                     SDL_PushEvent(&e);
                 }
             };
-            if (byte == 535) {
+            if (byte == ScriptPcMark) {
                 s_markHash = builtMapHash(*m);
-            } else if (byte == 536) {
+            } else if (byte == ScriptPcCheckUndoRedo) {
                 printf("pctest: undone and redone, the map %s as it was\n", builtMapHash(*m) == s_markHash ? "is" : "is NOT");
-            } else if (byte == 546) {
+            } else if (byte == ScriptPcCheckUndone) {
                 printf("pctest: undone, the map %s\n", builtMapHash(*m) != s_markHash ? "changed" : "NOT changed");
-            } else if (byte == 537) {
+            } else if (byte == ScriptPcMarkTool) {
                 toolBefore = b.tool;
-            } else if (byte == 538) {
+            } else if (byte == ScriptPcCheckTool) {
                 printf("pctest: T, the tool %d to %d\n", toolBefore, b.tool);
-            } else if (byte == 539) {
+            } else if (byte == ScriptPcMarkFourth) {
                 fourth = b.recent[3];
-            } else if (byte == 545) {
+            } else if (byte == ScriptPcCheckFourth) {
                 printf("pctest: 4, the brush %s the strip's fourth\n", sameRecent(b.recent[0], fourth) ? "is" : "is NOT");
-            } else if (byte == 540) {
+            } else if (byte == ScriptPcCtrlY) {
                 key(SDLK_Y, SDL_KMOD_LCTRL);
-            } else if (byte == 541) {
+            } else if (byte == ScriptPcKeyT) {
                 key(SDLK_T, SDL_KMOD_NONE);
-            } else if (byte == 542) {
+            } else if (byte == ScriptPcKey4) {
                 key(SDLK_4, SDL_KMOD_NONE);
-            } else if (byte == 543 || byte == 544) {
-                button(byte == 543 ? SDL_BUTTON_X1 : SDL_BUTTON_X2);
+            } else if (byte == ScriptPcMouseBack || byte == ScriptPcMouseForward) {
+                button(byte == ScriptPcMouseBack ? SDL_BUTTON_X1 : SDL_BUTTON_X2);
             }
-            byte = byte == 541 || byte == 542 || byte == 540 || byte == 543 || byte == 544 ? -1 : 0;
-        } else if (byte == 549) {
+            byte = byte == ScriptPcKeyT || byte == ScriptPcKey4 || byte == ScriptPcCtrlY || byte == ScriptPcMouseBack || byte == ScriptPcMouseForward ? -1 : 0;
+        } else if (byte == ScriptPrintToolLayer) {
             const MapMakerBuilder& b = m->builders[0];
             printf("tooltest: the tool %d (fill: 2), the layer %d (4: 3)\n", b.tool, b.layer);
             byte = 0;
-        } else if (byte == 550 || byte == 551) {
+        } else if (byte == ScriptClickRectangleTool || byte == ScriptCheckRectangleTool) {
             //(the toolbar's rectangle tool clicked, as the mouse's events: if the toolbar's drawn)
             static bool clicked = false;
             const SDL_Rect r = s_toolRect[1];
-            if (byte == 550) {
+            if (byte == ScriptClickRectangleTool) {
                 clicked = r.w > 0;
                 for (const SDL_EventType type : {SDL_EVENT_MOUSE_MOTION, SDL_EVENT_MOUSE_BUTTON_DOWN, SDL_EVENT_MOUSE_BUTTON_UP}) {
                     if (!clicked)
@@ -6241,62 +6318,58 @@ bool GameplayState::autoTestEditScript(int f)
                     printf("toolbartest: skipped (the toolbar wasn't drawn: --at-norender)\n");
                 byte = 0;
             }
-        } else if (byte == 548) {
+        } else if (byte == ScriptCheckJump) {
             const MapMakerBuilder& b = m->builders[0];
             printf("jumptest: the mouse to (18, 1), 3 ticks on the cursor's at (%d, %d): %s\n", b.cx, b.cy,
                 b.cx == 18 && b.cy == 1 ? "there" : "NOT there");
             byte = 0;
-        } else if (byte == 533) {
+        } else if (byte == ScriptMarkBuilt) {
             s_builtHash = builtMapHash(*m);
             byte = 0;
-        } else if (byte == 534) {
+        } else if (byte == ScriptCheckRedone) {
             printf("redotest: redone all the way, the map %s as it was built (redo %zu bytes)\n",
                 builtMapHash(*m) == s_builtHash ? "is" : "is NOT", m->redo.size());
             byte = 0;
-        } else if (byte == 518) {
+        } else if (byte == ScriptCheckAllUndone) {
             printf("undotest: undone all the way, the map %s as it began (history %zu bytes)\n",
                 builtMapHash(*m) == s_startHash ? "is" : "is NOT", m->history.size());
             byte = 0;
-        } else if (byte == 517) {
+        } else if (byte == ScriptPrintKeys) {
             printf("keytest: paused %d, quitting %d, building %d\n", game_values.flags.pausegame ? 1 : 0, game_values.flags.exitinggame ? 1 : 0, building(0) ? 1 : 0);
             byte = 0;
-        } else if (byte >= 570 && byte <= 577) {
-            //(the layer key's test: 570/571 Left Shift down/up, 572/573 Up, 574/575 Down; 576 the layer;
-            //577 nothing. No scripted byte: the builder's keys are read as a person's)
-            if (byte == 577) {
-            } else if (byte == 576) {
+        } else if (byte >= ScriptShiftPress && byte <= ScriptNothing) {
+            if (byte == ScriptNothing) {
+            } else if (byte == ScriptPrintLayerKeys) {
                 printf("layerkeys: the layer %d\n", m->builders[0].layer + 1);
             } else {
                 static const SDL_Keycode KEYS[3] = {SDLK_LSHIFT, SDLK_UP, SDLK_DOWN};
                 SDL_Event key {};
-                const bool down = (byte - 570) % 2 == 0;
+                const bool down = (byte - ScriptShiftPress) % 2 == 0;
                 key.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
-                key.key.key = KEYS[(byte - 570) / 2];
+                key.key.key = KEYS[(byte - ScriptShiftPress) / 2];
                 key.key.down = down;
                 SDL_PushEvent(&key);
             }
             byte = -1;
-        } else if (byte >= 514) {
-            //(514 Enter, 515 P, 516 Escape: pressed and let go)
+        } else if (byte >= ScriptKeyEnter) {
             const SDL_Keycode keys[3] = {SDLK_RETURN, SDLK_P, SDLK_ESCAPE};
             for (const bool down : {true, false}) {
                 SDL_Event key {};
                 key.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
-                key.key.key = keys[byte - 514];
+                key.key.key = keys[byte - ScriptKeyEnter];
                 key.key.down = down;
                 SDL_PushEvent(&key);
             }
             byte = 0;
-        } else if (byte >= 512) {
-            //(512: Backspace down, 513: up)
+        } else if (byte >= ScriptBackspacePress) {
             SDL_Event key {};
-            key.type = byte == 512 ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
+            key.type = byte == ScriptBackspacePress ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
             key.key.key = SDLK_BACKSPACE;
-            key.key.down = byte == 512;
+            key.key.down = byte == ScriptBackspacePress;
             SDL_PushEvent(&key);
             byte = 0;
-        } else if (byte >= 256) {
-            shot(("e" + std::to_string(byte - 256) + (byte == 257 ? "_building" : byte == 258 ? "_painted" : byte == 259 ? "_palette" : byte == 264 ? "_music_page" : byte == 265 ? "_contents_page" : byte == 266 ? "_warps" : byte == 267 ? "_warps_page" : byte == 268 ? "_hazards_page" : byte == 269 ? "_platforms_page" : byte == 270 ? "_hazards_platforms" : byte == 271 ? "_undo_once" : byte == 272 ? "_undone" : byte == 273 ? "_rect" : byte == 274 ? "_fill_erased" : byte == 275 ? "_rect_undone" : byte == 276 ? "_types" : byte == 277 ? "_spawns" : byte == 278 ? "_animated" : byte == 279 ? "_weather_page" : byte == 280 ? "_blocks_hidden_off" : byte == 281 ? "_paste" : byte == 282 ? "_paste_undone" : byte == 283 ? "_rectangle" : byte == 284 ? "_mouse_drawn" : byte == 285 ? "_mouse_palette" : byte == 286 ? "_mouse_item" : byte == 287 ? "_all_undone" : byte == 288 ? "_recent" : byte == 289 ? "_recent_next" : byte == 290 ? "_picked" : byte == 291 ? "_cleared" : byte == 292 ? "_clear_undone" : "_blocks")).c_str());
+        } else if (byte >= ScriptShot) {
+            shot(("e" + std::to_string(byte - ScriptShot) + (byte == ScriptShot + 1 ? "_building" : byte == ScriptShot + 2 ? "_painted" : byte == ScriptShot + 3 ? "_palette" : byte == ScriptShot + 8 ? "_music_page" : byte == ScriptShot + 9 ? "_contents_page" : byte == ScriptShot + 10 ? "_warps" : byte == ScriptShot + 11 ? "_warps_page" : byte == ScriptShot + 12 ? "_hazards_page" : byte == ScriptShot + 13 ? "_platforms_page" : byte == ScriptShot + 14 ? "_hazards_platforms" : byte == ScriptShot + 15 ? "_undo_once" : byte == ScriptShot + 16 ? "_undone" : byte == ScriptShot + 17 ? "_rect" : byte == ScriptShot + 18 ? "_fill_erased" : byte == ScriptShot + 19 ? "_rect_undone" : byte == ScriptShot + 20 ? "_types" : byte == ScriptShot + 21 ? "_spawns" : byte == ScriptShot + 22 ? "_animated" : byte == ScriptShot + 23 ? "_weather_page" : byte == ScriptShot + 24 ? "_blocks_hidden_off" : byte == ScriptShot + 25 ? "_paste" : byte == ScriptShot + 26 ? "_paste_undone" : byte == ScriptShot + 27 ? "_rectangle" : byte == ScriptShot + 28 ? "_mouse_drawn" : byte == ScriptShot + 29 ? "_mouse_palette" : byte == ScriptShot + 30 ? "_mouse_item" : byte == ScriptShot + 31 ? "_all_undone" : byte == ScriptShot + 32 ? "_recent" : byte == ScriptShot + 33 ? "_recent_next" : byte == ScriptShot + 34 ? "_picked" : byte == ScriptShot + 35 ? "_cleared" : byte == ScriptShot + 36 ? "_clear_undone" : "_blocks")).c_str());
             byte = 0;
         }
         if (building(0) && byte >= 0)

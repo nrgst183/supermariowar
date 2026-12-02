@@ -160,7 +160,7 @@ bool MenuState::SetupOnlineSeries(const rollback::SeriesBeginMsg& begin, std::st
         return false;
     }
     for (int k = 0; k < 4; k++) {
-        if (game_values.playercontrol[k] > 0)
+        if (game_values.playercontrol[k] != ControlNone)
             rollback::loadMatchSkin(k, game_values.colorids[k]);
     }
 
@@ -365,8 +365,8 @@ void MenuState::OnlineSeriesEnterScreen(SeriesScreen screen)
     //Players that are gone are CPU players on the screens too
     const rollback::SeriesSlots& slots = net.seriesSlots();
     for (int s = 0; s < 4; s++) {
-        if (game_values.playercontrol[s] == 1 && slots.control[static_cast<size_t>(s)] != 1)
-            game_values.playercontrol[s] = 2;
+        if (game_values.playercontrol[s] == ControlHuman && slots.control[static_cast<size_t>(s)] != 1)
+            game_values.playercontrol[s] = ControlCpu;
     }
 
     if (screen == SeriesScreen::BonusWheel) {
@@ -391,8 +391,8 @@ void MenuState::OnlineSeriesShowScreen(const rollback::SeriesScreenMsg& msg)
     mSeriesStep = msg.step;
     mSeriesScreen = msg.screen;
     for (int s = 0; s < 4; s++) {
-        if (game_values.playercontrol[s] == 1 && !(msg.humanMask & (1u << s)))
-            game_values.playercontrol[s] = 2;
+        if (game_values.playercontrol[s] == ControlHuman && !(msg.humanMask & (1u << s)))
+            game_values.playercontrol[s] = ControlCpu;
     }
 
     switch (msg.screen) {
@@ -484,8 +484,8 @@ void MenuState::OnlineSeriesWorldTick(MenuCodeEnum& code)
 
     //Players that are gone are CPU players from this tick on
     for (int s = 0; s < 4; s++) {
-        if (game_values.playercontrol[s] == 1 && !(tick.humanMask & (1u << s)))
-            game_values.playercontrol[s] = 2;
+        if (game_values.playercontrol[s] == ControlHuman && !(tick.humanMask & (1u << s)))
+            game_values.playercontrol[s] = ControlCpu;
     }
 
     //The tick's keys replace the local input (and every input device counts as a controller, so
@@ -533,7 +533,7 @@ void MenuState::OnlineSeriesAfterMatch()
     //The world map may have loaded the menu skin of a player (it lacks the frames the scoreboard and
     //the bonus wheel draw; whether it was loaded depends on what this peer loaded before): the full ones
     for (int k = 0; k < 4; k++) {
-        if (game_values.playercontrol[k] > 0)
+        if (game_values.playercontrol[k] != ControlNone)
             rollback::loadMatchSkin(k, game_values.colorids[k]);
     }
     mBonusWheelMenu->miBonusWheel->SetRemote(!net.isHost());

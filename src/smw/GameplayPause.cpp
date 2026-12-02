@@ -205,7 +205,7 @@ bool IsExitAllowed()
         return true;
 
     for (CPlayer* player : g_sim.players) {
-        if (game_values.playercontrol[player->getGlobalID()] == 1)
+        if (game_values.playercontrol[player->getGlobalID()] == ControlHuman)
             return false;
     }
 

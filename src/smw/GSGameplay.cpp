@@ -193,7 +193,7 @@ uint8_t mapMakerBotByte(int slot, uint8_t byte, Next&& next)
     const int host = matchedit::hostSlot();
     if (slot == host && g_sim.tick >= 20 && g_sim.tick < 24) {
         const int target = g_sim.tick - 20;
-        if (target != host && game_values.playercontrol[target] == 1)
+        if (target != host && game_values.playercontrol[target] == ControlHuman)
             return static_cast<uint8_t>(0xF8 | 4 | target);
     }
     const int phase = (g_sim.tick + slot * 37) % 300;
@@ -214,7 +214,7 @@ InputFrame autoTestHumanInput()
 
     InputFrame input;
     for (int i = 0; i < INPUT_MAX_PLAYERS; i++) {
-        if (game_values.playercontrol[i] != 1)
+        if (game_values.playercontrol[i] != ControlHuman)
             continue;
         input.players[i] = mapMakerBotByte(i, bots[i].step(next), next);
     }
@@ -1101,7 +1101,7 @@ void GameplayState::update()
         InputFrame input = gatherLocalInput(game_values.playerInput, game_values.playercontrol);
         //(the Map Maker's builders: their buttons in their bytes)
         for (int slot = 0; slot < INPUT_MAX_PLAYERS; slot++)
-            if (game_values.playercontrol[slot] == 1)
+            if (game_values.playercontrol[slot] == ControlHuman)
                 input.players[slot] = matchedit::inputByte(slot, slot, input.players[slot]);
         if (cmd::g_autotest.enabled && cmd::g_autotest.humans > 0)
             input = autoTestHumanInput();
@@ -1217,7 +1217,7 @@ void GameplayState::updateNetplay()
         if (!net.isLocalSlot(slot))
             continue;
         //(a CPU's slot we joined the match to play: our buttons)
-        if (game_values.playercontrol[slot] == 2 && !net.slotHandedOver(slot)) {
+        if (game_values.playercontrol[slot] == ControlCpu && !net.slotHandedOver(slot)) {
             input.players[slot] = cpudriver::next(slot);
             continue;
         }

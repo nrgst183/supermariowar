@@ -27,7 +27,7 @@ gfxSprite		spr_vehicleicons;
 int				set_tile = 0;
 bool			fAutoPaint = true;
 
-int				edit_mode = 0;
+int				edit_mode = WorldModeBackground;
 
 int				draw_offset_col = 0;  //col and row offset for drawing map to surface
 int				draw_offset_row = 0;

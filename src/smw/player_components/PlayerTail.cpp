@@ -61,7 +61,7 @@ void PlayerTail::update(CPlayer& player) {
             if (iTailFrame < 66) {
                 iTailState = TAIL_NOT_IN_USE;
 
-                if (player.powerup == 7 && game_values.leaflimit > 0)
+                if (player.powerup == PowerLeaf && game_values.leaflimit > 0)
                     player.DecreaseProjectileLimit();
             }
         }
@@ -73,14 +73,14 @@ void PlayerTail::update(CPlayer& player) {
                 iTailState = TAIL_NOT_IN_USE;
                 iTailFrame = 66;
 
-                if (player.powerup == 7 && game_values.leaflimit > 0)
+                if (player.powerup == PowerLeaf && game_values.leaflimit > 0)
                     player.DecreaseProjectileLimit();
             }
         }
     }
 
     //Idle tail animation (the gliding chicken has no visible tail)
-    if (player.powerup == 7) {
+    if (player.powerup == PowerLeaf) {
         if (iTailState == TAIL_NOT_IN_USE) {
             if (++iTailTimer >= 4) {
                 iTailTimer = 0;
@@ -107,7 +107,7 @@ void PlayerTail::draw(const CPlayer& player) const {
 
     //Draw tail will be called by the chicken if he is allowed to glide
     //but we don't want to draw the actual tail for the chicken
-    if (player.powerup == 7) {
+    if (player.powerup == PowerLeaf) {
         bool fPlayerFacingRight = !game_values.reversewalk;
         if (iTailState == TAIL_SPIN_AND_SHAKE) {
             if (player.spin.isReverseWalking())

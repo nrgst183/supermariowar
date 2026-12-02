@@ -798,7 +798,7 @@ void NetGame::updateSkins(uint32_t nowMs)
         m_skinRevision = revision;
         if (inMatch()) {
             for (int k = 0; k < INPUT_MAX_PLAYERS; k++) {
-                if (game_values.playercontrol[k] > 0)
+                if (game_values.playercontrol[k] != ControlNone)
                     loadMatchSkin(k, game_values.colorids[k]);
             }
         }

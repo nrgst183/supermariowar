@@ -53,10 +53,10 @@ uint32_t CMap::tilesHash(int part) const
                 //blocks' are whatever the last map left, unused)
                 const MapBlock& block = objectdata[x][y];
                 mix(block.iType);
-                if (block.iType == 1 || block.iType == 15) {
+                if (block.iType == MapBlock_Powerup || block.iType == MapBlock_View) {
                     for (short setting : block.iSettings)
                         mix(setting);
-                } else if (block.iType >= 11 && block.iType <= 14) {
+                } else if (block.iType >= MapBlock_SwitchBlockRed && block.iType <= MapBlock_SwitchBlockBlue) {
                     mix(block.iSettings[0]);
                 }
                 mix(block.fHidden ? 1 : 0);

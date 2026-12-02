@@ -48,34 +48,34 @@ MenuCodeEnum MI_PlayerSelect::SendInput(CPlayerInput* playerInput)
         }
 
         if (playerInput->outputControls[iPlayer].menu_up.fPressed) {
-            if (--game_values.playercontrol[iSelectedPlayer] < 0)
-                game_values.playercontrol[iSelectedPlayer] = 2;
+            if (--game_values.playercontrol[iSelectedPlayer] < ControlNone)
+                game_values.playercontrol[iSelectedPlayer] = ControlCpu;
 
-            if (game_values.playercontrol[iSelectedPlayer] == 0) {
+            if (game_values.playercontrol[iSelectedPlayer] == ControlNone) {
                 int iCountPlayers = 0;
                 for (int iPlayer = 0; iPlayer < 4; iPlayer++) {
-                    if (game_values.playercontrol[iPlayer] > 0)
+                    if (game_values.playercontrol[iPlayer] != ControlNone)
                         iCountPlayers++;
                 }
 
                 if (iCountPlayers < 2)
-                    game_values.playercontrol[iSelectedPlayer] = 2;
+                    game_values.playercontrol[iSelectedPlayer] = ControlCpu;
             }
         }
 
         if (playerInput->outputControls[iPlayer].menu_down.fPressed) {
-            if (++game_values.playercontrol[iSelectedPlayer] > 2)
-                game_values.playercontrol[iSelectedPlayer] = 0;
+            if (++game_values.playercontrol[iSelectedPlayer] > ControlCpu)
+                game_values.playercontrol[iSelectedPlayer] = ControlNone;
 
-            if (game_values.playercontrol[iSelectedPlayer] == 0) {
+            if (game_values.playercontrol[iSelectedPlayer] == ControlNone) {
                 int iCountPlayers = 0;
                 for (int iPlayer = 0; iPlayer < 4; iPlayer++) {
-                    if (game_values.playercontrol[iPlayer] > 0)
+                    if (game_values.playercontrol[iPlayer] != ControlNone)
                         iCountPlayers++;
                 }
 
                 if (iCountPlayers < 2)
-                    game_values.playercontrol[iSelectedPlayer] = 1;
+                    game_values.playercontrol[iSelectedPlayer] = ControlHuman;
             }
         }
 
@@ -129,14 +129,14 @@ bool MI_PlayerSelect::PointerPress(short x, short y, MenuCodeEnum& code)
         iSelectedPlayer = static_cast<short>(iPlayer);
         SetImagePosition();
         //(as down on it: off, player, CPU in turn, with two players at least)
-        if (++game_values.playercontrol[iPlayer] > 2)
-            game_values.playercontrol[iPlayer] = 0;
-        if (game_values.playercontrol[iPlayer] == 0) {
+        if (++game_values.playercontrol[iPlayer] > ControlCpu)
+            game_values.playercontrol[iPlayer] = ControlNone;
+        if (game_values.playercontrol[iPlayer] == ControlNone) {
             int iCountPlayers = 0;
             for (int k = 0; k < 4; k++)
-                iCountPlayers += game_values.playercontrol[k] > 0;
+                iCountPlayers += game_values.playercontrol[k] != ControlNone;
             if (iCountPlayers < 2)
-                game_values.playercontrol[iPlayer] = 1;
+                game_values.playercontrol[iPlayer] = ControlHuman;
         }
         return true;
     }

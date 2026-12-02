@@ -9,7 +9,7 @@ int editor_warp()
                     return EDITOR_QUIT;
 
                 case SDL_EVENT_KEY_DOWN:
-                    edit_mode = 2;  //change to edit mode using warps
+                    edit_mode = LevelModeWarps;  //change to edit mode using warps
                     return EDITOR_EDIT;
                 break;
 
@@ -20,7 +20,7 @@ int editor_warp()
                             set_connection = event.button.x / TILESIZE;
                         }
 
-                        edit_mode = 2;  //change to edit mode using warps
+                        edit_mode = LevelModeWarps;  //change to edit mode using warps
 
                         //The user must release the mouse button before trying to add a tile
                         ignoreclick = true;

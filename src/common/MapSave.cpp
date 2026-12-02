@@ -499,11 +499,11 @@ void CMap::saveMap(const std::string& file)
     for (j = 0; j < MAPHEIGHT; j++) {
         for (i = 0; i < MAPWIDTH; i++) {
             //powerup block
-            if (objectdata[i][j].iType == 1 || objectdata[i][j].iType == 15)
+            if (objectdata[i][j].iType == MapBlock_Powerup || objectdata[i][j].iType == MapBlock_View)
                 iBlockCount++;
 
             //switched blocks
-            if (objectdata[i][j].iType >= 11 && objectdata[i][j].iType <= 14)
+            if (objectdata[i][j].iType >= MapBlock_SwitchBlockRed && objectdata[i][j].iType <= MapBlock_SwitchBlockBlue)
                 iSwitchBlockCount++;
         }
     }
@@ -512,7 +512,7 @@ void CMap::saveMap(const std::string& file)
     mapfile.write_i32(iSwitchBlockCount);
     for (j = 0; j < MAPHEIGHT; j++) {
         for (i = 0; i < MAPWIDTH; i++) {
-            if (objectdata[i][j].iType >= 11 && objectdata[i][j].iType <= 14) {
+            if (objectdata[i][j].iType >= MapBlock_SwitchBlockRed && objectdata[i][j].iType <= MapBlock_SwitchBlockBlue) {
                 mapfile.write_i8(i);
                 mapfile.write_i8(j);
                 mapfile.write_i8(objectdata[i][j].iSettings[0]);
@@ -640,7 +640,7 @@ void CMap::saveMap(const std::string& file)
 
     for (j = 0; j < MAPHEIGHT; j++) {
         for (i = 0; i < MAPWIDTH; i++) {
-            if (objectdata[i][j].iType == 1 || objectdata[i][j].iType == 15) { //powerup or view block
+            if (objectdata[i][j].iType == MapBlock_Powerup || objectdata[i][j].iType == MapBlock_View) { //powerup or view block
                 mapfile.write_i8(i);
                 mapfile.write_i8(j);
 

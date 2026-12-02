@@ -177,7 +177,7 @@ int editor_warp()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 6;  //change to edit mode using warps
+                    edit_mode = WorldModeWarp;  //change to edit mode using warps
                     return EDITOR_EDIT;
                 }
 
@@ -189,7 +189,7 @@ int editor_warp()
                     if (iButtonX >= 0 && iButtonX <= 9 && iButtonY == 0) {
                             set_tile = iButtonX;
 
-                            edit_mode = 6;  //change to edit mode using warps
+                            edit_mode = WorldModeWarp;  //change to edit mode using warps
 
                             //The user must release the mouse button before trying to add a tile
                             ignoreclick = true;
@@ -264,7 +264,7 @@ int editor_vehicles()
         while (SDL_PollEvent(&event)) {
             switch (event.type) {
             case SDL_EVENT_QUIT: {
-                    edit_mode = 5;
+                    edit_mode = WorldModeVehicle;
                     game_values.playerInput.ResetKeys();
                     return EDITOR_EDIT;
                 }
@@ -272,7 +272,7 @@ int editor_vehicles()
             case SDL_EVENT_KEY_DOWN: {
                 if (event.key.key == SDLK_V) {
                     if (!mCurrentMenu->IsModifying()) {
-                            edit_mode = 5;
+                            edit_mode = WorldModeVehicle;
                             game_values.playerInput.ResetKeys();
                             return EDITOR_EDIT;
                         }
@@ -304,7 +304,7 @@ int editor_vehicles()
         }
 
         if (MENU_CODE_EXIT_APPLICATION == code) {
-            edit_mode = 5;
+            edit_mode = WorldModeVehicle;
             game_values.playerInput.ResetKeys();
             return EDITOR_EDIT;
         } else if (MENU_CODE_VEHICLE_MIN_MOVES_CHANGED == code) {
@@ -318,7 +318,7 @@ int editor_vehicles()
                 miVehicleMaxMovesField->setCurrentValue(iMinMoves);
             }
         } else if (MENU_CODE_CREATE_VEHICLE == code) {
-            edit_mode = 5;
+            edit_mode = WorldModeVehicle;
             ignoreclick = true;
             game_values.playerInput.ResetKeys();
             return EDITOR_EDIT;

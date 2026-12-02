@@ -379,7 +379,7 @@ void setBlock(int block, bool on)
         g_map->iSwitches[block - 7] = on ? 1 : 0;
     else if (block >= 11 && block <= 14)
         set_block_switch_on = on;
-    edit_mode = 0;
+    edit_mode = LevelModeBlocks;
 }
 
 bool switchOn(int color)
@@ -400,7 +400,7 @@ int item()
 void setItem(int item)
 {
     set_mapitem = item;
-    edit_mode = 7;
+    edit_mode = LevelModeMapItems;
 }
 
 int tileType()
@@ -411,7 +411,7 @@ int tileType()
 void setTileType(int type)
 {
     set_tiletype = static_cast<TileType>(type);
-    edit_mode = 6;
+    edit_mode = LevelModeTileTypes;
 }
 
 int layer()
@@ -451,7 +451,7 @@ std::string mapName()
 
 bool drawBrushTiles(const Brush& b, int x, int y, int size)
 {
-    if (b.mode != 1 || b.id < 0 || static_cast<size_t>(b.id) >= g_tilesetmanager->count() || b.cols < 1 || b.rows < 1)
+    if (b.mode != LevelModeTiles || b.id < 0 || static_cast<size_t>(b.id) >= g_tilesetmanager->count() || b.cols < 1 || b.rows < 1)
         return false;
     //(the top left of the selection, at most 3x3 tiles, 16 pixels each: shrunk to fit)
     const int cols = std::min(b.cols, 3);
@@ -473,7 +473,7 @@ bool drawBrushTiles(const Brush& b, int x, int y, int size)
 
 bool drawBrushTile(const Brush& b, int dc, int dr, int x, int y)
 {
-    if (b.mode != 1 || b.id < 0 || static_cast<size_t>(b.id) >= g_tilesetmanager->count() || b.cols < 1 || b.rows < 1)
+    if (b.mode != LevelModeTiles || b.id < 0 || static_cast<size_t>(b.id) >= g_tilesetmanager->count() || b.cols < 1 || b.rows < 1)
         return false;
     //(the selection's pattern, repeated: as a rectangle paints it)
     const int c = ((dc % b.cols) + b.cols) % b.cols;
@@ -487,7 +487,7 @@ bool drawBrushTile(const Brush& b, int dc, int dr, int x, int y)
 bool drawTiles(int x, int y, int size)
 {
     Brush b;
-    b.mode = 1;
+    b.mode = LevelModeTiles;
     b.id = set_tile_tileset;
     b.x = set_tile_start_x;
     b.y = set_tile_start_y;
@@ -500,7 +500,7 @@ bool drawTiles(int x, int y, int size)
 
 bool paintsCells()
 {
-    return edit_mode == 0 || edit_mode == 1 || edit_mode == 2 || edit_mode == 4 || edit_mode == 5 || edit_mode == 6 || edit_mode == 8;
+    return edit_mode == LevelModeBlocks || edit_mode == LevelModeTiles || edit_mode == LevelModeWarps || edit_mode == LevelModeNoPlayerSpawn || edit_mode == LevelModeNoItemSpawn || edit_mode == LevelModeTileTypes || edit_mode == LevelModeAnimatedTiles;
 }
 
 namespace {
@@ -529,27 +529,27 @@ static void paint(int x, int y, bool erase, int ox, int oy)
     const short cx = static_cast<short>(x);
     const short cy = static_cast<short>(y);
     switch (edit_mode) {
-        case 0:
+        case LevelModeBlocks:
             if (erase) {
                 g_map->objectdata[x][y].iType = -1;
                 break;
             }
             g_map->objectdata[x][y].iType = set_block;
             g_map->objectdata[x][y].fHidden = false;
-            if (set_block == 1 || set_block == 15) {
+            if (set_block == MapBlock_Powerup || set_block == MapBlock_View) {
                 for (short iSetting = 0; iSetting < NUM_BLOCK_SETTINGS; iSetting++)
                     g_map->objectdata[x][y].iSettings[iSetting] = defaultPowerupSetting(0, iSetting);
-            } else if (set_block >= 11 && set_block <= 14) {
+            } else if (set_block >= MapBlock_SwitchBlockRed && set_block <= MapBlock_SwitchBlockBlue) {
                 g_map->objectdata[x][y].iSettings[0] = set_block_switch_on;
             }
             AdjustMapItems(cx, cy);
             break;
-        case 1:
-        case 8: {
+        case LevelModeTiles:
+        case LevelModeAnimatedTiles: {
             const bool fNeedUpdate = !TileTypeIsModified(cx, cy);
             if (erase)
                 g_map->mapdata[x][y][selected_layer].iID = TILESETNONE;
-            else if (edit_mode == 1)
+            else if (edit_mode == LevelModeTiles)
                 SetTilesetTile(&g_map->mapdata[x][y][selected_layer], set_tile_tileset, set_tile_start_x + ox % std::max(1, set_tile_cols),
                     set_tile_start_y + oy % std::max(1, set_tile_rows));
             else
@@ -560,17 +560,17 @@ static void paint(int x, int y, bool erase, int ox, int oy)
             AdjustMapItems(cx, cy);
             break;
         }
-        case 2:
+        case LevelModeWarps:
             g_map->warpdata[x][y].direction = erase ? WARP_UNDEFINED : static_cast<WarpEnterDirection>(set_direction);
             g_map->warpdata[x][y].connection = erase ? -1 : set_connection;
             break;
-        case 4:
+        case LevelModeNoPlayerSpawn:
             SetNoSpawn(static_cast<short>(nospawn_mode), cx, cy, !erase);
             break;
-        case 5:
+        case LevelModeNoItemSpawn:
             g_map->nospawn[5][x][y] = !erase;
             break;
-        case 6:
+        case LevelModeTileTypes:
             g_map->mapdatatop[x][y] = erase ? TileType::NonSolid : set_tiletype;
             AdjustMapItems(cx, cy);
             break;
@@ -585,9 +585,9 @@ static std::string value(int x, int y)
     std::string v;
     auto add = [&v](int n) { v += std::to_string(n) + ","; };
     switch (edit_mode) {
-        case 0: add(g_map->objectdata[x][y].iType); break;
-        case 1:
-        case 8: {
+        case LevelModeBlocks: add(g_map->objectdata[x][y].iType); break;
+        case LevelModeTiles:
+        case LevelModeAnimatedTiles: {
             const TilesetTile& t = g_map->mapdata[x][y][selected_layer];
             add(t.iID);
             if (t.iID != TILESETNONE) {
@@ -596,10 +596,10 @@ static std::string value(int x, int y)
             }
             break;
         }
-        case 2: add(static_cast<int>(g_map->warpdata[x][y].direction)); add(g_map->warpdata[x][y].connection); break;
-        case 4: add(g_map->nospawn[nospawn_mode][x][y]); break;
-        case 5: add(g_map->nospawn[5][x][y]); break;
-        case 6: add(static_cast<int>(g_map->mapdatatop[x][y])); break;
+        case LevelModeWarps: add(static_cast<int>(g_map->warpdata[x][y].direction)); add(g_map->warpdata[x][y].connection); break;
+        case LevelModeNoPlayerSpawn: add(g_map->nospawn[nospawn_mode][x][y]); break;
+        case LevelModeNoItemSpawn: add(g_map->nospawn[5][x][y]); break;
+        case LevelModeTileTypes: add(static_cast<int>(g_map->mapdatatop[x][y])); break;
         default: break;
     }
     return v;
@@ -718,27 +718,27 @@ Brush brush()
 {
     Brush b;
     switch (edit_mode) {
-        case 0:
-            b.mode = 0;
+        case LevelModeBlocks:
+            b.mode = LevelModeBlocks;
             b.id = set_block;
-            b.on = set_block >= 11 && set_block <= 14 ? set_block_switch_on : set_block >= 7 && set_block <= 10 ? switchOn(set_block - 7) : true;
+            b.on = set_block >= MapBlock_SwitchBlockRed && set_block <= MapBlock_SwitchBlockBlue ? set_block_switch_on : set_block >= MapBlock_SwitchToggleRed && set_block <= MapBlock_SwitchToggleBlue ? switchOn(set_block - MapBlock_SwitchToggleRed) : true;
             break;
-        case 1:
+        case LevelModeTiles:
             if (set_tile_tileset < 0 || set_tile_cols < 1 || set_tile_rows < 1)
                 break;
-            b.mode = 1;
+            b.mode = LevelModeTiles;
             b.id = set_tile_tileset;
             b.x = set_tile_start_x;
             b.y = set_tile_start_y;
             b.cols = set_tile_cols;
             b.rows = set_tile_rows;
             break;
-        case 6:
-            b.mode = 6;
+        case LevelModeTileTypes:
+            b.mode = LevelModeTileTypes;
             b.id = static_cast<int>(set_tiletype);
             break;
-        case 7:
-            b.mode = 7;
+        case LevelModeMapItems:
+            b.mode = LevelModeMapItems;
             b.id = set_mapitem;
             break;
         default:
@@ -761,7 +761,7 @@ void setBrush(const Brush& b)
             set_tile_end_y = b.y + b.rows - 1;
             set_tile_cols = b.cols;
             set_tile_rows = b.rows;
-            edit_mode = 1;
+            edit_mode = LevelModeTiles;
             break;
         case 6: setTileType(b.id); break;
         case 7: setItem(b.id); break;
@@ -998,9 +998,9 @@ void pick(int col, int row)
         return;
     const short blockType = g_map->objectdata[col][row].iType;
     const TilesetTile& tile = g_map->mapdata[col][row][selected_layer];
-    if ((edit_mode == 0 || tile.iID < 0) && blockType >= 0) {
+    if ((edit_mode == LevelModeBlocks || tile.iID < 0) && blockType >= 0) {
         set_block = blockType;
-        edit_mode = 0;
+        edit_mode = LevelModeBlocks;
     } else if (tile.iID >= 0) {
         set_tile_tileset = tile.iID;
         set_tile_start_x = tile.iCol;
@@ -1009,7 +1009,7 @@ void pick(int col, int row)
         set_tile_end_y = tile.iRow;
         set_tile_cols = 1;
         set_tile_rows = 1;
-        edit_mode = 1;
+        edit_mode = LevelModeTiles;
     }
 }
 

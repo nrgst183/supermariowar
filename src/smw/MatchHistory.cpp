@@ -197,7 +197,7 @@ struct JsonParser {
 
 std::string skinName(int slot)
 {
-    const short cpu = game_values.playercontrol[slot] == 2 ? rollback::cpuSkin(slot) : -1;
+    const short cpu = game_values.playercontrol[slot] == ControlCpu ? rollback::cpuSkin(slot) : -1;
     const short id = cpu >= 0 ? cpu : game_values.skinids[slot];
     if (skinlist && id >= 0 && static_cast<size_t>(id) < skinlist->count())
         return skinlist->at(static_cast<size_t>(id)).name;
@@ -206,7 +206,7 @@ std::string skinName(int slot)
 
 std::string playerName(int slot, bool online)
 {
-    if (game_values.playercontrol[slot] != 1)
+    if (game_values.playercontrol[slot] != ControlHuman)
         return "CPU";
     if (online) {
         const std::string name = rollback::NetGame::instance().slotPlayerName(slot);
@@ -248,7 +248,7 @@ Entry captureEntry(const std::string& replayFile, bool online)
                 continue;
             Player p;
             p.slot = slot;
-            p.human = game_values.playercontrol[slot] == 1;
+            p.human = game_values.playercontrol[slot] == ControlHuman;
             p.name = playerName(slot, online);
             p.skin = skinName(slot);
             team.players.push_back(p);
