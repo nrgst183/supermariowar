@@ -359,10 +359,10 @@ void setTool(int tool)
     if (s.editor != Editor::Level)
         return;
     namespace sh = leveleditor::shell;
-    if (tool == TOOL_MOVE && sh::mode() != 3) {
+    if (tool == TOOL_MOVE && sh::mode() != LevelModeMove) {
         s.paintMode = sh::mode();
         tapKey(SDLK_M);
-    } else if (tool != TOOL_MOVE && sh::mode() == 3) {
+    } else if (tool != TOOL_MOVE && sh::mode() == LevelModeMove) {
         sh::setMode(s.paintMode == 3 ? 0 : s.paintMode);
     }
     s.tool = tool;
@@ -374,7 +374,7 @@ int currentTool()
 {
     if (s.editor != Editor::Level)
         return TOOL_PAINT;
-    if (leveleditor::shell::mode() == 3)
+    if (leveleditor::shell::mode() == LevelModeMove)
         return TOOL_MOVE;
     return s.tool == TOOL_MOVE ? TOOL_PAINT : s.tool;
 }
@@ -612,13 +612,13 @@ void quickStep(int delta)
     int at = -1;
     for (int k = 0; k < n && at < 0; k++) {
         const Quick& e = q[static_cast<size_t>(k)];
-        if (e.kind == 0 && sh::mode() == 0 && sh::block() == e.id) {
+        if (e.kind == 0 && sh::mode() == LevelModeBlocks && sh::block() == e.id) {
             const bool on = e.id >= 11 && e.id <= 14 ? sh::switchBlockOn() : e.id >= 7 && e.id <= 10 ? sh::switchOn(e.id - 7) : true;
             if (on == e.on)
                 at = k;
-        } else if (e.kind == 1 && sh::mode() == 7 && sh::item() == e.id) {
+        } else if (e.kind == 1 && sh::mode() == LevelModeMapItems && sh::item() == e.id) {
             at = k;
-        } else if (e.kind == 2 && sh::mode() == 6 && sh::tileType() == e.id) {
+        } else if (e.kind == 2 && sh::mode() == LevelModeTileTypes && sh::tileType() == e.id) {
             at = k;
         }
     }
@@ -683,7 +683,7 @@ bool mapShown()
 
 int toolsCount()
 {
-    return levelMap() ? (leveleditor::shell::mode() == 3 ? T_ITEM_COUNT : T_BASIC_COUNT) : 2;
+    return levelMap() ? (leveleditor::shell::mode() == LevelModeMove ? T_ITEM_COUNT : T_BASIC_COUNT) : 2;
 }
 
 SDL_Rect toolsRect()

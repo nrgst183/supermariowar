@@ -103,7 +103,7 @@ void MenuState::StartGame()
     //Load skins for players
     printf("Loading player skins...\n");
     for (int k = 0; k < 4; k++) {
-        if (game_values.playercontrol[k] > 0) {
+        if (game_values.playercontrol[k] != ControlNone) {
             if (game_values.randomskin[k]) {
                 game_values.skinids[k] = RANDOM_INT( skinlist->count());
                 rm->spr_player[k] = rm->LoadFullSkin(game_values.skinids[k], game_values.colorids[k]);

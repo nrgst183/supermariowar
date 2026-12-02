@@ -85,7 +85,7 @@ void PU_FeatherPowerup::update()
 bool PU_FeatherPowerup::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(3);
+        player->SetPowerup(PowerFeather);
         dead = true;
     }
 

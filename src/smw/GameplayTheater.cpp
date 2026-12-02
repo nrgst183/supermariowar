@@ -202,7 +202,7 @@ std::string followName(int slot)
 int nextFollow(int slot)
 {
     for (int k = slot + 1; k < 4; k++) {
-        if (game_values.playercontrol[k] != 0)
+        if (game_values.playercontrol[k] != ControlNone)
             return k;
     }
     return -1;

@@ -14,7 +14,7 @@ PU_BombPowerup::PU_BombPowerup(gfxSprite* nspr, Vec2s pos, short iNumSpr, short 
 bool PU_BombPowerup::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(6);
+        player->SetPowerup(PowerBomb);
         dead = true;
     }
 

@@ -11,7 +11,7 @@ PU_PWingsPowerup::PU_PWingsPowerup(gfxSprite* nspr, Vec2s pos)
 
 bool PU_PWingsPowerup::collide(CPlayer* player)
 {
-    player->SetPowerup(8);
+    player->SetPowerup(PowerPWings);
     dead = true;
     return false;
 }

@@ -510,7 +510,7 @@ void levelPage(Layout& l)
             pageButton(l, "Choose tiles", [] { runKey(SDLK_T); }, "Open the tilesets. Drag across tiles to take several", &ART_GROUND, "T",
                 mode == 1);
             pageButton(l, "Animated tiles", [] { runKey(SDLK_A); }, "Moving tiles like water, lava and coins", &ART_LOOK, "A", mode == 8);
-            pageButton(l, "Use the tiles", [] { sh::setMode(1); }, "Back to painting the selected tiles", &ART_BRUSH, nullptr, false);
+            pageButton(l, "Use the tiles", [] { sh::setMode(LevelModeTiles); }, "Back to painting the selected tiles", &ART_BRUSH, nullptr, false);
             break;
         }
         case 1: {    //Blocks
@@ -572,7 +572,7 @@ void levelPage(Layout& l)
             pageButton(l, "Clear all tile types", [] {
                 if (!confirmed("clear-types", "This removes every tile type from the map"))
                     return;
-                sh::setMode(6);
+                sh::setMode(LevelModeTileTypes);
                 runKey(SDLK_DELETE, false, false, true);
             }, "Remove every tile type from the map", &ART_TYPES, "Del");
             break;
@@ -592,9 +592,9 @@ void levelPage(Layout& l)
                         [k] { runKey(k == 0 ? SDLK_X : static_cast<SDL_Keycode>(SDLK_1 + k - 1), false, false, true); },
                         k == 0 ? "Everyone's zone" : "Team " + std::to_string(k) + "'s own zone");
                 });
-                pageButton(l, "Mark every cell", [] { sh::setMode(4); runKey(SDLK_A, false, false, true); }, "Mark the whole map for this zone", &ART_ZONE, "A");
-                pageButton(l, "Clear every cell", [] { sh::setMode(4); runKey(SDLK_N, false, false, true); }, "Clear the whole map for this zone", &ART_ZONE, "N");
-                pageButton(l, "Invert", [] { sh::setMode(4); runKey(SDLK_I, false, false, true); }, "Swap marked and unmarked cells", &ART_ZONE, "I");
+                pageButton(l, "Mark every cell", [] { sh::setMode(LevelModeNoPlayerSpawn); runKey(SDLK_A, false, false, true); }, "Mark the whole map for this zone", &ART_ZONE, "A");
+                pageButton(l, "Clear every cell", [] { sh::setMode(LevelModeNoPlayerSpawn); runKey(SDLK_N, false, false, true); }, "Clear the whole map for this zone", &ART_ZONE, "N");
+                pageButton(l, "Invert", [] { sh::setMode(LevelModeNoPlayerSpawn); runKey(SDLK_I, false, false, true); }, "Swap marked and unmarked cells", &ART_ZONE, "I");
             }
             break;
         case 5:    //Warps
@@ -634,7 +634,7 @@ void levelPage(Layout& l)
                         return;
                     //(N is "no zone here" in the zones mode: from the tiles' mode, it's a new map)
                     if (label == "New map")
-                        sh::setMode(1);
+                        sh::setMode(LevelModeTiles);
                     if ((label == "Previous map" || label == "Next map") && !s.undos.empty() &&
                         !confirmed(label, "Changes you haven't saved will be lost"))
                         return;
@@ -1112,7 +1112,7 @@ void drawGhost(int c0, int r0, int c1, int r1, bool erase)
     blitdest = canvas;
     for (int c = x0; c <= x1; c++) {
         for (int r = y0; r <= y1; r++) {
-            if (b.mode == 1)
+            if (b.mode == LevelModeTiles)
                 sh::drawBrushTile(b, c - x0, r - y0, c * TILE, r * TILE);
             else
                 drawBrush(b, c * TILE, r * TILE);
@@ -1144,8 +1144,8 @@ void drawGhosts()
             continue;
         }
         const sh::Brush b = sh::brush();
-        const int w = b.mode == 1 ? b.cols : 1;
-        const int h = b.mode == 1 ? b.rows : 1;
+        const int w = b.mode == LevelModeTiles ? b.cols : 1;
+        const int h = b.mode == LevelModeTiles ? b.rows : 1;
         drawGhost(c, r, c + w - 1, r + h - 1, false);
     }
 }
@@ -1328,7 +1328,7 @@ void drawChip()
     const sh::Brush brush = sh::brush();
     //(the name: the tool when it isn't painting, else the selection, with its size for tiles)
     std::string name = tool == TOOL_ERASE ? "Eraser" : tool == TOOL_PICK ? "Pick: A copies a cell" : selectionName();
-    if (tool == TOOL_PAINT && brush.mode == 1)
+    if (tool == TOOL_PAINT && brush.mode == LevelModeTiles)
         name = brushName(brush);
     const int col = static_cast<int>(s.cx) / TILE;
     const int row = static_cast<int>(s.cy) / TILE;

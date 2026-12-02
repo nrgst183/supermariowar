@@ -1,5 +1,6 @@
 #include "InputFrame.h"
 
+#include "GameValues.h"
 #include "input.h"
 
 
@@ -17,7 +18,7 @@ InputFrame gatherLocalInput(const CPlayerInput& devices, const short playercontr
 {
     InputFrame frame;
     for (int p = 0; p < INPUT_MAX_PLAYERS; p++) {
-        if (playercontrol[p] == 1)
+        if (playercontrol[p] == ControlHuman)
             frame.players[p] = toInputByte(devices.outputControls[p]);
     }
     return frame;

@@ -38,7 +38,7 @@ void PU_IceWandPowerup::draw()
 bool PU_IceWandPowerup::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(5);
+        player->SetPowerup(PowerIceWand);
         dead = true;
     }
 

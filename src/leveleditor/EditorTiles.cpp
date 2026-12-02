@@ -74,7 +74,7 @@ int editor_tiles()
                                 view_tileset_repeat_timer = 30;
                             }
                     } else {
-                            edit_mode = 1;  //change to edit mode using tiles
+                            edit_mode = LevelModeTiles;  //change to edit mode using tiles
                             set_tile_drag = false;
                             editor_tiles_initialized = false;
                             return EDITOR_EDIT;
@@ -128,7 +128,7 @@ int editor_tiles()
                             set_tile_rows = set_tile_end_y - set_tile_start_y + 1;
 
                             set_tile_drag = false;
-                            edit_mode = 1;  //change to edit mode using tiles
+                            edit_mode = LevelModeTiles;  //change to edit mode using tiles
                             editor_tiles_initialized = false;
                             return EDITOR_EDIT;
                         }
@@ -234,7 +234,7 @@ int editor_tiletype()
                     return EDITOR_QUIT;
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 6;
+                    edit_mode = LevelModeTileTypes;
                     return EDITOR_EDIT;
 
                     break;
@@ -248,7 +248,7 @@ int editor_tiletype()
                     if (iCol < NUMTILETYPES - 1 && iRow == 0) {
                             set_tiletype = (TileType)(iCol + 1);
 
-                            edit_mode = 6;
+                            edit_mode = LevelModeTileTypes;
                             ignoreclick = true;
                             return EDITOR_EDIT;
                         }

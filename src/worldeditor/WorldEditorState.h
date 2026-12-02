@@ -6,6 +6,7 @@
 #define NOMINMAX
 #endif
 
+#include "WorldEditMode.h"
 #include "CmdArgs.h"
 #include "eyecandy.h"
 #include "FileIO.h"

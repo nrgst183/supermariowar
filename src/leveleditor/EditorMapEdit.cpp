@@ -142,8 +142,8 @@ int editor_edit()
                                 g_musiccategorydisplaytimer = 0;
 #ifndef SMW_EMBEDDED_EDITOR
                             //(in the game, Escape is the exit prompt from any mode: no detour through tiles)
-                            else if (edit_mode != 1)
-                                edit_mode = 1;
+                            else if (edit_mode != LevelModeTiles)
+                                edit_mode = LevelModeTiles;
 #endif
                         else {
                                 fSelectedYes = false;
@@ -160,7 +160,7 @@ int editor_edit()
                         }
 
                     if (key >= SDLK_1 && key <= SDLK_4) {
-                        if (edit_mode == 4) { //no spawn zones
+                        if (edit_mode == LevelModeNoPlayerSpawn) { //no spawn zones
                                 nospawn_mode = key - SDLK_1 + 1;
                             }
                         }
@@ -174,7 +174,7 @@ int editor_edit()
                     }
 
                     if (key == SDLK_I) {
-                        if (edit_mode == 4) {
+                        if (edit_mode == LevelModeNoPlayerSpawn) {
                                 for (short iRow = 0; iRow < MAPHEIGHT; iRow++)
                                     for (short iCol = 0; iCol < MAPWIDTH; iCol++)
                                         SetNoSpawn(nospawn_mode, iCol, iRow, !g_map->nospawn[nospawn_mode][iCol][iRow]);
@@ -185,7 +185,7 @@ int editor_edit()
                     }
 
                     if (key == SDLK_A) {
-                        if (edit_mode == 4) {
+                        if (edit_mode == LevelModeNoPlayerSpawn) {
                                 for (short iRow = 0; iRow < MAPHEIGHT; iRow++)
                                     for (short iCol = 0; iCol < MAPWIDTH; iCol++)
                                         SetNoSpawn(nospawn_mode, iCol, iRow, true);
@@ -280,10 +280,10 @@ int editor_edit()
                         }
 
                     if (key == SDLK_DELETE || key == SDLK_BACKSPACE) {
-                        if (edit_mode == 3) {
+                        if (edit_mode == LevelModeMove) {
                                 clearselectedmaptiles();
                                 resetselectedtiles();
-                        } else if (edit_mode == 6) {
+                        } else if (edit_mode == LevelModeTileTypes) {
                                 for (short iRow = 0; iRow < MAPHEIGHT; iRow++)
                                     for (short iCol = 0; iCol < MAPWIDTH; iCol++)
                                         g_map->mapdatatop[iCol][iRow] = TileType::NonSolid;
@@ -291,7 +291,7 @@ int editor_edit()
                         }
 
                     if (key == SDLK_N) {
-                        if (edit_mode == 4) {
+                        if (edit_mode == LevelModeNoPlayerSpawn) {
                                 for (short iRow = 0; iRow < MAPHEIGHT; iRow++)
                                     for (short iCol = 0; iCol < MAPWIDTH; iCol++)
                                         SetNoSpawn(nospawn_mode, iCol, iRow, false);
@@ -351,19 +351,19 @@ int editor_edit()
                             //g_map->optimize();
 
                     if (key == SDLK_M) {
-                            if (edit_mode == 3)
+                            if (edit_mode == LevelModeMove)
                                 move_replace = !move_replace;
 
-                            edit_mode = 3;
+                            edit_mode = LevelModeMove;
                         }
 
                     if (key == SDLK_X) {
-                            edit_mode = 4;
+                            edit_mode = LevelModeNoPlayerSpawn;
                             nospawn_mode = 0;
                         }
 
                         if (key == SDLK_Z)
-                            edit_mode = 5;
+                            edit_mode = LevelModeNoItemSpawn;
 
                         if (key == SDLK_LCTRL)
                             move_nodrag = true;
@@ -374,7 +374,7 @@ int editor_edit()
                         }
 
                     if (key == SDLK_C) {
-                        if (edit_mode == 3) {
+                        if (edit_mode == LevelModeMove) {
                             if (copyselectedtiles()) {
                                     move_mode = 3;
                                     getcenterselection(&move_start_x, &move_start_y);
@@ -396,19 +396,19 @@ int editor_edit()
                         short iClickY = event.button.y / TILESIZE;
 
                     if (event.button.button == SDL_BUTTON_LEFT && !ignoreclick) {
-                        if (edit_mode == 0) { //paint selected blocks
+                        if (edit_mode == LevelModeBlocks) { //paint selected blocks
                                 g_map->objectdata[iClickX][iClickY].iType = set_block;
                                 g_map->objectdata[iClickX][iClickY].fHidden = false;
 
-                            if (set_block == 1 || set_block == 15) {
+                            if (set_block == MapBlock_Powerup || set_block == MapBlock_View) {
                                     for (short iSetting = 0; iSetting < NUM_BLOCK_SETTINGS; iSetting++)
                                         g_map->objectdata[iClickX][iClickY].iSettings[iSetting] = defaultPowerupSetting(0, iSetting);
-                            } else if (set_block >= 11 && set_block <= 14) {
+                            } else if (set_block >= MapBlock_SwitchBlockRed && set_block <= MapBlock_SwitchBlockBlue) {
                                     g_map->objectdata[iClickX][iClickY].iSettings[0] = set_block_switch_on;
                                 }
 
                                 AdjustMapItems(iClickX, iClickY);
-                        } else if (edit_mode == 1) { //paint selected tile(s)
+                        } else if (edit_mode == LevelModeTiles) { //paint selected tile(s)
                             for (short i = 0; i < set_tile_cols; i++) {
                                     short iLocalX = iClickX + i;
 
@@ -426,10 +426,10 @@ int editor_edit()
                                         }
                                     }
                                 }
-                        } else if (edit_mode == 2) { //warps
+                        } else if (edit_mode == LevelModeWarps) { //warps
                                 g_map->warpdata[iClickX][iClickY].direction = (WarpEnterDirection)set_direction;
                                 g_map->warpdata[iClickX][iClickY].connection = set_connection;
-                        } else if (edit_mode == 3) { //move tiles
+                        } else if (edit_mode == LevelModeMove) { //move tiles
                             if (move_mode == 3) {
                                     move_mode = 0;
 
@@ -463,14 +463,14 @@ int editor_edit()
                                     move_start_x = iClickX;
                                     move_start_y = iClickY;
                                 }
-                        } else if (edit_mode == 4) { //no player spawn areas
+                        } else if (edit_mode == LevelModeNoPlayerSpawn) { //no player spawn areas
                                 SetNoSpawn(nospawn_mode, iClickX, iClickY, true);
-                        } else if (edit_mode == 5) { // no item spawn areas
+                        } else if (edit_mode == LevelModeNoItemSpawn) { // no item spawn areas
                                 g_map->nospawn[5][iClickX][iClickY] = true;
-                        } else if (edit_mode == 6) { //tile types
+                        } else if (edit_mode == LevelModeTileTypes) { //tile types
                                 g_map->mapdatatop[iClickX][iClickY] = set_tiletype;
                                 AdjustMapItems(iClickX, iClickY);
-                        } else if (edit_mode == 7) { //map items
+                        } else if (edit_mode == LevelModeMapItems) { //map items
                             if (g_map->mapitems.size() < MAXMAPITEMS) {
                                 bool fTileNotAvailable = false;
                                 for (const MapItem& item : g_map->mapitems) {
@@ -492,7 +492,7 @@ int editor_edit()
                                     g_map->mapitems.emplace_back(std::move(mapitem));
                                 }
                             }
-                        } else if (edit_mode == 8) { //animated tiles
+                        } else if (edit_mode == LevelModeAnimatedTiles) { //animated tiles
                             for (short i = 0; i < set_tile_cols; i++) {
                                     short iLocalX = iClickX + i;
 
@@ -510,18 +510,18 @@ int editor_edit()
                                 }
                             }
                     } else if (event.button.button == SDL_BUTTON_RIGHT) {
-                            if (edit_mode == 0)
+                            if (edit_mode == LevelModeBlocks)
                                 g_map->objectdata[iClickX][iClickY].iType = -1;
-                        else if (edit_mode == 1 || edit_mode == 8) {
+                        else if (edit_mode == LevelModeTiles || edit_mode == LevelModeAnimatedTiles) {
                                 bool fNeedUpdate = !TileTypeIsModified(iClickX, iClickY);
                                 g_map->mapdata[iClickX][iClickY][selected_layer].iID = TILESETNONE;
 
                                 if (fNeedUpdate)
                                     UpdateTileType(iClickX, iClickY);
-                        } else if (edit_mode == 2) {
+                        } else if (edit_mode == LevelModeWarps) {
                                 g_map->warpdata[iClickX][iClickY].direction = WARP_UNDEFINED;
                                 g_map->warpdata[iClickX][iClickY].connection = -1;
-                        } else if (edit_mode == 3) {
+                        } else if (edit_mode == LevelModeMove) {
                             if (move_mode == 3) {
                                     move_mode = 0;
                                     resetselectedtiles();
@@ -534,13 +534,13 @@ int editor_edit()
                                         resetselectedtiles();
                                     }
                                 }
-                        } else if (edit_mode == 4) {
+                        } else if (edit_mode == LevelModeNoPlayerSpawn) {
                                 SetNoSpawn(nospawn_mode, iClickX, iClickY, false);
-                        } else if (edit_mode == 5) {
+                        } else if (edit_mode == LevelModeNoItemSpawn) {
                                 g_map->nospawn[5][iClickX][iClickY] = false;
-                        } else if (edit_mode == 6) {
+                        } else if (edit_mode == LevelModeTileTypes) {
                                 g_map->mapdatatop[iClickX][iClickY] = TileType::NonSolid;
-                        } else if (edit_mode == 7) {
+                        } else if (edit_mode == LevelModeMapItems) {
                                 RemoveMapItemAt(iClickX, iClickY);
                             }
                         }
@@ -554,19 +554,19 @@ int editor_edit()
                         short iClickY = bound_to_window_h(event.motion.y) / TILESIZE;
 
                     if (event.motion.state == SDL_BUTTON_MASK(SDL_BUTTON_LEFT) && !ignoreclick) {
-                        if (edit_mode == 0) {
+                        if (edit_mode == LevelModeBlocks) {
                                 g_map->objectdata[iClickX][iClickY].iType = set_block;
                                 g_map->objectdata[iClickX][iClickY].fHidden = false;
 
-                            if (set_block == 1 || set_block == 15) {
+                            if (set_block == MapBlock_Powerup || set_block == MapBlock_View) {
                                     for (short iSetting = 0; iSetting < NUM_BLOCK_SETTINGS; iSetting++)
                                         g_map->objectdata[iClickX][iClickY].iSettings[iSetting] = defaultPowerupSetting(0, iSetting);
-                            } else if (set_block >= 11 && set_block <= 14) {
+                            } else if (set_block >= MapBlock_SwitchBlockRed && set_block <= MapBlock_SwitchBlockBlue) {
                                     g_map->objectdata[iClickX][iClickY].iSettings[0] = set_block_switch_on;
                                 }
 
                                 AdjustMapItems(iClickX, iClickY);
-                        } else if (edit_mode == 1) {
+                        } else if (edit_mode == LevelModeTiles) {
                             for (short i = 0; i < set_tile_cols; i++) {
                                     short iLocalX = iClickX + i;
 
@@ -585,21 +585,21 @@ int editor_edit()
                                         }
                                     }
                                 }
-                        } else if (edit_mode == 2) {
+                        } else if (edit_mode == LevelModeWarps) {
                                 g_map->warpdata[iClickX][iClickY].direction = (WarpEnterDirection)set_direction;
                                 g_map->warpdata[iClickX][iClickY].connection = set_connection;
-                        } else if (edit_mode == 3) {
+                        } else if (edit_mode == LevelModeMove) {
                             if (move_mode == 0) {
                                     selectedtiles[iClickX][iClickY] = true;
                                 }
-                        } else if (edit_mode == 4) {
+                        } else if (edit_mode == LevelModeNoPlayerSpawn) {
                                 SetNoSpawn(nospawn_mode, iClickX, iClickY, true);
-                        } else if (edit_mode == 5) {
+                        } else if (edit_mode == LevelModeNoItemSpawn) {
                                 g_map->nospawn[5][iClickX][iClickY] = true;
-                        } else if (edit_mode == 6) {
+                        } else if (edit_mode == LevelModeTileTypes) {
                                 g_map->mapdatatop[iClickX][iClickY] = set_tiletype;
                                 AdjustMapItems(iClickX, iClickY);
-                        } else if (edit_mode == 8) {
+                        } else if (edit_mode == LevelModeAnimatedTiles) {
                             for (short i = 0; i < set_tile_cols; i++) {
                                     short iLocalX = iClickX + i;
 
@@ -617,25 +617,25 @@ int editor_edit()
                                 }
                             }
                     } else if (event.motion.state == SDL_BUTTON_MASK(SDL_BUTTON_RIGHT)) {
-                            if (edit_mode == 0)
+                            if (edit_mode == LevelModeBlocks)
                                 g_map->objectdata[iClickX][iClickY].iType = -1;
-                        else if (edit_mode == 1 || edit_mode == 8) {
+                        else if (edit_mode == LevelModeTiles || edit_mode == LevelModeAnimatedTiles) {
                                 bool fNeedUpdate = !TileTypeIsModified(iClickX, iClickY);
                                 g_map->mapdata[iClickX][iClickY][selected_layer].iID = TILESETNONE;
 
                                 if (fNeedUpdate)
                                     UpdateTileType(iClickX, iClickY);
-                        } else if (edit_mode == 2) {
+                        } else if (edit_mode == LevelModeWarps) {
                                 g_map->warpdata[iClickX][iClickY].direction = WARP_UNDEFINED;
                                 g_map->warpdata[iClickX][iClickY].connection = -1;
-                        } else if (edit_mode == 3) {
+                        } else if (edit_mode == LevelModeMove) {
                                 if (move_mode == 0)
                                     selectedtiles[iClickX][iClickY] = false;
-                        } else if (edit_mode == 4) {
+                        } else if (edit_mode == LevelModeNoPlayerSpawn) {
                                 SetNoSpawn(nospawn_mode, iClickX, iClickY, false);
-                        } else if (edit_mode == 5) {
+                        } else if (edit_mode == LevelModeNoItemSpawn) {
                                 g_map->nospawn[5][iClickX][iClickY] = false;
-                        } else if (edit_mode == 6) {
+                        } else if (edit_mode == LevelModeTileTypes) {
                                 g_map->mapdatatop[iClickX][iClickY] = TileType::NonSolid;
                             }
                         }
@@ -714,12 +714,12 @@ int editor_edit()
             rm->spr_dialog.draw(fSelectedYes ? 250 : 326, 250, {192, 0, 64, 32});
 #endif
         } else {
-            if (edit_mode == 0) {
+            if (edit_mode == LevelModeBlocks) {
                 if (OLD_HUD) rm->menu_font_small.draw(0,0, "Block Mode");
-            } else if (edit_mode == 1 || edit_mode == 8) {
+            } else if (edit_mode == LevelModeTiles || edit_mode == LevelModeAnimatedTiles) {
                 std::string modestring;
 
-                if (edit_mode == 1)
+                if (edit_mode == LevelModeTiles)
                     modestring = "Tile Mode - ";
                 else
                     modestring = "Animated Tile Mode - ";
@@ -742,9 +742,9 @@ int editor_edit()
                     rm->spr_backgroundlevel.draw(2, 18 + (3 - selected_layer) * 18, {selected_layer * 16, (3 - selected_layer) * 18, 16, 16});
                 else if (OLD_HUD)
                     rm->spr_backgroundlevel.draw(2, 18, {selected_layer * 16, 0, 16, 70});
-            } else if (edit_mode == 2) {
+            } else if (edit_mode == LevelModeWarps) {
                 if (OLD_HUD) rm->menu_font_small.draw(0,0, "Warp Mode");
-            } else if (edit_mode == 3) {
+            } else if (edit_mode == LevelModeMove) {
                 for (int k = 0; k < MAPHEIGHT; k++) {
                     for (int j = 0; j < MAPWIDTH; j++) {
                         if (selectedtiles[j][k])
@@ -776,7 +776,7 @@ int editor_edit()
                     rm->spr_backgroundlevel.draw(2, 18 + (3 - selected_layer) * 18, {selected_layer * 16, (3 - selected_layer) * 18, 16, 16});
                 else if (OLD_HUD)
                     rm->spr_backgroundlevel.draw(2, 18, {selected_layer * 16, 0, 16, 70});
-            } else if (edit_mode == 4) {
+            } else if (edit_mode == LevelModeNoPlayerSpawn) {
                 for (int k = 0; k < MAPHEIGHT; k++) {
                     for (int j = 0; j < MAPWIDTH; j++) {
                         if (g_map->nospawn[nospawn_mode][j][k])
@@ -791,7 +791,7 @@ int editor_edit()
 
                 if (OLD_HUD) rm->menu_font_small.draw(0, 480 - (rm->menu_font_small.getHeight() << 1), "No Player Spawn: [x] Global, [1-4] Team Spawn Zone");
                 if (OLD_HUD) rm->menu_font_small.draw(0, 480 - rm->menu_font_small.getHeight(), "[a] All, [n] None, [i] Invert");
-            } else if (edit_mode == 5) {
+            } else if (edit_mode == LevelModeNoItemSpawn) {
                 for (int k = 0; k < MAPHEIGHT; k++) {
                     for (int j = 0; j < MAPWIDTH; j++) {
                         if (g_map->nospawn[5][j][k])
@@ -800,7 +800,7 @@ int editor_edit()
                 }
 
                 if (OLD_HUD) rm->menu_font_small.draw(0, 480 - rm->menu_font_small.getHeight(), "No Item Spawn");
-            } else if (edit_mode == 6) {
+            } else if (edit_mode == LevelModeTileTypes) {
                 for (int k = 0; k < MAPHEIGHT; k++) {
                     for (int j = 0; j < MAPWIDTH; j++) {
                         if (g_map->mapdatatop[j][k] != TileType::NonSolid)
@@ -810,7 +810,7 @@ int editor_edit()
 
                 if (OLD_HUD) rm->menu_font_small.draw(0, 0, "Tile Type Mode");
                 if (OLD_HUD) rm->menu_font_small.draw(0, 480 - rm->menu_font_small.getHeight(), "Press [Delete] To Clear All Tile Types");
-            } else if (edit_mode == 7) {
+            } else if (edit_mode == LevelModeMapItems) {
                 if (OLD_HUD) rm->menu_font_small.draw(0, 0, "Map Item Mode");
             }
 

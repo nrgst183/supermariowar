@@ -152,8 +152,8 @@ short defaultPowerupSetting(size_t presetIdx, size_t powerupIdx)
 void CGameValues::init()
 {
     //set standard game values
-    playercontrol[0]  = 1;
-    playercontrol[1]  = 1;
+    playercontrol[0]  = ControlHuman;
+    playercontrol[1]  = ControlHuman;
     showfps       = false;
     frameadvance    = false;
     autokill      = false;
@@ -677,7 +677,7 @@ void CGameConfig::WriteTomlConfig() const {
             }
         }
         for (size_t player = 0; player < MAX_PLAYERS; player++) {
-            if (playercontrol[player] >= 0 && playercontrol[player] <= 2) {
+            if (playercontrol[player] >= ControlNone && playercontrol[player] <= ControlCpu) {
                 bridge.player_slots[player] = static_cast<PlayerSlot>(playercontrol[player]);
             } else {
                 bridge.player_slots[player] = PlayerSlot::Empty;

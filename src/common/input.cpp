@@ -80,7 +80,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                         fFound = true;
 
                         //Ignore input for cpu controlled players
-                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                             continue;
 
                         if (!outputControl->keys[iKey].fDown)
@@ -97,7 +97,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                         fFound = true;
 
                         //Ignore input for cpu controlled players
-                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                             continue;
 
                         outputControl->keys[iKey].fDown = false;
@@ -114,7 +114,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                             fFound = true;
 
                             //Ignore input for cpu controlled players
-                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                                 continue;
 
                             if (!outputControl->keys[iKey].fDown)
@@ -123,7 +123,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                             outputControl->keys[iKey].fDown = true;
                         } else {
                             //Ignore input for cpu controlled players
-                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                                 continue;
 
                             //Mouse scroll wheel up/down events happen on same frame so ignore up event (and clear it in the ClearPressedKeys() method)
@@ -140,7 +140,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                         fFound = true;
 
                         //Ignore input for cpu controlled players
-                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                             continue;
 
                         if (!outputControl->keys[iKey].fDown)
@@ -159,7 +159,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                             continue;
 
                         //Ignore input for cpu controlled players
-                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                             continue;
 
                         outputControl->keys[iKey].fDown = false;
@@ -180,7 +180,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                             fFound = true;
 
                             //Ignore input for cpu controlled players
-                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                                 continue;
 
                             if (!outputControl->keys[iKey].fDown)
@@ -189,7 +189,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                             outputControl->keys[iKey].fDown = true;
                         } else {
                             //Ignore input for cpu controlled players
-                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                            if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                                 continue;
 
                             outputControl->keys[iKey].fDown = false;
@@ -205,7 +205,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                         fFound = true;
 
                         //Ignore input for cpu controlled players
-                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                             continue;
 
                         if (!outputControl->keys[iKey].fDown)
@@ -223,7 +223,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
                         fFound = true;
 
                         //Ignore input for cpu controlled players
-                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                             continue;
 
                         outputControl->keys[iKey].fDown = false;
@@ -281,7 +281,7 @@ void CPlayerInput::Update(SDL_Event event, short iGameState)
 
                     if (fUseJoystickInput) {
                         //Ignore input for cpu controlled players
-                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != 1 && iKey < 6)
+                        if (iGameState == 0 && game_values.playercontrol[iPlayer] != ControlHuman && iKey < 6)
                             continue;
 
                         if (fJoystickDown) {

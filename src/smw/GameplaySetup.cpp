@@ -29,7 +29,7 @@ void GameplayState::createPlayers()
         g_sim.respawnCount[iPlayer] = 0;
 
         if (game_values.singleplayermode == -1 || game_values.singleplayermode == iPlayer) {
-            if (game_values.playercontrol[iPlayer] > 0) {
+            if (game_values.playercontrol[iPlayer] != ControlNone) {
                 short teamid, subteamid;
                 LookupTeamID(iPlayer, &teamid, &subteamid);
                 //(a player on no team, the teams made before it joined: a team of its own; its score
@@ -49,7 +49,7 @@ void GameplayState::createPlayers()
                 }
 
                 CPlayerAI * ai = nullptr;
-                if (game_values.playercontrol[iPlayer] == 2)
+                if (game_values.playercontrol[iPlayer] == ControlCpu)
                     ai = new CPlayerAI();
 
                 g_sim.players.add(std::make_unique<CPlayer>(iPlayer, g_sim.players.size(), teamid, subteamid, game_values.colorids[iPlayer], rm->spr_player[iPlayer], &g_sim.score[teamid], &(g_sim.respawnCount[iPlayer]), ai));

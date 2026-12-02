@@ -14,7 +14,7 @@ PU_FirePowerup::PU_FirePowerup(gfxSprite* nspr, Vec2s pos, short iNumSpr, bool, 
 bool PU_FirePowerup::collide(CPlayer* player)
 {
     if (state > 0) {
-        player->SetPowerup(1);
+        player->SetPowerup(PowerFire);
         dead = true;
     }
 

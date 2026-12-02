@@ -137,7 +137,7 @@ int editor_boundary()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 8;  //change to edit mode using warps
+                    edit_mode = WorldModeBoundary;  //change to edit mode using warps
                     return EDITOR_EDIT;
                 }
 
@@ -149,7 +149,7 @@ int editor_boundary()
                     if (iButtonX >= 0 && iButtonX <= 9 && iButtonY >= 0 && iButtonY <= 9) {
                             set_tile = iButtonX + 10 * iButtonY + 1;
 
-                            edit_mode = 8;  //change to edit mode using warps
+                            edit_mode = WorldModeBoundary;  //change to edit mode using warps
 
                             //The user must release the mouse button before trying to add a tile
                             ignoreclick = true;
@@ -208,7 +208,7 @@ int editor_type()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 3;  //change to edit mode using doors/start
+                    edit_mode = WorldModeStartDoor;  //change to edit mode using doors/start
                     return EDITOR_EDIT;
 
                     break;
@@ -224,7 +224,7 @@ int editor_type()
                             set_tile = iButtonX;
                         }
 
-                        edit_mode = 3;  //change to edit mode using warps
+                        edit_mode = WorldModeStartDoor;  //change to edit mode using warps
 
                         //The user must release the mouse button before trying to add a tile
                         ignoreclick = true;
@@ -281,7 +281,7 @@ int editor_water()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 7;
+                    edit_mode = WorldModeWater;
                     return EDITOR_EDIT;
                 }
 
@@ -297,7 +297,7 @@ int editor_water()
                         }
 
                         ignoreclick = true;
-                        edit_mode = 7;
+                        edit_mode = WorldModeWater;
                         return EDITOR_EDIT;
                     }
 
@@ -350,7 +350,7 @@ int editor_background()
                 if (key >= SDLK_1 && key <= SDLK_2) {
                         iPage = key - SDLK_1;
                 } else {
-                        edit_mode = 0;
+                        edit_mode = WorldModeBackground;
                         return EDITOR_EDIT;
                     }
 
@@ -387,7 +387,7 @@ int editor_background()
                         set_tile += iTileStyleOffset;
 
                         ignoreclick = true;
-                        edit_mode = 0;
+                        edit_mode = WorldModeBackground;
                         return EDITOR_EDIT;
                     }
 
@@ -440,7 +440,7 @@ int editor_stageforeground()
                 if (key >= SDLK_1 && key <= SDLK_4) {
                         iForegroundScreen = key - SDLK_1;
                 } else {
-                        edit_mode = 1;
+                        edit_mode = WorldModeForeground;
                         return EDITOR_EDIT;
                     }
 
@@ -457,7 +457,7 @@ int editor_stageforeground()
                                 set_tile = WORLD_FOREGROUND_STAGE_OFFSET + iButtonY * 10 + iButtonX + iForegroundScreen * 100;
 
                                 ignoreclick = true;
-                                edit_mode = 1;
+                                edit_mode = WorldModeForeground;
                                 return EDITOR_EDIT;
                             }
                         }
@@ -512,7 +512,7 @@ int editor_bridges()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 1;
+                    edit_mode = WorldModeForeground;
                     return EDITOR_EDIT;
 
                     break;
@@ -528,7 +528,7 @@ int editor_bridges()
                                 set_tile = WORLD_BRIDGE_SPRITE_OFFSET + iButtonX;
 
                                 ignoreclick = true;
-                                edit_mode = 1;
+                                edit_mode = WorldModeForeground;
                                 return EDITOR_EDIT;
                             }
                         }
@@ -577,7 +577,7 @@ int editor_structureforeground()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 1;
+                    edit_mode = WorldModeForeground;
                     return EDITOR_EDIT;
 
                     break;
@@ -593,13 +593,13 @@ int editor_structureforeground()
                                 set_tile = WORLD_FOREGROUND_SPRITE_OFFSET + iButtonX + iButtonY * 12;
 
                                 ignoreclick = true;
-                                edit_mode = 1;
+                                edit_mode = WorldModeForeground;
                                 return EDITOR_EDIT;
                         } else if (iButtonX >= 12 && iButtonX < 14) {
                                 set_tile = WORLD_FOREGROUND_SPRITE_ANIMATED_OFFSET + iButtonY + (iButtonX - 12) * 15;
 
                                 ignoreclick = true;
-                                edit_mode = 1;
+                                edit_mode = WorldModeForeground;
                                 return EDITOR_EDIT;
                             }
                         }
@@ -649,7 +649,7 @@ int editor_pathsprite()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 4;
+                    edit_mode = WorldModePathSprite;
                     return EDITOR_EDIT;
                 }
 
@@ -664,7 +664,7 @@ int editor_pathsprite()
                         }
 
                         ignoreclick = true;
-                        edit_mode = 4;
+                        edit_mode = WorldModePathSprite;
                         return EDITOR_EDIT;
                     }
 
@@ -716,7 +716,7 @@ int editor_path()
                 }
 
             case SDL_EVENT_KEY_DOWN: {
-                    edit_mode = 2;
+                    edit_mode = WorldModeConnection;
                     return EDITOR_EDIT;
                 }
 
@@ -729,7 +729,7 @@ int editor_path()
                             set_tile = iButtonX + 1;
 
                             ignoreclick = true;
-                            edit_mode = 2;
+                            edit_mode = WorldModeConnection;
                             return EDITOR_EDIT;
                         }
                     }

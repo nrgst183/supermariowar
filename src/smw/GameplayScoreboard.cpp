@@ -126,7 +126,7 @@ void GameplayState::drawScoreboard(short iScoreTextOffset[4])
                             rm->spr_jail.draw(iScoreOffsetX - 6, iScoreOffsetY - 6, {(player->jail.getColor() + 1) * 44, 0, 44, 44});
 
                         //Display current powerup if player is using one
-                        if (player->powerup > 0)
+                        if (player->powerup >= PowerFire)
                             rm->spr_storedpowerupsmall.draw(iScoreOffsetX, iScoreOffsetY + 16, {g_iPowerupToIcon[player->powerup - 1], 0, 16, 16});
 
                         //Display tanooki powerup if player has it

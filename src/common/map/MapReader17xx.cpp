@@ -68,12 +68,12 @@ void MapReader1700::read_tiles(CMap& map, BinaryFile& mapfile)
             }
 
             map.objectdata[i][j].iType = static_cast<short>(mapfile.read_i32());
-            if (map.objectdata[i][j].iType == 15)
+            if (map.objectdata[i][j].iType == MapBlock_View)
                 map.objectdata[i][j].iType = -1;
 
             map.objectdata[i][j].fHidden = false;
 
-            if (map.objectdata[i][j].iType == 1) {
+            if (map.objectdata[i][j].iType == MapBlock_Powerup) {
                 for (short iSetting = 0; iSetting < NUM_BLOCK_SETTINGS; iSetting++)
                     map.objectdata[i][j].iSettings[iSetting] = defaultPowerupSetting(0, iSetting);
             }

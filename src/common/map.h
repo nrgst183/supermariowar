@@ -158,8 +158,43 @@ struct AnimatedTile {
     MovingPlatform * pPlatform;
 };
 
+// A map block's kind (MapBlock::iType; -1: none). The order is the map files' (1.7 and later):
+// don't reorder it
+enum MapBlockType {
+    MapBlock_BrickYellow,
+    MapBlock_Powerup,
+    MapBlock_Donut,
+    MapBlock_Flip,
+    MapBlock_Bounce,
+    MapBlock_NoteGray,
+    MapBlock_BrickBlue,
+    MapBlock_SwitchToggleRed,
+    MapBlock_SwitchToggleGreen,
+    MapBlock_SwitchToggleYellow,
+    MapBlock_SwitchToggleBlue,
+    MapBlock_SwitchBlockRed,
+    MapBlock_SwitchBlockGreen,
+    MapBlock_SwitchBlockYellow,
+    MapBlock_SwitchBlockBlue,
+    MapBlock_View,
+    MapBlock_BrickRed,
+    MapBlock_NoteRed,
+    MapBlock_NoteBlue,
+    MapBlock_BrickGray,
+    MapBlock_WpnBreakFireball,
+    MapBlock_WpnBreakFeather,
+    MapBlock_WpnBreakShell,
+    MapBlock_WpnBreakBomb,
+    MapBlock_WpnBreakBoomerang,
+    MapBlock_WpnBreakHammer,
+    MapBlock_WpnBreakKuriboShoe,
+    MapBlock_WpnBreakPWings,
+    MapBlock_WpnBreakStar,
+    MapBlock_WpnBreakLeaf,
+};
+
 struct MapBlock {
-    short iType;
+    short iType;    // MapBlockType, or -1
     short iSettings[NUM_BLOCK_SETTINGS];
     bool fHidden;
 };

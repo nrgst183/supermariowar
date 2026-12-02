@@ -6,6 +6,7 @@
 #define NOMINMAX
 #endif
 
+#include "LevelEditMode.h"
 #include "CmdArgs.h"
 #include "eyecandy.h"
 #include "FPSLimiter.h"

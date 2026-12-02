@@ -68,12 +68,12 @@ int editor_stage()
                         NewStage(&iEditStage);
                 } else if ((event.key.key == SDLK_ESCAPE || event.key.key == SDLK_E) && iEditStage == -1) {
                     if (g_worldmap.getNumStages() == 0) {
-                            edit_mode = 1;
+                            edit_mode = WorldModeForeground;
                     } else if (set_tile < 6 || set_tile >= g_worldmap.getNumStages() + 6) {
                             set_tile = 6;
-                            edit_mode = 9;
+                            edit_mode = WorldModeStage;
                     } else {
-                            edit_mode = 9;  //change to edit mode using stages
+                            edit_mode = WorldModeStage;  //change to edit mode using stages
                         }
 
                         return EDITOR_EDIT;
@@ -118,7 +118,7 @@ int editor_stage()
                         if (iTileX >= 0 && iTileX < g_worldmap.getNumStages() - (iTileY * 20) && iTileY >= 0 && iTileY <= (g_worldmap.getNumStages() - 1) / 20) {
                                 set_tile = iTileX + (iTileY * 20) + 6;
 
-                                edit_mode = 9;  //change to edit mode using warps
+                                edit_mode = WorldModeStage;  //change to edit mode using warps
 
                                 //The user must release the mouse button before trying to add a tile
                                 ignoreclick = true;

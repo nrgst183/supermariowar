@@ -312,7 +312,7 @@ short cpuSkin(int slot)
         return -1;
     const size_t s = static_cast<size_t>(slot);
     const NetLobby* lobby = NetGame::instance().lobby();
-    const bool cpu = lobby ? lobby->slot(slot).kind == SlotKind::Cpu : game_values.playercontrol[slot] == 2;
+    const bool cpu = lobby ? lobby->slot(slot).kind == SlotKind::Cpu : game_values.playercontrol[slot] == ControlCpu;
     if (!cpu) {
         g_wasCpu[s] = false;
         g_cpuPicked[s] = false;
@@ -365,7 +365,7 @@ void pickCpuSkin(int slot, short skin)
 
 short matchSkinId(int slot)
 {
-    const short cpu = slot >= 0 && slot < INPUT_MAX_PLAYERS && game_values.playercontrol[slot] == 2 ? cpuSkin(slot) : -1;
+    const short cpu = slot >= 0 && slot < INPUT_MAX_PLAYERS && game_values.playercontrol[slot] == ControlCpu ? cpuSkin(slot) : -1;
     return cpu >= 0 ? cpu : slot >= 0 && slot < INPUT_MAX_PLAYERS ? game_values.skinids[slot] : 0;
 }
 
@@ -848,7 +848,7 @@ void startConfiguredMatch(const MatchConfig& config)
     RandomNumberGenerator::gameplay().seed(config.seed);
 
     for (int k = 0; k < INPUT_MAX_PLAYERS; k++) {
-        if (game_values.playercontrol[k] > 0)
+        if (game_values.playercontrol[k] != ControlNone)
             loadMatchSkin(k, game_values.colorids[k]);
     }
     loadlog::mark("match (lobby's): settings, players' skins");

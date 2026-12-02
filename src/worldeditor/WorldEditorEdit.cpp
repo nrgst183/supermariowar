@@ -69,8 +69,8 @@ int editor_edit()
                     if (event.key.key == SDLK_ESCAPE) {
                             if (g_musiccategorydisplaytimer > 0)
                                 g_musiccategorydisplaytimer = 0;
-                        else if (edit_mode != 0) {
-                                edit_mode = 0;
+                        else if (edit_mode != WorldModeBackground) {
+                                edit_mode = WorldModeBackground;
                                 set_tile = 0;
                         } else {
                                 fSelectedYes = false;
@@ -127,7 +127,7 @@ int editor_edit()
                                 SetDisplayMessage(60, "Stage Previews", "Preview popups", "have been", "disabled.");
                         }
 
-                    if (edit_mode == 5 && event.key.key == SDLK_C) {
+                    if (edit_mode == WorldModeVehicle && event.key.key == SDLK_C) {
                             short iButtonX = mouse_x - draw_offset_x;
                             short iButtonY = mouse_y - draw_offset_y;
                             short iCol = iButtonX / TILESIZE + draw_offset_col;
@@ -291,7 +291,7 @@ int editor_edit()
 
                     if (iButtonX >= 0 && iButtonY >= 0 && iButtonX < iWorldWidth * TILESIZE && iButtonY < iWorldHeight * TILESIZE) {
                         if (event.button.button == SDL_BUTTON_LEFT && !ignoreclick) {
-                            if (edit_mode == 0) { //selected background
+                            if (edit_mode == WorldModeBackground) { //selected background
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundSprite != set_tile || fAutoPaint) {
                                         bool fNeedUpdate = false;
                                     if (g_worldmap.getTile(iCol, iRow).iBackgroundSprite != set_tile) {
@@ -307,7 +307,7 @@ int editor_edit()
                                         if (fNeedUpdate)
                                             updateworldsurface();
                                     }
-                            } else if (edit_mode == 1) { //selected foreground
+                            } else if (edit_mode == WorldModeForeground) { //selected foreground
                                 if (g_worldmap.getTile(iCol, iRow).iForegroundSprite != set_tile) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = set_tile;
                                         updateworldsurface();
@@ -315,12 +315,12 @@ int editor_edit()
                                         if (set_tile >= WORLD_BRIDGE_SPRITE_OFFSET && set_tile <= WORLD_BRIDGE_SPRITE_OFFSET + 3)
                                             g_worldmap.getTile(iCol, iRow).iConnectionType = set_tile - WORLD_BRIDGE_SPRITE_OFFSET + 12;
                                     }
-                            } else if (edit_mode == 2) { //selected connection
+                            } else if (edit_mode == WorldModeConnection) { //selected connection
                                     g_worldmap.getTile(iCol, iRow).iConnectionType = set_tile;
 
                                     if (fAutoPaint)
                                         UpdatePath(iCol, iRow);
-                            } else if (edit_mode == 3) { //selected type
+                            } else if (edit_mode == WorldModeStartDoor) { //selected type
                                     //start tiles
                                 if (set_tile <= 1) {
                                     if (g_worldmap.getTile(iCol, iRow).iForegroundSprite != set_tile + WORLD_START_SPRITE_OFFSET) {
@@ -338,7 +338,7 @@ int editor_edit()
                                             updateworldsurface();
                                         }
                                     }
-                            } else if (edit_mode == 4) { //selected path sprite
+                            } else if (edit_mode == WorldModePathSprite) { //selected path sprite
                                     short iAdjustedTile = AdjustForeground(set_tile, iCol, iRow);
                                     bool fNeedUpdate = false;
 
@@ -360,18 +360,18 @@ int editor_edit()
 
                                     if (fNeedUpdate)
                                         updateworldsurface();
-                            } else if (edit_mode == 5) { //selected vehicle
+                            } else if (edit_mode == WorldModeVehicle) { //selected vehicle
                                     AddVehicleToTile(iCol, iRow, set_tile);
-                            } else if (edit_mode == 6) { //selected warp
+                            } else if (edit_mode == WorldModeWarp) { //selected warp
                                     AddWarpToTile(iCol, iRow, set_tile);
-                            } else if (edit_mode == 7) { //water
+                            } else if (edit_mode == WorldModeWater) { //water
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundWater != set_tile) {
                                         g_worldmap.getTile(iCol, iRow).iBackgroundWater = set_tile;
                                         updateworldsurface();
                                     }
-                            } else if (edit_mode == 8) { //boundary
+                            } else if (edit_mode == WorldModeBoundary) { //boundary
                                     g_worldmap.getTile(iCol, iRow).iVehicleBoundary = set_tile;
-                            } else if (edit_mode == 9) {
+                            } else if (edit_mode == WorldModeStage) {
                                     //if the stage was placed on a start tile
                                 if (g_worldmap.getTile(iCol, iRow).iType == 1) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = 0;
@@ -381,7 +381,7 @@ int editor_edit()
                                     g_worldmap.getTile(iCol, iRow).iType = set_tile;
                                 }
                         } else if (event.button.button == SDL_BUTTON_RIGHT) {
-                            if (edit_mode == 0) {
+                            if (edit_mode == WorldModeBackground) {
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundSprite != 0 || fAutoPaint) {
                                         bool fNeedUpdate = false;
 
@@ -398,17 +398,17 @@ int editor_edit()
                                         if (fNeedUpdate)
                                             updateworldsurface();
                                     }
-                            } else if (edit_mode == 1) {
+                            } else if (edit_mode == WorldModeForeground) {
                                 if (g_worldmap.getTile(iCol, iRow).iForegroundSprite != 0) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = 0;
                                         updateworldsurface();
                                     }
-                            } else if (edit_mode == 2) {
+                            } else if (edit_mode == WorldModeConnection) {
                                     g_worldmap.getTile(iCol, iRow).iConnectionType = 0;
 
                                     if (fAutoPaint)
                                         UpdatePath(iCol, iRow);
-                            } else if (edit_mode == 3) { //selected start/door
+                            } else if (edit_mode == WorldModeStartDoor) { //selected start/door
                                 if (g_worldmap.getTile(iCol, iRow).iType == 1) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = 0;
                                         updateworldsurface();
@@ -418,7 +418,7 @@ int editor_edit()
                                     }
 
                                     g_worldmap.getTile(iCol, iRow).iType = 0;
-                            } else if (edit_mode == 4) {
+                            } else if (edit_mode == WorldModePathSprite) {
                                     bool fNeedUpdate = false;
 
                                 if (!fAutoPaint && g_worldmap.getTile(iCol, iRow).iForegroundSprite != 0) {
@@ -439,19 +439,19 @@ int editor_edit()
 
                                     if (fNeedUpdate)
                                         updateworldsurface();
-                            } else if (edit_mode == 5) {
+                            } else if (edit_mode == WorldModeVehicle) {
                                     RemoveVehicleFromTile(iCol, iRow);
                                     iStageDisplay = -1;
-                            } else if (edit_mode == 6) {
+                            } else if (edit_mode == WorldModeWarp) {
                                     RemoveWarpFromTile(iCol, iRow);
-                            } else if (edit_mode == 7) { //water
+                            } else if (edit_mode == WorldModeWater) { //water
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundWater != 0) {
                                         g_worldmap.getTile(iCol, iRow).iBackgroundWater = 0;
                                         updateworldsurface();
                                     }
-                            } else if (edit_mode == 8) { //boundary
+                            } else if (edit_mode == WorldModeBoundary) { //boundary
                                     g_worldmap.getTile(iCol, iRow).iVehicleBoundary = 0;
-                            } else if (edit_mode == 9) { //stage
+                            } else if (edit_mode == WorldModeStage) { //stage
                                     g_worldmap.getTile(iCol, iRow).iType = 0;
                                     iStageDisplay = -1;
                                 }
@@ -470,7 +470,7 @@ int editor_edit()
 
                     if (iButtonX >= 0 && iButtonY >= 0 && iButtonX < iWorldWidth * TILESIZE && iButtonY < iWorldHeight * TILESIZE) {
                         if (event.motion.state == SDL_BUTTON_MASK(SDL_BUTTON_LEFT) && !ignoreclick) {
-                            if (edit_mode == 0) { //selected background
+                            if (edit_mode == WorldModeBackground) { //selected background
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundSprite != set_tile || fAutoPaint) {
                                         bool fNeedUpdate = false;
                                     if (g_worldmap.getTile(iCol, iRow).iBackgroundSprite != set_tile) {
@@ -486,17 +486,17 @@ int editor_edit()
                                         if (fNeedUpdate)
                                             updateworldsurface();
                                     }
-                            } else if (edit_mode == 1) {
+                            } else if (edit_mode == WorldModeForeground) {
                                 if (g_worldmap.getTile(iCol, iRow).iForegroundSprite != set_tile) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = set_tile;
                                         updateworldsurface();
                                     }
-                            } else if (edit_mode == 2) {
+                            } else if (edit_mode == WorldModeConnection) {
                                     g_worldmap.getTile(iCol, iRow).iConnectionType = set_tile;
 
                                     if (fAutoPaint)
                                         UpdatePath(iCol, iRow);
-                            } else if (edit_mode == 3) { //selected stage/door
+                            } else if (edit_mode == WorldModeStartDoor) { //selected stage/door
                                 if (set_tile <= 1) {
                                     if (g_worldmap.getTile(iCol, iRow).iForegroundSprite != set_tile + WORLD_START_SPRITE_OFFSET) {
                                             g_worldmap.getTile(iCol, iRow).iType = 1;
@@ -513,7 +513,7 @@ int editor_edit()
                                             updateworldsurface();
                                         }
                                     }
-                            } else if (edit_mode == 4) {
+                            } else if (edit_mode == WorldModePathSprite) {
                                     short iAdjustedTile = AdjustForeground(set_tile, iCol, iRow);
                                     bool fNeedUpdate = false;
 
@@ -535,16 +535,16 @@ int editor_edit()
 
                                     if (fNeedUpdate)
                                         updateworldsurface();
-                            } else if (edit_mode == 5) {
+                            } else if (edit_mode == WorldModeVehicle) {
                                     AddVehicleToTile(iCol, iRow, set_tile);
-                            } else if (edit_mode == 6) {
+                            } else if (edit_mode == WorldModeWarp) {
                                     AddWarpToTile(iCol, iRow, set_tile);
-                            } else if (edit_mode == 7) { //water
+                            } else if (edit_mode == WorldModeWater) { //water
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundWater != set_tile) {
                                         g_worldmap.getTile(iCol, iRow).iBackgroundWater = set_tile;
                                         updateworldsurface();
                                     }
-                            } else if (edit_mode == 9) { //stage
+                            } else if (edit_mode == WorldModeStage) { //stage
                                     //if the stage was placed on a start tile
                                 if (g_worldmap.getTile(iCol, iRow).iType == 1) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = 0;
@@ -554,7 +554,7 @@ int editor_edit()
                                     g_worldmap.getTile(iCol, iRow).iType = set_tile;
                                 }
                         } else if (event.motion.state == SDL_BUTTON_MASK(SDL_BUTTON_RIGHT)) {
-                            if (edit_mode == 0) { //selected background
+                            if (edit_mode == WorldModeBackground) { //selected background
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundSprite != 0 || fAutoPaint) {
                                         bool fNeedUpdate = false;
                                     if (g_worldmap.getTile(iCol, iRow).iBackgroundSprite != 0) {
@@ -570,17 +570,17 @@ int editor_edit()
                                         if (fNeedUpdate)
                                             updateworldsurface();
                                     }
-                            } else if (edit_mode == 1) {
+                            } else if (edit_mode == WorldModeForeground) {
                                 if (g_worldmap.getTile(iCol, iRow).iForegroundSprite != 0) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = 0;
                                         updateworldsurface();
                                     }
-                            } else if (edit_mode == 2) {
+                            } else if (edit_mode == WorldModeConnection) {
                                     g_worldmap.getTile(iCol, iRow).iConnectionType = 0;
 
                                     if (fAutoPaint)
                                         UpdatePath(iCol, iRow);
-                            } else if (edit_mode == 3) {
+                            } else if (edit_mode == WorldModeStartDoor) {
                                 if (g_worldmap.getTile(iCol, iRow).iType == 1) {
                                         g_worldmap.getTile(iCol, iRow).iForegroundSprite = 0;
                                         updateworldsurface();
@@ -590,7 +590,7 @@ int editor_edit()
                                     }
 
                                     g_worldmap.getTile(iCol, iRow).iType = 0;
-                            } else if (edit_mode == 4) {
+                            } else if (edit_mode == WorldModePathSprite) {
                                     bool fNeedUpdate = false;
 
                                 if (!fAutoPaint && g_worldmap.getTile(iCol, iRow).iForegroundSprite != 0) {
@@ -611,17 +611,17 @@ int editor_edit()
 
                                     if (fNeedUpdate)
                                         updateworldsurface();
-                            } else if (edit_mode == 5) { //vehicles
+                            } else if (edit_mode == WorldModeVehicle) { //vehicles
                                     RemoveVehicleFromTile(iCol, iRow);
                                     iStageDisplay = -1;
-                            } else if (edit_mode == 6) { //Warps
+                            } else if (edit_mode == WorldModeWarp) { //Warps
                                     RemoveWarpFromTile(iCol, iRow);
-                            } else if (edit_mode == 7) { //water
+                            } else if (edit_mode == WorldModeWater) { //water
                                 if (g_worldmap.getTile(iCol, iRow).iBackgroundWater != 0) {
                                         g_worldmap.getTile(iCol, iRow).iBackgroundWater = 0;
                                         updateworldsurface();
                                     }
-                            } else if (edit_mode == 9) { //stage
+                            } else if (edit_mode == WorldModeStage) { //stage
                                     g_worldmap.getTile(iCol, iRow).iType = 0;
                                     iStageDisplay = -1;
                                 }
@@ -629,7 +629,7 @@ int editor_edit()
                         }
 
                         //Scan to see if we are mousing over a stage
-                    if (edit_mode == 5) {
+                    if (edit_mode == WorldModeVehicle) {
                             iStageDisplay = -1;
 
                             auto itr = vehiclelist.begin(), lim = vehiclelist.end();
@@ -642,7 +642,7 @@ int editor_edit()
 
                                 itr++;
                             }
-                    } else if (edit_mode == 9) {
+                    } else if (edit_mode == WorldModeStage) {
                             iStageDisplay = -1;
                         if (iCol >= 0 && iRow >= 0 && iCol < iWorldWidth && iRow < iWorldHeight) {
                                 short iType = g_worldmap.getTile(iCol, iRow).iType - 6;
@@ -708,7 +708,7 @@ int editor_edit()
 #endif
         } else {
             //Draw Paths
-            if (edit_mode == 2) {
+            if (edit_mode == WorldModeConnection) {
                 for (short iRow = draw_offset_row; iRow < draw_offset_row + 15 && iRow < iWorldHeight; iRow++) {
                     for (short iCol = draw_offset_col; iCol <= draw_offset_col + 20 && iCol < iWorldWidth; iCol++) {
                         short iConnection = g_worldmap.getTile(iCol, iRow).iConnectionType;
@@ -717,7 +717,7 @@ int editor_edit()
                             spr_path.draw((iCol - draw_offset_col) * TILESIZE + draw_offset_x, (iRow - draw_offset_row) * TILESIZE + draw_offset_y, {(iConnection - 1) << 5, 0, TILESIZE, TILESIZE});
                     }
                 }
-            } else if (edit_mode == 6) { //draw warps
+            } else if (edit_mode == WorldModeWarp) { //draw warps
                 auto itr = warplist.begin(), lim = warplist.end();
                 while (itr != lim) {
                     WorldWarp * warp = itr->get();
@@ -740,7 +740,7 @@ int editor_edit()
 
                     itr++;
                 }
-            } else if (edit_mode == 8) { //draw boundaries
+            } else if (edit_mode == WorldModeBoundary) { //draw boundaries
                 int color = SDL_MapSurfaceRGB(blitdest, 255, 0, 255);
                 for (short iRow = draw_offset_row; iRow < draw_offset_row + 15 && iRow < iWorldHeight; iRow++) {
                     for (short iCol = draw_offset_col; iCol <= draw_offset_col + 20 && iCol < iWorldWidth; iCol++) {
@@ -756,7 +756,7 @@ int editor_edit()
                         }
                     }
                 }
-            } else if (edit_mode == 9) { //draw stages
+            } else if (edit_mode == WorldModeStage) { //draw stages
                 int color = SDL_MapSurfaceRGB(blitdest, 0, 0, 255);
                 for (short iRow = draw_offset_row; iRow < draw_offset_row + 15 && iRow < iWorldHeight; iRow++) {
                     for (short iCol = draw_offset_col; iCol <= draw_offset_col + 20 && iCol < iWorldWidth; iCol++) {
@@ -778,7 +778,7 @@ int editor_edit()
                 }
             }
 
-            if (edit_mode == 5 || edit_mode == 8) { //draw vehicles
+            if (edit_mode == WorldModeVehicle || edit_mode == WorldModeBoundary) { //draw vehicles
                 auto itr = vehiclelist.begin(), lim = vehiclelist.end();
                 int color = SDL_MapSurfaceRGB(blitdest, 0, 0, 128);
                 while (itr != lim) {
@@ -792,11 +792,11 @@ int editor_edit()
 
                     rm->spr_worldvehicle[0].draw(ix, iy, {vehicle->getDrawDirection() << 5, vehicle->getDrawSprite() << 5, 32, 32});
 
-                    if (edit_mode == 5) {
+                    if (edit_mode == WorldModeVehicle) {
                         rm->spr_worldforegroundspecial[0].draw(ix, iy, {(vehicle->getActionId() % 10) << 5, (vehicle->getActionId() / 10) << 5, 32, 32});
                     }
 
-                    if (edit_mode == 8) {
+                    if (edit_mode == WorldModeBoundary) {
                         short iBoundary = vehicle->getBoundary() - 1;
                         if (iBoundary == -1)
                             rm->spr_worldforegroundspecial[0].draw(ix, iy, {288, 288, 32, 32});
@@ -807,7 +807,7 @@ int editor_edit()
                     itr++;
                 }
 
-                if (edit_mode == 5) {
+                if (edit_mode == WorldModeVehicle) {
                     if (iStageDisplay >= 0) {
                         DisplayStageDetails(false, iStageDisplay, mouse_x, mouse_y);
                     }

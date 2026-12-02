@@ -510,7 +510,7 @@ void CPlayerAI::Think(COutputControl * playerKeys)
             const int value = nearestObjects.goalValue;
             if (strong)
                 actionType = ACTION_FIGHT;
-            else if (value >= 60 && pPlayer->powerup <= 0 && !strong && nearestObjects.playerdistance >= 48 * 48 &&
+            else if (value >= 60 && pPlayer->powerup < PowerFire && !strong && nearestObjects.playerdistance >= 48 * 48 &&
                      nearestObjects.goaldistance < nearestObjects.playerdistance * 4)
                 actionType = ACTION_GOAL;
             else if (value < 30 && nearestObjects.playerdistance < 120 * 120)
@@ -531,7 +531,7 @@ void CPlayerAI::Think(COutputControl * playerKeys)
             if (nearestObjects.playerdistance <= 4096 || nearestObjects.stompdistance <= 4096 || nearestObjects.threatdistance <= 4096)
                 playerKeys->game_turbo.fDown = true;
         } else {
-            if (pPlayer->powerup == -1 || !aiRandom().getBoolean(20))
+            if (pPlayer->powerup == PowerNone || !aiRandom().getBoolean(20))
                 playerKeys->game_turbo.fDown = true;
 
             if (carriedItem) {
@@ -1064,7 +1064,7 @@ void CPlayerAI::UseStoredPowerup(COutputControl * playerKeys, PowerupType poweru
             case PowerupType::Bomb:
             case PowerupType::Leaf:
             case PowerupType::PWings:
-                return pPlayer->powerup == -1;
+                return pPlayer->powerup == PowerNone;
             case PowerupType::Star:
                 return !pPlayer->isInvincible();
             case PowerupType::Bobomb:
@@ -2099,7 +2099,7 @@ void CPlayerAI::UseMovementItems(COutputControl * playerKeys, Action actionType,
     // P-Wings on the ground: a flight starts with a jump in the air, so to get somewhere far or high
     // (or onto an opponent from above) we take off
     if (!pPlayer->inair) {
-        if (pPlayer->powerup == 8 && hasTarget && actionType != ACTION_EVADE && !pPlayer->lockjump &&
+        if (pPlayer->powerup == PowerPWings && hasTarget && actionType != ACTION_EVADE && !pPlayer->lockjump &&
                 (dy < -40 || dx < -96 || dx > 96))
             jump = true;
         return;
@@ -2110,7 +2110,7 @@ void CPlayerAI::UseMovementItems(COutputControl * playerKeys, Action actionType,
     const int aboveDy = dy - 56;   // to a point a little above their head
 
     switch (pPlayer->powerup) {
-        case 3: // Feather: an extra jump at the top of a jump
+        case PowerFeather: // Feather: an extra jump at the top of a jump
             if (pPlayer->extrajumps < game_values.featherjumps && pPlayer->vely > -1.0f) {
                 // ... to get above an opponent next to us (not one right over us), to a goal above
                 // us, or out of danger. (Using it more measured worse in AI comparisons, everyone
@@ -2124,14 +2124,14 @@ void CPlayerAI::UseMovementItems(COutputControl * playerKeys, Action actionType,
             }
             break;
 
-        case 7: // Leaf: shake the tail to glide over danger or across to a goal
+        case PowerLeaf: // Leaf: shake the tail to glide over danger or across to a goal
             if (pPlayer->vely > 1.0f && (fallingIntoDanger || (actionType == ACTION_GOAL && hasTarget && dy > -40 && (dx < -64 || dx > 64)))) {
                 freshJump();
                 aibench::count(aibench::ItemLeaf, pPlayer->globalID);
             }
             break;
 
-        case 8: // P-Wings: fly over an opponent and dive onto them, to a goal, or out of danger
+        case PowerPWings: // P-Wings: fly over an opponent and dive onto them, to a goal, or out of danger
             if (pPlayer->flying) {
                 jump = true;   // letting go of jump ends the flight (CPlayer::move keeps it held)
                 // Not above the top of the screen: staying there a few seconds kills (the out of
@@ -2170,7 +2170,7 @@ void CPlayerAI::UseMovementItems(COutputControl * playerKeys, Action actionType,
 void CPlayerAI::AimWeapon(COutputControl * playerKeys, Action actionType)
 {
     const short powerup = pPlayer->powerup;
-    if (pPlayer->bobomb || pPlayer->carriedItem || powerup < 1 || powerup > 7)
+    if (pPlayer->bobomb || pPlayer->carriedItem || powerup < PowerFire || powerup > PowerLeaf)
         return;
 
     const int px = pPlayer->ix + PW / 2;
@@ -2188,23 +2188,23 @@ void CPlayerAI::AimWeapon(COutputControl * playerKeys, Action actionType)
         const bool inFront = dx == 0 || (dx > 0) == facingRight;
 
         switch (powerup) {
-            case 1: // fireballs roll along the floor: same level or a little lower
+            case PowerFire: // fireballs roll along the floor: same level or a little lower
                 aligned = inFront && adx < 260 && dy > -20 && dy < 48;
                 break;
-            case 5: // ice blast flies straight
+            case PowerIceWand: // ice blast flies straight
                 aligned = inFront && adx < 300 && dy > -24 && dy < 24;
                 break;
-            case 4: // boomerang flies straight and comes back
+            case PowerBoomerang: // boomerang flies straight and comes back
                 aligned = inFront && adx < 320 && dy > -28 && dy < 28;
                 break;
-            case 2: // hammers arc up and forward
+            case PowerHammer: // hammers arc up and forward
                 aligned = inFront && adx > 16 && adx < 180 && dy > -120 && dy < 40;
                 break;
-            case 6: // bombs are thrown in a short arc
+            case PowerBomb: // bombs are thrown in a short arc
                 aligned = inFront && adx > 24 && adx < 170 && dy > -60 && dy < 60;
                 break;
-            case 3: // cape and tail spin hit right next to us
-            case 7:
+            case PowerFeather: // cape and tail spin hit right next to us
+            case PowerLeaf:
                 aligned = adx < 44 && dy > -30 && dy < 30;
                 break;
         }

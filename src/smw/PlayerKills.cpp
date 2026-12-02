@@ -75,7 +75,7 @@ PlayerKillType CPlayer::KilledPlayer(CPlayer * killed, PlayerDeathStyle deathsty
     if (PlayerKillType::NonKill != iKillType || fForce) {
         if (killed->bobomb) {
             killed->diedas = 2;
-            killer->SetPowerup(0);
+            killer->SetPowerup(PowerBobomb);
         }
 
         if (deathstyle == PlayerDeathStyle::Jump)

@@ -100,6 +100,14 @@ inline FrameRateMode GetFrameRateMode(short framelimiter)
     }
 }
 
+// Who plays a slot (CGameConfig::playercontrol): no one, a person, the CPU. (A plain enum on a short:
+// the menus step through them with ++ and --; PlayerSlot, the options file's, has the same order)
+enum PlayerControl : short {
+    ControlNone = 0,
+    ControlHuman = 1,
+    ControlCpu = 2,
+};
+
 // the real configuration class
 class CGameConfig {
 public:

@@ -78,9 +78,9 @@ bool B_WeaponBreakableBlock::hitbottom(CPlayer * player, bool useBehavior)
     if (useBehavior && state == 0) {
         //If the player has a cape and they used it for a feather destroyable block, then kill it
         bool fTriggerBlock = false;
-        if (iType == WeaponDamageType::Feather && player->powerup == 3 && player->extrajumps > 0) {
+        if (iType == WeaponDamageType::Feather && player->powerup == PowerFeather && player->extrajumps > 0) {
             fTriggerBlock = true;
-        } else if (iType == WeaponDamageType::PWings && player->powerup == 8 && player->flying) {
+        } else if (iType == WeaponDamageType::PWings && player->powerup == PowerPWings && player->flying) {
             fTriggerBlock = true;
         } else if (iType == WeaponDamageType::Star && player->isInvincible()) {
             fTriggerBlock = true;

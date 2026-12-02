@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../leveleditor/LevelEditMode.h"
+
 #include <SDL3/SDL_keycode.h>
 
 #include <string>
@@ -21,8 +23,7 @@ bool blockProperties();
 // The block at the cell has contents to set (a ? block and the like: K opens them, at the mouse)
 bool hasProperties(int col, int row);
 
-// The editor's edit_mode: 0 blocks, 1 tiles, 2 warps, 3 move, 4 no player spawn,
-// 5 no item spawn, 6 tile types, 7 map items, 8 animated tiles
+// The editor's edit_mode (LevelEditMode)
 int mode();
 void setMode(int mode);
 
@@ -99,7 +100,7 @@ void paste(int col, int row);
 // ---- what is selected, to come back to (the recently used)
 
 struct Brush {
-    int mode = -1;    // 0 a block, 1 tiles, 6 a tile type, 7 a map item (-1: none)
+    int mode = -1;    // LevelModeBlocks, LevelModeTiles, LevelModeTileTypes or LevelModeMapItems (-1: none)
     int id = 0;       // the block, the item, the tile type; the tileset
     bool on = true;   // (a switch, a switch block: how it starts)
     int x = 0, y = 0, cols = 1, rows = 1;    // (tiles: where in the tileset)

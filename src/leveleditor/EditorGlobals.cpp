@@ -40,7 +40,7 @@ int				set_mapitem = 0;
 int				set_direction = 0;
 int				set_connection = 0;
 
-int				edit_mode = 1;
+int				edit_mode = LevelModeTiles;
 int				selected_layer = 0;
 int				nospawn_mode = 0;
 

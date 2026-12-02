@@ -232,7 +232,7 @@ void CPlayer::trySuperJumping(short movement_direction)
 
 void CPlayer::tryCapeDoubleJump(short movement_direction)
 {
-    assert(powerup == 3);
+    assert(powerup == PowerFeather);
     if (kuriboshoe.is_on())
         return;
 
@@ -254,7 +254,7 @@ void CPlayer::tryCapeDoubleJump(short movement_direction)
 
 void CPlayer::tryStartFlying()
 {
-    assert(powerup == 8);
+    assert(powerup == PowerPWings);
     if (kuriboshoe.is_on() || flying || extrajumps != 0)
         return;
 
@@ -274,10 +274,10 @@ void CPlayer::tryShakingTail()
     if (auto* gmChicken = dynamic_cast<CGM_Chicken*>(game_values.gamemode)) {
         isGlidingChicken = gmChicken->chicken() == this
             && game_values.gamemodesettings.chicken.glide
-            && powerup == -1;
+            && powerup == PowerNone;
     }
 
-    if (powerup == 7 || isGlidingChicken) {
+    if (powerup == PowerLeaf || isGlidingChicken) {
         if (game_values.leaflimit == 0 || projectilelimit > 0)
             tail.shake(*this);
     }
@@ -340,7 +340,7 @@ void CPlayer::move()
                     suicidetimer.reset();
             }
             //Let go of the jump button so that we clear "lockjump" so we can jump again when we hit the ground if we want to
-            if (inair && vely > 0 && (powerup != 3 || lockjump) && !(flying && pPlayerAI->keepsFlying()))
+            if (inair && vely > 0 && (powerup != PowerFeather || lockjump) && !(flying && pPlayerAI->keepsFlying()))
                 playerKeys->game_jump.fDown = false;
         }
     }
@@ -445,9 +445,9 @@ void CPlayer::move()
                         tryFallingThroughPlatform(movement_direction);
                     } else if (superjumptimer > 0) {
                         trySuperJumping(movement_direction);
-                    } else if (powerup == 3) {
+                    } else if (powerup == PowerFeather) {
                         tryCapeDoubleJump(movement_direction);
-                    } else if (powerup == 8) { //Start pwings flight
+                    } else if (powerup == PowerPWings) { //Start pwings flight
                         tryStartFlying();
                     }
                     //This must come last or gliding chickens can't use powerups before this statement
