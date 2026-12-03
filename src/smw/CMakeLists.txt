@@ -2,12 +2,20 @@ add_executable(smw WIN32
 	main.cpp
 
 	ai.cpp
+	AIBench.cpp
+	AIDanger.cpp
+	AIGoals.cpp
+	AIInternal.h
+	AIItems.cpp
+	AIRoute.cpp
 	AINav.cpp
 	CpuDriver.cpp
 	CrashReport.cpp
 	CrashReport.h
 	MatchHistory.cpp
 	GameplayTheater.cpp
+	GameplayTheaterDraw.cpp
+	GameplayTheaterInternal.h
 	AIObjects.cpp
 	ai.h
 	FPSLimiter.cpp
@@ -17,6 +25,7 @@ add_executable(smw WIN32
 	GSGameplayInternal.h
 	GameplayCollisions.cpp
 	GameplayDebug.cpp
+	GameplayAutoTest.cpp
 	GameplayDraw.cpp
 	GameplayEffects.cpp
 	GameplayCorrection.cpp
@@ -24,6 +33,14 @@ add_executable(smw WIN32
 	GameplayInterpolation.h
 	GameplayMapObjects.cpp
 	GameplayEdit.cpp
+	GameplayEditDraw.cpp
+	GameplayEditHistory.cpp
+	GameplayEditInput.cpp
+	GameplayEditInternal.h
+	GameplayEditPause.cpp
+	GameplayEditScreen.cpp
+	GameplayEditScript.cpp
+	GameplayEditTools.cpp
 	GameplayPause.cpp
 	NetOverlay.cpp
 	NetOverlay.h
@@ -32,9 +49,16 @@ add_executable(smw WIN32
 	GameplayTick.cpp
 	GSMenu.cpp
 	GSMenu.h
+	GSMenuCodes.cpp
+	MenuLook.cpp
+	MenuLook.h
 	Determinism.cpp
 	Determinism.h
 	MenuAutoTest.cpp
+	MenuAutoTestEditors.cpp
+	MenuAutoTestInternal.h
+	MenuAutoTestMenus.cpp
+	MenuAutoTestOnline.cpp
 	MenuOnline.cpp
 	MenuOnlineSeries.cpp
 	MenuScript.cpp
@@ -59,6 +83,7 @@ add_executable(smw WIN32
 	world.h
 
 	../common/movingplatform.cpp
+	../common/MovingPlatformCollision.cpp
 	../common/movingplatform.h
 )
 
@@ -92,6 +117,8 @@ if(NOT EMSCRIPTEN)
 		editors/EditorInput.cpp
 		editors/EditorInput.h
 		editors/EditorInputDraw.cpp
+		editors/EditorInputEvents.cpp
+		editors/EditorInputWindow.cpp
 		editors/EditorInputInternal.h
 		editors/EditorLauncher.cpp
 		editors/EditorLauncher.h

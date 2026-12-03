@@ -163,7 +163,7 @@ void CGM_Boxes_MiniGame::ReleaseCoin(CPlayer &player)
 
         ifSoundOnPlay(rm->sfx_coin);
 
-        g_sim.objectcontainer[1].add(new MO_Coin(&rm->spr_coin, vel, pos, 2, -1, 2, 30, false));
+        g_sim.objectcontainer[1].add(new MO_Coin(&rm->spr_coin, vel, pos, 2, -1, MO_Coin::Minigame, 30, false));
     }
 }
 

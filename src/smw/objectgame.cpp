@@ -90,7 +90,7 @@ IO_MovingObject* spawnSpecialPowerup(short type, Vec2s spawnPos)
 
             return new PU_CoinPowerup(&rm->spr_coin, spawnPos, color, game_values.gamemode->gamemode == game_mode_greed ? iGreedValue[colorIdx] : iCoinValue[colorIdx]);
         }
-        case MINIGAME_COIN: return new MO_Coin(&rm->spr_coin, {0.0f, -VELJUMP / 2.0}, spawnPos, 2, -1, 2, 0, false);
+        case MINIGAME_COIN: return new MO_Coin(&rm->spr_coin, {0.0f, -VELJUMP / 2.0}, spawnPos, 2, -1, MO_Coin::Minigame, 0, false);
         case SECRET1_POWERUP: return new PU_SecretPowerup(&rm->spr_secret1, spawnPos, 0);
         case SECRET2_POWERUP: return new PU_SecretPowerup(&rm->spr_secret2, spawnPos, 1);
         case SECRET3_POWERUP: return new PU_SecretPowerup(&rm->spr_secret3, spawnPos, 2);

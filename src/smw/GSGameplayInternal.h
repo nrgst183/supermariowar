@@ -55,6 +55,14 @@ bool onlinePanelOpen();
 void closeOnlinePanel();
 void drawOnlinePanel();
 
+// Defined in GameplayAutoTest.cpp (--autotest)
+struct InputFrame;
+void resetAutoTestFrames();               // a match starts
+InputFrame autoTestHumanInput();          // --at-humans: the made-up humans' input (offline)
+uint8_t autoTestNetHumanInput(int slot);  // ... online: a local human slot's
+uint8_t lagTestInput(int slot);           // --at-lagtest: the scripted input, and the check of its timing
+void lagTestCheck(int inputDelay, int runAhead);
+
 // Defined in GameplayScoreboard.cpp
 void updateScoreboardAnimation();
 

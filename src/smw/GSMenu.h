@@ -8,6 +8,8 @@
 #include "MatchTypes.h"
 #include "rollback/NetSeries.h"
 
+#include <optional>
+
 namespace rollback {
 enum class LobbyAccess : uint8_t;
 }
@@ -217,6 +219,13 @@ class MenuState : public GameState
         void ApplyOnlineSettingRequests();
         void SyncOnlineSettingsView();
         MenuCodeEnum ShotsMenuUpdate();
+        // --at-match shots' roles (MenuAutoTest*.cpp): a group each (nothing: not one of theirs)
+        struct ShotsRun;
+#ifdef SMW_HAS_EDITORS
+        std::optional<MenuCodeEnum> ShotsEditorRoles(ShotsRun& run);
+#endif
+        std::optional<MenuCodeEnum> ShotsMenuRoles(ShotsRun& run);
+        MenuCodeEnum ShotsOnlineRoles(ShotsRun& run);
         void AutoTestAfterDraw();
 
         // Online tournament, tour and world (MenuOnlineSeries.cpp, rollback/NetSeries.h)

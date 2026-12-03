@@ -8,6 +8,7 @@
 
 #include "CoEdit.h"
 #include "LevelShell.h"
+#include "gfx.h"
 
 #include <SDL3/SDL.h>
 
@@ -213,6 +214,12 @@ struct UndoStep {
     std::vector<std::tuple<uint32_t, coedit::Bytes, coedit::Bytes>> changes;
 };
 
+// The level editor's pages (State::category): LEVEL_PAGES' order (EditorInputDraw.cpp)
+enum LevelPage : int {
+    LevelPageTerrain, LevelPageBlocks, LevelPageItems, LevelPageTypes, LevelPageZones, LevelPageWarps,
+    LevelPagePlatforms, LevelPageHazards, LevelPageModes, LevelPageLook, LevelPageFile,
+};
+
 struct State {
     bool active = false;
     Editor editor = Editor::Level;
@@ -251,7 +258,7 @@ struct State {
     bool oskTyped = false;             // (its text shows once something is typed: until then the buffer is the dialog's own)
 
     //The editor window (Tab / Start)
-    int category = 1;                  // its page (Blocks first)
+    int category = LevelPageBlocks;    // its page (LevelPage; the world editor's: its group)
     bool dockLeft = false;             // at the left of the screen (else the right)
     int hover = -1;                    // the widget under the pointer
     SDL_Rect hoverRect {};             // (its place: the widgets are laid out again each frame)
@@ -369,8 +376,9 @@ constexpr int OSK_COL = 39;
 
 // ---- the level editor's quick palette (LB and RB on the map): the blocks, the items, the tile types
 
+enum QuickKind : int { QuickBlock, QuickItem, QuickTileType };
 struct Quick {
-    int kind;    // 0 a block, 1 an item, 2 a tile type
+    QuickKind kind;
     int id;
     bool on;
 };
@@ -411,5 +419,80 @@ bool toolUsable(int item, std::string* why = nullptr);
 
 // (EditorInputDraw.cpp) Presents the frame with the overlay; the screen keeps the editor's frame
 void present();
+
+// ---- (EditorInput.cpp) for the events the editors read (EditorInputEvents.cpp)
+
+void update();                     // a frame: the pointers, the keys, the test driver
+void toast(const std::string& text);
+void tapKey(SDL_Keycode key, bool shift = false, bool ctrl = false);
+void undoTrack();                  // the document's changes, as undo steps
+void undoApply(bool redo);
+void hoverAt(float x, float y);    // the window's widgets
+void clickAt(float x, float y);
+void openWindow(int owner);
+void recentStep(int delta);
+bool mapShown();
+void openTools(int owner);         // the tools menu
+void closeTools();
+void chooseTool(int item);
+int oskKeyAt(float x, float y);    // the on-screen keyboard
+void oskPress(int index);
+void oskShowPressed(OskKind kind, char ch = 0);
+
+// ---- shared by the window (EditorInputWindow.cpp) and the drawing on the map (EditorInputDraw.cpp)
+
+// 8x8 pixel art at twice the size: the tools' and the pages' icons
+using Art = std::vector<const char*>;
+const Art ART_BRUSH = {"......#.", ".....#w#", "....#ww#", "...#ww#.", "..#bb#..", ".#bbb#..", "#bbb#...", "###....."};
+const Art ART_ERASER = {"....###.", "...#www#", "..#www#.", ".#rrw#..", "#rrr#...", "#rr#....", ".##.....", "........"};
+const Art ART_MOVE = {"#.#.#.#.", "........", "#...###.", "....#ww#", "#...#ww#", ".....##.", "#.#.#.#.", "........"};
+const Art ART_PICK = {"......##", ".....#ww", "....#ww#", "...#ww#.", "..#bw#..", ".#bb#...", ".##.....", "#......."};
+const Art ART_EYE = {"........", "..####..", ".#wwww#.", "#ww##ww#", "#ww##ww#", ".#wwww#.", "..####..", "........"};
+const Art ART_SWAP = {"..#.....", ".##.....", "#######.", ".##.....", "..#..#..", ".....##.", "#######.", ".....#.."};
+const Art ART_CLOSE = {"........", ".##..##.", "..####..", "...##...", "..####..", ".##..##.", "........", "........"};
+const Art ART_PLAY = {".#......", ".##.....", ".#w#....", ".#ww#...", ".#ww#...", ".#w#....", ".##.....", ".#......"};
+const Art ART_GROUND = {"gggggggg", "gGgGgGgg", "bbbbbbbb", "bdbbbdbb", "bbbbbbbb", "bbbdbbbd", "bbbbbbbb", "dbbbbdbb"};
+const Art ART_SPRING = {"..####..", ".#gggg#.", "..#..#..", ".#.##.#.", "..#..#..", ".#.##.#.", "..#..#..", ".######."};
+const Art ART_TYPES = {"########", "#ww#cccc", "#ww#cccc", "########", "#rr#ssss", "#rr#ssss", "########", "........"};
+const Art ART_ZONE = {"..####..", ".#rrrr#.", "#rr..rr#", "#r..rrr#", "#r.rr.r#", "#rrr..r#", ".#rrrr#.", "..####.."};
+const Art ART_PIPE = {"########", "#ggGggg#", "########", ".#gGgg#.", ".#gGgg#.", ".#gGgg#.", ".#gGgg#.", ".######."};
+const Art ART_PLATFORM = {"........", "........", "########", "#bbdbbd#", "########", "...##...", "...##...", "..####.."};
+const Art ART_FIRE = {"...#....", "..#r#...", ".#rr#.#.", ".#ryr##.", "#ryyyr#.", "#ryyyr#.", ".#rrr#..", "..###..."};
+const Art ART_FLAG = {"#.......", "#rrrr...", "#rrrrr..", "#rrrr...", "#.......", "#.......", "#.......", "##......"};
+const Art ART_LOOK = {"########", "#cccccc#", "#ccwccc#", "#cc.ccc#", "#c...cc#", "#.....c#", "#gggggg#", "########"};
+const Art ART_DISK = {"#######.", "#w###w##", "#w#.#ww#", "#wwwwww#", "#cccccc#", "#cwwwwc#", "#cwwwwc#", "########"};
+// (EditorInputWindow.cpp)
+void drawArt(int x, int y, const Art& art, int scale = 2);
+std::string selectionName();            // what is selected now, small (the window's title row, the chip)
+void drawSelection(int x, int y);
+void drawBrush(const leveleditor::shell::Brush& b, int x, int y);    // something picked before, 32 pixels
+std::string brushName(const leveleditor::shell::Brush& b);
+void drawWindow();
+
+// (EditorInputDraw.cpp)
+void fill(int x, int y, int w, int h, SDL_Color c);
+
+// Some 32 pixel drawing, at another size: drawn on the side, then scaled (as pixel art)
+template <typename Draw>
+void drawScaled(int x, int y, int size, Draw draw)
+{
+    static SDL_Surface* canvas = nullptr;
+    if (!canvas) {
+        canvas = SDL_CreateSurface(32, 32, SDL_PIXELFORMAT_ARGB8888);
+        if (!canvas)
+            return;
+        SDL_SetSurfaceBlendMode(canvas, SDL_BLENDMODE_BLEND);
+    }
+    SDL_FillSurfaceRect(canvas, nullptr, SDL_MapSurfaceRGBA(canvas, 0, 0, 0, 0));
+    SDL_Surface* const was = screen;
+    SDL_Surface* const wasDest = blitdest;
+    screen = canvas;
+    blitdest = canvas;
+    draw(0, 0);
+    screen = was;
+    blitdest = wasDest;
+    const SDL_Rect dst {x, y, size, size};
+    SDL_BlitSurfaceScaled(canvas, nullptr, screen, &dst, SDL_SCALEMODE_PIXELART);
+}
 
 } // namespace editors::input::detail

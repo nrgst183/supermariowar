@@ -23,9 +23,9 @@ public:
     MenuCodeEnum SendInput(CPlayerInput * playerInput) override;
     MenuCodeEnum Modify(bool modify) override;
 
-    // 0: tagging the maps of the filter chosen; 1: choosing a map (of those the filters leave);
-    // FAVORITES: choosing one of the favorite maps
-    static constexpr short FAVORITES = 2;
+    // What it browses (Reset's type): FILTER, tagging the maps of the filter chosen; THUMBNAILS,
+    // choosing a map (of those the filters leave); FAVORITES, choosing one of the favorite maps
+    static constexpr short FILTER = 0, THUMBNAILS = 1, FAVORITES = 2;
     void Reset(short type);
 
     // The mouse: the thumbnails; one pointed at is chosen, clicked as A; the wheel turns the pages
@@ -57,7 +57,7 @@ private:
     short iFilterTagAnimationTimer = 0;
     short iFilterTagAnimationFrame = 0;
 
-    short iType = 0;
+    short iType = FILTER;
     std::vector<std::map<std::string, MapListNode>::iterator> m_favorites;    // (FAVORITES) the maps, as listed
     short iMapCount = 0;
 
