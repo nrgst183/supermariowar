@@ -28,6 +28,32 @@
 #include "gamemodes/Tag.h"
 #include "objects/MysteryMushroomTempPlayer.h"
 #include "objects/carriable/CO_ThrowBox.h"
+#ifdef _DEBUG
+// The debug-build keys below spawn these.
+#include "objects/carriable/CO_KuriboShoe.h"
+#include "objects/carriable/CO_Shell.h"
+#include "objects/carriable/CO_Spike.h"
+#include "objects/carriable/CO_Spring.h"
+#include "objects/powerup/PU_BobombPowerup.h"
+#include "objects/powerup/PU_BombPowerup.h"
+#include "objects/powerup/PU_BoomerangPowerup.h"
+#include "objects/powerup/PU_BulletBillPowerup.h"
+#include "objects/powerup/PU_ClockPowerup.h"
+#include "objects/powerup/PU_ExtraGuyPowerup.h"
+#include "objects/powerup/PU_FeatherPowerup.h"
+#include "objects/powerup/PU_FirePowerup.h"
+#include "objects/powerup/PU_HammerPowerup.h"
+#include "objects/powerup/PU_IceWandPowerup.h"
+#include "objects/powerup/PU_LeafPowerup.h"
+#include "objects/powerup/PU_ModPowerup.h"
+#include "objects/powerup/PU_MysteryMushroomPowerup.h"
+#include "objects/powerup/PU_PodoboPowerup.h"
+#include "objects/powerup/PU_PoisonPowerup.h"
+#include "objects/powerup/PU_PowPowerup.h"
+#include "objects/powerup/PU_PWingsPowerup.h"
+#include "objects/powerup/PU_StarPowerup.h"
+#include "objects/powerup/PU_Tanooki.h"
+#endif
 
 #include <format>
 #include <string>
