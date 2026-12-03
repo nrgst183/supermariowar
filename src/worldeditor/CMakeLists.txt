@@ -1,5 +1,6 @@
 add_executable(smw-worldedit WIN32
 	../common/movingplatform.cpp
+	../common/MovingPlatformCollision.cpp
 	../common/movingplatform.h
 	../smw/world.cpp
 	../smw/world.h

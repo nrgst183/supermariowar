@@ -42,12 +42,12 @@ MO_PirhanaPlant::MO_PirhanaPlant(Vec2s pos, short type, short freq, short direct
         ix += 32;
 
     if (iDirection <= 1) {
-        if (iType == 2)
+        if (iType == Tall)
             ih = 64;
         else
             ih = 48;
     } else {
-        if (iType == 2)
+        if (iType == Tall)
             iw = 64;
         else
             iw = 48;
@@ -118,7 +118,7 @@ void MO_PirhanaPlant::update()
         }
     }
 
-    if (iType == 1) {  // face the plant towards the nearest player
+    if (iType == Red) {  // face the plant towards the nearest player
         // Don't do this every frame, just once every 8 frames
         if (state > 0 && ++iActionTimer >= 8) {
             int distance_to_player = App::screenWidth * 1000;
@@ -155,7 +155,7 @@ void MO_PirhanaPlant::update()
             else if (dAngle >= -PI && dAngle < -HALF_PI)
                 iFrame = 3;
         }
-    } else if (iType == 2 || iType == 3) {  // Animate if these are animated plants
+    } else if (iType == Tall || iType == Short) {  // Animate if these are animated plants
         if (++iAnimationTimer >= 8) {
             iAnimationTimer = 0;
 
@@ -165,7 +165,7 @@ void MO_PirhanaPlant::update()
     }
 
     // Fire a fireball
-    if (iType <= 1 && state == 2 && iTimer == 30) {
+    if ((iType == Green || iType == Red) && state == 2 && iTimer == 30) {
         g_sim.objectcontainer[1].add(new OMO_StraightPathHazard(&rm->spr_hazard_fireball[fPreview ? 1 : 0], {static_cast<short>(iDirection != 3 ? ix + 7 : ix + iw - 23), static_cast<short>(iDirection != 1 ? iy + 7 : iy + ih - 23)}, GetFireballAngle(), 3.0f, 4, 8, 18, 18, 0, 0, 0, iFrame <= 1 ? 18 : 0, 18, 18));
     }
 }
@@ -271,7 +271,7 @@ void MO_PirhanaPlant::SetNewTimer()
     iTimer = iFreq + RANDOM_INT(iFreq);
 
     // Face the green fireball plant in a random direction
-    if (iType == 0) {
+    if (iType == Green) {
         // Only point flower towards directions that make sense
         if ((ix >> 5) == 19)
             iFrame = RANDOM_INT(2);

@@ -5,6 +5,11 @@ target_sources(smw PRIVATE
     MatchConfig.h
     NetGame.cpp
     NetGame.h
+    NetGameInternal.h
+    NetGameLobby.cpp
+    NetGameMatch.cpp
+    NetGameStart.cpp
+    NetGameTheater.cpp
     NetGameSeries.cpp
     SeriesState.cpp
     SeriesState.h
@@ -22,6 +27,9 @@ add_library(SmwRollbackNet STATIC
     NetConditionSim.cpp
     NetConditionSim.h
     NetLobby.cpp
+    NetLobbyHost.cpp
+    NetLobbyInternal.h
+    NetLobbyMessages.cpp
     NetLobby.h
     NetMesh.cpp
     NetMesh.h

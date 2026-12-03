@@ -71,7 +71,7 @@ void MI_MapBrowser::Draw()
 
                 mapSurfaces[iRow * 3 + iCol].draw(rSrc, blitdest, rDst);
 
-                if (iType == 0) {
+                if (iType == FILTER) {
                     if (mapListNodes[iRow * 3 + iCol]->pfFilters[game_values.selectedmapfilter])
                         rm->menu_map_filter.draw(rDst.x, rDst.y, {iFilterTagAnimationFrame, 24, 24, 24});
                 } else if (mapfavorites::isFavorite(mapNames[iRow * 3 + iCol])) {
@@ -95,7 +95,7 @@ void MI_MapBrowser::Draw()
 
         mapSurfaces[iSelectedRow * 3 + iSelectedCol].draw(rSrc, blitdest, rDst);
 
-        if (iType == 0) {
+        if (iType == FILTER) {
             if (mapListNodes[iSelectedRow * 3 + iSelectedCol]->pfFilters[game_values.selectedmapfilter])
                 rm->menu_map_filter.draw(rDst.x, rDst.y, {iFilterTagAnimationFrame, 24, 24, 24});
         } else if (mapfavorites::isFavorite(mapNames[iSelectedRow * 3 + iSelectedCol])) {
@@ -108,7 +108,7 @@ void MI_MapBrowser::Draw()
     //The title bar, as every menu's: what picking a map does here, and the page (over the top row's
     //frame, which comes up to it)
     UI_Menu::drawTitleBarBack();
-    rm->menu_font_large.drawCentered(320, 5, iType == 0 ? "Maps in this Filter" : iType == FAVORITES ? "Favorite Maps" : "Choose a Map");
+    rm->menu_font_large.drawCentered(320, 5, iType == FILTER ? "Maps in this Filter" : iType == FAVORITES ? "Favorite Maps" : "Choose a Map");
     if (iMapCount <= 0) {
         //(no favorites yet: how to star one)
         rm->menu_font_large.drawCentered(320, 200, "No favorite maps yet");
@@ -123,7 +123,7 @@ void MI_MapBrowser::Draw()
     //What the buttons do, in the footer (drawn last: the selected map's frame comes down to it)
     using prompts::Pad;
     using prompts::menuKey;
-    if (iType == 0) {
+    if (iType == FILTER) {
         menupanel::footer({{{Pad::A}, {menuKey(prompts::MENU_SELECT)}, "add / remove"}, {{Pad::B}, {menuKey(prompts::MENU_CANCEL)}, "back"}},
             "Tag the maps that go in the filter");
     } else {
@@ -165,7 +165,7 @@ MenuCodeEnum MI_MapBrowser::SendInput(CPlayerInput * playerInput)
             iPage = iSelectedIndex / 9;
 
             if (iOldPage != iPage)
-                LoadPage(iPage, iType == 1);
+                LoadPage(iPage, iType == THUMBNAILS);
 
             return MENU_CODE_NONE;
         }
@@ -187,7 +187,7 @@ MenuCodeEnum MI_MapBrowser::SendInput(CPlayerInput * playerInput)
             iPage = iSelectedIndex / 9;
 
             if (iOldPage != iPage)
-                LoadPage(iPage, iType == 1);
+                LoadPage(iPage, iType == THUMBNAILS);
 
             return MENU_CODE_NONE;
         }
@@ -205,7 +205,7 @@ MenuCodeEnum MI_MapBrowser::SendInput(CPlayerInput * playerInput)
 
                 if (--iSelectedRow < 0) {
                     iSelectedRow = 2;
-                    LoadPage(--iPage, iType == 1);
+                    LoadPage(--iPage, iType == THUMBNAILS);
                 }
             }
 
@@ -225,7 +225,7 @@ MenuCodeEnum MI_MapBrowser::SendInput(CPlayerInput * playerInput)
 
                 if (++iSelectedRow > 2) {
                     iSelectedRow = 0;
-                    LoadPage(++iPage, iType == 1);
+                    LoadPage(++iPage, iType == THUMBNAILS);
                 }
             }
 
@@ -235,7 +235,7 @@ MenuCodeEnum MI_MapBrowser::SendInput(CPlayerInput * playerInput)
         if (playerInput->outputControls[iPlayer].menu_select.fPressed)
             return activate();
 
-        if (playerInput->outputControls[iPlayer].menu_random.fPressed && iType != 0 && iMapCount > 0) {
+        if (playerInput->outputControls[iPlayer].menu_random.fPressed && iType != FILTER && iMapCount > 0) {
             mapfavorites::toggle(mapNames[iSelectedRow * 3 + iSelectedCol]);
             return MENU_CODE_NONE;
         }
@@ -252,7 +252,7 @@ MenuCodeEnum MI_MapBrowser::activate()
 {
     if (iMapCount <= 0)
         return MENU_CODE_NONE;
-    if (iType == 0) {
+    if (iType == FILTER) {
         mapListNodes[iSelectedRow * 3 + iSelectedCol]->pfFilters[game_values.selectedmapfilter] = !mapListNodes[iSelectedRow * 3 + iSelectedCol]->pfFilters[game_values.selectedmapfilter];
         game_values.fNeedWriteFilters = true;
         return MENU_CODE_NONE;
@@ -289,7 +289,7 @@ void MI_MapBrowser::choose(int index)
     const short page = static_cast<short>(index / 9);
     if (page != iPage) {
         iPage = page;
-        LoadPage(iPage, iType == 1);
+        LoadPage(iPage, iType == THUMBNAILS);
     }
 }
 
@@ -322,7 +322,7 @@ void MI_MapBrowser::Reset(short type)
 {
     iType = type;
 
-    if (iType == 0) {
+    if (iType == FILTER) {
         iSelectedIndex = maplist->GetCurrent()->second.iIndex;
 
         iFilterTagAnimationTimer = 0;
@@ -352,7 +352,7 @@ void MI_MapBrowser::Reset(short type)
     iSelectedCol = iSelectedIndex % 3;
     iPage = iSelectedIndex / 9;
 
-    LoadPage(iPage, iType == 1);
+    LoadPage(iPage, iType == THUMBNAILS);
 }
 
 void MI_MapBrowser::LoadPage(short page, bool fUseFilters)

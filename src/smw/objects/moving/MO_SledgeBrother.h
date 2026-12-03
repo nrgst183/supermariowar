@@ -21,7 +21,8 @@ public:
 protected:
     void SetLastAction(short type);
 
-    short iType;
+    short iType;    // a Boss (short: the rollback snapshots' layout)
+    Boss boss() const { return static_cast<Boss>(iType); }
 
     short iActionState;
     short iDestLocationX[5];

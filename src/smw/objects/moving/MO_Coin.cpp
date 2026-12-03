@@ -35,7 +35,7 @@ MO_Coin::MO_Coin(gfxSprite* nspr, Vec2f vel, Vec2s pos, short color, short team,
         placeCoin();
     }
 
-    if (iType == 0) {
+    if (iType == Respawning) {
         fObjectCollidesWithMap = false;
     } else {
         collision_detection_checksides();
@@ -44,11 +44,11 @@ MO_Coin::MO_Coin(gfxSprite* nspr, Vec2f vel, Vec2s pos, short color, short team,
 
 bool MO_Coin::collide(CPlayer* player)
 {
-    if (iUncollectableTime > 0 || (iType == 1 && (!game_values.gamemodesettings.greed.owncoins && iTeam == player->getTeamID())))
+    if (iUncollectableTime > 0 || (iType == Dropped && (!game_values.gamemodesettings.greed.owncoins && iTeam == player->getTeamID())))
         return false;
 
     if (!game_values.gamemode->gameover) {
-        if (iType == 2)
+        if (iType == Minigame)
             player->Score().subscore[0]++;
         else
             player->Score().AdjustScore(1);
@@ -60,7 +60,7 @@ bool MO_Coin::collide(CPlayer* player)
 
     ifSoundOnPlay(rm->sfx_coin);
 
-    if (iType == 0)
+    if (iType == Respawning)
         placeCoin();
     else
         dead = true;
@@ -70,7 +70,7 @@ bool MO_Coin::collide(CPlayer* player)
 
 void MO_Coin::update()
 {
-    if (iType != 1) {
+    if (iType != Dropped) {
         animate();
 
         if (++sparkleanimationtimer >= 4) {
@@ -84,13 +84,13 @@ void MO_Coin::update()
             placeCoin();
     }
 
-    if (iType != 0) {
+    if (iType != Respawning) {
         applyfriction();
         IO_MovingObject::update();
 
         iUncollectableTime--;
 
-        if (iType == 1 && iUncollectableTime < -game_values.gamemodesettings.greed.coinlife) {
+        if (iType == Dropped && iUncollectableTime < -game_values.gamemodesettings.greed.coinlife) {
             eyecandy[2].emplace<EC_SingleAnimation>(&rm->spr_fireballexplosion, ix, iy, 3, 8);
             dead = true;
         }
@@ -102,7 +102,7 @@ void MO_Coin::draw()
     IO_MovingObject::draw();
 
     // Draw sparkles
-    if (iType != 1)
+    if (iType != Dropped)
         rm->spr_shinesparkle.draw(ix - collisionOffsetX, iy - collisionOffsetY, {sparkledrawframe, 0, 32, 32});
 }
 

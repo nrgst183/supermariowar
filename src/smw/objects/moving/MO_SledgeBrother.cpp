@@ -65,7 +65,7 @@ short g_iSledgeBrotherWaitTime[3][5][2] = {
 MO_SledgeBrother::MO_SledgeBrother(gfxSprite* nspr, short platformY, Boss type)
     : IO_MovingObject(nspr, Vec2s::zero(), 8, 0, 32, 56, 8, 8)
 {
-    iType = static_cast<short>(type);  // FIXME
+    iType = static_cast<short>(type);
     state = 1;
     iActionState = 0;
     location = 2;
@@ -139,7 +139,7 @@ void MO_SledgeBrother::update()
         if (iy >= iPlatformY) {
             iActionState = 0;
 
-            if (iType == 0) {
+            if (boss() == Boss::Hammer) {
                 // Shake screen and kill players
                 ifSoundOnPlay(rm->sfx_thunder);
                 game_values.flags.screenshaketimer = 20;
@@ -147,7 +147,7 @@ void MO_SledgeBrother::update()
                 game_values.flags.screenshaketeamid = -1;
                 game_values.flags.screenshakekillinair = false;
                 game_values.flags.screenshakekillscount = 0;
-            } else if (iType == 1) {
+            } else if (boss() == Boss::Bomb) {
                 // Spawn thwomps
                 ifSoundOnPlay(rm->sfx_thunder);
 
@@ -160,7 +160,7 @@ void MO_SledgeBrother::update()
                     const float thwompVel = 2.0f + static_cast<float>(RANDOM_INT(20)) / 10.0f;
                     g_sim.objectcontainer[2].add(new OMO_Thwomp(&rm->spr_thwomp, thwompX, thwompVel));
                 }
-            } else if (iType == 2) {
+            } else if (boss() == Boss::Fire) {
                 // Spawn lots of podobos
                 ifSoundOnPlay(rm->sfx_thunder);
 
@@ -326,14 +326,14 @@ void MO_SledgeBrother::throwprojectile()
     iActionState = 3;
     arm_offset_x = 96;
 
-    if (iType == 0) {
+    if (boss() == Boss::Hammer) {
         float fHammerVelX = (static_cast<float>(RANDOM_INT(9) + 2)) / 2.0f - (face_right ? 0.0f : 6.0f);
         g_sim.objectcontainer[2].add(new MO_SledgeHammer(&rm->spr_sledgehammer, {static_cast<short>((face_right ? ix + 32 : ix) - collisionOffsetX), iy}, 8, {fHammerVelX, -HAMMERTHROW}, 5, -1, -1, -1, false));
-    } else if (iType == 1) {
+    } else if (boss() == Boss::Bomb) {
         float fBombVelX = (static_cast<float>(RANDOM_INT(5) + 12)) / 2.0f - (face_right ? 0.0f : 14.0f);
         float fBombVelY = -static_cast<float>(RANDOM_INT(13)) / 2.0f - 6.0f;
         g_sim.objectcontainer[2].add(new CO_Bomb(&rm->spr_bomb, {static_cast<short>(face_right ? ix + iw - 32 : ix - 20), iy}, {fBombVelX, fBombVelY}, 4, -1, -1, -1, RANDOM_INT(60) + 120));
-    } else if (iType == 2) {
+    } else if (boss() == Boss::Fire) {
         float fFireVelX = (static_cast<float>(RANDOM_INT(9) + 6)) / 2.0f - (face_right ? 0.0f : 10.0f);
         float fFireVelY = static_cast<float>(RANDOM_INT(17)) / 2.0f - 4.0f;
         g_sim.objectcontainer[2].add(new MO_SuperFireball(&rm->spr_superfireball, {static_cast<short>(face_right ? ix + iw - 32 : ix - 16), iy}, 4, {fFireVelX, fFireVelY}, 4, -1, -1, -1));
@@ -353,7 +353,7 @@ void MO_SledgeBrother::taunt()
     need_action[4] = 0;
 
     // If this is a bomb brother, push bombs away when taunting
-    if (iType == 1) {
+    if (boss() == Boss::Bomb) {
         pushBombs(g_sim.objectcontainer[2], ix + 32, iy + 32);
     }
 }

@@ -114,7 +114,7 @@ PlayerKillType CGM_Greed::ReleaseCoins(CPlayer &player, KillStyle style)
         float angle = -(static_cast<float>(RANDOM_INT(314))) / 100.0f;
         Vec2f vel(speed * cos(angle), speed * sin(angle));
 
-        g_sim.objectcontainer[1].add(new MO_Coin(&rm->spr_coin, vel, pos, player.getColorID(), player.getTeamID(), 1, 30, false));
+        g_sim.objectcontainer[1].add(new MO_Coin(&rm->spr_coin, vel, pos, player.getColorID(), player.getTeamID(), MO_Coin::Dropped, 30, false));
     }
 
     //Play warning sound if game is almost over

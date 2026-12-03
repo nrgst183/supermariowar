@@ -1,5 +1,6 @@
 add_executable(smw-leveledit WIN32
 	../common/movingplatform.cpp
+	../common/MovingPlatformCollision.cpp
 	../smw/FPSLimiter.cpp
 	EditorAnimation.cpp
 	EditorBackgrounds.cpp
