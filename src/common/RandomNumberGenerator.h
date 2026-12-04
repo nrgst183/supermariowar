@@ -13,8 +13,8 @@
 //    up in the match configuration. Values stored inside simulated objects use
 //    this generator too, even when they are only drawn (e.g. a colour), so that
 //    two peers simulating the same inputs end up with identical object state.
-//    In smw the instance lives in GameplayState (g_gs.rng) and is bound here at
-//    startup; tools that have no GameplayState use a built-in fallback.
+//    In smw the instance lives in the simulation state (g_sim.rng) and is bound
+//    here at startup (bindGameplay); tools that have no GameplayState use a built-in fallback.
 //
 //  - COSMETIC (COSMETIC_RANDOM_INT / COSMETIC_RANDOM_BOOL): state that lives
 //    outside the simulation and may differ between peers or between a

@@ -47,7 +47,6 @@ public:
     void flush() override;
     void disconnect(int connection) override;
 
-    const NetConditionSim* conditionSim() const { return m_sim.get(); }
     bool idle() const override { return !m_sim || m_sim->pending() == 0; }
     void close(uint32_t timeoutMs) override;
 

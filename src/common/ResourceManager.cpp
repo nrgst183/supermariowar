@@ -510,11 +510,6 @@ gfxSprite mapLayer()
 
 void CResourceManager::loadAllGraphics()
 {
-    const fs::path graphicspack = gamegraphicspacklist->currentPath();
-    const auto builder = [&graphicspack](std::string_view relpath) {
-        return ImageLoader(convertPath(relpath, graphicspack));
-    };
-
     loadMenuGraphics();
     loadWorldGraphics();
     loadGameGraphics();

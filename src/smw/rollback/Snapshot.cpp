@@ -157,7 +157,6 @@ void saveState(Snapshot& snapshot)
         snapshot.m_spans.push_back({static_cast<uint32_t>(at), static_cast<uint32_t>(snapshot.m_arenaUsed - at)});
         saved += snapshot.m_arenaUsed - at;
     }
-    snapshot.m_arenaSaved = saved;
 
     // Then the regions: lay them out first, to know the size
     size_t offset = saved;

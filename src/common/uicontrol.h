@@ -135,9 +135,6 @@ public:
         fLocked = locked;
         Disable(locked);
     }
-    bool IsLocked() const {
-        return fLocked;
-    }
 
     bool Select(bool select) {
         fSelected = select;

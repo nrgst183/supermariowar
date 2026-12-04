@@ -377,7 +377,6 @@ public:
     // A peer's address as we reach it ("192.168.1.20" and its port); false if not connected
     bool peerAddress(int peer, std::string& host, uint16_t& port) const;
     // The host is gone and the others are agreeing on who is still here
-    bool hostGonePending() const { return m_hostGoneMs != 0; }
     const MapTransferInfo& mapTransfer() const { return m_transferInfo; }
     bool canStart(std::string& why) const;
     // Host: every joiner is ready and connected to every other one (canStart()

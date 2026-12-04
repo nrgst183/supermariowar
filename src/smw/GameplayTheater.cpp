@@ -212,12 +212,13 @@ void GameplayState::theaterEvent(const SDL_Event& event)
                 th.moment = -1;
             else if (key == SDLK_PAGEDOWN || key == SDLK_PERIOD)
                 th.moment = 1;
-            else if (key == SDLK_HOME)
+            else if (key == SDLK_HOME) {
                 if (!following())
                     seekTo(0);
-            else if (key == SDLK_END)
+            } else if (key == SDLK_END) {
                 if (!following())
                     seekTo(replay::playbackStatus().total);
+            }
             break;
         }
         case SDL_EVENT_MOUSE_BUTTON_DOWN: {
@@ -278,20 +279,12 @@ void GameplayState::theaterEvent(const SDL_Event& event)
     }
 }
 
-void GameplayState::updateReplay()
-{
-    lastUpdateTicked = false;
-    Theater& th = g_theater;
-    handleInput();    //(the keyboard and mouse: theaterEvent)
-    if (game_values.appstate == AppState::Quit)
-        return;
-    //(the game's pause and exit dialogs aren't used here)
-    game_values.flags.pausegame = false;
-    game_values.flags.exitinggame = false;
-    if (updateMatchTransition())
-        return;
+namespace {
 
-    //The controller
+// The controller's buttons this frame, as the same requests as the keys and the mouse (in the leave
+// dialog: A leaves, B stays). True: the dialog said leave
+bool readController(Theater& th)
+{
     th.lastPad = th.pad;
     th.pad = th.pads.any() ? th.pads.merged() : prompts::PadState();
     bool controller = false;
@@ -309,33 +302,34 @@ void GameplayState::updateReplay()
             th.confirmLeave = false;
         th.playPause = th.followNext = th.toggleHide = th.toggleHelp = false;
         th.skip = th.speedChange = th.moment = 0;
-        if (th.leave) {
-            leaveReplay();
-            return;
-        }
-    } else {
-        if (padPressed(prompts::A) || padPressed(prompts::START))
-            th.playPause = true;
-        //(B asks first, unless the replay is over or the help is open)
-        if (padPressed(prompts::B)) {
-            if (th.help || replay::playbackStatus().finished)
-                th.leave = true;
-            else
-                th.confirmLeave = true;
-        }
-        if (padPressed(prompts::X))
-            th.followNext = true;
-        if (padPressed(prompts::Y))
-            th.toggleHide = true;
-        if (padPressed(prompts::BACK))
-            th.toggleHelp = true;
-        if (padPressed(prompts::UP))
-            th.speedChange = 1;
-        if (padPressed(prompts::DOWN))
-            th.speedChange = -1;
+        return th.leave;
     }
+    if (padPressed(prompts::A) || padPressed(prompts::START))
+        th.playPause = true;
+    //(B asks first, unless the replay is over or the help is open)
+    if (padPressed(prompts::B)) {
+        if (th.help || replay::playbackStatus().finished)
+            th.leave = true;
+        else
+            th.confirmLeave = true;
+    }
+    if (padPressed(prompts::X))
+        th.followNext = true;
+    if (padPressed(prompts::Y))
+        th.toggleHide = true;
+    if (padPressed(prompts::BACK))
+        th.toggleHelp = true;
+    if (padPressed(prompts::UP))
+        th.speedChange = 1;
+    if (padPressed(prompts::DOWN))
+        th.speedChange = -1;
+    return false;
+}
 
-    //The help: the same button closes it (and B / Escape)
+// The help and leaving: the help's button closes it (and so do B and Escape: they don't leave then).
+// True: leave
+bool settleLeave(Theater& th)
+{
     if (th.confirmLeave && th.leave && !padPressed(prompts::A) && !padPressed(prompts::START)) {
         th.leave = false;
         th.confirmLeave = false;
@@ -346,44 +340,29 @@ void GameplayState::updateReplay()
     }
     if (th.toggleHelp)
         th.help = !th.help;
-    if (th.leave) {
-        leaveReplay();
-        return;
-    }
+    return th.leave;
+}
 
-    //(--net-theater: the host's part of the test: pause, play on at 4x, a jump, 1x, 1/2x, then leave)
-    if (!cmd::g_net.theater.empty() && rollback::NetGame::instance().hostingTheater()) {
-        static int script = 0;
-        ++script;
-        if (script == 180) th.playPause = true;                       //pause
-        if (script == 300) { th.playPause = true; th.speed = 4; }    //play on, 4x
-        if (script == 420) seekTo(2500);                               //a jump
-        if (script == 480) th.speed = 2;                               //1x
-        if (script == 600) th.speed = 1;                               //1/2x
-        if (script == 720) th.leave = true;                            //leave: everyone back
-        if (th.leave) {
-            leaveReplay();
-            return;
-        }
-    }
+// --net-theater: the host's part of the test: pause, play on at 4x, a jump, 1x, 1/2x, then leave.
+// True: leave
+bool netTheaterScript(Theater& th)
+{
+    if (cmd::g_net.theater.empty() || !rollback::NetGame::instance().hostingTheater())
+        return false;
+    static int script = 0;
+    ++script;
+    if (script == 180) th.playPause = true;                       //pause
+    if (script == 300) { th.playPause = true; th.speed = 4; }    //play on, 4x
+    if (script == 420) seekTo(2500);                               //a jump
+    if (script == 480) th.speed = 2;                               //1x
+    if (script == 600) th.speed = 1;                               //1/2x
+    if (script == 720) th.leave = true;                            //leave: everyone back
+    return th.leave;
+}
 
-    //Watching the host's replay together (NetGame's THEATER): the host plays, pauses, jumps and sets
-    //the speed; following, ours do nothing of that (the camera, the help and leaving are ours). The
-    //host left it: back to the lobby
-    rollback::NetGame& net = rollback::NetGame::instance();
-    const bool follower = net.watchingTheater() && !net.isHost();
-    if (follower) {
-        if (net.takeTheaterStopped()) {
-            leaveReplay();
-            return;
-        }
-        th.playPause = false;
-        th.speedChange = 0;
-        th.skip = 0;
-        th.moment = 0;
-    }
-
-    const replay::PlaybackStatus& status = replay::playbackStatus();
+// Play / pause, the speed, whom to follow, the bar hidden or not
+void applyRequests(Theater& th, const replay::PlaybackStatus& status)
+{
     if (th.playPause) {
         if (status.finished) {
             seekTo(0);    //(from the start again)
@@ -400,23 +379,36 @@ void GameplayState::updateReplay()
         th.follow = nextFollow(th.follow);
     if (th.toggleHide)
         th.hidden = !th.hidden;
+}
 
-    //Back / forward: LB / RB, the d-pad, the arrow keys (held: repeats)
-    auto repeat = [](int& held, bool down) {
-        if (!down) {
-            held = 0;
-            return false;
-        }
-        ++held;
-        return held == 1 || (held > 18 && held % 5 == 0);
-    };
+// A held button: true on its first frame, then repeating after a while
+bool repeatHeld(int& held, bool down)
+{
+    if (!down) {
+        held = 0;
+        return false;
+    }
+    ++held;
+    return held == 1 || (held > 18 && held % 5 == 0);
+}
+
+// How far LT / RT (or Shift+Left / Shift+Right) are held: rewinding and fast forwarding
+struct Winding {
+    float rewind = 0.0f;
+    float fastForward = 0.0f;
+};
+
+// The jumps: back / forward, the moments, scrubbing with the stick, rewinding (following the host:
+// none of our own)
+Winding seekControls(Theater& th, bool follower)
+{
     const bool* keys = SDL_GetKeyboardState(nullptr);
     const bool shift = keys[SDL_SCANCODE_LSHIFT] || keys[SDL_SCANCODE_RSHIFT];
-    const bool asking = th.confirmLeave || follower;    //(following: no jumps of our own)
-    const bool padBack = !asking && th.pad.buttons[prompts::LB];
-    const bool padForward = !asking && th.pad.buttons[prompts::RB];
-    const bool back = repeat(th.holdBack, padBack) || th.skip < 0;
-    const bool forward = repeat(th.holdForward, padForward) || th.skip > 0;
+    const bool asking = th.confirmLeave || follower;
+
+    //Back / forward: LB / RB, the d-pad, the arrow keys (held: repeats)
+    const bool back = repeatHeld(th.holdBack, !asking && th.pad.buttons[prompts::LB]) || th.skip < 0;
+    const bool forward = repeatHeld(th.holdForward, !asking && th.pad.buttons[prompts::RB]) || th.skip > 0;
     if (back || forward) {
         const int amount = th.paused ? 1 : SKIP_TICKS;
         seekTo(g_sim.tick + (forward ? amount : -amount));
@@ -424,11 +416,10 @@ void GameplayState::updateReplay()
     }
 
     //The moments: the d-pad's left / right (held: repeats), PgUp / PgDn
-    const bool prevMoment = repeat(th.holdPrev, !asking && th.pad.buttons[prompts::LEFT]) || th.moment < 0;
-    const bool nextMoment = repeat(th.holdNext, !asking && th.pad.buttons[prompts::RIGHT]) || th.moment > 0;
+    const bool prevMoment = repeatHeld(th.holdPrev, !asking && th.pad.buttons[prompts::LEFT]) || th.moment < 0;
+    const bool nextMoment = repeatHeld(th.holdNext, !asking && th.pad.buttons[prompts::RIGHT]) || th.moment > 0;
     if (prevMoment || nextMoment) {
         jumpToMoment(nextMoment ? 1 : -1);
-        lastUpdateTicked = false;
         showUi();
     }
 
@@ -438,71 +429,77 @@ void GameplayState::updateReplay()
         const int total = std::max(1, replay::playbackStatus().total);
         const float push = th.pad.lx * std::fabs(th.pad.lx);
         const int step = static_cast<int>(std::lround(push * std::max(4.0f, total / 120.0f)));
-        if (step != 0) {
+        if (step != 0)
             seekTo(std::clamp(g_sim.tick + step, 0, total));
-            lastUpdateTicked = false;
-        }
         th.scrubbing = true;
         showUi();
     }
 
     //Rewind (LT, Shift+Left held): backwards, faster the further it's pressed
-    const float rewind = follower ? 0.0f : std::max(th.pad.lt, shift && keys[SDL_SCANCODE_LEFT] ? 1.0f : 0.0f);
-    const float fastForward = follower ? 0.0f : std::max(th.pad.rt, shift && keys[SDL_SCANCODE_RIGHT] ? 1.0f : 0.0f);
-    if (rewind > 0.05f) {
-        seekTo(g_sim.tick - static_cast<int>(2 + 6 * rewind));
-        lastUpdateTicked = false;
+    Winding w;
+    if (!follower) {
+        w.rewind = std::max(th.pad.lt, shift && keys[SDL_SCANCODE_LEFT] ? 1.0f : 0.0f);
+        w.fastForward = std::max(th.pad.rt, shift && keys[SDL_SCANCODE_RIGHT] ? 1.0f : 0.0f);
+    }
+    if (w.rewind > 0.05f) {
+        seekTo(g_sim.tick - static_cast<int>(2 + 6 * w.rewind));
         showUi();
     }
+    return w;
+}
 
-    //Following the host: its pause and speed, and its place (a jump there when we're more than a
-    //fifth of a second off: it jumped, or we fell behind)
-    if (follower) {
-        int hostTick = 0, hostSpeed = NORMAL_SPEED;
-        bool hostPaused = false;
-        if (net.theaterHostPlace(hostTick, hostPaused, hostSpeed)) {
-            th.paused = hostPaused;
-            th.speed = std::clamp(hostSpeed, 0, static_cast<int>(SPEEDS.size()) - 1);
-            hostTick = std::clamp(hostTick, 0, std::max(0, status.total));
-            //(paused: exactly the host's frame; playing: within a fifth of a second)
-            if (hostPaused ? g_sim.tick != hostTick : std::abs(g_sim.tick - hostTick) > 12) {
-                seekTo(hostTick);
-                lastUpdateTicked = false;
-            }
-        } else {
-            th.paused = true;    //(waiting for the host's word)
-        }
+// Following the host: its pause and speed, and its place (a jump there when we're more than a fifth
+// of a second off: it jumped, or we fell behind)
+void followHost(Theater& th, rollback::NetGame& net, const replay::PlaybackStatus& status)
+{
+    int hostTick = 0, hostSpeed = NORMAL_SPEED;
+    bool hostPaused = false;
+    if (!net.theaterHostPlace(hostTick, hostPaused, hostSpeed)) {
+        th.paused = true;    //(waiting for the host's word)
+        return;
     }
+    th.paused = hostPaused;
+    th.speed = std::clamp(hostSpeed, 0, static_cast<int>(SPEEDS.size()) - 1);
+    hostTick = std::clamp(hostTick, 0, std::max(0, status.total));
+    //(paused: exactly the host's frame; playing: within a fifth of a second)
+    if (hostPaused ? g_sim.tick != hostTick : std::abs(g_sim.tick - hostTick) > 12)
+        seekTo(hostTick);
+}
 
-    //Play
+// The replay's ticks for this frame, at its speed (fast forward: faster). True: one or more ran
+bool play(Theater& th, const replay::PlaybackStatus& status, const Winding& w)
+{
     th.speedNow = 0;
-    if (!th.paused && !status.finished && rewind <= 0.05f && !th.scrubbing) {
-        const float speed = fastForward > 0.05f ? std::max(SPEEDS[static_cast<size_t>(th.speed)], 2.0f + 6.0f * fastForward)
-                                                : SPEEDS[static_cast<size_t>(th.speed)];
-        th.speedNow = speed;
-        th.carry += speed;
-        int ticks = static_cast<int>(th.carry);
-        th.carry -= static_cast<float>(ticks);
-        while (ticks-- > 0) {
-            if (!replay::step())
-                break;
-            lastUpdateTicked = true;
-            th.smoothTick = g_sim.tick;
-            //A fade to the end of the match: the transition comes first
-            if (game_values.screenfade == 255)
-                break;
-        }
+    if (th.paused || status.finished || w.rewind > 0.05f || th.scrubbing)
+        return false;
+    const float base = SPEEDS[static_cast<size_t>(th.speed)];
+    const float speed = w.fastForward > 0.05f ? std::max(base, 2.0f + 6.0f * w.fastForward) : base;
+    th.speedNow = speed;
+    th.carry += speed;
+    int ticks = static_cast<int>(th.carry);
+    th.carry -= static_cast<float>(ticks);
+    bool ticked = false;
+    while (ticks-- > 0) {
+        if (!replay::step())
+            break;
+        ticked = true;
+        th.smoothTick = g_sim.tick;
+        //A fade to the end of the match: the transition comes first
+        if (game_values.screenfade == 255)
+            break;
     }
+    return ticked;
+}
 
-    //Hosting it: where we are, for the others
-    if (net.hostingTheater())
-        net.theaterPlace(g_sim.tick, th.paused || status.finished, th.speed);
-
-    //The song recorded for this moment (after playing on, or a jump)
-    replay::syncMusic();
+// The test scripts (--autotest): the theater's screenshots, random seeks, the "everything" run's
+// history stage. True: leave
+bool testScripts(Theater& th, const replay::PlaybackStatus& status)
+{
+    if (!cmd::g_autotest.enabled)
+        return false;
 
     //--at-role theater (screenshots): the middle of the match, follow, pause, the help, jump near the end
-    if (cmd::g_autotest.enabled && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Shots && cmd::g_autotest.shotsRole == "theater") {
+    if (cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Shots && cmd::g_autotest.shotsRole == "theater") {
         static int demo = 0;
         ++demo;
         if (demo == 10) { seekTo(status.total * 2 / 5); showUi(); }
@@ -523,7 +520,7 @@ void GameplayState::updateReplay()
     }
 
     //--at-replay-seeks N: a random jump every N frames (the checksums after it must match)
-    if (cmd::g_autotest.enabled && cmd::g_autotest.replaySeeks > 0 && !replay::playbackStatus().finished) {
+    if (cmd::g_autotest.replaySeeks > 0 && !replay::playbackStatus().finished) {
         static uint32_t rng = 12345;
         static int frames = 0;
         static int seeks = 0;
@@ -537,7 +534,7 @@ void GameplayState::updateReplay()
     }
 
     //--at-match everything, its history stage: the speeds and seeks, then back to the history
-    if (cmd::g_autotest.enabled && cmd::g_autotest.everything && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::History) {
+    if (cmd::g_autotest.everything && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::History) {
         static int frames = 0;
         static uint32_t rng = 777;
         ++frames;
@@ -550,11 +547,15 @@ void GameplayState::updateReplay()
         if (frames >= cmd::g_autotest.frames) {
             frames = 0;
             ++g_autoTestMatchesDone;
-            leaveReplay();
-            return;
+            return true;
         }
     }
+    return false;
+}
 
+// This frame's requests used up; the toast and the bar count down
+void endFrame(Theater& th)
+{
     th.playPause = false;
     th.moment = 0;
     if (th.toastFrames > 0)
@@ -566,6 +567,63 @@ void GameplayState::updateReplay()
     th.toggleHelp = false;
     if (th.uiFrames > 0 && !th.paused)
         th.uiFrames--;
+}
+
+} // namespace
+
+void GameplayState::updateReplay()
+{
+    lastUpdateTicked = false;
+    Theater& th = g_theater;
+    handleInput();    //(the keyboard and mouse: theaterEvent)
+    if (game_values.appstate == AppState::Quit)
+        return;
+    //(the game's pause and exit dialogs aren't used here)
+    game_values.flags.pausegame = false;
+    game_values.flags.exitinggame = false;
+    if (updateMatchTransition())
+        return;
+
+    if (readController(th) || settleLeave(th) || netTheaterScript(th)) {
+        leaveReplay();
+        return;
+    }
+
+    //Watching the host's replay together (NetGame's THEATER): the host plays, pauses, jumps and sets
+    //the speed; following, ours do nothing of that (the camera, the help and leaving are ours). The
+    //host left it: back to the lobby
+    rollback::NetGame& net = rollback::NetGame::instance();
+    const bool follower = net.watchingTheater() && !net.isHost();
+    if (follower) {
+        if (net.takeTheaterStopped()) {
+            leaveReplay();
+            return;
+        }
+        th.playPause = false;
+        th.speedChange = 0;
+        th.skip = 0;
+        th.moment = 0;
+    }
+
+    const replay::PlaybackStatus& status = replay::playbackStatus();
+    applyRequests(th, status);
+    const Winding winding = seekControls(th, follower);
+    if (follower)
+        followHost(th, net, status);
+    lastUpdateTicked = play(th, status, winding);
+
+    //Hosting it: where we are, for the others
+    if (net.hostingTheater())
+        net.theaterPlace(g_sim.tick, th.paused || status.finished, th.speed);
+
+    //The song recorded for this moment (after playing on, or a jump)
+    replay::syncMusic();
+
+    if (testScripts(th, status)) {
+        leaveReplay();
+        return;
+    }
+    endFrame(th);
 
     //The end: the theater stays (seek back, or leave); --autotest --replay leaves
     if (replay::playbackStatus().finished) {

@@ -363,7 +363,7 @@ UI_SystemLinkMenu::UI_SystemLinkMenu()
     m_message = new MI_WrappedText(320, 392, 512, 2);
     m_message->SetBoxed(true);
 
-    MI_PromptStrip* prompts = new MI_PromptStrip(16, 434, 512, "", [this]() {
+    MI_PromptStrip* prompts = new MI_PromptStrip(16, 434, "", [this]() {
         using prompts::Pad;
         using prompts::menuKey;
         std::vector<prompts::Prompt> row;

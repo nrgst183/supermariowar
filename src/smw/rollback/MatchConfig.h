@@ -23,7 +23,7 @@
 //   4 x slot: u8 control (0 empty, 1 human, 2 CPU), i8 driving peer (-1 for
 //             CPU and empty slots), i16 color, u8 keyboard, i16 stored powerup
 //   i16 team count, 4 x 3 x i16 team members, 4 x i16 team sizes
-//   u16 size + the simulation settings (simulationSettings() in MatchConfig.cpp:
+//   u16 size + the simulation settings (visitSimulationSettings() in MatchConfig.cpp:
 //   every game_values setting the simulation reads, and all game mode settings)
 //   u16 size + the series state (SeriesState.h; empty outside a tournament,
 //   tour or world)

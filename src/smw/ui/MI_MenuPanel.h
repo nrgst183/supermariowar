@@ -75,11 +75,10 @@ MI_MenuPanel* AddPanelBehind(UI_Menu& menu, const std::vector<const UI_Control*>
 /// was used last (asked every frame); drawn as the footer along the bottom of the screen
 class MI_PromptStrip : public UI_Control {
 public:
-    MI_PromptStrip(short x, short y, short w, std::string label, std::function<std::vector<prompts::Prompt>()> row);
+    MI_PromptStrip(short x, short y, std::string label, std::function<std::vector<prompts::Prompt>()> row);
     void Draw() override;
 
 private:
-    short m_w;
     std::string m_label;
     std::function<std::vector<prompts::Prompt>()> m_row;
 };

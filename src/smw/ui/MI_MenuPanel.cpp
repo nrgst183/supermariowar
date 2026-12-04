@@ -341,9 +341,8 @@ void MI_MenuPanel::Draw()
 }
 
 
-MI_PromptStrip::MI_PromptStrip(short x, short y, short w, std::string label, std::function<std::vector<prompts::Prompt>()> row)
+MI_PromptStrip::MI_PromptStrip(short x, short y, std::string label, std::function<std::vector<prompts::Prompt>()> row)
     : UI_Control(x, y)
-    , m_w(w)
     , m_label(std::move(label))
     , m_row(std::move(row))
 {}

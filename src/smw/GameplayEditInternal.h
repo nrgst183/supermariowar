@@ -117,7 +117,6 @@ extern short s_shownBackground, s_shownMusic;
 extern std::string s_mapBackground;
 extern short s_mapMusic;
 CGM_MapMaker* mode();
-CPlayer* playerOf(int slot);
 bool building(int slot);
 bool localHuman(int slot);
 int deviceOf(int slot);

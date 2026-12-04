@@ -66,6 +66,15 @@ public:
     const std::string& statusLine() const { return m_statusLine; }
 
 private:
+    // Sync()'s parts
+    struct LobbyView;
+    void SyncOptionsPage(const LobbyView& v);
+    void SyncHeader(const LobbyView& v);
+    void SyncConnection(const LobbyView& v);
+    void SyncStatus(const LobbyView& v);
+    std::string StatusHint(const LobbyView& v) const;
+    void SyncPrompts(const LobbyView& v);
+
     void ApplyLayout(bool host, bool joining);
     void Focus(UI_Control* control);
     void RebuildDelayItems(int autoDelay);
@@ -79,8 +88,7 @@ private:
     // The options page
     MI_SwitchField* miWhoCanJoin = nullptr;     // host: nobody (a local game), the network, anyone
     int m_pendingAccess = 0;
-    UI_Control* FirstOption();
-    bool LocalGame() const;    // where the options page starts: who can join (the host), else my players
+    UI_Control* FirstOption();    // where the options page starts
     MI_SelectField<short>* miLocalPlayers = nullptr;
     MI_SelectField<short>* miCpuPlayers = nullptr;
     MI_SelectField<short>* miInputDelay = nullptr;

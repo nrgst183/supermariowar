@@ -11,7 +11,7 @@
 //   match_history.txt    to read: the date, the mode and goal, the map, the
 //                        teams with their players and final scores
 //   match_history.jsonl  the same as one JSON object per line, for tools and
-//                        for the Match History screen (MenuMatchHistory.cpp)
+//                        for the Match History screen (menu/MatchHistoryMenu.cpp)
 // The replays are in replays/ (the newest 200 are kept).
 namespace history {
 
@@ -46,11 +46,6 @@ struct Entry {
 // The match that just ended (or was left): from the game's state. Called
 // once per match, when the gameplay state is left; nothing during a replay.
 void recordMatchEnd(const std::string& replayFile, bool online);
-
-// The map of the match recorded last: its thumbnail saved, if there is none yet, for the history's
-// details (which otherwise draws it there, a pause on the screen). The menus call it as they come
-// back from the match, its map still g_map and the match's sprites gone
-void saveMatchThumbnail();
 
 // The entries of match_history.jsonl, newest first (at most `max`)
 std::vector<Entry> load(size_t max = 1000);

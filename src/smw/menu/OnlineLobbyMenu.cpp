@@ -292,6 +292,21 @@ void UI_OnlineLobbyMenu::ApplyLayout(bool host, bool joining)
     }
 }
 
+// What Sync's parts look at: the lobby's state this frame
+struct UI_OnlineLobbyMenu::LobbyView {
+    rollback::NetLobby& lobby;
+    rollback::NetGame& net;
+    rollback::NetLobby::Phase phase;
+    int local = -1;       // this machine's peer (-1: none yet)
+    bool host = false;
+    bool joining = false;
+    bool inLobby = false;
+    bool localGame = false;    // the host's lobby that nobody can join (a game on this machine)
+    bool editing = false;      // a lobby that edits together: its button opens the editor, or goes into the host's
+    std::string why {};   // the host: why the match can't start yet
+    bool canStart = false;
+};
+
 void UI_OnlineLobbyMenu::Sync()
 {
     rollback::NetLobby* lobby = lobbyOrNull();
@@ -301,23 +316,44 @@ void UI_OnlineLobbyMenu::Sync()
         SyncVote();
 
     using Phase = rollback::NetLobby::Phase;
-    const Phase phase = lobby->phase();
-    const bool host = lobby->isHost();
-    const bool joining = phase == Phase::Joining;
-    const int local = lobby->localPeer();
-    const bool inLobby = phase == Phase::Lobby;
 
-    ApplyLayout(host, joining);
-    if (!joining && !m_currentFocus && m_dialog == Dialog::None)
+    rollback::NetGame& net = rollback::NetGame::instance();
+    LobbyView v {*lobby, net, lobby->phase(), lobby->localPeer()};
+    v.host = lobby->isHost();
+    v.joining = v.phase == Phase::Joining;
+    v.inLobby = v.phase == Phase::Lobby;
+    v.localGame = v.host && net.access() == rollback::LobbyAccess::Nobody;
+    v.editing = v.host ? net.editActivity() != 0 : rollback::isEditorModeId(lobby->modeId());
+    v.canStart = v.host && v.inLobby && lobby->canStart(v.why);
+
+    ApplyLayout(v.host, v.joining);
+    if (!v.joining && !m_currentFocus && m_dialog == Dialog::None)
         Focus(m_page == Page::Team ? static_cast<UI_Control*>(miTeam) : FirstOption());
     //(no players of ours to pick a character for, and no CPUs whose skins we set: nothing to do in
     //the team box, it's ready; the buttons have the focus)
-    if (inLobby && m_page == Page::Team && m_dialog == Dialog::None && m_currentFocus == miTeam && !miTeam->hasPicks()) {
+    if (v.inLobby && m_page == Page::Team && m_dialog == Dialog::None && m_currentFocus == miTeam && !miTeam->hasPicks()) {
         miTeam->Lock(true);
         Focus(miContinueButton);
     }
 
-    // The options page
+    SyncOptionsPage(v);
+    SyncHeader(v);
+    SyncConnection(v);
+    SyncStatus(v);
+    SyncPrompts(v);
+}
+
+// The options page's fields: the lobby's values (unless one was just edited here), and how many
+// players and CPUs there's room for
+void UI_OnlineLobbyMenu::SyncOptionsPage(const LobbyView& v)
+{
+    rollback::NetLobby* lobby = &v.lobby;
+    rollback::NetGame& net = v.net;
+    const int local = v.local;
+    const bool host = v.host;
+    const bool inLobby = v.inLobby;
+    const bool localGame = v.localGame;
+
     if (local >= 0) {
         if (m_pendingPlayers > 0)
             --m_pendingPlayers;
@@ -374,8 +410,6 @@ void UI_OnlineLobbyMenu::Sync()
     if (m_pendingEveryone == 0 && !miEveryone->IsModifying())
         miEveryone->setCurrentValue(lobby->settingsEveryone() ? 1 : 0);
 
-    rollback::NetGame& net = rollback::NetGame::instance();
-    const bool localGame = host && net.access() == rollback::LobbyAccess::Nobody;
     if (m_pendingAccess > 0)
         --m_pendingAccess;
     if (m_pendingAccess == 0 && !miWhoCanJoin->IsModifying())
@@ -387,9 +421,17 @@ void UI_OnlineLobbyMenu::Sync()
     RebuildKickItems();
     miKickButton->Disable(!host || localGame || miKickWho->currentValue() < 0);
     miTheaterButton->Disable(!host || localGame);
+}
 
-    // That the match settings are the host's, or everyone's, in the header of the team page (a
-    // local game: how to let the others in)
+// The header (who may change the settings, or how to let others in), the title, the Continue button
+void UI_OnlineLobbyMenu::SyncHeader(const LobbyView& v)
+{
+    rollback::NetLobby* lobby = &v.lobby;
+    const bool host = v.host;
+    const bool joining = v.joining;
+    const bool localGame = v.localGame;
+    const bool editing = v.editing;
+
     std::string settingsNote = lobby->settingsEveryone() ? "Everyone can change match settings" : "Host-only match settings";
     if (localGame)
 #if defined(NETWORK_DISABLED)
@@ -400,8 +442,6 @@ void UI_OnlineLobbyMenu::Sync()
         settingsNote = "Turn Online on (LAN or Internet) so friends can join";
 #endif
     miScene->SetSettingsNote(m_page == Page::Team && !joining ? settingsNote : std::string());
-    //(a lobby that edits together: its button opens the editor, or goes into the host's)
-    const bool editing = lobby->isHost() ? rollback::NetGame::instance().editActivity() != 0 : rollback::isEditorModeId(lobby->modeId());
     if (editing && !joining) {
         const bool world = lobby->modeId() == rollback::MODE_ID_WORLD_EDITOR || rollback::NetGame::instance().editActivity() == 2;
         settingsNote = std::string(world ? "World editor" : "Map editor") + (lobby->goal() == 1 && !lobby->isHost() ? ": the host is editing" : "");
@@ -418,11 +458,48 @@ void UI_OnlineLobbyMenu::Sync()
     //(the title follows who can join: a local game's options aren't online ones)
     miScene->SetTitle(joining ? "Online" : m_page == Page::Team ? (editing ? "Edit Together" : "Team and Character Selection") : "Lobby Options");
     miScene->SetOptionsPage(m_page != Page::Team && !joining);
+}
 
-    // The status line: what the lobby says, else what is going on with the players. The hint under
-    // the buttons says what the player can do.
-    std::string why;
-    const bool canStart = host && inLobby && lobby->canStart(why);
+// The connection at a glance (the worst of everyone's round trips, and how much it wavers): Good, OK,
+// Laggy, at the right of the title bar; nobody else here, or a game on this machine: nothing
+void UI_OnlineLobbyMenu::SyncConnection(const LobbyView& v)
+{
+    rollback::NetLobby* lobby = &v.lobby;
+    const int local = v.local;
+    const bool joining = v.joining;
+    const bool localGame = v.localGame;
+
+    bool others = false;
+    for (int p = 0; p < rollback::net::MAX_PEERS; p++)
+        others |= p != local && lobby->peer(p).present;
+    float rtt = 0.0f, jitter = 0.0f;
+    lobby->worstRtt(rtt, jitter);
+    if (!others || localGame || joining || rtt <= 0.0f) {
+        miScene->SetConnection({}, -1);
+    } else if (rtt <= 80.0f && jitter <= 12.0f) {
+        miScene->SetConnection("Good", 30);
+    } else if (rtt <= 160.0f && jitter <= 30.0f) {
+        miScene->SetConnection("OK", 100);
+    } else {
+        miScene->SetConnection("Laggy", 250);
+    }
+}
+
+// The status line: what the lobby says, else what is going on with the players; the hint under it
+void UI_OnlineLobbyMenu::SyncStatus(const LobbyView& v)
+{
+    rollback::NetLobby* lobby = &v.lobby;
+    using Phase = rollback::NetLobby::Phase;
+    const Phase phase = v.phase;
+    const int local = v.local;
+    const bool host = v.host;
+    const bool joining = v.joining;
+    const bool inLobby = v.inLobby;
+    const bool localGame = v.localGame;
+    const bool editing = v.editing;
+    const bool canStart = v.canStart;
+    const std::string& why = v.why;
+
     using Tone = MI_LobbyScene::Tone;
     std::string status = lobby->statusText();
     Tone tone = Tone::Info;
@@ -494,25 +571,20 @@ void UI_OnlineLobbyMenu::Sync()
         }
     }
     m_statusLine = status;
+    miScene->SetStatus(status, tone, StatusHint(v));
+}
 
-    //The connection at a glance (the worst of everyone's round trips, and how much it wavers): Good, OK,
-    //Laggy, at the right of the title bar; nobody else here, or a game on this machine: nothing
-    {
-        bool others = false;
-        for (int p = 0; p < rollback::net::MAX_PEERS; p++)
-            others |= p != local && lobby->peer(p).present;
-        float rtt = 0.0f, jitter = 0.0f;
-        lobby->worstRtt(rtt, jitter);
-        if (!others || localGame || joining || rtt <= 0.0f) {
-            miScene->SetConnection({}, -1);
-        } else if (rtt <= 80.0f && jitter <= 12.0f) {
-            miScene->SetConnection("Good", 30);
-        } else if (rtt <= 160.0f && jitter <= 30.0f) {
-            miScene->SetConnection("OK", 100);
-        } else {
-            miScene->SetConnection("Laggy", 250);
-        }
-    }
+// The hint under the buttons: what the focused control does
+std::string UI_OnlineLobbyMenu::StatusHint(const LobbyView& v) const
+{
+    rollback::NetLobby* lobby = &v.lobby;
+    rollback::NetGame& net = v.net;
+    const bool host = v.host;
+    const bool joining = v.joining;
+    const bool inLobby = v.inLobby;
+    const bool editing = v.editing;
+    const bool canStart = v.canStart;
+    const std::string& why = v.why;
 
     std::string hint;
     if (m_dialog == Dialog::None && m_page == Page::Team && !joining) {
@@ -545,9 +617,14 @@ void UI_OnlineLobbyMenu::Sync()
         else if (m_currentFocus == miEveryone)
             hint = "Whether other players can change the mode, goal and map";
     }
-    miScene->SetStatus(status, tone, hint);
+    return hint;
+}
 
-    // The buttons row: what the controller's buttons (or the keys) do here
+// The buttons row: what the controller's buttons (or the keys) do here
+void UI_OnlineLobbyMenu::SyncPrompts(const LobbyView& v)
+{
+    const bool joining = v.joining;
+
     using prompts::Pad;
     using prompts::menuKey;
     const prompts::Prompt choose {{Pad::Up, Pad::Down}, {menuKey(prompts::MENU_UP), menuKey(prompts::MENU_DOWN)}, "choose"};
@@ -573,13 +650,6 @@ void UI_OnlineLobbyMenu::Sync()
     else
         row = {choose, select, cancel("back")};
     miScene->SetPrompts(std::move(row));
-}
-
-// The host's lobby of a local game (who can join: nobody)
-bool UI_OnlineLobbyMenu::LocalGame() const
-{
-    const rollback::NetGame& net = rollback::NetGame::instance();
-    return net.lobby() && net.isHost() && net.access() == rollback::LobbyAccess::Nobody;
 }
 
 UI_Control* UI_OnlineLobbyMenu::FirstOption()
