@@ -1183,7 +1183,7 @@ void builderTick(CGM_MapMaker& m, MapMakerBuilder& b, uint8_t byte, uint8_t prev
 // character spawns where the cursor is, else where the map lets it)
 void setBuilding(CGM_MapMaker& m, int slot, bool on, bool atCursor)
 {
-    CPlayer* player = playerOf(slot);
+    CPlayer* player = GetPlayerFromGlobalID(slot);
     if (!player || player->isEditing() == on)
         return;
     MapMakerBuilder& b = m.builders[slot];

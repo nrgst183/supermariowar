@@ -984,11 +984,6 @@ void setNotice(const std::string& text)
         printf("coedit: %s\n", text.c_str());
 }
 
-std::string documentTitle()
-{
-    return g.title;
-}
-
 bool blockedKey(SDL_Keycode key, SDL_Keymod mod)
 {
     if (g.host || !active())

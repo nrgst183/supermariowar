@@ -19,7 +19,6 @@ public:
     UI_EditorsMenu();
 
     // The address to join ("ip" or "ip:port")
-    const std::string& joinAddress() const { return m_address; }
     std::string& joinAddressRef() { return m_address; }
     void SetStatus(const std::string& text);
 

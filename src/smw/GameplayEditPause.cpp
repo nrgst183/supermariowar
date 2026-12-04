@@ -294,7 +294,7 @@ void drawPauseMenu()
             for (int slot = 0; slot < SLOTS; slot++) {
                 const int cx = cx0 + slot * cell;
                 s_pauseChipRect[slot] = {cx + 3, ry + 4, cell - 6, rh - 8};
-                const bool person = game_values.playercontrol[slot] == ControlHuman && playerOf(slot);
+                const bool person = game_values.playercontrol[slot] == ControlHuman && GetPlayerFromGlobalID(slot);
                 const bool cpu = game_values.playercontrol[slot] == ControlCpu;
                 const bool may = person && m && (host ? shownRight(*m, slot) : m->rights[slot]);
                 SDL_Color ink = person ? slotColor(slot) : SDL_Color {70, 76, 92, 255};
@@ -389,7 +389,7 @@ void drawPauseRights(int y, bool withSave)
     const int x0 = App::screenWidth / 2 - cell * 2;
     for (int slot = 0; slot < SLOTS; slot++) {
         const int x = x0 + slot * cell;
-        const bool present = game_values.playercontrol[slot] == ControlHuman && playerOf(slot);
+        const bool present = game_values.playercontrol[slot] == ControlHuman && GetPlayerFromGlobalID(slot);
         const SDL_Color ink = present ? slotColor(slot) : SDL_Color {90, 96, 110, 255};
         prompts::fill(x + 6, y, cell - 12, 24, ink);
         const bool may = m && (host ? shownRight(*m, slot) : m->rights[slot]);

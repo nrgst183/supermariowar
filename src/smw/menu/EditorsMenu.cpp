@@ -192,7 +192,7 @@ UI_EditorsMenu::UI_EditorsMenu()
     miStart = new MI_Button(&rm->spr_selectfield, 170, 322, "Start", 300, TextAlign::CENTER);
 
     //Both pages: how the editors work, and back
-    AddNonControl(new MI_PromptStrip(16, 434, 512, "In the editors:", [this] {
+    AddNonControl(new MI_PromptStrip(16, 434, "In the editors:", [this] {
         const bool controller = prompts::lastDevice() == prompts::Device::Controller;
         //(the Map Maker's page: its own buttons)
         if (m_setup && m_mapMaker)

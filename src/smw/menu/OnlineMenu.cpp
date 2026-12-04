@@ -108,7 +108,7 @@ UI_OnlineMenu::UI_OnlineMenu()
     miMessage->SetBoxed(true);
 
     //What the buttons do here (a controller's, or the keys), and back
-    miPrompts = new MI_PromptStrip(16, 434, 512, "", []() {
+    miPrompts = new MI_PromptStrip(16, 434, "", []() {
         using prompts::Pad;
         using prompts::menuKey;
         return std::vector<prompts::Prompt> {{{Pad::Up, Pad::Down}, {menuKey(prompts::MENU_UP), menuKey(prompts::MENU_DOWN)}, "choose"},

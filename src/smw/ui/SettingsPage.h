@@ -51,7 +51,7 @@ private:
         std::string help;
     };
 
-    short m_expected;   // (how many rows)
+    [[maybe_unused]] short m_expected;   // (how many rows; checked by an assert)
     short m_step;
     short m_next;
     std::vector<Row> m_rows;

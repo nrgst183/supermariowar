@@ -150,7 +150,6 @@ public:
     std::string hostSong() const { return m_hostSongMatch == m_matchId ? m_hostSong : std::string(); }
     // The world map lockstep: a new screen (epoch), with these human slots
     void worldBegin(uint16_t epoch, uint8_t humanMask);
-    void worldEnd() { m_world.end(); }
     bool worldActive() const { return m_world.active(); }
     // Our players' keys for this frame (by slot); true with the next tick
     // to run, if one is ready (the host sends it to the others)

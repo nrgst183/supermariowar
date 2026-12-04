@@ -177,7 +177,6 @@ std::vector<Person> people();    // everyone, us first
 SDL_Color ourColor();
 std::string notice();          // the latest notice (joins, leaves), "" when it has expired
 void setNotice(const std::string& text);
-std::string documentTitle();   // the host's document
 
 // A joiner's key that only the host may use (save, new, open, previous /
 // next map or world): true if it is swallowed (with a notice)

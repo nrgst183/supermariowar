@@ -646,7 +646,6 @@ bool captureConfig(MatchConfig& config, const std::array<int8_t, INPUT_MAX_PLAYE
 
     //The minigames have fixed maps (see MenuState::update), except the
     //world's, which may name one; the bonus houses have theirs
-    std::string path;
     const short mode = game_values.gamemode->gamemode;
     const bool minigame = mode == game_mode_pipe_minigame || mode == game_mode_boss_minigame || mode == game_mode_boxes_minigame;
     const bool worldMinigameMap = minigame && game_values.matchtype == MatchType::World && game_values.tourstopcurrent < game_values.tourstops.size() &&

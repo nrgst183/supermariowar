@@ -450,7 +450,7 @@ int mouseSlot()
 
 // One parts window on a machine's screen, however many of its players have theirs open: the first's (by
 // slot), the window's; the others' go to its page and their hands pick in it too (paletteOwner,
-// windowPageStep). Another machine's builders' windows are on their own screens
+// inputByte). Another machine's builders' windows are on their own screens
 int s_windowSlot = -1;          // whose window this frame's is
 bool s_mouseInWindow = false;   // the mouse's builder is in it (its clicks go there)
 std::vector<PaletteHit> s_windowHits;    // its cells this frame (other hands are placed by them)

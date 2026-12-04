@@ -74,9 +74,8 @@ public:
 
     // The saved bytes: the arena's spans, then the other regions
     size_t size() const { return m_size; }
-    // The arena's used bytes (some of them not saved, see above), and those saved
+    // The arena's used bytes (some of them not saved, see above)
     size_t arenaSize() const { return m_arenaUsed; }
-    size_t arenaSaved() const { return m_arenaSaved; }
     const std::byte* bytes() const { return m_bytes.data(); }
     // The arena as it was saved, whole (the bytes not saved as zero): for comparing snapshots
     std::vector<std::byte> arenaBytes() const;
@@ -104,7 +103,6 @@ private:
     std::vector<std::byte> m_bytes;    // grows to the largest state seen, then stays
     size_t m_size = 0;
     size_t m_arenaUsed = 0;
-    size_t m_arenaSaved = 0;
     std::vector<Span> m_spans;    // the arena bytes saved, one after the other at the start of m_bytes
     std::array<Region, MAX_REGIONS> m_regions {};
     size_t m_regionCount = 0;

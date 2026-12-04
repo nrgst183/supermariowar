@@ -144,25 +144,16 @@ CGM_MapMaker* mode()
     return nullptr;
 }
 
-CPlayer* playerOf(int slot)
-{
-    for (CPlayer* player : g_sim.players) {
-        if (player->getGlobalID() == slot)
-            return player;
-    }
-    return nullptr;
-}
-
 bool building(int slot)
 {
-    CPlayer* player = playerOf(slot);
+    CPlayer* player = GetPlayerFromGlobalID(slot);
     return player && player->isEditing();
 }
 
 // A player at the controls of this machine (not a CPU, not another machine's)
 bool localHuman(int slot)
 {
-    if (slot < 0 || slot >= SLOTS || game_values.playercontrol[slot] != ControlHuman || !playerOf(slot))
+    if (slot < 0 || slot >= SLOTS || game_values.playercontrol[slot] != ControlHuman || !GetPlayerFromGlobalID(slot))
         return false;
     rollback::NetGame& net = rollback::NetGame::instance();
     return !net.inMatch() || net.isLocalSlot(slot);
@@ -632,7 +623,7 @@ void simulate(const InputFrame& input)
     for (int slot = 0; slot < SLOTS; slot++) {
         const uint8_t byte = input.players[slot];
         const uint8_t prev = g_sim.previousInput[slot];
-        CPlayer* player = playerOf(slot);
+        CPlayer* player = GetPlayerFromGlobalID(slot);
         if (!player)
             continue;
         //The host gives or takes a right
@@ -854,7 +845,7 @@ void hostPanelInput(bool left, bool right, bool down, bool select)
         }
         if (s_rightsSlot == m->hostSlot)
             s_rightsSlot = (s_rightsSlot + 1) % SLOTS;
-        if (select && game_values.playercontrol[s_rightsSlot] == ControlHuman && playerOf(s_rightsSlot)) {
+        if (select && game_values.playercontrol[s_rightsSlot] == ControlHuman && GetPlayerFromGlobalID(s_rightsSlot)) {
             s_wantRights[s_rightsSlot] = !shownRight(*m, s_rightsSlot);
             s_wantPending[s_rightsSlot] = true;
         }

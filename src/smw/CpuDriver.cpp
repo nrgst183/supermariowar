@@ -30,15 +30,6 @@ struct Slot {
 std::array<Slot, INPUT_MAX_PLAYERS> g_slots;
 RandomNumberGenerator g_random(1);
 
-CPlayer* playerOf(int slot)
-{
-    for (CPlayer* player : g_sim.players) {
-        if (player->getGlobalID() == slot)
-            return player;
-    }
-    return nullptr;
-}
-
 }  // namespace
 
 void reset()
@@ -72,7 +63,7 @@ uint8_t next(int slot)
     st.pending = 0;
 
     //It thinks in the tick that moves cputurn to it, if it's in play (CPlayer::move)
-    CPlayer* player = playerOf(slot);
+    CPlayer* player = GetPlayerFromGlobalID(slot);
     const bool thinks = player && player->hasAI() && player->isready() && (game_values.cputurn + 1) % 4 == slot;
     if (thinks) {
         const COutputControl& now = g_sim.playerKeys[slot];
