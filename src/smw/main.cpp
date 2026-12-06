@@ -588,8 +588,9 @@ void main_game()
 
     // The --autotest harness runs unthrottled (see FPSLimiter), unless measuring the frame pacing
     if (cmd::g_autotest.realtime > 0) {
-        static constexpr FrameRateMode modes[] = {FrameRateMode::VSync, FrameRateMode::Uncapped, FrameRateMode::TickRate};
-        game_values.framelimiter = static_cast<short>(modes[(cmd::g_autotest.realtime - 1) % 3]);
+        //(2: Uncapped; 1, and 3 (once 62.5 FPS), VSync)
+        const FrameRateMode mode = cmd::g_autotest.realtime == 2 ? FrameRateMode::Uncapped : FrameRateMode::VSync;
+        game_values.framelimiter = static_cast<short>(mode);
     }
 
     //Assign the powerup weights to the selected preset

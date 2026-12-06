@@ -102,8 +102,12 @@ void clapperboard(int x, int y);
 
 // A connection's quality: four bars (22 x 16) lit by the ping (gray: not known yet)
 void signal(int x, int y, int pingMs);
-// The same, smaller (22 x 17): for the score panels
+// The same, smaller (22 x 17): for the title bar
 void signalSmall(int x, int y, int pingMs);
+// A connection's quality as a thin upright bar (4 x h) left of a player's portrait on the score
+// panels: signal's four notches stacked from the bottom, lit by the ping (green; two lit, 120 ms
+// and over: yellow; one, 200 ms and over: red)
+void connectionBar(int x, int y, int h, int pingMs);
 // A status (16 x 16), with the game's power-ups: a ? block (info), a 1-up (fine), a Bob-omb (a warning),
 // a poison mushroom (a problem)
 enum class Status { Info, Good, Warn, Error };

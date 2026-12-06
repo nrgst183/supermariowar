@@ -35,6 +35,7 @@
 #include "ui/MI_ImageSelectField.h"
 #include "ui/MI_Text.h"
 #include "ui/MI_TextField.h"
+#include "ui/MI_SwitchField.h"
 #include "objects/blocks/WeaponBreakableBlock.h"
 #include "objects/carriable/CO_Flag.h"
 #include "objects/carriable/CO_Spring.h"

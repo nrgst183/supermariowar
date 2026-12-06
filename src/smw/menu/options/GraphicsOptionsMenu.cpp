@@ -11,22 +11,13 @@
 #include "ui/MI_Text.h"
 #include "ui/SettingsPage.h"
 
-// The builds with the Online Options menu (OptionsMenu.cpp) have the online matches' rows there;
-// the others have them here, at the bottom
-#if !defined(NETWORK_DISABLED) && !defined(__EMSCRIPTEN__)
-#define SMW_ONLINE_OPTIONS
-#endif
-
 UI_GraphicsOptionsMenu::UI_GraphicsOptionsMenu()
     : UI_Menu()
 {
-    //The screen, the style, and (without the Online Options menu) the online rows
-    short rows = 11;
+    //The screen and the style (the online matches' rows are in the Online Options)
+    short rows = 10;
 #ifdef SMW_XBOX
     rows -= 3;    //(no Display, Window Size or Mouse Pointer)
-#endif
-#ifndef SMW_ONLINE_OPTIONS
-    rows += 2;
 #endif
     SettingsPage page(rows);
 
@@ -64,17 +55,9 @@ UI_GraphicsOptionsMenu::UI_GraphicsOptionsMenu()
     miFrameRateField = new MI_SelectField<short>(&rm->spr_selectfield, page.x(), page.rowY(), "Frame Rate", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miFrameRateField->add("VSync", static_cast<short>(FrameRateMode::VSync));
     miFrameRateField->add("Uncapped", static_cast<short>(FrameRateMode::Uncapped));
-    miFrameRateField->add("62.5 FPS", static_cast<short>(FrameRateMode::TickRate));
     miFrameRateField->setOutputPtr(&game_values.framelimiter);
     miFrameRateField->setCurrentValue(game_values.framelimiter);
-    page.add(miFrameRateField, "Frames drawn per second (game: 62.5)");
-
-    miSmoothMotionField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Smooth Motion", SettingsPage::ROW_W, SettingsPage::LABEL_W);
-    miSmoothMotionField->add("Off", false);
-    miSmoothMotionField->add("On", true);
-    miSmoothMotionField->setOutputPtr(&game_values.smoothmotion);
-    miSmoothMotionField->setCurrentValue(game_values.smoothmotion ? 1 : 0);
-    page.add(miSmoothMotionField, "Smoother motion above 62.5 FPS");
+    page.add(miFrameRateField, "VSync: your display's rate. Uncapped: no limit");
 
     miMenuGraphicsPackField = new MI_PacksField(&rm->spr_selectfield, page.x(), page.rowY(), "Menu Graphics", SettingsPage::ROW_W, SettingsPage::LABEL_W, menugraphicspacklist, MENU_CODE_MENU_GRAPHICS_PACK_CHANGED);
     page.add(miMenuGraphicsPackField, "The look of the menus");
@@ -125,26 +108,6 @@ UI_GraphicsOptionsMenu::UI_GraphicsOptionsMenu()
     page.add(miCursorStyleField, "A high-contrast pointer, in three sizes");
 #endif
 
-#ifdef SMW_ONLINE_OPTIONS
-    miPingBarsField = nullptr;
-    miNetStatsField = nullptr;
-#else
-    //Online (and in online replays): the other players' connection on their score panels
-    miPingBarsField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Ping Bars", SettingsPage::ROW_W, SettingsPage::LABEL_W);
-    miPingBarsField->add("Off", false);
-    miPingBarsField->add("On", true);
-    miPingBarsField->setOutputPtr(&game_values.showpingbars);
-    miPingBarsField->setCurrentValue(game_values.showpingbars ? 1 : 0);
-    page.add(miPingBarsField, "Connection bars on online score panels");
-
-    //Online matches only (F3 in a match toggles it too)
-    miNetStatsField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Network Stats", SettingsPage::ROW_W, SettingsPage::LABEL_W);
-    miNetStatsField->add("Off", false);
-    miNetStatsField->add("On", true);
-    miNetStatsField->setOutputPtr(&game_values.shownetstats);
-    miNetStatsField->setCurrentValue(game_values.shownetstats ? 1 : 0);
-    page.add(miNetStatsField, "Connection stats online (or press F3)");
-#endif
 
     page.finish(*this, "Graphics Options", MENU_CODE_BACK_TO_OPTIONS_MENU);
 };

@@ -8,6 +8,7 @@
 #include "ui/MI_LobbyWidgets.h"
 #include "ui/MI_SelectField.h"
 #include "ui/MI_Text.h"
+#include "ui/MI_SwitchField.h"
 
 #include <cctype>
 #include <format>
@@ -50,7 +51,7 @@ UI_OnlineLobbyMenu::UI_OnlineLobbyMenu()
     // Under it: who can join (the lobby is local until it's opened to the others), the options
     // and Continue
     //(a switch: off, a game on this machine; on, others can join over the network)
-    miWhoCanJoin = new MI_SwitchField(&rm->spr_selectfield, 40, 298, "Online", 238, 98);
+    miWhoCanJoin = new MI_SwitchField<short>(&rm->spr_selectfield, 40, 298, "Online", 238, 98);
     miWhoCanJoin->add("Off", static_cast<short>(rollback::LobbyAccess::Nobody));
 #ifndef NETWORK_DISABLED
 #ifdef SMW_XBOX

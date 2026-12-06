@@ -61,7 +61,7 @@ void print_help(const char* title, const char* version)
     printf("      --at-ai-safe-off <MASK> Players whose bit is set don't use the AI's safety changes (A/B tests)\n");
     printf("      --at-powerup <N>    Every player (re)spawns with powerup N (3 feather, 7 leaf, 8 P-Wings)\n");
     printf("      --at-realtime <N>   Run at normal speed and print the measured tick and render\n"
-           "                          rates, with frame rate 1: VSync, 2: Uncapped, 3: 62.5 FPS\n");
+           "                          rates, with frame rate 2: Uncapped, otherwise VSync\n");
     printf("      --at-resim <0|1>    1: run every gameplay tick as a re-simulation (sounds,\n"
            "                          eyecandy and other side effects suppressed); the\n"
            "                          results must match a normal run\n");

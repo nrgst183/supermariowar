@@ -7,6 +7,7 @@
 #include "ui/MI_SelectField.h"
 #include "ui/MI_Text.h"
 #include "ui/SettingsPage.h"
+#include "ui/MI_SwitchField.h"
 
 UI_EyeCandyOptionsMenu::UI_EyeCandyOptionsMenu()
     : UI_Menu()
@@ -32,28 +33,28 @@ UI_EyeCandyOptionsMenu::UI_EyeCandyOptionsMenu()
     miAwardStyleField->setCurrentValue(game_values.awardstyle);
     page.add(miAwardStyleField, "Effect for a player on a kill streak");
 
-    miWinningCrownField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Leader Crown", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miWinningCrownField = new MI_SwitchField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Leader Crown", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miWinningCrownField->add("Off", false);
     miWinningCrownField->add("On", true);
     miWinningCrownField->setOutputPtr(&game_values.showwinningcrown);
     miWinningCrownField->setCurrentValue(game_values.showwinningcrown ? 1 : 0);
     page.add(miWinningCrownField, "Crowns the player in the lead");
 
-    miDeadTeamNoticeField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Dead Team Notice", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miDeadTeamNoticeField = new MI_SwitchField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Dead Team Notice", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miDeadTeamNoticeField->add("Off", false);
     miDeadTeamNoticeField->add("On", true);
     miDeadTeamNoticeField->setOutputPtr(&game_values.deadteamnotice);
     miDeadTeamNoticeField->setCurrentValue(game_values.deadteamnotice ? 1 : 0);
     page.add(miDeadTeamNoticeField, "Tell everyone when a team is out");
 
-    miStartCountDownField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Start Countdown", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miStartCountDownField = new MI_SwitchField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Start Countdown", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miStartCountDownField->add("Off", false);
     miStartCountDownField->add("On", true);
     miStartCountDownField->setOutputPtr(&game_values.startgamecountdown);
     miStartCountDownField->setCurrentValue(game_values.startgamecountdown ? 1 : 0);
     page.add(miStartCountDownField, "Count down 3, 2, 1 before a match");
 
-    miStartModeDisplayField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Show Mode", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miStartModeDisplayField = new MI_SwitchField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Show Mode", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miStartModeDisplayField->add("Off", false);
     miStartModeDisplayField->add("On", true);
     miStartModeDisplayField->setOutputPtr(&game_values.startmodedisplay);
@@ -68,7 +69,7 @@ UI_EyeCandyOptionsMenu::UI_EyeCandyOptionsMenu()
     miScoreStyleField->setCurrentValue(game_values.scoreboardstyle);
     page.add(miScoreStyleField, "Where scores appear on screen");
 
-    miCrunchField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Screen Crunch", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miCrunchField = new MI_SwitchField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Screen Crunch", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miCrunchField->add("Off", false);
     miCrunchField->add("On", true);
     miCrunchField->setOutputPtr(&game_values.screencrunch);

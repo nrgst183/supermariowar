@@ -7,6 +7,7 @@
 #include "ui/MI_SelectField.h"
 #include "ui/MI_Text.h"
 #include "ui/SettingsPage.h"
+#include "ui/MI_SwitchField.h"
 
 UI_GameplayOptionsMenu::UI_GameplayOptionsMenu()
     : UI_Menu()
@@ -137,7 +138,7 @@ UI_GameplayOptionsMenu::UI_GameplayOptionsMenu()
     miPointSpeedField->setCurrentValue(game_values.pointspeed);
     page.add(miPointSpeedField, "How fast points rise in Tag or Chicken");
 
-    miSecretsField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Secrets", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miSecretsField = new MI_SwitchField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Secrets", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miSecretsField->add("Off", false);
     miSecretsField->add("On", true);
     miSecretsField->setOutputPtr(&game_values.secretsenabled);

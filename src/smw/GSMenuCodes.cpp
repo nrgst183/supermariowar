@@ -62,8 +62,26 @@
 #include "menu/options/SoundOptionsMenu.h"
 #include "menu/options/TeamOptionsMenu.h"
 
+#include <algorithm>
 #include <format>
 #include <string>
+
+namespace {
+// A new Map Maker session starts with one CPU player at most (the main menu's last players often
+// have three): building is the point, and one CPU is enough to try the map out on. The lobby can
+// add more
+void capMapMakerCpus()
+{
+    rollback::NetLobby* lobby = rollback::NetGame::instance().lobby();
+    if (!lobby)
+        return;
+    int cpus = 0;
+    for (int k = 0; k < 4; k++)
+        cpus += lobby->slot(k).kind == rollback::SlotKind::Cpu;
+    if (cpus > 1)
+        lobby->setCpuCount(1);
+}
+} // namespace
 
 // What a menu code the current menu (or the autotest, or the online series) returned does.
 // Returns false when update() should stop here (a match, a replay or an editor starts, or the game quits).
@@ -152,6 +170,7 @@ bool MenuState::HandleMenuCode(MenuCodeEnum code, bool& fGenerateMapThumbs)
         mGameSettingsMenu->SetMapMakerSession(true);
         mLocalSetup.valid = false;
         OpenLocalLobby(LobbyOrigin::Editors);
+        capMapMakerCpus();
     } else if (MENU_CODE_MAPMAKER_HOST == code) {
         //(online: a match's lobby, found in Join a Game)
         mGameSettingsMenu->SetMapMakerSession(true);
@@ -159,6 +178,8 @@ bool MenuState::HandleMenuCode(MenuCodeEnum code, bool& fGenerateMapThumbs)
         if (!OpenLobby(rollback::LobbyAccess::Lan, LobbyOrigin::Editors, error)) {
             mGameSettingsMenu->SetMapMakerSession(false);
             mEditorsMenu->SetStatus("Can't host: " + error);
+        } else {
+            capMapMakerCpus();
         }
     } else if (MENU_CODE_JOIN_EDITOR == code) {
         //(a lobby that edits together is joined as any: from the games list)

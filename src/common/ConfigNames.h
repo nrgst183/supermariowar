@@ -457,7 +457,6 @@ template<> struct NamedLayout<CGameConfig> {
         section("video",
             field("top_layer", &CGameConfig::toplayer),
             field("frame_limiter", &CGameConfig::framelimiter),
-            field("smooth_motion", &CGameConfig::smoothmotion),
             field("run_ahead", &CGameConfig::runahead),
             field("show_net_stats", &CGameConfig::shownetstats),
             field("ping_bars", &CGameConfig::showpingbars),

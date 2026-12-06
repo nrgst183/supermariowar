@@ -5,6 +5,7 @@
 // touches the simulation. Does nothing outside an online match.
 void drawNetOverlay();
 
-// The signal bars on a player's score panel (at x, y: the top left of its picture): an online match's
-// other players, and an online replay's recorded pings (the "Ping Bars" option)
+// The connection bar beside a player's picture on its score panel (x, y: the picture's top left; the
+// bar is to its left): an online match's other players, and an online replay's recorded pings (the
+// "Ping Bars" option)
 void drawPingMeter(int slot, int x, int y);

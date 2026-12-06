@@ -7,6 +7,7 @@
 #ifndef IS_WORLDEDIT
 #include "ui/MI_MenuPanel.h"
 #endif
+#include "ui/MI_SwitchField.h"
 
 #include <algorithm>
 
@@ -61,7 +62,7 @@ MI_FrenzyModeOptions::MI_FrenzyModeOptions(short x, short y, short width, short 
     miRateField->setOutputPtr(&game_values.gamemodemenusettings.frenzy.rate);
     miRateField->setCurrentValue(game_values.gamemodemenusettings.frenzy.rate);
 
-    miStoredShellsField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 126, "Store Shells", 400, 180);
+    miStoredShellsField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 126, "Store Shells", 400, 180);
     miStoredShellsField->add("Off", false);
     miStoredShellsField->add("On", true);
     miStoredShellsField->setOutputPtr(&game_values.gamemodemenusettings.frenzy.storedshells);

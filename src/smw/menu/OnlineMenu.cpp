@@ -11,6 +11,7 @@
 #include "ui/MI_SelectField.h"
 #include "ui/MI_Text.h"
 #include "ui/MI_TextField.h"
+#include "ui/MI_SwitchField.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -78,13 +79,13 @@ UI_OnlineMenu::UI_OnlineMenu()
     miMatchPanel = new MI_MenuPanel(36, 290, 568, 120, "In online matches", "What the screen shows");
     AddNonControl(miMatchPanel);
 
-    miPingBarsField = new MI_SelectField<bool>(&rm->spr_selectfield, 64, 326, "Ping Bars", 512, 150);
+    miPingBarsField = new MI_SwitchField<bool>(&rm->spr_selectfield, 64, 326, "Ping Bars", 512, 150);
     miPingBarsField->add("Off", false);
     miPingBarsField->add("On", true);
     miPingBarsField->setOutputPtr(&game_values.showpingbars);
     miPingBarsField->setCurrentValue(game_values.showpingbars ? 1 : 0);
 
-    miNetStatsField = new MI_SelectField<bool>(&rm->spr_selectfield, 64, 362, "Net Stats", 512, 150);
+    miNetStatsField = new MI_SwitchField<bool>(&rm->spr_selectfield, 64, 362, "Net Stats", 512, 150);
     miNetStatsField->add("Off", false);
     miNetStatsField->add("On", true);
     miNetStatsField->setOutputPtr(&game_values.shownetstats);

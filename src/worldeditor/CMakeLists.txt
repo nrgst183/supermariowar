@@ -46,6 +46,8 @@ add_executable(smw-worldedit WIN32
 	../smw/ui/MI_PowerupSlider.h
 	../smw/ui/MI_FrenzyModeOptions.cpp
 	../smw/ui/MI_FrenzyModeOptions.h
+	../smw/ui/MI_SwitchField.cpp
+	../smw/ui/MI_SwitchField.h
 	WorldEditorDraw.cpp
 	WorldEditorEdit.cpp
 	WorldEditorFile.cpp

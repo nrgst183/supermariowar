@@ -34,6 +34,8 @@ target_sources(smw PRIVATE
     MI_PowerupSlider.cpp
     MI_PowerupSlider.h
     MI_StoredPowerupResetButton.cpp
+    MI_SwitchField.cpp
+    MI_SwitchField.h
     MI_StoredPowerupResetButton.h
     MI_TeamSelect.cpp
     MI_TeamSelect.h

@@ -20,7 +20,6 @@ const char* modeName(FrameRateMode mode)
 {
     switch (mode) {
         case FrameRateMode::Uncapped: return "Uncapped";
-        case FrameRateMode::TickRate: return "62.5";
         default: return "VSync";
     }
 }
@@ -129,7 +128,7 @@ int FPSLimiter::frameStart()
 
 float FPSLimiter::alpha() const
 {
-    if (unthrottled() || mode == FrameRateMode::TickRate)
+    if (unthrottled())
         return 1.0f;
 
     const uint64_t tick = tickNs();
@@ -151,8 +150,6 @@ bool FPSLimiter::shouldRender(int ticks, bool rendersBetweenTicks)
     bool render = ticks > 0;
     if (!render && rendersBetweenTicks) {
         switch (mode) {
-            case FrameRateMode::TickRate:
-                break;
             case FrameRateMode::Uncapped:
                 render = true;
                 break;

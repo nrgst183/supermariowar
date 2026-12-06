@@ -8,6 +8,7 @@
 #include "ui/MI_Image.h"
 #include "ui/MI_PowerupSlider.h"
 #include "ui/MI_Text.h"
+#include "ui/MI_SwitchField.h"
 
 #include <algorithm>
 #include <initializer_list>
@@ -159,7 +160,7 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     miJailModeTimeFreeField->setOutputPtr(&game_values.gamemodemenusettings.jail.timetofree);
     miJailModeTimeFreeField->setCurrentValue(game_values.gamemodemenusettings.jail.timetofree);
 
-    miJailModeTagFreeField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 240, "Tag Free", 400, 150);
+    miJailModeTagFreeField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 240, "Tag Free", 400, 150);
     miJailModeTagFreeField->add("Off", false);
     miJailModeTagFreeField->add("On", true);
     miJailModeTagFreeField->setOutputPtr(&game_values.gamemodemenusettings.jail.tagfree);
@@ -177,7 +178,7 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     // Coins Mode Settings
     //***********************
 
-    miCoinModePenaltyField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 180, "Penalty", 400, 150);
+    miCoinModePenaltyField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 180, "Penalty", 400, 150);
     miCoinModePenaltyField->add("Off", false);
     miCoinModePenaltyField->add("On", true);
     miCoinModePenaltyField->setOutputPtr(&game_values.gamemodemenusettings.coins.penalty);
@@ -300,13 +301,13 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     miFlagModeSpeedField->setCurrentValue(game_values.gamemodemenusettings.flag.speed);
     miFlagModeSpeedField->allowWrap(false);
 
-    miFlagModeTouchReturnField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 160, "Touch Return", 400, 180);
+    miFlagModeTouchReturnField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 160, "Touch Return", 400, 180);
     miFlagModeTouchReturnField->add("Off", false);
     miFlagModeTouchReturnField->add("On", true);
     miFlagModeTouchReturnField->setOutputPtr(&game_values.gamemodemenusettings.flag.touchreturn);
     miFlagModeTouchReturnField->setCurrentValue(game_values.gamemodemenusettings.flag.touchreturn ? 1 : 0);
 
-    miFlagModePointMoveField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 200, "Point Move", 400, 180);
+    miFlagModePointMoveField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 200, "Point Move", 400, 180);
     miFlagModePointMoveField->add("Off", false);
     miFlagModePointMoveField->add("On", true);
     miFlagModePointMoveField->setOutputPtr(&game_values.gamemodemenusettings.flag.pointmove);
@@ -329,13 +330,13 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     miFlagModeAutoReturnField->setOutputPtr(&game_values.gamemodemenusettings.flag.autoreturn);
     miFlagModeAutoReturnField->setCurrentValue(game_values.gamemodemenusettings.flag.autoreturn);
 
-    miFlagModeHomeScoreField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 280, "Need Home", 400, 180);
+    miFlagModeHomeScoreField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 280, "Need Home", 400, 180);
     miFlagModeHomeScoreField->add("Off", false);
     miFlagModeHomeScoreField->add("On", true);
     miFlagModeHomeScoreField->setOutputPtr(&game_values.gamemodemenusettings.flag.homescore);
     miFlagModeHomeScoreField->setCurrentValue(game_values.gamemodemenusettings.flag.homescore ? 1 : 0);
 
-    miFlagModeCenterFlagField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 320, "Center Flag", 400, 180);
+    miFlagModeCenterFlagField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 320, "Center Flag", 400, 180);
     miFlagModeCenterFlagField->add("Off", false);
     miFlagModeCenterFlagField->add("On", true);
     miFlagModeCenterFlagField->setOutputPtr(&game_values.gamemodemenusettings.flag.centerflag);
@@ -350,13 +351,13 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     // Chicken Mode Settings
     //***********************
 
-    miChickenModeShowTargetField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 200, "Show Target", 400, 180);
+    miChickenModeShowTargetField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 200, "Show Target", 400, 180);
     miChickenModeShowTargetField->add("Off", false);
     miChickenModeShowTargetField->add("On", true);
     miChickenModeShowTargetField->setOutputPtr(&game_values.gamemodemenusettings.chicken.usetarget);
     miChickenModeShowTargetField->setCurrentValue(game_values.gamemodemenusettings.chicken.usetarget ? 1 : 0);
 
-    miChickenModeGlideField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 240, "Chicken Glide", 400, 180);
+    miChickenModeGlideField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 240, "Chicken Glide", 400, 180);
     miChickenModeGlideField->add("Off", false);
     miChickenModeGlideField->add("On", true);
     miChickenModeGlideField->setOutputPtr(&game_values.gamemodemenusettings.chicken.glide);
@@ -368,7 +369,7 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     // Tag Mode Settings
     //***********************
 
-    miTagModeTagOnTouchField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 220, "Touch Tag", 400, 180);
+    miTagModeTagOnTouchField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 220, "Touch Tag", 400, 180);
     miTagModeTagOnTouchField->add("Off", false);
     miTagModeTagOnTouchField->add("On", true);
     miTagModeTagOnTouchField->setOutputPtr(&game_values.gamemodemenusettings.tag.tagontouch);
@@ -462,19 +463,19 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
 
     miDominationModeDeathText = new MI_Text("On Death", 120, 210, 0, true, TextAlign::LEFT);
 
-    miDominationModeLoseOnDeathField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 240, "Lose Bases", 400, 180);
+    miDominationModeLoseOnDeathField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 240, "Lose Bases", 400, 180);
     miDominationModeLoseOnDeathField->add("Off", false);
     miDominationModeLoseOnDeathField->add("On", true);
     miDominationModeLoseOnDeathField->setOutputPtr(&game_values.gamemodemenusettings.domination.loseondeath);
     miDominationModeLoseOnDeathField->setCurrentValue(game_values.gamemodemenusettings.domination.loseondeath ? 1 : 0);
 
-    miDominationModeRelocateOnDeathField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 280, "Move Bases", 400, 180);
+    miDominationModeRelocateOnDeathField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 280, "Move Bases", 400, 180);
     miDominationModeRelocateOnDeathField->add("Off", false);
     miDominationModeRelocateOnDeathField->add("On", true);
     miDominationModeRelocateOnDeathField->setOutputPtr(&game_values.gamemodemenusettings.domination.relocateondeath);
     miDominationModeRelocateOnDeathField->setCurrentValue(game_values.gamemodemenusettings.domination.relocateondeath ? 1 : 0);
 
-    miDominationModeStealOnDeathField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 320, "Steal Bases", 400, 180);
+    miDominationModeStealOnDeathField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 320, "Steal Bases", 400, 180);
     miDominationModeStealOnDeathField->add("Off", false);
     miDominationModeStealOnDeathField->add("On", true);
     miDominationModeStealOnDeathField->setOutputPtr(&game_values.gamemodemenusettings.domination.stealondeath);
@@ -621,7 +622,7 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     miSurvivalModeSpeedField->setOutputPtr(&game_values.gamemodemenusettings.survival.speed);
     miSurvivalModeSpeedField->setCurrentValue(game_values.gamemodemenusettings.survival.speed);
 
-    miSurvivalModeShieldField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 320, "Shield", 400, 180);
+    miSurvivalModeShieldField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 320, "Shield", 400, 180);
     miSurvivalModeShieldField->add("Off", false);
     miSurvivalModeShieldField->add("On", true);
     miSurvivalModeShieldField->setOutputPtr(&game_values.gamemodemenusettings.survival.shield);
@@ -652,7 +653,7 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     miGreedModeCoinLife->setOutputPtr(&game_values.gamemodemenusettings.greed.coinlife);
     miGreedModeCoinLife->setCurrentValue(game_values.gamemodemenusettings.greed.coinlife);
 
-    miGreedModeOwnCoins = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 200, "Own Coins", 400, 150);
+    miGreedModeOwnCoins = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 200, "Own Coins", 400, 150);
     miGreedModeOwnCoins->add("Yes", true);
     miGreedModeOwnCoins->add("No", false);
     miGreedModeOwnCoins->setOutputPtr(&game_values.gamemodemenusettings.greed.owncoins);
@@ -809,7 +810,7 @@ UI_ModeOptionsMenu::UI_ModeOptionsMenu()
     // Shyguy Tag Mode Settings
     //***********************
 
-    miShyGuyTagModeTagOnSuicideField = new MI_SelectField<bool>(&rm->spr_selectfield, 120, 180, "Suicide Tag", 400, 180);
+    miShyGuyTagModeTagOnSuicideField = new MI_SwitchField<bool>(&rm->spr_selectfield, 120, 180, "Suicide Tag", 400, 180);
     miShyGuyTagModeTagOnSuicideField->add("Off", false);
     miShyGuyTagModeTagOnSuicideField->add("On", true);
     miShyGuyTagModeTagOnSuicideField->setOutputPtr(&game_values.gamemodemenusettings.shyguytag.tagonsuicide);

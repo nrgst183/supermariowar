@@ -13,9 +13,9 @@ class MI_LockTag;
 class MI_MenuPanel;
 class MI_VoteChoice;
 class MI_OnlineTeamSelect;
-class MI_SwitchField;
 class MI_Text;
 template<typename T> class MI_SelectField;
+template<typename T> class MI_SwitchField;
 
 /*
     The online lobby, built like the offline flow into the match: its home is the Team and Character
@@ -86,7 +86,7 @@ private:
     MI_LobbyButton* miContinueButton = nullptr;
 
     // The options page
-    MI_SwitchField* miWhoCanJoin = nullptr;     // host: nobody (a local game), the network, anyone
+    MI_SwitchField<short>* miWhoCanJoin = nullptr;     // host: nobody (a local game), the network, anyone
     int m_pendingAccess = 0;
     UI_Control* FirstOption();    // where the options page starts
     MI_SelectField<short>* miLocalPlayers = nullptr;

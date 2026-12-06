@@ -12,6 +12,7 @@
 #include "ui/MI_SliderField.h"
 #include "ui/MI_Text.h"
 #include "ui/SettingsPage.h"
+#include "ui/MI_SwitchField.h"
 
 UI_SoundOptionsMenu::UI_SoundOptionsMenu()
     : UI_Menu()
@@ -50,7 +51,7 @@ UI_SoundOptionsMenu::UI_SoundOptionsMenu()
     miMusicVolumeField->setItemChangedCode(MENU_CODE_MUSIC_VOLUME_CHANGED);
     page.add(miMusicVolumeField, "How loud the music is");
 
-    miPlayNextMusicField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Next Music", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miPlayNextMusicField = new MI_SwitchField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Next Music", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miPlayNextMusicField->add("Off", false);
     miPlayNextMusicField->add("On", true);
     miPlayNextMusicField->setOutputPtr(&game_values.playnextmusic);

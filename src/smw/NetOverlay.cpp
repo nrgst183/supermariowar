@@ -173,26 +173,33 @@ void drawNetOverlay()
         drawWaitingBox(net, wait);
 }
 
-void drawPingMeter(int slot, int x, int y)
+namespace {
+// The ping a slot's connection bar shows (-1: none: the option off, not online, not another
+// machine's player)
+int meterPing(int slot)
 {
     if (!game_values.showpingbars || slot < 0 || slot >= 4)
+        return -1;
+    if (replay::playing())
+        return replay::pingAt(slot);
+    const rollback::NetGame& net = rollback::NetGame::instance();
+    const rollback::NetLobby* lobby = net.lobby();
+    if (!net.inMatch() || !lobby)
+        return -1;
+    const rollback::LobbySlot& s = lobby->slot(slot);
+    if (s.kind != rollback::SlotKind::Human || s.peer < 0 || s.peer == net.localPeer() || !lobby->peer(s.peer).present
+        || net.peerLost(s.peer))
+        return -1;
+    return net.peerPingMs(s.peer);
+}
+} // namespace
+
+void drawPingMeter(int slot, int x, int y)
+{
+    const int ping = meterPing(slot);
+    if (ping < 0)
         return;
-    int ping = -1;
-    if (replay::playing()) {
-        ping = replay::pingAt(slot);
-        if (ping < 0)
-            return;
-    } else {
-        const rollback::NetGame& net = rollback::NetGame::instance();
-        const rollback::NetLobby* lobby = net.lobby();
-        if (!net.inMatch() || !lobby)
-            return;
-        const rollback::LobbySlot& s = lobby->slot(slot);
-        if (s.kind != rollback::SlotKind::Human || s.peer < 0 || s.peer == net.localPeer() || !lobby->peer(s.peer).present
-            || net.peerLost(s.peer))
-            return;
-        ping = net.peerPingMs(s.peer);
-    }
-    //(with the shake of the score panels: the shapes don't shake by themselves)
-    theme::signalSmall(x + x_shake - 4, y + y_shake - 2, ping);
+    //(left of the 32 x 32 portrait, centered on the 2 pixel gap after a teammate's; with the shake
+    //of the score panels: the shapes don't shake by themselves)
+    theme::connectionBar(x - 3 + x_shake, y + y_shake, 32, ping);
 }

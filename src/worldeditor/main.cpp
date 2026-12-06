@@ -426,7 +426,7 @@ void inner_main()
     }
 
     //Final Stage Field
-    miFinalStageField = new MI_SelectField<bool>(&rm->spr_selectfield, 325, 112, "End Stage", 245, 120);
+    miFinalStageField = new MI_SwitchField<bool>(&rm->spr_selectfield, 325, 112, "End Stage", 245, 120);
     miFinalStageField->add("No", false);
     miFinalStageField->add("Yes", true);
     miFinalStageField->setAutoAdvance(true);
@@ -602,7 +602,7 @@ void inner_main()
     miVehicleMaxMovesField->allowWrap(false);
     miVehicleMaxMovesField->allowFastScroll(true);
 
-    miVehiclePacesField = new MI_SelectField<bool>(&rm->spr_selectfield, 70, 240, "Paces", 500, 150);
+    miVehiclePacesField = new MI_SwitchField<bool>(&rm->spr_selectfield, 70, 240, "Paces", 500, 150);
     miVehiclePacesField->add("No", false);
     miVehiclePacesField->add("Yes", true);
     miVehiclePacesField->setOnChanged([](bool paces) { g_wvVehicleStamp.setSpritePacing(paces); });

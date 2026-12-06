@@ -992,7 +992,7 @@ void GameplayState::render(float alpha)
     } else {
         //Smooth motion: draw between the previous and the latest tick (not while paused)
         //(the theater: at every speed, see theaterAlpha)
-        const bool smooth = game_values.smoothmotion && (replay::playing() ? theaterAlpha(alpha) : lastUpdateTicked && alpha < 1.0f);
+        const bool smooth = replay::playing() ? theaterAlpha(alpha) : lastUpdateTicked && alpha < 1.0f;
         if (smooth)
             interpolator.apply(alpha);
         correctionSmoother.apply();
