@@ -138,9 +138,6 @@ enum MenuCodeEnum {
     MENU_CODE_MAIN_MENU_BACK,          // B on the main menu: to its Exit first (UI_MainMenu::focusExit)
     MENU_CODE_WINDOW_SIZE_CHANGED,     // Graphics: the window's size (game_values.windowsize)
     MENU_CODE_CURSOR_STYLE_CHANGED,    // Graphics: the mouse pointer (game_values.cursorstyle)
-    MENU_CODE_ONLINE_VOTE_REMATCH,     // after an online match: vote for the same match again (NetLobby's REMATCH VOTE)
-    MENU_CODE_ONLINE_VOTE_NEXT_MAP,    // ... for the next map
-    MENU_CODE_ONLINE_VOTE_CLOSE,       // ... no vote: back to the lobby
     MENU_CODE_TOGGLE_MAP_FAVORITE,     // game settings: the map shown starred as a favorite, or not (mapfavorites)
     MENU_CODE_TO_MAP_BROWSER_FAVORITES,  // ... the favorite maps' thumbnails, to choose one
 };

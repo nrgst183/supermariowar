@@ -17,6 +17,7 @@
 #include "SimulationState.h"
 #include "ui/MenuPad.h"
 #include "ui/MI_Button.h"
+#include "ui/MI_MapField.h"
 #include "ui/MI_PacksField.h"
 #include "ui/MI_TextField.h"
 
@@ -319,6 +320,14 @@ std::optional<MenuCodeEnum> MenuState::ShotsMenuRoles(ShotsRun& run)
                 return MENU_CODE_EDITORS_ACTION;
             case 45: shot("m2_lobby"); break;
             case 50: return MENU_CODE_ONLINE_MATCH_SETTINGS;
+            case 55:
+                //--at-map: the map to build on (a player picks it here; the Map Maker opens on ZZleveleditor)
+                if (!at.map.empty()) {
+                    maplist->findexact(at.map.c_str(), false);
+                    mGameSettingsMenu->miMapField->LoadCurrentMap();
+                    szCurrentMapName = mGameSettingsMenu->miMapField->GetMapName();
+                }
+                break;
             case 65: shot("m3_settings"); break;
             case 70: return MENU_CODE_TO_MODE_SETTINGS_MENU;
             case 80: shot("m4_rules"); break;
@@ -760,33 +769,6 @@ std::optional<MenuCodeEnum> MenuState::ShotsMenuRoles(ShotsRun& run)
             case 25: return MENU_CODE_TO_ONLINE_OPTIONS_MENU;
             case 45:
                 shot("p2_online_options");
-                step = 1000;
-                t = 0;
-                break;
-        }
-        return MENU_CODE_NONE;
-    }
-
-    //--at-role vote: the lobby's "Play again?" box after a match (REMATCH VOTE), before and after voting
-    //(--at-role votelive: only opens it, then leaves the game to whoever plays it)
-    if ((at.shotsRole == "vote" || at.shotsRole == "votelive") && step == 1) {
-        rollback::NetGame& net = rollback::NetGame::instance();
-        if (at.shotsRole == "votelive" && t > 30)
-            return MENU_CODE_NONE;
-        switch (t) {
-            case 1: return MENU_CODE_TO_LOCAL_LOBBY;
-            case 20:
-                if (net.lobby()) {
-                    net.lobby()->setCpuCount(2);
-                    net.lobby()->setRound(1);    //(as after a match)
-                }
-                break;
-            case 30: mOnlineLobbyMenu->OpenVote(); break;
-            case 45: shot("v1_vote"); break;
-            case 50: return MENU_CODE_ONLINE_VOTE_NEXT_MAP;
-            case 65:
-                shot("v2_voted");
-                printf("shots: vote: %d, status: %s\n", net.lobby() ? net.lobby()->vote(0) : -1, mOnlineLobbyMenu->statusLine().c_str());
                 step = 1000;
                 t = 0;
                 break;

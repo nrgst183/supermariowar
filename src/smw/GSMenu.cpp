@@ -217,7 +217,6 @@ void MenuState::onEnterState()
         if (onlineNet.isHost())
             ApplyOnlineMatchSelection();
         mOnlineLobbyMenu->Open();
-        mOnlineLobbyMenu->OpenVote();
     } else if (game_values.gamemode->winningteam > -1 && game_values.tournamentwinner == -1 &&
             (((game_values.matchtype == MatchType::SingleGame || game_values.matchtype == MatchType::QuickGame || game_values.matchtype == MatchType::MiniGame || game_values.matchtype == MatchType::Tournament) && game_values.bonuswheel == BonusWheelStyle::EveryGame) || (game_values.matchtype == MatchType::Tour && game_values.tourstops[game_values.tourstopcurrent - 1]->iBonusType))) {
         mBonusWheelMenu->miBonusWheel->Reset(false);
@@ -514,10 +513,8 @@ void MenuState::update()
     if (AppState::Menu == game_values.appstate) {
         if (!cmd::g_net.enabled())
             HandleOnlineEvents();
-        if (mCurrentMenu == mOnlineLobbyMenu.get()) {
+        if (mCurrentMenu == mOnlineLobbyMenu.get())
             mOnlineLobbyMenu->Sync();
-            UpdateOnlineVote();
-        }
         SyncOnlineSettings();
         FollowControllers();
         //(--net-theater: the host watches a replay with the first who joins)

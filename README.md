@@ -40,7 +40,7 @@ Super Mario War is a fan-made multiplayer Super Mario Bros. style deathmatch gam
 - **No port forwarding (usually)**: the host's router is asked to open the port with UPnP, and the lobby shows the address friends join at.
 - If someone drops out, **the CPU takes over** their player and the match goes on. When their connection comes back they **rejoin by themselves** and get their own player back.
 - **The lobby survives the host leaving**: another player becomes the host and everyone moves over automatically.
-- After a match, everyone votes for a **rematch or the next map**.
+- After a match, everyone goes to **the match settings**: the host picks the next game (or the same one again) while the others watch it being set up.
 - **LAN games and system link**: games hosted on your network are listed by themselves, with their mode, map, players and connection, and joined with one button, between PCs and Xboxes alike.
 
 See [docs/netplay.md](docs/netplay.md) for how to play and how it works.

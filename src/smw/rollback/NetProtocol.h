@@ -63,7 +63,7 @@
 namespace rollback::net {
 
 constexpr uint32_t PROTOCOL_MAGIC = 0x52574d53; // "SMWR"
-constexpr uint16_t PROTOCOL_VERSION = 8;    // 4: CPU players play by the host's input; 5: the time sync advantage in 1/64 frames; 6: smaller input packets; 7: the host's pause; 8: rejoining, host migration, rematch votes
+constexpr uint16_t PROTOCOL_VERSION = 9;    // 4: CPU players play by the host's input; 5: the time sync advantage in 1/64 frames; 6: smaller input packets; 7: the host's pause; 8: rejoining, host migration; 9: no rematch votes (LOBBY_EXTRA without them)
 
 // Peer ids are 0..MAX_PEERS-1 (the host is 0), and at most MAX_MEMBERS machines are in a lobby at
 // once. There are more ids than members so that someone who comes back during a match (REJOINING in
@@ -105,7 +105,7 @@ enum class MsgType : uint8_t {
     Pong = 53,
     RttReport = 54,
     HostGone = 55,      // joiner -> joiners: we lost the host (HOST MIGRATION in NetLobby.h)
-    Vote = 56,          // joiner -> host: what to play next (REMATCH VOTE in NetLobby.h)
+    //(56: the rematch vote's, retired)
 
     MapBegin = 64,
     MapChunk = 65,

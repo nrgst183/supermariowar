@@ -114,10 +114,6 @@
 // HostLost, successor() -1). Only BYE Close (the host ends the lobby for everyone) and a kick end it.
 // A running match goes on meanwhile (LOST PEERS in RollbackSession.h); the move happens after it.
 //
-// REMATCH VOTE. After a match everyone may vote for what comes next: the same match again (a
-// rematch) or the next map. A vote also makes a joiner ready. The host gathers them and shows them to
-// everyone (LOBBY_EXTRA); once every member voted, its game starts the winner (the rematch on a
-// tie). The votes are cleared when a match starts.
 //
 // The host is the authority over the lobby: joiners send it their requests
 // (PEER_INFO, SLOT_REQUEST) and show what it broadcasts (LOBBY_STATE). New
@@ -146,7 +142,6 @@
 //                 removes the receiver. HostLeave: the host leaves, the others
 //                 go on with a new host (HOST MIGRATION).
 //   HOST_GONE     joiner -> joiners: the sender lost the host (HOST MIGRATION)
-//   VOTE          joiner -> host: u8 round, u8 vote (0 none, 1 rematch, 2 next map; REMATCH VOTE)
 //   CONFIG        host -> all: u8 match id, u16 size, the match config (MatchConfig.h)
 //   CONFIG_ACK    u8 match id, u8 status (0 ok, 1 refused, 2 the map is
 //                 missing here: send it, 3 the map is missing and map
@@ -167,7 +162,7 @@
 //                 -2: a tournament, tour or world), i16 goal, str goal name ("Kills", "Points"...),
 //                 u8 everyone may change the settings (the host chooses; see settingsEveryone()),
 //                 str the map's reference, u64 its hash (MatchConfig's: for everyone to check they have it),
-//                 u8 a match is being played, u8 the votes' round, u8 n + n x (u8 peer, u8 vote) (REMATCH VOTE)
+//                 u8 a match is being played
 //   SETTINGS_REQUEST  joiner -> host: u8 what (1 mode, 2 goal, 3 map), i16 number (mode id, goal), str text
 //                 (the map's name). Honored only while the host lets everyone change the settings and
 //                 the lobby is idle; the host applies it through its menus (a LobbyGameEvent::SettingsRequest)
@@ -411,14 +406,6 @@ public:
     // Whether the others' skins we lack are downloaded (off: a "?" in their place)
     void setSkinDownloads(bool on) { m_skins.setDownloads(on); }
     void setReady(bool ready);
-    // REMATCH VOTE: what we'd play next (a joiner's vote makes it ready too)
-    enum : uint8_t { VOTE_NONE = 0, VOTE_REMATCH = 1, VOTE_NEXT_MAP = 2 };
-    void setVote(uint8_t vote);
-    uint8_t vote(int peer) const { return peer >= 0 && peer < net::MAX_PEERS ? m_votes[static_cast<size_t>(peer)] : static_cast<uint8_t>(VOTE_NONE); }
-    // Whether there is anything to vote on: back in the lobby after a match
-    bool canVote() const { return m_phase == Phase::Lobby && m_round != 0; }
-    // The votes of the members: for each choice, and how many haven't voted
-    void voteCount(int& rematch, int& nextMap, int& waiting) const;
     void setSlotTeam(int slot, int team);
     void setSlotColor(int slot, int color);
     void addCpu();
@@ -601,8 +588,6 @@ private:
     int m_successor = -1;
     uint32_t m_hostGoneMs = 0;          // when we lost the host (0: we didn't)
     uint8_t m_hostGoneFrom = 0;         // the joiners that told us they lost it too (bit p)
-    std::array<uint8_t, net::MAX_PEERS> m_votes {};    // REMATCH VOTE: each peer's (VOTE_*)
-    uint8_t m_voteRound = 0;            // ... the round they are for
     bool m_seriesLocked = false;
 };
 

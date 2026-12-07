@@ -250,13 +250,6 @@ bool MenuState::HandleMenuCode(MenuCodeEnum code, bool& fGenerateMapThumbs)
         }
     } else if (MENU_CODE_ONLINE_LEAVE_NO == code) {
         mOnlineLobbyMenu->CloseDialog();
-    } else if (MENU_CODE_ONLINE_VOTE_REMATCH == code || MENU_CODE_ONLINE_VOTE_NEXT_MAP == code || MENU_CODE_ONLINE_VOTE_CLOSE == code) {
-        if (rollback::NetLobby* lobby = rollback::NetGame::instance().lobby())
-            lobby->setVote(MENU_CODE_ONLINE_VOTE_REMATCH == code ? rollback::NetLobby::VOTE_REMATCH
-                : MENU_CODE_ONLINE_VOTE_NEXT_MAP == code    ? rollback::NetLobby::VOTE_NEXT_MAP
-                                                            : rollback::NetLobby::VOTE_NONE);
-        if (MENU_CODE_ONLINE_VOTE_CLOSE == code)
-            mOnlineLobbyMenu->CloseDialog();
     } else if (MENU_CODE_BACK_TO_MATCH_SELECTION_MENU == code) {
         mCurrentMenu = mMatchSelectionMenu.get();
         iUnlockMinigameOptionIndex = 0;

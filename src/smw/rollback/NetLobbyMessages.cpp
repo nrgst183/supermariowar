@@ -71,18 +71,7 @@ void NetLobby::sendLobbyState()
     extra.str(m_mapRef);
     extra.u64(m_mapHash);
     extra.u8(m_phase == Phase::InMatch ? 1 : 0);    //(a match is being played: it can be joined)
-    extra.u8(m_round);
-    uint8_t voters = 0;
-    for (int p = 0; p < net::MAX_PEERS; p++)
-        voters += m_votes[static_cast<size_t>(p)] != VOTE_NONE;
-    extra.u8(voters);
-    for (int p = 0; p < net::MAX_PEERS; p++) {
-        if (m_votes[static_cast<size_t>(p)] == VOTE_NONE)
-            continue;
-        extra.u8(static_cast<uint8_t>(p));
-        extra.u8(m_votes[static_cast<size_t>(p)]);
-    }
-    //(after the votes: the CPU players' skins; older builds stop reading before them)
+    //(the CPU players' skins)
     extra.u8(static_cast<uint8_t>(m_cpuSkins.size()));
     for (const std::string& name : m_cpuSkins)
         extra.str(name);
@@ -534,15 +523,6 @@ bool NetLobby::handleMessage(int peer, Channel channel, const uint8_t* data, siz
                 close("The host closed the lobby", event, true, CloseCause::Ended);
             return true;
         }
-        case MsgType::Vote: {
-            const uint8_t round = r.u8();
-            const uint8_t vote = r.u8();
-            if (!r.ok() || !isHost() || peer <= 0 || peer >= net::MAX_PEERS || round != m_round || vote > VOTE_NEXT_MAP)
-                break;
-            m_votes[static_cast<size_t>(peer)] = vote;
-            markDirty();
-            break;
-        }
         case MsgType::HostGone: {
             //(a joiner lost the host; maybe before we do)
             if (!isHost() && peer > 0 && peer < net::MAX_PEERS)
@@ -577,22 +557,6 @@ bool NetLobby::handleMessage(int peer, Channel channel, const uint8_t* data, siz
                     }
                     const uint8_t playing = r.u8();
                     m_matchBeingPlayed = r.ok() && playing != 0;
-                    //(the votes, ours as the host knows it: our own counts until it arrived there)
-                    const uint8_t round = r.u8();
-                    const int voters = r.u8();
-                    std::array<uint8_t, net::MAX_PEERS> votes {};
-                    for (int k = 0; k < voters && r.ok(); k++) {
-                        const int p = r.u8();
-                        const uint8_t v = r.u8();
-                        if (p < net::MAX_PEERS)
-                            votes[static_cast<size_t>(p)] = v;
-                    }
-                    if (r.ok() && round == m_round) {
-                        const uint8_t mine = localPeer() >= 0 ? m_votes[static_cast<size_t>(localPeer())] : static_cast<uint8_t>(VOTE_NONE);
-                        m_votes = votes;
-                        if (localPeer() >= 0)
-                            m_votes[static_cast<size_t>(localPeer())] = mine;
-                    }
                     //(the CPU players' skins: an older host's message ends before them)
                     if (r.ok()) {
                         const int skins = r.u8();

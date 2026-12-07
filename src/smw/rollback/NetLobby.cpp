@@ -254,46 +254,11 @@ void NetLobby::clearReady()
     }
 }
 
-void NetLobby::setVote(uint8_t vote)
-{
-    if (localPeer() < 0 || vote > VOTE_NEXT_MAP || m_phase != Phase::Lobby)
-        return;
-    m_votes[static_cast<size_t>(localPeer())] = vote;
-    m_voteRound = m_round;
-    if (isHost()) {
-        markDirty();
-        return;
-    }
-    if (vote != VOTE_NONE)
-        setReady(true);
-    ByteWriter w(m_buffer.data(), m_buffer.size());
-    w.u8(static_cast<uint8_t>(MsgType::Vote));
-    w.u8(m_round);
-    w.u8(vote);
-    sendTo(0, w);
-}
-
-void NetLobby::voteCount(int& rematch, int& nextMap, int& waiting) const
-{
-    rematch = nextMap = waiting = 0;
-    for (int p = 0; p < net::MAX_PEERS; p++) {
-        if (!m_peers[static_cast<size_t>(p)].present)
-            continue;
-        const uint8_t v = m_votes[static_cast<size_t>(p)];
-        rematch += v == VOTE_REMATCH;
-        nextMap += v == VOTE_NEXT_MAP;
-        waiting += v == VOTE_NONE;
-    }
-}
-
 void NetLobby::setRound(uint8_t round)
 {
     if (round == m_round)
         return;
     m_round = round;
-    //(a new match: the votes were for this one)
-    m_votes.fill(VOTE_NONE);
-    m_voteRound = round;
     if (isHost()) {
         for (int p = 1; p < net::MAX_PEERS; p++)
             m_peers[static_cast<size_t>(p)].ready = m_readyFlag[static_cast<size_t>(p)] && m_readyRound[static_cast<size_t>(p)] == m_round;
