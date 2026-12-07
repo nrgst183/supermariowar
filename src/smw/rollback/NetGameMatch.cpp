@@ -196,7 +196,7 @@ void NetGame::updateLostPeers(uint32_t nowMs)
             for (int8_t slotPeer : m_session->config().slotPeer)
                 slots += slotPeer == p;
             printf("netplay: peer %d dropped from frame %d: %d player(s) played by the CPU\n", p, dropFrame, slots);
-            m_dropNotice = name + (slots > 0 ? " disconnected - CPU takes over" : " disconnected");
+            m_dropNotice = name + " disconnected";
             m_dropNoticeMs = nowMs;
         }
     }

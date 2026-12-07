@@ -25,7 +25,7 @@ namespace {
 constexpr uint32_t SHOW_WAIT_AFTER_MS = 150;
 // From here on, tell what happens at the timeout
 constexpr uint32_t SHOW_HINT_AFTER_MS = 3000;
-// "X disconnected - CPU takes over" stays this long
+// "X disconnected" / "X joined" stays this long
 constexpr uint32_t SHOW_DROP_MS = 4000;
 
 
@@ -201,5 +201,5 @@ void drawPingMeter(int slot, int x, int y)
         return;
     //(left of the 32 x 32 portrait, centered on the 2 pixel gap after a teammate's; with the shake
     //of the score panels: the shapes don't shake by themselves)
-    theme::connectionBar(x - 3 + x_shake, y + y_shake, 32, ping);
+    theme::connectionBar(x - 1 - theme::CONNECTION_BAR_W / 2 + x_shake, y + y_shake, 32, ping);
 }

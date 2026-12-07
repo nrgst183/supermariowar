@@ -717,7 +717,7 @@ void NetGame::applyHandovers(uint32_t nowMs)
         //(the config stays as the match started: it goes to the next one who joins)
         m_matchNames[static_cast<size_t>(peer)] = peerName(peer);
         loadMatchSkin(k, game_values.colorids[k]);
-        m_dropNotice = peerName(peer) + " joined - takes over player " + std::to_string(k + 1);
+        m_dropNotice = peerName(peer) + " joined";
         m_dropNoticeMs = nowMs;
         const std::string skin = matchSkinPath(k);
         printf("netplay: %s plays player %d from frame %d (skin: %s)\n", peerName(peer).c_str(), k + 1, m_session->handoverFrame(k),

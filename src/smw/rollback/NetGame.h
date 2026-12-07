@@ -192,7 +192,7 @@ public:
     int inputDelay() const;
     // Why the last match was aborted ("" if it ended normally)
     const std::string& lastMatchError() const { return m_lastMatchError; }
-    // The latest "X disconnected: the CPU takes over" of the running match
+    // The latest "X disconnected" (or "X joined") of the running match
     // (empty if none), and how long ago it happened
     struct DropNotice {
         std::string text;

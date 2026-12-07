@@ -377,26 +377,6 @@ void signal(int x, int y, int pingMs)
     }
 }
 
-void signalSmall(int x, int y, int pingMs)
-{
-    int lit = 0;
-    SDL_Color color {72, 200, 56, 255};
-    if (pingMs >= 0) {
-        lit = pingMs < 60 ? 4 : pingMs < 120 ? 3 : pingMs < 200 ? 2 : 1;
-        if (lit == 2)
-            color = {248, 200, 24, 255};
-        else if (lit == 1)
-            color = {232, 56, 40, 255};
-    }
-    //(22 x 17: readable at a glance on the score panel)
-    fill(x + 1, y, 20, 17, BLACK);
-    fill(x, y + 1, 22, 15, BLACK);
-    for (int k = 0; k < 4; k++) {
-        const int h = 3 + 3 * k;
-        fill(x + 2 + k * 5, y + 15 - h, 3, h, k < lit ? color : SDL_Color {90, 90, 104, 255});
-    }
-}
-
 void connectionBar(int x, int y, int h, int pingMs)
 {
     if (pingMs < 0 || h < 12)
@@ -404,14 +384,16 @@ void connectionBar(int x, int y, int h, int pingMs)
     //(as signal's: four notches lit by the ping, green, yellow when two, red when one)
     const int lit = pingMs < 60 ? 4 : pingMs < 120 ? 3 : pingMs < 200 ? 2 : 1;
     const SDL_Color color = lit == 2 ? SDL_Color {248, 200, 24, 255} : lit == 1 ? SDL_Color {232, 56, 40, 255} : SDL_Color {72, 200, 56, 255};
-    //A dark rim, then the four notches from the bottom up, a dark line between them
-    fill(x, y, 4, h, BLACK);
-    constexpr int GAP = 2;
-    const int notch = (h - 2 - 3 * GAP) / 4;
+    //A dark rim, then the four notches from the bottom up, a dark line between them (a short bar:
+    //a thinner line; the bar as tall as its whole notches, from y)
+    const int gap = h >= 24 ? 2 : 1;
+    const int notch = (h - 2 - 3 * gap) / 4;
+    h = 4 * notch + 3 * gap + 2;
+    fill(x, y, CONNECTION_BAR_W, h, BLACK);
     const int bottom = y + h - 1;
     for (int k = 0; k < 4; k++) {
-        const int ny = bottom - (k + 1) * notch - k * GAP;
-        fill(x + 1, ny, 2, notch, k < lit ? color : SDL_Color {90, 90, 104, 255});
+        const int ny = bottom - (k + 1) * notch - k * gap;
+        fill(x + 1, ny, CONNECTION_BAR_W - 2, notch, k < lit ? color : SDL_Color {90, 90, 104, 255});
     }
 }
 

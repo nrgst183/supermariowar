@@ -611,8 +611,9 @@ void MI_OnlineTeamSelect::Draw()
         if (i.lacksMap)
             line = "No map!";
         if (showPing) {
-            rm->menu_font_small.drawChopCentered(cardX + 54, CARD_Y + 73, 88, line);
-            theme::signal(cardX + 98, CARD_Y + 70, i.pingMs);
+            //(the connection bar at the card's right, the line beside it)
+            rm->menu_font_small.drawChopCentered(cardX + 60, CARD_Y + 73, 100, line);
+            theme::connectionBar(cardX + 118 - theme::CONNECTION_BAR_W, CARD_Y + 68, 20, i.pingMs);
         } else {
             rm->menu_font_small.drawChopCentered(cardX + 64, CARD_Y + 73, 112, line);
         }
@@ -757,12 +758,12 @@ void MI_LobbyScene::Draw()
     // The header bar, as on every menu of the game
     UI_Menu::drawTitleBarBack();
     rm->menu_font_large.drawCentered(320, 5, m_title);
-    //(the connection, at the right of the title: the bars, then the word)
+    //(the connection, at the right of the title: the bar, then the word)
     if (!m_connection.empty() && !m_joining) {
         const int wordW = rm->menu_font_small.getWidth(m_connection);
         const int right = 632;
         rm->menu_font_small.drawRightJustified(right, 8, m_connection);
-        theme::signalSmall(right - wordW - 28, 4, m_connectionPing);
+        theme::connectionBar(right - wordW - 6 - theme::CONNECTION_BAR_W, 4, 22, m_connectionPing);
     }
 
     using prompts::Pad;
