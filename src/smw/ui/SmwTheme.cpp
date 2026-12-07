@@ -377,6 +377,26 @@ void signal(int x, int y, int pingMs)
     }
 }
 
+void signalLarge(int x, int y, int pingMs)
+{
+    int lit = 0;
+    SDL_Color color {72, 200, 56, 255};
+    if (pingMs >= 0) {
+        lit = pingMs < 60 ? 4 : pingMs < 120 ? 3 : pingMs < 200 ? 2 : 1;
+        if (lit == 2)
+            color = {248, 200, 24, 255};
+        else if (lit == 1)
+            color = {232, 56, 40, 255};
+    }
+    for (int k = 0; k < 4; k++) {
+        const int h = 6 + 6 * k;
+        const int bx = x + k * 8;
+        const int by = y + 24 - h;
+        fill(bx, by, 8, h, BLACK);
+        fill(bx + 2, by + 2, 4, h - 2, k < lit ? color : SDL_Color {150, 150, 160, 255});
+    }
+}
+
 void connectionBar(int x, int y, int h, int pingMs)
 {
     if (pingMs < 0 || h < 12)

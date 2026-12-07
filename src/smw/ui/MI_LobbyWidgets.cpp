@@ -21,6 +21,16 @@
 
 namespace {
 
+// A centered line: the large font if it fits in w, else the small one cut to w (y: where the small
+// font's line would be; the large one's letters on the same line)
+void bestCentered(int cx, int y, int w, const std::string& text)
+{
+    if (rm->menu_font_large.getWidth(text) <= w)
+        rm->menu_font_large.drawCentered(cx, y - 6, text);
+    else
+        rm->menu_font_small.drawChopCentered(cx, y, w, text);
+}
+
 std::string ellipsize(const gfxFont& font, std::string text, int maxWidth)
 {
     if (font.getWidth(text) <= maxWidth)
@@ -589,9 +599,16 @@ void MI_OnlineTeamSelect::Draw()
         //(who they play as shows in the team box above: no portrait here)
         const bool host = i.human && lobby->slot(s).peer == 0 && lobby->slot(s).localIndex == 0;
         const int nameW = host ? 62 : 80;
-        rm->menu_font_small.drawChopRight(cardX + 36, CARD_Y + 36 - rm->menu_font_small.getHeight(), nameW, i.name);
-        if (host)
-            theme::crown(cardX + 36 + std::min(nameW, rm->menu_font_small.getWidth(i.name)) + 2, CARD_Y + 21);
+        //(the large font when the name fits, else the small one)
+        const bool largeName = rm->menu_font_large.getWidth(i.name) <= nameW;
+        if (largeName)
+            rm->menu_font_large.draw(cardX + 36, CARD_Y + 36 - rm->menu_font_large.getHeight(), i.name);
+        else
+            rm->menu_font_small.drawChopRight(cardX + 36, CARD_Y + 36 - rm->menu_font_small.getHeight(), nameW, i.name);
+        if (host) {
+            const int shownW = largeName ? rm->menu_font_large.getWidth(i.name) : std::min(nameW, rm->menu_font_small.getWidth(i.name));
+            theme::crown(cardX + 36 + shownW + 2, CARD_Y + 21);
+        }
         // (the empty circle of the sprite is not drawn: a player who is not ready shows dots; in the
         // middle of the card)
         if (i.ready) {
@@ -611,11 +628,11 @@ void MI_OnlineTeamSelect::Draw()
         if (i.lacksMap)
             line = "No map!";
         if (showPing) {
-            //(the connection bar at the card's right, the line beside it)
-            rm->menu_font_small.drawChopCentered(cardX + 60, CARD_Y + 73, 100, line);
-            theme::connectionBar(cardX + 118 - theme::CONNECTION_BAR_W, CARD_Y + 68, 20, i.pingMs);
+            //(the connection at the card's bottom right, the line beside it)
+            bestCentered(cardX + 47, CARD_Y + 73, 78, line);
+            theme::signalLarge(cardX + 88, CARD_Y + 62, i.pingMs);
         } else {
-            rm->menu_font_small.drawChopCentered(cardX + 64, CARD_Y + 73, 112, line);
+            bestCentered(cardX + 64, CARD_Y + 73, 112, line);
         }
     }
 }
@@ -728,7 +745,7 @@ void MI_LobbyMap::Draw()
     if (m_fraction >= 0.0f) {
         // SMB3's P-meter: the arrows light up as the map comes, the P flashes when it's here
         const int barY = m_map.y + m_map.h / 2 + 20;
-        rm->menu_font_small.drawCentered(m_map.x + m_map.w / 2, barY - 18, ellipsize(rm->menu_font_small, m_label, m_map.w - 16));
+        bestCentered(m_map.x + m_map.w / 2, barY - 18, m_map.w - 16, m_label);
         static int tick = 0;
         ++tick;
         theme::pmeter(m_map.x + (m_map.w - theme::pmeterWidth(3)) / 2, barY, m_fraction, tick, 3);
@@ -758,12 +775,12 @@ void MI_LobbyScene::Draw()
     // The header bar, as on every menu of the game
     UI_Menu::drawTitleBarBack();
     rm->menu_font_large.drawCentered(320, 5, m_title);
-    //(the connection, at the right of the title: the bar, then the word)
+    //(the connection, at the right of the title: the bars, then the word)
     if (!m_connection.empty() && !m_joining) {
-        const int wordW = rm->menu_font_small.getWidth(m_connection);
+        const int wordW = rm->menu_font_large.getWidth(m_connection);
         const int right = 632;
-        rm->menu_font_small.drawRightJustified(right, 8, m_connection);
-        theme::connectionBar(right - wordW - 6 - theme::CONNECTION_BAR_W, 4, 22, m_connectionPing);
+        rm->menu_font_large.drawRightJustified(right, 5, m_connection);
+        theme::signalLarge(right - wordW - 8 - 32, 4, m_connectionPing);
     }
 
     using prompts::Pad;
@@ -771,11 +788,11 @@ void MI_LobbyScene::Draw()
         menupanel::box(144, 110, 352, 220);
         theme::spinningCoin(304, 150, m_tick++);
         rm->menu_font_large.drawCentered(320, 196, "Connecting...");
-        rm->menu_font_small.drawCentered(320, 232, ellipsize(rm->menu_font_small, m_status, 320));
+        bestCentered(320, 234, 320, m_status);
         //After a moment, how long it has been (joining gives up after 15 seconds)
         const int seconds = m_joinTicks++ / 60;
         if (seconds >= 2)
-            rm->menu_font_small.drawCentered(320, 252, ("No answer yet (" + std::to_string(seconds) + " s)").c_str());
+            bestCentered(320, 258, 320, "No answer yet (" + std::to_string(seconds) + " s)");
         prompts::drawPrompts(320, 280, {{{Pad::B}, {prompts::menuKey(prompts::MENU_CANCEL)}, "stop"}});
         return;
     }

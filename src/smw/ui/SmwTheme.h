@@ -102,6 +102,8 @@ void clapperboard(int x, int y);
 
 // A connection's quality: four bars (22 x 16) lit by the ping (gray: not known yet)
 void signal(int x, int y, int pingMs);
+// The same, larger (32 x 24): for the lobby, read from across the room
+void signalLarge(int x, int y, int pingMs);
 // A connection's quality as an upright bar (CONNECTION_BAR_W x h) left of a player's portrait on the score
 // panels and in the lobby: signal's four notches stacked from the bottom, lit by the ping (green;
 // two lit, 120 ms and over: yellow; one, 200 ms and over: red)
