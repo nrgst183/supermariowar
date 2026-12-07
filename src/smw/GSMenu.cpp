@@ -647,7 +647,10 @@ void MenuState::update()
                 mOnlineToast = toastLobby->peer(mOnlineToastPeer).name + " joined";
             if (toastLobby && !mOnlineToast.empty()) {
                 const bool good = mOnlineToastGood;
-                theme::announce(App::screenWidth / 2, 384, mOnlineToast, [good](int ix, int iy) {
+                //(the lobby: over the middle of the team box, not on the player cards and buttons
+                //under it; other menus: near the bottom)
+                const int toastY = mCurrentMenu == mOnlineLobbyMenu.get() ? 158 : 384;
+                theme::announce(App::screenWidth / 2, toastY, mOnlineToast, [good](int ix, int iy) {
                     theme::statusIcon(ix + 8, iy + 8, good ? theme::Status::Good : theme::Status::Warn);
                 });
             }
