@@ -315,13 +315,13 @@ void MI_LanGameList::drawRow(int x, int y, const Game& game, bool selected) cons
     rm->menu_font_small.drawScrolling(x + 14, y + 21, 360, what, selected);
 
     //Right: the connection, and how many are in
-    theme::connectionBar(x + ROW_W - 23 - theme::CONNECTION_BAR_W / 2, y + 6, 28, game.pingMs);
+    theme::signalLarge(x + ROW_W - 44, y + 8, game.pingMs);    //(the bars going up, large: read from across the room)
     const std::string in = std::to_string(game.members) + "/" + std::to_string(game.maxMembers);
-    rm->menu_font_large.drawRightJustified(x + ROW_W - 44, y + 2, in);
+    rm->menu_font_large.drawRightJustified(x + ROW_W - 52, y + 2, in);
     std::string under = full ? "full" : game.players > 0 ? std::to_string(game.players) + (game.players == 1 ? " player" : " players") : "in lobby";
     if (!full && game.editor())
         under = std::to_string(game.members) + (game.members == 1 ? " person" : " people");
-    rm->menu_font_small.drawRightJustified(x + ROW_W - 44, y + 21, under);
+    rm->menu_font_small.drawRightJustified(x + ROW_W - 52, y + 21, under);
 }
 
 void MI_LanGameList::drawEmpty() const
