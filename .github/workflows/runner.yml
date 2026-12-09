@@ -1,9 +1,16 @@
 name: Build
 on:
+  #(the default branch and version tags; other branches build through a pull request. Changes to
+  #only the docs, the READMEs or their pictures don't build: tag pushes always do, GitHub doesn't
+  #apply path filters to them)
   push:
-    branches: ['**']
+    branches: [master]
     tags: ['v*']
+    paths-ignore: &docs-only
+      - 'docs/**'
+      - '**/*.md'
   pull_request:
+    paths-ignore: *docs-only
   workflow_dispatch:
 
 
@@ -38,8 +45,14 @@ jobs:
     name: Xbox
     uses: ./.github/workflows/build_xbox.yml
 
+  #(the determinism and netplay checks, the slowest job: only for the default branch and version tags,
+  #the builds that get published)
   checks:
-    if: *should-run
+    if: >
+      github.event_name != 'pull_request' && (
+        github.ref == format('refs/heads/{0}', github.event.repository.default_branch) ||
+        startsWith(github.ref, 'refs/tags/v')
+      )
     name: Checks
     uses: ./.github/workflows/checks.yml
 
