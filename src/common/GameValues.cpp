@@ -475,18 +475,21 @@ void CGameConfig::ReadInputConfig() {
         // Joystick bindings are stored by SDL device GUID. The keyboard is stored as zero.
         // Identical devices share GUID, so they are assigned to players in attachment order.
         // Old files stored a 16 bit joystick index, so those players fall back to the keyboard.
-        const size_t configsSize = sizeof(CInputPlayerControl) * 8;
-        controls.read_raw(inputConfiguration, configsSize);
+        // A short read can overwrite part of its destination before throwing.
+        decltype(inputConfiguration) savedBindings;
+        controls.read_raw(savedBindings, sizeof(savedBindings));
+
+        std::array<SDL_GUID, MAX_PLAYERS> savedDeviceGuids = {};
+        if (fileSize == sizeof(savedBindings) + sizeof(SDL_GUID) * MAX_PLAYERS) {
+            for (SDL_GUID& deviceGuid : savedDeviceGuids)
+                controls.read_raw(&deviceGuid, sizeof(SDL_GUID));
+        }
+
+        std::memcpy(inputConfiguration, savedBindings, sizeof(savedBindings));
 #ifdef SMW_XBOX
         for (short iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
             xboxControllerLayout(inputConfiguration[iPlayer][1], true);
 #endif
-
-        std::array<SDL_GUID, MAX_PLAYERS> savedDeviceGuids = {};
-        if (fileSize == configsSize + sizeof(SDL_GUID) * MAX_PLAYERS) {
-            for (SDL_GUID& deviceGuid : savedDeviceGuids)
-                controls.read_raw(&deviceGuid, sizeof(SDL_GUID));
-        }
 
         const auto isKeyboardGuid = [](const SDL_GUID& guid) {
             return std::memcmp(guid.data, DEVICE_KEYBOARD_GUID.data, sizeof(SDL_GUID)) == 0;
