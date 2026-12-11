@@ -47,7 +47,7 @@ See [docs/netplay.md](docs/netplay.md) for how to play and how it works.
 
 ### Integrated Map Editor
 
-![The Map Maker: the map being played by four players while it's built, a row of ? blocks just placed, the builder's glove resting on one with its name over it, a fire bar spinning, and the toolbar with the part in hand, the recent parts, the tools and the layers; the palette's Hazards group with a fire bar's length being changed; the controls sheet with every control for the controller, keyboard and mouse; and the world editor with its modes menu open](docs/gfx/fork/map_maker.png)
+![The Map Maker: two builders' gloves over the map, a row of ? blocks just placed, one glove resting on a block with its name over it, a fire bar spinning, and the toolbar with the part in hand, the recent parts, the tools and the layers; the palette's Hazards group with a fire bar's length being changed; the controls sheet with every control for the controller, keyboard and mouse; and the world editor with its modes menu open](docs/gfx/fork/map_maker.png)
 
 - **Build a map while it's being played** (**Main menu, Editors, Maps**): pick a map or a blank one, and everyone with the right to build gets a glove cursor while the others, CPUs included, keep playing. It has everything the old level editor had.
 - **L + Up** (Tab) switches between building and playing; it works with a controller or a mouse and keyboard, and F1 shows the controls.
