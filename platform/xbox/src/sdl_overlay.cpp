@@ -468,7 +468,8 @@ void closeWindow(Uint64 now_ns, Uint64 now_cycles)
 }
 // The crash screen's text: `s` in lines of up to `columns` (broken at spaces when it can, and at its
 // own new lines); returns the y below it. Stops at `bottom`.
-int wrappedText(const Canvas& c, int x, int y, Uint32 color, const char* s, int scale, int bottom)
+int wrappedText(const Canvas& c, int x, int y, Uint32 color, const char* s, int scale, int bottom, const char** rest = nullptr,
+                bool draw = true)
 {
     const int columns = (k_screen_w - 2 * x) / (k_char_w * scale);
     char line[128];
@@ -484,7 +485,8 @@ int wrappedText(const Canvas& c, int x, int y, Uint32 color, const char* s, int 
             take = lastSpace;    //(the line is full: broken at its last space)
         memcpy(line, s, static_cast<size_t>(take));
         line[take] = 0;
-        c.text(x, y, color, line, scale);
+        if (draw)
+            c.text(x, y, color, line, scale);
         y += k_line_h * scale;
         s += take;
         while (*s == ' ')
@@ -492,8 +494,15 @@ int wrappedText(const Canvas& c, int x, int y, Uint32 color, const char* s, int 
         if (*s == '\n')
             s++;
     }
+    if (rest)
+        *rest = s;
     return y;
 }
+
+// A report's pages: where the text is, how far down it may go (the line above the memory line)
+constexpr int k_report_x = 40;
+constexpr int k_report_top = 32 + k_line_h * 3 + 6 + k_line_h * 2 + 4;
+constexpr int k_report_bottom = k_screen_h - 36 - k_line_h * 2 - 6 - k_line_h * 2 - 6;
 } // namespace
 
 
@@ -920,6 +929,42 @@ void sdlx_report_draw(Uint8* pixels, int pitch, int bpp, const char* heading, Ui
     }
 
     c.text(x, k_screen_h - 36 - k_line_h * 2, k_green, "Press A or Start: back to the dashboard", 2);
+}
+
+int sdlx_report_pages(const char* message, const char** starts, int max)
+{
+    const Canvas none {nullptr, 0};
+    int pages = 0;
+    const char* s = message;
+    while (*s && pages < max) {
+        starts[pages++] = s;
+        wrappedText(none, k_report_x, k_report_top, 0, s, 1, k_report_bottom, &s, false);
+    }
+    return pages;
+}
+
+void sdlx_report_page_draw(Uint8* pixels, int pitch, int bpp, const char* heading, Uint32 color, const char* title, const char* page,
+                           int number, int pages)
+{
+    g_canvas_bpp = bpp;
+    const Canvas c {pixels, pitch};
+    c.fill(0, 0, k_screen_w, k_screen_h, 0xFF101830u);
+    const int x = k_report_x;
+    int y = 32;
+    c.text(x, y, color, heading, 3);
+    y += k_line_h * 3 + 6;
+    c.text(x, y, k_yellow, title, 2);
+    wrappedText(c, x, k_report_top, k_white, page, 1, k_report_bottom);
+
+    MEMORYSTATUS memory;
+    memory.dwLength = sizeof(memory);
+    GlobalMemoryStatus(&memory);
+    char line[96];
+    snprintf(line, sizeof(line), "Memory: %.1f MB free of %.0f MB", static_cast<double>(memory.dwAvailPhys) / (1024.0 * 1024.0),
+             static_cast<double>(memory.dwTotalPhys) / (1024.0 * 1024.0));
+    c.text(x, k_report_bottom + 6, k_gray, line, 2);
+    snprintf(line, sizeof(line), "Page %d of %d (the next in 8 s)   A or Start: back to the dashboard", number, pages);
+    c.text(x, k_screen_h - 36 - k_line_h * 2, k_green, line, 2);
 }
 
 void SDL_XboxTakeSlowFrames(char* out, int size)

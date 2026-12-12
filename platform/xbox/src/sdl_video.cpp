@@ -15,6 +15,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 
 struct SDL_Window {
     int w = 640;
@@ -787,7 +788,7 @@ bool SDL_CaptureMouse(bool)
 
 namespace {
 // The crash screen or a report on the screen (the screen's memory, else a frame texture)
-void showScreen(const char* heading, Uint32 color, const char* title, const char* message)
+void showScreen(const char* heading, Uint32 color, const char* title, const char* message, int page = 0, int pages = 0)
 {
     if (!g_renderer)
         return;
@@ -810,7 +811,10 @@ void showScreen(const char* heading, Uint32 color, const char* title, const char
     }
     if (!pixels)
         return;
-    sdlx_report_draw(pixels, pitch, bpp, heading, color, title, message);
+    if (pages > 1)
+        sdlx_report_page_draw(pixels, pitch, bpp, heading, color, title, message, page, pages);
+    else
+        sdlx_report_draw(pixels, pitch, bpp, heading, color, title, message);
     if (locked.pBits)
         D3DTexture_UnlockRect(texture, 0);
     __asm__ volatile("wbinvd" ::: "memory");
@@ -822,8 +826,20 @@ void showScreen(const char* heading, Uint32 color, const char* title, const char
 void SDL_XboxShowReport(const char* heading, const char* title, const char* text)
 {
     sdlx_log("[report] %s: %s\n", title, text);
-    showScreen(heading, 0xFF50E050u, title, text);
-    sdlx_wait_for_button();
+    //(one too long for the screen: in pages, each for 8 seconds, round and round until a button)
+    const char* starts[12];
+    const int pages = strlen(text) > 240 ? sdlx_report_pages(text, starts, 12) : 1;
+    if (pages <= 1) {
+        showScreen(heading, 0xFF50E050u, title, text);
+        sdlx_wait_for_button();
+        return;
+    }
+    for (int p = 0;; p = (p + 1) % pages) {
+        std::string page(starts[p], p + 1 < pages ? static_cast<size_t>(starts[p + 1] - starts[p]) : strlen(starts[p]));
+        showScreen(heading, 0xFF50E050u, title, page.c_str(), p + 1, pages);
+        if (sdlx_wait_for_button_ms(8000))
+            return;
+    }
 }
 
 void sdlx_fatal(const char* title, const char* message)

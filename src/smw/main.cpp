@@ -575,6 +575,12 @@ void main_game()
     if (!determinism::active() && !allChecks)
         game_values.ReadConfig();
     loadlog::mark("game values, modes, settings");
+    //(an auto-play run: the last run's reports gone, so what's there after it is this run's own; the
+    //Xbox's crash report is in the same folder, T:)
+    if (cmd::g_autotest.enabled) {
+        for (const char* old : {"smw_test_report.txt", "determinism_checksums.txt", "determinism_result.txt", "crash_report.txt"})
+            std::remove(writablePath(old).c_str());
+    }
     if (cmd::g_autotest.enabled && cmd::g_autotest.prompts >= 0)
         game_values.buttonprompts = static_cast<short>(cmd::g_autotest.prompts);
     if (cmd::g_autotest.enabled && cmd::g_autotest.mmStart >= 0)

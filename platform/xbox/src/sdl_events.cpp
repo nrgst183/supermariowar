@@ -766,6 +766,11 @@ Sint16 SDL_GetGamepadAxis(SDL_Gamepad* gamepad, SDL_GamepadAxis axis)
 
 void sdlx_wait_for_button()
 {
+    sdlx_wait_for_button_ms(-1);
+}
+
+bool sdlx_wait_for_button_ms(int ms)
+{
     // Straight from the controllers (the game's events don't run any more); a button held
     // when it crashed doesn't count: everything released first
     if (!g_events_ready)
@@ -791,7 +796,9 @@ void sdlx_wait_for_button()
         if (!any)
             released = true;
         else if (released)
-            return;
+            return true;
         Sleep(16);
+        if (ms >= 0 && (ms -= 16) <= 0)
+            return false;
     }
 }

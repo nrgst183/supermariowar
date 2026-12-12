@@ -116,6 +116,12 @@ void sdlx_note_error(const char* text);
 Uint64 sdlx_memory_lowest();
 // The crash screen's picture with another heading (a report: the memory test's)
 void sdlx_report_draw(Uint8* pixels, int pitch, int bpp, const char* heading, Uint32 color, const char* title, const char* message);
+// A report too long for one screen, in pages: where each starts (up to max), and one page drawn
+int sdlx_report_pages(const char* message, const char** starts, int max);
+void sdlx_report_page_draw(Uint8* pixels, int pitch, int bpp, const char* heading, Uint32 color, const char* title, const char* page,
+                           int number, int pages);
+// sdlx_wait_for_button, giving up after this many milliseconds (false: no button)
+bool sdlx_wait_for_button_ms(int ms);
 
 // Profiler: where the frame time goes, shown on screen (L3 + R3 toggles it).
 // Times are CPU cycles (rdtsc), summed until the overlay takes them each second.
