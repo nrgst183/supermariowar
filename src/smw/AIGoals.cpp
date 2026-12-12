@@ -145,33 +145,48 @@ void CPlayerAI::HitGoalBlock(COutputControl * playerKeys, short ix, short iy)
     const int blockX = block->x() + TILESIZE / 2;
     const int spotY = nearestObjects.goalSpotRow * TILESIZE + TILESIZE / 2;
     int spotCol = -1, spotRow = -1;
-    const bool under = !pPlayer->inair && ainav::PlayerSpot(ix, iy, spotCol, spotRow) && spotRow == nearestObjects.goalSpotRow &&
-                       spotCol == block->x() / TILESIZE;
+    const bool placed = !pPlayer->inair && ainav::PlayerSpot(ix, iy, spotCol, spotRow);
+    const int blockCol = block->x() / TILESIZE;
     const int dx = ainav::HorizontalDistance(blockX - (ix + PW / 2), iy, spotY);
-    if (under) {
-        //Under it: line up with it, then jump into it (not following a path: in the air, the
-        //branch below keeps jump held, so that the jump gets its full height)
+    //On its floor, near (3 tiles, a walk away): we see to it ourselves, not by the path (from the next
+    //column over it steered us back and forth past the spot at a run)
+    bool near = placed && spotRow == nearestObjects.goalSpotRow && dx >= -3 * TILESIZE && dx <= 3 * TILESIZE;
+    if (near && spotCol != blockCol) {
+        const ainav::Step step = ainav::NextStep(spotCol, spotRow, blockX, spotY);
+        near = step.move == ainav::Move::Walk;
+    }
+    if (near) {
+        //Line up with it and jump into it (in the air, the branch below keeps jump held, so that the
+        //jump gets its full height, and keeps us under it). Not running: walking, we stop in time; and
+        //braking when we'd go past it (we slow by about VELMOVINGADD a tick: v * v pixels to a stop,
+        //and as far again as we go until we think again, every few ticks)
         navMove = 0;
-        //(the box can be in a 1-tile shaft: jump nearly still, or we'd rise beside it)
+        playerKeys->game_turbo.fDown = false;
         const float v = pPlayer->velx;
-        if (dx >= -8 && dx <= 8) {
-            if (v > 1.0f)
-                playerKeys->game_left.fDown = true;     //brake
-            else if (v < -1.0f)
-                playerKeys->game_right.fDown = true;
-            else {
-                playerKeys->game_jump.fDown = !pPlayer->lockjump;
-                //(the jump at it: seen through, see Think)
-                if (!pPlayer->lockjump && boxJumpBlock != block) {
-                    boxJumpBlock = block;
-                    boxJumpTick = static_cast<int>(g_sim.tick);
-                    boxJumpSpotRow = nearestObjects.goalSpotRow;
-                }
+        const float stop = v * v + (v < 0.0f ? -v : v) * 4.0f;
+        if (dx >= -10 && dx <= 10 && v >= -2.5f && v <= 2.5f) {
+            playerKeys->game_jump.fDown = !pPlayer->lockjump;
+            //(the jump at it: seen through, see Think)
+            if (!pPlayer->lockjump && boxJumpBlock != block) {
+                boxJumpBlock = block;
+                boxJumpTick = static_cast<int>(g_sim.tick);
+                boxJumpSpotRow = nearestObjects.goalSpotRow;
             }
-        } else if (dx < 0) {
-            playerKeys->game_left.fDown = true;
+            //(and, slowing a little, toward its middle)
+            if (dx < -2 && v > -1.0f)
+                playerKeys->game_left.fDown = true;
+            else if (dx > 2 && v < 1.0f)
+                playerKeys->game_right.fDown = true;
+        } else if (dx > 0) {
+            if (v > 0.0f && stop >= dx - 4)
+                playerKeys->game_left.fDown = true;     //brake
+            else
+                playerKeys->game_right.fDown = true;
         } else {
-            playerKeys->game_right.fDown = true;
+            if (v < 0.0f && stop >= -dx - 4)
+                playerKeys->game_right.fDown = true;    //brake
+            else
+                playerKeys->game_left.fDown = true;
         }
     } else if (pPlayer->inair && navMove == 0 && dx >= -24 && dx <= 24 && block->y() < iy) {
         //Jumping into it: keep rising, stay under it

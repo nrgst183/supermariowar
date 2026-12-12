@@ -335,6 +335,13 @@ void CPlayerAI::Think(COutputControl * playerKeys)
             else if (value < 30 && nearestObjects.playerdistance < 120 * 120)
                 actionType = ACTION_FIGHT;
         }
+        // A ? block close by: one jump from under it gives a power-up, so the others nearby don't keep
+        // us from it (on a small map someone is always within reach, and the box waited). Not when
+        // we're the danger (a star, a bob-omb) or one is right on us
+        if (smarter() && nearestObjects.goalIsBlock && nearestObjects.player && !pPlayer->isInvincible() && !pPlayer->bobomb &&
+                nearestObjects.playerdistance >= 32 * 32 &&
+                (nearestObjects.goaldistance <= nearestObjects.playerdistance || nearestObjects.goaldistance < 96 * 96 * 9 / 16))
+            actionType = ACTION_GOAL;
     } else {
         actionType = ACTION_FIGHT;
     }
