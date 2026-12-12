@@ -481,7 +481,9 @@ int main(int argc, char *argv[])
         RootDataDirectory = cmd.data_root;
     if (cmd.lowMemory)
         platform::setLowMemory(true);
-    determinism::configure();
+    //(the all-checks run, --at-match everything with it: the determinism test after the stages)
+    if (!cmd::g_autotest.everything)
+        determinism::configure();
 
     try {
         main_game();
@@ -517,6 +519,8 @@ int main(int argc, char *argv[])
     //(the determinism test: 0 only if every checksum matched)
     if (determinism::active())
         return determinism::finished() && determinism::passed() ? 0 : 2;
+    if (cmd::g_autotest.everything && cmd::g_autotest.determinism > 0)
+        return determinism::passed() ? 0 : 2;
     return 0;
 }
 
@@ -565,8 +569,10 @@ void main_game()
 
     create_gamemodes();
 
-    //(the determinism test: the default settings, the same on every machine)
-    if (!determinism::active())
+    //(the determinism test: the default settings, the same on every machine; the all-checks run's too,
+    //whose determinism test comes after its other stages)
+    const bool allChecks = cmd::g_autotest.everything && cmd::g_autotest.determinism > 0;
+    if (!determinism::active() && !allChecks)
         game_values.ReadConfig();
     loadlog::mark("game values, modes, settings");
     if (cmd::g_autotest.enabled && cmd::g_autotest.prompts >= 0)

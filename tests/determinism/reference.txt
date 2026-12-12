@@ -200,6 +200,1806 @@
 9 1080 cf75e236fe93c453 0smw / Chicken
 9 1140 22649d59a16b3e87 0smw / Chicken
 9 1200 045e8b9f25048d62 0smw / Chicken
+10 60 0b5141f6c3882ed4 Volcanic Rain / Classic
+10 120 5e0dac01b8bd86a3 Volcanic Rain / Classic
+10 180 57847d505c4ae1ba Volcanic Rain / Classic
+10 240 f537b69468208826 Volcanic Rain / Classic
+10 300 058c8fcd65732f4e Volcanic Rain / Classic
+10 360 85276a7c8397e50b Volcanic Rain / Classic
+10 420 799973df1361ee92 Volcanic Rain / Classic
+10 480 9ff24c2356fef7d4 Volcanic Rain / Classic
+10 540 4595a6bec3fcad29 Volcanic Rain / Classic
+10 600 3c13b517d03a9865 Volcanic Rain / Classic
+10 660 d8126b677ff431f2 Volcanic Rain / Classic
+10 720 df080436a6b7d292 Volcanic Rain / Classic
+10 780 1175fd978c6523ad Volcanic Rain / Classic
+10 840 816a3821a4a44f18 Volcanic Rain / Classic
+10 900 12a1ee47cf60c8e6 Volcanic Rain / Classic
+10 960 b80481402fc5df0b Volcanic Rain / Classic
+10 1020 b7e4d8fda3763f12 Volcanic Rain / Classic
+10 1080 b05dd86e86ffa2f1 Volcanic Rain / Classic
+10 1140 4be1d0ccad11d272 Volcanic Rain / Classic
+10 1200 d2f90fa0d3db6757 Volcanic Rain / Classic
+11 60 88f5fbed851202ad Plant Infestion / Stomp
+11 120 695adcad77c1933f Plant Infestion / Stomp
+11 180 f5b7861e5e63f3d3 Plant Infestion / Stomp
+11 240 ed6791b43ef94812 Plant Infestion / Stomp
+11 300 d93a7f010971b2d4 Plant Infestion / Stomp
+11 360 1c098c53a47ae2e5 Plant Infestion / Stomp
+11 420 cde841140fa7057c Plant Infestion / Stomp
+11 480 acc94b2f46b3e617 Plant Infestion / Stomp
+11 540 14c12847fccb7b02 Plant Infestion / Stomp
+11 600 c70c2b9349833bde Plant Infestion / Stomp
+11 660 ed43d278d919b71f Plant Infestion / Stomp
+11 720 16ff91abce3a669a Plant Infestion / Stomp
+11 780 01a6fb99f44dadf5 Plant Infestion / Stomp
+11 840 a12a54f916179742 Plant Infestion / Stomp
+11 900 42c9ff494dc880dc Plant Infestion / Stomp
+11 960 435068ca3b2e6d84 Plant Infestion / Stomp
+11 1020 9780e87b4fad82a1 Plant Infestion / Stomp
+11 1080 29ebacc5a9fd2341 Plant Infestion / Stomp
+11 1140 a688ae879d3abce2 Plant Infestion / Stomp
+11 1200 30fad4d7fe517f12 Plant Infestion / Stomp
+12 60 9751d9b53e839daf Shy Guy Factory 2 / Star
+12 120 2ed50b56770cce6b Shy Guy Factory 2 / Star
+12 180 2fd5cda7e12a6e92 Shy Guy Factory 2 / Star
+12 240 662e36b861b63572 Shy Guy Factory 2 / Star
+12 300 713398d5d47a539f Shy Guy Factory 2 / Star
+12 360 7c709d8ea6d2f4fb Shy Guy Factory 2 / Star
+12 420 0442ee9c6bf5f52f Shy Guy Factory 2 / Star
+12 480 8eb22d56d9d9a999 Shy Guy Factory 2 / Star
+12 540 59e3142382301908 Shy Guy Factory 2 / Star
+12 600 5a5e9fa412366c9e Shy Guy Factory 2 / Star
+12 660 1526411391630f06 Shy Guy Factory 2 / Star
+12 720 ea6cf78bad01281e Shy Guy Factory 2 / Star
+12 780 6a7fc8303d9fe5ef Shy Guy Factory 2 / Star
+12 840 090f7b88c9ea9d79 Shy Guy Factory 2 / Star
+12 900 d32d2964839b4e06 Shy Guy Factory 2 / Star
+12 960 3b17a97aee0056e1 Shy Guy Factory 2 / Star
+12 1020 1e0c3d1428f194ac Shy Guy Factory 2 / Star
+12 1080 fa35484884e4fd6e Shy Guy Factory 2 / Star
+12 1140 c0a09e579cc1c1ef Shy Guy Factory 2 / Star
+12 1200 89a46098569ef6e9 Shy Guy Factory 2 / Star
+13 60 5e1faf67f593043d Petey summit / Frenzy
+13 120 649266a0bc8e515c Petey summit / Frenzy
+13 180 554f5d256a0660dd Petey summit / Frenzy
+13 240 356d99207e7d3cd6 Petey summit / Frenzy
+13 300 70045fccfab19ee2 Petey summit / Frenzy
+13 360 31dae96798ca47b3 Petey summit / Frenzy
+13 420 555ff3e916fe3ee9 Petey summit / Frenzy
+13 480 21e25344aed76efe Petey summit / Frenzy
+13 540 e9b30c28b5897cb1 Petey summit / Frenzy
+13 600 34fa1ce11400ebb2 Petey summit / Frenzy
+13 660 fed18541efe9a877 Petey summit / Frenzy
+13 720 29b8bd4d6a572f99 Petey summit / Frenzy
+13 780 35418165da519458 Petey summit / Frenzy
+13 840 627b97487a37e287 Petey summit / Frenzy
+13 900 318f6e3d3862ded0 Petey summit / Frenzy
+13 960 7faa97d1365240ec Petey summit / Frenzy
+13 1020 765df067e0744b21 Petey summit / Frenzy
+13 1080 a10f8821dd187d7b Petey summit / Frenzy
+13 1140 9f755bbde47f252b Petey summit / Frenzy
+13 1200 9217c1bea686441d Petey summit / Frenzy
+14 60 82156e0899ee11fa Moby Dick / Chase
+14 120 1db6d547831342e9 Moby Dick / Chase
+14 180 31f296519b279ba9 Moby Dick / Chase
+14 240 ad6eef379c924935 Moby Dick / Chase
+14 300 d98677a629d85388 Moby Dick / Chase
+14 360 8c5d9dedf69ded04 Moby Dick / Chase
+14 420 d358946e56629325 Moby Dick / Chase
+14 480 c898bbd96c79c761 Moby Dick / Chase
+14 540 8585ce3c79ca582f Moby Dick / Chase
+14 600 bdacbae5800e797c Moby Dick / Chase
+14 660 53c2a6e233b10888 Moby Dick / Chase
+14 720 941b0529d4acb0a7 Moby Dick / Chase
+14 780 3321237ea765ccae Moby Dick / Chase
+14 840 cdccb511ceeef774 Moby Dick / Chase
+14 900 bcdea34c5c27aa5f Moby Dick / Chase
+14 960 c0ec6854615a8448 Moby Dick / Chase
+14 1020 abec23bf0a2e8d77 Moby Dick / Chase
+14 1080 491025b0c24ba25c Moby Dick / Chase
+14 1140 8ccfdc2b395859ea Moby Dick / Chase
+14 1200 3334d632b0fd5bc9 Moby Dick / Chase
+15 60 159b82ca3623edf8 Foltermethoden / Jail
+15 120 1607dbe5296024e5 Foltermethoden / Jail
+15 180 7b69b967601a73f8 Foltermethoden / Jail
+15 240 a414e933e69aeb93 Foltermethoden / Jail
+15 300 456055f92c59de24 Foltermethoden / Jail
+15 360 5350a3d8b2e25c11 Foltermethoden / Jail
+15 420 5eb7498491b325ac Foltermethoden / Jail
+15 480 5c9edb3fbaa96cdf Foltermethoden / Jail
+15 540 eacfb2a3f67f84ad Foltermethoden / Jail
+15 600 694fe5ddb0793c1f Foltermethoden / Jail
+15 660 f9ca175e3642ecae Foltermethoden / Jail
+15 720 26a5acc250669aaa Foltermethoden / Jail
+15 780 e8a233f084f8cce8 Foltermethoden / Jail
+15 840 a0005f9a661bf360 Foltermethoden / Jail
+15 900 3d5361a0c745bfc7 Foltermethoden / Jail
+15 960 2ee31e92b4ef4914 Foltermethoden / Jail
+15 1020 c20a007f969928e5 Foltermethoden / Jail
+15 1080 727a21c930b755eb Foltermethoden / Jail
+15 1140 5cf755fd4d7450da Foltermethoden / Jail
+15 1200 182e676024a18e11 Foltermethoden / Jail
+16 60 ceb1466522f59a92 Clean Air / Chicken
+16 120 d914ffa1c6f86ba5 Clean Air / Chicken
+16 180 5481e985c0462215 Clean Air / Chicken
+16 240 8f281dc0a6561f70 Clean Air / Chicken
+16 300 d15fca601dc7b93d Clean Air / Chicken
+16 360 2cb1d0a09ecb57eb Clean Air / Chicken
+16 420 bcb6870bd9071736 Clean Air / Chicken
+16 480 404e487845590496 Clean Air / Chicken
+16 540 d6c6a732edc9f496 Clean Air / Chicken
+16 600 8b0f9941ce186fe5 Clean Air / Chicken
+16 660 0dad4145979587fd Clean Air / Chicken
+16 720 21f6a6a780abaf97 Clean Air / Chicken
+16 780 d6670db77030243d Clean Air / Chicken
+16 840 e1306703e3b786e3 Clean Air / Chicken
+16 900 6cf40e276b8aa9ac Clean Air / Chicken
+16 960 67de2a25ca817c5f Clean Air / Chicken
+16 1020 de3bdd0558fe6555 Clean Air / Chicken
+16 1080 ee1d5fd829f214f0 Clean Air / Chicken
+16 1140 646e0b6201a534bf Clean Air / Chicken
+16 1200 e22f2a1536f3c911 Clean Air / Chicken
+17 60 e4f357f4d1e0141f Bullet Bill Air / Race
+17 120 7590c3df3cd1b8ba Bullet Bill Air / Race
+17 180 499ad564891c2ac4 Bullet Bill Air / Race
+17 240 82229c1e1af385da Bullet Bill Air / Race
+17 300 69ad4fdc4301ce9e Bullet Bill Air / Race
+17 360 41cf7f6e2ab85ee7 Bullet Bill Air / Race
+17 420 2f04c40e38992eb3 Bullet Bill Air / Race
+17 480 8850ccfb812c20b7 Bullet Bill Air / Race
+17 540 92f2db2aac3f6995 Bullet Bill Air / Race
+17 600 3e3efa7a228e3a95 Bullet Bill Air / Race
+17 660 a21524235f5ea66f Bullet Bill Air / Race
+17 720 058ff0a28a4c40c8 Bullet Bill Air / Race
+17 780 2be418823a088910 Bullet Bill Air / Race
+17 840 faac2197f90c19b6 Bullet Bill Air / Race
+17 900 62b815b5d19ca6c2 Bullet Bill Air / Race
+17 960 d342ba2741d138bc Bullet Bill Air / Race
+17 1020 32281b612c545127 Bullet Bill Air / Race
+17 1080 888aabd231fdc3d5 Bullet Bill Air / Race
+17 1140 a89c2780fdb6dda4 Bullet Bill Air / Race
+17 1200 3aac770087de47bd Bullet Bill Air / Race
+18 60 09fce95b2111e5f1 Shy Guy Factory / Health
+18 120 5c825ddfa0098446 Shy Guy Factory / Health
+18 180 99aae71ab4f12c27 Shy Guy Factory / Health
+18 240 215d30678e6cdcf3 Shy Guy Factory / Health
+18 300 355978eb231fba65 Shy Guy Factory / Health
+18 360 0a2ea51b04c8d1a3 Shy Guy Factory / Health
+18 420 c8f3892d93dfcd60 Shy Guy Factory / Health
+18 480 d0ce9b9884812d44 Shy Guy Factory / Health
+18 540 a21f79910a240531 Shy Guy Factory / Health
+18 600 342f0ec02bdc2e4e Shy Guy Factory / Health
+18 660 c32d6165c5bde9b3 Shy Guy Factory / Health
+18 720 fd3d1f0debf4e98b Shy Guy Factory / Health
+18 780 2eee93b0699bf4c5 Shy Guy Factory / Health
+18 840 22acc43c99922b86 Shy Guy Factory / Health
+18 900 13997ff45d08497f Shy Guy Factory / Health
+18 960 d6067b1239725654 Shy Guy Factory / Health
+18 1020 918d615b57b9fd8d Shy Guy Factory / Health
+18 1080 f03d84c468fe77a6 Shy Guy Factory / Health
+18 1140 e81a533c02dd722f Shy Guy Factory / Health
+18 1200 45a46154f04e9b3a Shy Guy Factory / Health
+19 60 a5b46cba0cf8778d MileHigh Madness / Frag
+19 120 60cc1efbcb96763d MileHigh Madness / Frag
+19 180 eb21180f432aae0d MileHigh Madness / Frag
+19 240 cc101dec1459e15e MileHigh Madness / Frag
+19 300 d5756be376933d38 MileHigh Madness / Frag
+19 360 6aa9f7a8ae7147ba MileHigh Madness / Frag
+19 420 b78b77c473d0b632 MileHigh Madness / Frag
+19 480 bcdf081449897a23 MileHigh Madness / Frag
+19 540 2b57e7ba88d91e7a MileHigh Madness / Frag
+19 600 f323b6ec7fdc3d00 MileHigh Madness / Frag
+19 660 dc85cc8c51d66581 MileHigh Madness / Frag
+19 720 e91bbab9f8b8fce9 MileHigh Madness / Frag
+19 780 0bd3e26410768c90 MileHigh Madness / Frag
+19 840 32e26e3dfd928c1b MileHigh Madness / Frag
+19 900 e932ab28ee797ed3 MileHigh Madness / Frag
+19 960 dbe84f102f8b1dea MileHigh Madness / Frag
+19 1020 1bd43df924d879d4 MileHigh Madness / Frag
+19 1080 0a82fbb906ea21a0 MileHigh Madness / Frag
+19 1140 8f056b5e697a7e1e MileHigh Madness / Frag
+19 1200 f237f8b4db416ccc MileHigh Madness / Frag
+20 60 a1a8a3a28f406dcb Switch 'n' Squish / Eggs
+20 120 1e1969c7c5539e57 Switch 'n' Squish / Eggs
+20 180 5dd440636f1b24a7 Switch 'n' Squish / Eggs
+20 240 48aa8e8953dc8b67 Switch 'n' Squish / Eggs
+20 300 b836849744959e00 Switch 'n' Squish / Eggs
+20 360 d15475010dc50a29 Switch 'n' Squish / Eggs
+20 420 24c3d4eccb284304 Switch 'n' Squish / Eggs
+20 480 840068c92d1db98e Switch 'n' Squish / Eggs
+20 540 a1308b2605205b3c Switch 'n' Squish / Eggs
+20 600 6df40a9af76b72ed Switch 'n' Squish / Eggs
+20 660 bd73c9fd1f23039d Switch 'n' Squish / Eggs
+20 720 2c5be38791412c09 Switch 'n' Squish / Eggs
+20 780 1d7489dcf0796457 Switch 'n' Squish / Eggs
+20 840 2d592170aeae7ad6 Switch 'n' Squish / Eggs
+20 900 6a08f618fdb1f6b8 Switch 'n' Squish / Eggs
+20 960 bcb53c3a48a657ba Switch 'n' Squish / Eggs
+20 1020 31d3d4ef7196a552 Switch 'n' Squish / Eggs
+20 1080 4463fda319334253 Switch 'n' Squish / Eggs
+20 1140 948c92a3b4fc7375 Switch 'n' Squish / Eggs
+20 1200 a9899337347092af Switch 'n' Squish / Eggs
+21 60 9f1835a372b8f72a Lake Blues / Domination
+21 120 ea6b2fc390bb0e3a Lake Blues / Domination
+21 180 92282be5e408d228 Lake Blues / Domination
+21 240 106d836e12c7f8ac Lake Blues / Domination
+21 300 882424a21c47d27f Lake Blues / Domination
+21 360 85f55fdc4b1afd3d Lake Blues / Domination
+21 420 36351a6bd0426a30 Lake Blues / Domination
+21 480 1685a30f92daf8bf Lake Blues / Domination
+21 540 63f8d684e9083977 Lake Blues / Domination
+21 600 fbeaf01994df357d Lake Blues / Domination
+21 660 6945a2a8991615cf Lake Blues / Domination
+21 720 40403ac97ec51b80 Lake Blues / Domination
+21 780 23f9f984f0dcf330 Lake Blues / Domination
+21 840 d6ea0d27f358392d Lake Blues / Domination
+21 900 efb131d063545765 Lake Blues / Domination
+21 960 65d787c30efa07ce Lake Blues / Domination
+21 1020 fec88d7305cee44c Lake Blues / Domination
+21 1080 0946850e8c83a127 Lake Blues / Domination
+21 1140 a3c9977ace7b0611 Lake Blues / Domination
+21 1200 24577ec521601ac8 Lake Blues / Domination
+22 60 6721f43e626c286b The Mausoleum / Survival
+22 120 f27063d33d8045ce The Mausoleum / Survival
+22 180 b2e9f72666e95510 The Mausoleum / Survival
+22 240 fc05fb23daf72f27 The Mausoleum / Survival
+22 300 29d0976a9a424ba3 The Mausoleum / Survival
+22 360 fb7811db64f4887a The Mausoleum / Survival
+22 420 3ccfccc6079346da The Mausoleum / Survival
+22 480 247ec7857a9873f3 The Mausoleum / Survival
+22 540 33e9ed6d2734b017 The Mausoleum / Survival
+22 600 92763ba1a562116b The Mausoleum / Survival
+22 660 2294d878bca0c9fb The Mausoleum / Survival
+22 720 42ce397d6d2d6a51 The Mausoleum / Survival
+22 780 ec1481aea20b697e The Mausoleum / Survival
+22 840 ed78aa7dc21f8e1c The Mausoleum / Survival
+22 900 3f92b04c26ffba33 The Mausoleum / Survival
+22 960 f849f7d99290deff The Mausoleum / Survival
+22 1020 7e54d04ff0131977 The Mausoleum / Survival
+22 1080 c65334767192d1fc The Mausoleum / Survival
+22 1140 5d981b15c296f186 The Mausoleum / Survival
+22 1200 85d75c075278ef38 The Mausoleum / Survival
+23 60 45d2ca19bd94b58a Plant Fortress / Shy Guy Tag
+23 120 d94ea851ea08b6c8 Plant Fortress / Shy Guy Tag
+23 180 723a6d94c1218631 Plant Fortress / Shy Guy Tag
+23 240 5877c268e0eeff7d Plant Fortress / Shy Guy Tag
+23 300 8055220175c3323e Plant Fortress / Shy Guy Tag
+23 360 d68011db0cad7ce3 Plant Fortress / Shy Guy Tag
+23 420 3e09bca5befe6a53 Plant Fortress / Shy Guy Tag
+23 480 7beb03821476eb33 Plant Fortress / Shy Guy Tag
+23 540 0cfe5930becf62d3 Plant Fortress / Shy Guy Tag
+23 600 7619aab030b282c1 Plant Fortress / Shy Guy Tag
+23 660 d9510d9996d37ae1 Plant Fortress / Shy Guy Tag
+23 720 2d88ed36c38a284e Plant Fortress / Shy Guy Tag
+23 780 28f8f934cceff40b Plant Fortress / Shy Guy Tag
+23 840 6031debdf43f772c Plant Fortress / Shy Guy Tag
+23 900 7bb956b8f58b6789 Plant Fortress / Shy Guy Tag
+23 960 167e23243db91b9b Plant Fortress / Shy Guy Tag
+23 1020 0fc708167916ba4e Plant Fortress / Shy Guy Tag
+23 1080 9e60246588af3dfa Plant Fortress / Shy Guy Tag
+23 1140 9980cc91bf21e493 Plant Fortress / Shy Guy Tag
+23 1200 f0aa6499822cddb6 Plant Fortress / Shy Guy Tag
+24 60 1d1d01b1cb60d992 Lunar / Coins
+24 120 ce8c3b0c69bf0bc2 Lunar / Coins
+24 180 fa33fb17c535509a Lunar / Coins
+24 240 2a7f8be54d24ea3a Lunar / Coins
+24 300 9b3e2156e0a55c7f Lunar / Coins
+24 360 7c8ef3270b606cc2 Lunar / Coins
+24 420 6650aaffb2d25754 Lunar / Coins
+24 480 88c43a903a175ae6 Lunar / Coins
+24 540 bbf56a36f18dce4a Lunar / Coins
+24 600 529642b136b972aa Lunar / Coins
+24 660 bb29f0b214a80088 Lunar / Coins
+24 720 802453b31d3567f2 Lunar / Coins
+24 780 77b82e1b51265591 Lunar / Coins
+24 840 0c47be4494b40e07 Lunar / Coins
+24 900 e1b69034d5589405 Lunar / Coins
+24 960 81cf9bb278b6b0a2 Lunar / Coins
+24 1020 32b2d09661c0eb87 Lunar / Coins
+24 1080 c96e2558d2851111 Lunar / Coins
+24 1140 f8288ca9d698444b Lunar / Coins
+24 1200 9b516a82d490b574 Lunar / Coins
+25 60 f1ddf60b750c9e99 Fluffy Falling / Tag
+25 120 da61b48a96869437 Fluffy Falling / Tag
+25 180 3e1598b1b2830e52 Fluffy Falling / Tag
+25 240 2e7d1aac10072025 Fluffy Falling / Tag
+25 300 bcdb3129654186d5 Fluffy Falling / Tag
+25 360 02ed85345cde4cd7 Fluffy Falling / Tag
+25 420 4d344180d79859ab Fluffy Falling / Tag
+25 480 f22d56b069903196 Fluffy Falling / Tag
+25 540 9a102166374f957b Fluffy Falling / Tag
+25 600 4438d0f7d4001c7f Fluffy Falling / Tag
+25 660 c5412a8090f46cdb Fluffy Falling / Tag
+25 720 f600478ab14863c7 Fluffy Falling / Tag
+25 780 dfd6bef2f5b1c53b Fluffy Falling / Tag
+25 840 69324dde57033b78 Fluffy Falling / Tag
+25 900 4cea4f4e6b3d1b12 Fluffy Falling / Tag
+25 960 c7c4db30cb4e73cb Fluffy Falling / Tag
+25 1020 4c47f636cc1fb829 Fluffy Falling / Tag
+25 1080 293c8755957a722e Fluffy Falling / Tag
+25 1140 9e699b3d0c4bc34b Fluffy Falling / Tag
+25 1200 0f9536d1a4a46fe5 Fluffy Falling / Tag
+26 60 7bf8203c4f346c85 Pirhana Playground / Owned
+26 120 d09e7f3bda309d6b Pirhana Playground / Owned
+26 180 f9d18e8f3a74019c Pirhana Playground / Owned
+26 240 abcb16bd536ffc04 Pirhana Playground / Owned
+26 300 002723c9918205b2 Pirhana Playground / Owned
+26 360 fad143024b5bafee Pirhana Playground / Owned
+26 420 2d2243738f69fa24 Pirhana Playground / Owned
+26 480 c490ac28a665e290 Pirhana Playground / Owned
+26 540 41ff3feb4cd1b268 Pirhana Playground / Owned
+26 600 300c79f6080ba0ee Pirhana Playground / Owned
+26 660 833a8c0dd125ab1e Pirhana Playground / Owned
+26 720 0b8f6c0f12d4c602 Pirhana Playground / Owned
+26 780 8bb80579627667f2 Pirhana Playground / Owned
+26 840 a1aba229f23045f2 Pirhana Playground / Owned
+26 900 2ef6dc50afe1b970 Pirhana Playground / Owned
+26 960 d76e1e80dcdfc127 Pirhana Playground / Owned
+26 1020 66cb128728ba2531 Pirhana Playground / Owned
+26 1080 fefb1e3bbd76c000 Pirhana Playground / Owned
+26 1140 780a63fefbb56988 Pirhana Playground / Owned
+26 1200 639c1a666ef1f66e Pirhana Playground / Owned
+27 60 1668c92d4761e1a5 Black Hole / Card Collection
+27 120 cb09e9fb310116b9 Black Hole / Card Collection
+27 180 61d4476aff3e46ac Black Hole / Card Collection
+27 240 d3082cb1e729faa4 Black Hole / Card Collection
+27 300 132b56c8c50df75f Black Hole / Card Collection
+27 360 97ba90d5176a2abf Black Hole / Card Collection
+27 420 03f74447a9861444 Black Hole / Card Collection
+27 480 79a522801e2e2b42 Black Hole / Card Collection
+27 540 9d922c5f445558db Black Hole / Card Collection
+27 600 568f59ec8cd7bf3a Black Hole / Card Collection
+27 660 10fdfda84969d649 Black Hole / Card Collection
+27 720 64a6b9fb327fe62e Black Hole / Card Collection
+27 780 85ba4bfe622825d6 Black Hole / Card Collection
+27 840 b4e5afca659a8823 Black Hole / Card Collection
+27 900 6c9ae9cbd029d558 Black Hole / Card Collection
+27 960 d8d4379f48e0c1b8 Black Hole / Card Collection
+27 1020 3c4a5ff5c19c9a29 Black Hole / Card Collection
+27 1080 7d5ff69aeb81562b Black Hole / Card Collection
+27 1140 2cee58c17298a062 Black Hole / Card Collection
+27 1200 8fe9e59b74855141 Black Hole / Card Collection
+28 60 b553ddfcc5ac9376 Castle Armada / Time Limit
+28 120 1da772b600e004b3 Castle Armada / Time Limit
+28 180 89a88692650db73c Castle Armada / Time Limit
+28 240 ecc604324fc7112f Castle Armada / Time Limit
+28 300 549fd4be3b477759 Castle Armada / Time Limit
+28 360 2a5d0c8ef8000ecf Castle Armada / Time Limit
+28 420 d1bbe9f122904b24 Castle Armada / Time Limit
+28 480 b8921744c5e0c21c Castle Armada / Time Limit
+28 540 025abadc9fd246a7 Castle Armada / Time Limit
+28 600 1b512c1480a77c70 Castle Armada / Time Limit
+28 660 2bd9769704e9b619 Castle Armada / Time Limit
+28 720 ba2372435963bd3c Castle Armada / Time Limit
+28 780 37df66bdeee06bc5 Castle Armada / Time Limit
+28 840 fc72619e82393299 Castle Armada / Time Limit
+28 900 dcfab043cdefa8c1 Castle Armada / Time Limit
+28 960 168a01b14fcfd799 Castle Armada / Time Limit
+28 1020 b0b1f1b601227143 Castle Armada / Time Limit
+28 1080 19f37bea7b743b19 Castle Armada / Time Limit
+28 1140 387cce3123f769bb Castle Armada / Time Limit
+28 1200 137c7c680a223c1c Castle Armada / Time Limit
+29 60 6eed60d8874f4816 Secret Pirate Cove / Capture the Flag
+29 120 2927d8130ecfda8f Secret Pirate Cove / Capture the Flag
+29 180 06134a3baaad95ca Secret Pirate Cove / Capture the Flag
+29 240 587efde24e932859 Secret Pirate Cove / Capture the Flag
+29 300 60721df4f60056cf Secret Pirate Cove / Capture the Flag
+29 360 5843e3264130cc9e Secret Pirate Cove / Capture the Flag
+29 420 7775fd12c75b24ce Secret Pirate Cove / Capture the Flag
+29 480 7fc605aa49ad5646 Secret Pirate Cove / Capture the Flag
+29 540 a098e58912c92779 Secret Pirate Cove / Capture the Flag
+29 600 2fd04d29032ba20f Secret Pirate Cove / Capture the Flag
+29 660 ef57125c4e5ea3ce Secret Pirate Cove / Capture the Flag
+29 720 7b9ff344896058f6 Secret Pirate Cove / Capture the Flag
+29 780 3844b40152f7fb1a Secret Pirate Cove / Capture the Flag
+29 840 495809053adbcdd5 Secret Pirate Cove / Capture the Flag
+29 900 3feadb2cffd26aa0 Secret Pirate Cove / Capture the Flag
+29 960 e138dbbc5cb58edc Secret Pirate Cove / Capture the Flag
+29 1020 5a0865e2b600ad2e Secret Pirate Cove / Capture the Flag
+29 1080 80f91bfc030352c6 Secret Pirate Cove / Capture the Flag
+29 1140 5420e1e78d679f19 Secret Pirate Cove / Capture the Flag
+29 1200 2ab6293eb7942df2 Secret Pirate Cove / Capture the Flag
+30 60 30f0a65daf58f740 Azul Montana / King of the Hill
+30 120 a45a93bf0b0a91f0 Azul Montana / King of the Hill
+30 180 c0df88222eea78ff Azul Montana / King of the Hill
+30 240 38c9577501072b49 Azul Montana / King of the Hill
+30 300 de93843d8639f305 Azul Montana / King of the Hill
+30 360 66e03eb0a7e79ab6 Azul Montana / King of the Hill
+30 420 6c99b5a1f5da8e61 Azul Montana / King of the Hill
+30 480 0622799f20ce1974 Azul Montana / King of the Hill
+30 540 0322c601186c451b Azul Montana / King of the Hill
+30 600 1637fe9a90dd35d6 Azul Montana / King of the Hill
+30 660 cb93ba36fbec56fa Azul Montana / King of the Hill
+30 720 cddc36a6efae2ba5 Azul Montana / King of the Hill
+30 780 35a57f8d14e293c9 Azul Montana / King of the Hill
+30 840 712cf8b4482b2ba2 Azul Montana / King of the Hill
+30 900 d86d104b885b9e2f Azul Montana / King of the Hill
+30 960 e1eea15479a77153 Azul Montana / King of the Hill
+30 1020 3b36fe216be83bd5 Azul Montana / King of the Hill
+30 1080 44af2d50e594351f Azul Montana / King of the Hill
+30 1140 78ca42c5f904bd01 Azul Montana / King of the Hill
+30 1200 9c886c5110fa7d8e Azul Montana / King of the Hill
+31 60 dcb5f27d8e50d005 Ghost valley / Greed
+31 120 f53591506665557b Ghost valley / Greed
+31 180 5d17f4d0e4459fd4 Ghost valley / Greed
+31 240 6362955996235fc4 Ghost valley / Greed
+31 300 012a85e23e0ab442 Ghost valley / Greed
+31 360 b29ce8cb55dff8e2 Ghost valley / Greed
+31 420 efe18775dfd5a942 Ghost valley / Greed
+31 480 5bfb59a33a5c99a3 Ghost valley / Greed
+31 540 234a16a536ddc63f Ghost valley / Greed
+31 600 93936ed5ddba8ae9 Ghost valley / Greed
+31 660 6d9d4c4c9f6e56ce Ghost valley / Greed
+31 720 f06cb62be3264ed2 Ghost valley / Greed
+31 780 d147016109eecda7 Ghost valley / Greed
+31 840 fb93855e95119c2c Ghost valley / Greed
+31 900 b455575efe16b054 Ghost valley / Greed
+31 960 2500566cffee9211 Ghost valley / Greed
+31 1020 45302b95cac7e0ee Ghost valley / Greed
+31 1080 98a0dd7e086c6a22 Ghost valley / Greed
+31 1140 05f5605ba42e22e7 Ghost valley / Greed
+31 1200 d4fb5c8f7d08d112 Ghost valley / Greed
+32 60 3abd68c0b971802c Pipes at sea / Classic
+32 120 3f5e8f68c2a61194 Pipes at sea / Classic
+32 180 389a9ec9b5bdc065 Pipes at sea / Classic
+32 240 6accb53ccbb3de3f Pipes at sea / Classic
+32 300 8a2cc7e7e7f3d1cf Pipes at sea / Classic
+32 360 7c710c934c86ec27 Pipes at sea / Classic
+32 420 3a3b60514d090eec Pipes at sea / Classic
+32 480 c8eb7f851dbe89e9 Pipes at sea / Classic
+32 540 81b5bf6a22c1307c Pipes at sea / Classic
+32 600 0e9297118c978c64 Pipes at sea / Classic
+32 660 3293c48f1fddb6de Pipes at sea / Classic
+32 720 a576117e6f211041 Pipes at sea / Classic
+32 780 242cc2172ca823f9 Pipes at sea / Classic
+32 840 8c2d795fbce5db9d Pipes at sea / Classic
+32 900 a4bdf0d695e8888c Pipes at sea / Classic
+32 960 32787a385cf5c0f4 Pipes at sea / Classic
+32 1020 3cf05aef1c9a51a6 Pipes at sea / Classic
+32 1080 74b5987e17917e38 Pipes at sea / Classic
+32 1140 dd3f6de29d99c316 Pipes at sea / Classic
+32 1200 d65fc01cf3a6ee7d Pipes at sea / Classic
+33 60 8b332d61c94fb3b2 Occupation / Stomp
+33 120 db24a2dbf6886be7 Occupation / Stomp
+33 180 af51f4055f5324ab Occupation / Stomp
+33 240 23dc617f1345f40b Occupation / Stomp
+33 300 f8d2bafed3a42170 Occupation / Stomp
+33 360 7aafb0b15222b1c3 Occupation / Stomp
+33 420 ae22507ecd8e927b Occupation / Stomp
+33 480 dd73bb5a197d0e6d Occupation / Stomp
+33 540 d690e955a01fc6f4 Occupation / Stomp
+33 600 b7517ae5a970b1e5 Occupation / Stomp
+33 660 f7b3967653c39131 Occupation / Stomp
+33 720 3a299351987f4008 Occupation / Stomp
+33 780 d83e4b9573349300 Occupation / Stomp
+33 840 082238a7189ed7ce Occupation / Stomp
+33 900 e15be4b5d0cfcdb8 Occupation / Stomp
+33 960 5aa3d80f80bd18df Occupation / Stomp
+33 1020 15ab7088e0ed6f51 Occupation / Stomp
+33 1080 d6067778480e0774 Occupation / Stomp
+33 1140 b63fe136c9ad05e0 Occupation / Stomp
+33 1200 d75ff3297250d5ae Occupation / Stomp
+34 60 3b92be9cd1bb52db Lorry loops / Star
+34 120 d0f3a3b3cca00b4c Lorry loops / Star
+34 180 c599f91fc585d77f Lorry loops / Star
+34 240 6733717869af5c36 Lorry loops / Star
+34 300 6b4cc84f20ee726a Lorry loops / Star
+34 360 af39d130ce6932c6 Lorry loops / Star
+34 420 8bc325811d660e6b Lorry loops / Star
+34 480 073c7e6829ba1439 Lorry loops / Star
+34 540 3cc18a38c1051e25 Lorry loops / Star
+34 600 b6eded5cc723600c Lorry loops / Star
+34 660 5e43ceecad5792ca Lorry loops / Star
+34 720 b17ec563427d4767 Lorry loops / Star
+34 780 c4fb82fa8caa6b0e Lorry loops / Star
+34 840 88b74e9ae4b12da5 Lorry loops / Star
+34 900 08aba5d7eef7c0ce Lorry loops / Star
+34 960 fd1735b8cfc9e6e4 Lorry loops / Star
+34 1020 3ae48a40b3954fed Lorry loops / Star
+34 1080 2948ce28e577dfd0 Lorry loops / Star
+34 1140 1f17c041efb1e252 Lorry loops / Star
+34 1200 af516a1c861f5e41 Lorry loops / Star
+35 60 af316d42c4d930c0 Fire Fortress / Frenzy
+35 120 297bb9db58d18b99 Fire Fortress / Frenzy
+35 180 b51c5eec37f64f14 Fire Fortress / Frenzy
+35 240 68e0d51c364dd79c Fire Fortress / Frenzy
+35 300 8d6ceb7e94154b02 Fire Fortress / Frenzy
+35 360 79cd96f9182b384e Fire Fortress / Frenzy
+35 420 6563c014120f2c2a Fire Fortress / Frenzy
+35 480 d2ea2d6c3f234f58 Fire Fortress / Frenzy
+35 540 9ddbecfc77081d08 Fire Fortress / Frenzy
+35 600 502da296e5a3b0e4 Fire Fortress / Frenzy
+35 660 01ac010039d20c0c Fire Fortress / Frenzy
+35 720 1887a53b614877f1 Fire Fortress / Frenzy
+35 780 83235e7beb24af72 Fire Fortress / Frenzy
+35 840 2bae42155c4db619 Fire Fortress / Frenzy
+35 900 df6567dbe627135f Fire Fortress / Frenzy
+35 960 65aebf96a84590c4 Fire Fortress / Frenzy
+35 1020 56bc9f8c0da90dea Fire Fortress / Frenzy
+35 1080 dcde9cf68c5822a1 Fire Fortress / Frenzy
+35 1140 d80aeb77380972af Fire Fortress / Frenzy
+35 1200 2469ffdd97552965 Fire Fortress / Frenzy
+36 60 0f15f3f34ff19b09 Cross Fire / Chase
+36 120 cf8a8c505d2bb9d9 Cross Fire / Chase
+36 180 9c9d4be9b10dfdae Cross Fire / Chase
+36 240 54d501ba98a234f8 Cross Fire / Chase
+36 300 e1da54405c84bccb Cross Fire / Chase
+36 360 e21dc3d39dbad31c Cross Fire / Chase
+36 420 211ee71c807dc76d Cross Fire / Chase
+36 480 f0aeda82dc42a639 Cross Fire / Chase
+36 540 0025e0e7b4b903f3 Cross Fire / Chase
+36 600 1923ad175e75f15a Cross Fire / Chase
+36 660 1a1287827566731f Cross Fire / Chase
+36 720 3865d86f3807fa6e Cross Fire / Chase
+36 780 b077c7a8739b2d2a Cross Fire / Chase
+36 840 8afd1e1b41fc3303 Cross Fire / Chase
+36 900 1e8bc29630fa5974 Cross Fire / Chase
+36 960 1fe5b554215cab46 Cross Fire / Chase
+36 1020 722ad8cda2650b09 Cross Fire / Chase
+36 1080 16db6b0ecfa747d9 Cross Fire / Chase
+36 1140 0e58b8756277fe7f Cross Fire / Chase
+36 1200 6286c1af556e0115 Cross Fire / Chase
+37 60 1aee5b2cbbd052fc Sandy Shelter / Jail
+37 120 63f6476b19467df7 Sandy Shelter / Jail
+37 180 fa056ed24b91f8d7 Sandy Shelter / Jail
+37 240 062bef75f999261a Sandy Shelter / Jail
+37 300 80cfd29c06d3bea0 Sandy Shelter / Jail
+37 360 8ad68b57d25219db Sandy Shelter / Jail
+37 420 afe5e216a14d54b1 Sandy Shelter / Jail
+37 480 dab064bf7a930c4b Sandy Shelter / Jail
+37 540 56a5caf2eaec3eee Sandy Shelter / Jail
+37 600 2847d0454186f28c Sandy Shelter / Jail
+37 660 782cecd82d27e8db Sandy Shelter / Jail
+37 720 ea298f7bc14b4c60 Sandy Shelter / Jail
+37 780 5422b769b3debe15 Sandy Shelter / Jail
+37 840 4acbf87b34377d6e Sandy Shelter / Jail
+37 900 1004bd0058b385d0 Sandy Shelter / Jail
+37 960 c6ad401019499fb1 Sandy Shelter / Jail
+37 1020 16272bddc7a9561d Sandy Shelter / Jail
+37 1080 719a8c25131b9c7d Sandy Shelter / Jail
+37 1140 9559d59f4d86f88b Sandy Shelter / Jail
+37 1200 043f1a3d538aec1e Sandy Shelter / Jail
+38 60 bf8064d639a6482b Death Valley / Chicken
+38 120 5489b80eac84ec39 Death Valley / Chicken
+38 180 80b552ba9970368a Death Valley / Chicken
+38 240 54704b6c28420b72 Death Valley / Chicken
+38 300 df2c04ae226e76b3 Death Valley / Chicken
+38 360 73b8ca1764229f58 Death Valley / Chicken
+38 420 f58b1abfad581b82 Death Valley / Chicken
+38 480 365ca56429839172 Death Valley / Chicken
+38 540 5d8eb58b669be424 Death Valley / Chicken
+38 600 3aebd6503eddc74a Death Valley / Chicken
+38 660 ba98488c645eab16 Death Valley / Chicken
+38 720 c9e8937269eeb55d Death Valley / Chicken
+38 780 437e6c904dbb36ed Death Valley / Chicken
+38 840 af2bf2b62f8d0c63 Death Valley / Chicken
+38 900 845763429ca1f839 Death Valley / Chicken
+38 960 ff6e778be3c2fcd6 Death Valley / Chicken
+38 1020 bd56d842b46d65dc Death Valley / Chicken
+38 1080 d0917c0807033850 Death Valley / Chicken
+38 1140 cf6cc33734f934a5 Death Valley / Chicken
+38 1200 cd6b047b308bd221 Death Valley / Chicken
+39 60 a49c9da9b8a1d214 Angry angels / Race
+39 120 93616958e6c621bb Angry angels / Race
+39 180 b3ee53cc852f7cfc Angry angels / Race
+39 240 d4e2011dad928fa3 Angry angels / Race
+39 300 89ba6129d7af0316 Angry angels / Race
+39 360 4a5a5e6d3a84872d Angry angels / Race
+39 420 36a5319ff4b91c34 Angry angels / Race
+39 480 589cd065e60ffed5 Angry angels / Race
+39 540 ea8c30deb51ba5c3 Angry angels / Race
+39 600 630a286437359a2d Angry angels / Race
+39 660 f9d10531171dda1e Angry angels / Race
+39 720 27b248fe2a24c3a5 Angry angels / Race
+39 780 85086242ffe356cd Angry angels / Race
+39 840 ffc94615aa93ce9a Angry angels / Race
+39 900 1e076fa116f06aa5 Angry angels / Race
+39 960 08d66e109f1dd7d6 Angry angels / Race
+39 1020 b862554062663a9b Angry angels / Race
+39 1080 cb71f66820116aa9 Angry angels / Race
+39 1140 925724d1645396e3 Angry angels / Race
+39 1200 54b23f7e7a2c9de0 Angry angels / Race
+40 60 478982a22e042197 Shipwreck / Health
+40 120 a694aa150d778ef6 Shipwreck / Health
+40 180 58cb2bbdd42792fb Shipwreck / Health
+40 240 a5a05779057398d4 Shipwreck / Health
+40 300 5ab6e487c0166f77 Shipwreck / Health
+40 360 fb676196774f046f Shipwreck / Health
+40 420 63ef9d2e7ff1d6c6 Shipwreck / Health
+40 480 d45719b0d7bdd296 Shipwreck / Health
+40 540 03a518a1b2532d0b Shipwreck / Health
+40 600 71fbb003773ab44c Shipwreck / Health
+40 660 d6e885117920e4e8 Shipwreck / Health
+40 720 58353022dd25d9e1 Shipwreck / Health
+40 780 826d3bb5c61a3b6f Shipwreck / Health
+40 840 25a856b20b71f8a4 Shipwreck / Health
+40 900 5b2c95b32cbef86d Shipwreck / Health
+40 960 cf454630c54469fa Shipwreck / Health
+40 1020 ba959dc257f19340 Shipwreck / Health
+40 1080 c98a718897d33713 Shipwreck / Health
+40 1140 b0ee4edadfdc4b15 Shipwreck / Health
+40 1200 7736cf82db72fce8 Shipwreck / Health
+41 60 8f4080e3aefc9975 Deep Water Mace / Frag
+41 120 7711d2592ab641d0 Deep Water Mace / Frag
+41 180 b34676064bddc217 Deep Water Mace / Frag
+41 240 7931b65656bdf5f9 Deep Water Mace / Frag
+41 300 1ccb042e2dccec5e Deep Water Mace / Frag
+41 360 618a8a021f2fa1b8 Deep Water Mace / Frag
+41 420 88de85470311ba73 Deep Water Mace / Frag
+41 480 51c501ffd840dcea Deep Water Mace / Frag
+41 540 69d2aa5f7b3787fe Deep Water Mace / Frag
+41 600 9613a346b678b146 Deep Water Mace / Frag
+41 660 4986aee77c883aab Deep Water Mace / Frag
+41 720 1c3ca0f3af10b765 Deep Water Mace / Frag
+41 780 07e12cf2a4262009 Deep Water Mace / Frag
+41 840 4c4bcec4634831fd Deep Water Mace / Frag
+41 900 352314fbead567ba Deep Water Mace / Frag
+41 960 52f69b487603f30f Deep Water Mace / Frag
+41 1020 8e30cbc7f4637643 Deep Water Mace / Frag
+41 1080 ce6fd4a11b48f882 Deep Water Mace / Frag
+41 1140 7457983267282bf2 Deep Water Mace / Frag
+41 1200 e3d3321b883d8414 Deep Water Mace / Frag
+42 60 922fa0da475debb1 Blue Twilight / Eggs
+42 120 77f5ff0b2185ec70 Blue Twilight / Eggs
+42 180 df4186700de679df Blue Twilight / Eggs
+42 240 90d3e33f605f539e Blue Twilight / Eggs
+42 300 68f7052abaead9f3 Blue Twilight / Eggs
+42 360 67e480b68b242029 Blue Twilight / Eggs
+42 420 3e5b5fbdb86aabb0 Blue Twilight / Eggs
+42 480 8d41803a519d33d1 Blue Twilight / Eggs
+42 540 dd4eb864696275a3 Blue Twilight / Eggs
+42 600 032c7488240dbb56 Blue Twilight / Eggs
+42 660 4e3842a69d04edc9 Blue Twilight / Eggs
+42 720 ac05f6f6623b037f Blue Twilight / Eggs
+42 780 ab579ad21f1977ba Blue Twilight / Eggs
+42 840 0a6073dadc069803 Blue Twilight / Eggs
+42 900 29273cd8f3013cdc Blue Twilight / Eggs
+42 960 98da68f87cbc009d Blue Twilight / Eggs
+42 1020 3eb5230a5c8048bd Blue Twilight / Eggs
+42 1080 55e9143a83f6638f Blue Twilight / Eggs
+42 1140 3029e8d87ac53ac6 Blue Twilight / Eggs
+42 1200 0d49148566f88e97 Blue Twilight / Eggs
+43 60 48649ea9a679e4cb Flying Fortress / Domination
+43 120 4d1f7ef89f0c9233 Flying Fortress / Domination
+43 180 94f31885bcac4308 Flying Fortress / Domination
+43 240 3f0f4e0209a747f3 Flying Fortress / Domination
+43 300 7311697bdcbc1e58 Flying Fortress / Domination
+43 360 90d0df7af9f183e7 Flying Fortress / Domination
+43 420 c3b26c309d9e5af6 Flying Fortress / Domination
+43 480 fb0a7f3f14860c2f Flying Fortress / Domination
+43 540 228261c27002695f Flying Fortress / Domination
+43 600 f491452f15f1f781 Flying Fortress / Domination
+43 660 f78394641fc1658f Flying Fortress / Domination
+43 720 4123d39e33d7e700 Flying Fortress / Domination
+43 780 8ade505144ac9977 Flying Fortress / Domination
+43 840 25184aef59eb671a Flying Fortress / Domination
+43 900 cc5ce33b10d73f7d Flying Fortress / Domination
+43 960 636f7592aa44d0f7 Flying Fortress / Domination
+43 1020 c2157b582e7934f2 Flying Fortress / Domination
+43 1080 7c38257b8902c56a Flying Fortress / Domination
+43 1140 828abd06e90fca96 Flying Fortress / Domination
+43 1200 a4222c66751606f2 Flying Fortress / Domination
+44 60 aa6c8e22796f91b7 Mushroom valley / Survival
+44 120 3f46b07d8972db5e Mushroom valley / Survival
+44 180 01d3b3bf35bdacef Mushroom valley / Survival
+44 240 b1673ffe4fb01e17 Mushroom valley / Survival
+44 300 2d8ddef02a6a0471 Mushroom valley / Survival
+44 360 a39a12060fc084d8 Mushroom valley / Survival
+44 420 79f46e068c38408a Mushroom valley / Survival
+44 480 bb86f29472046fea Mushroom valley / Survival
+44 540 eb3ac05938c648e4 Mushroom valley / Survival
+44 600 2138232e08a1035d Mushroom valley / Survival
+44 660 03f7cfd06262f9f9 Mushroom valley / Survival
+44 720 7af60a01ffb93611 Mushroom valley / Survival
+44 780 424ff78294adebf4 Mushroom valley / Survival
+44 840 0a9cfa2ddbcb8f6a Mushroom valley / Survival
+44 900 1c48cd360913b9bb Mushroom valley / Survival
+44 960 151a2f035ba64c27 Mushroom valley / Survival
+44 1020 07c74d0c310c41b5 Mushroom valley / Survival
+44 1080 f75dd35b98039acd Mushroom valley / Survival
+44 1140 3247dbac377a1342 Mushroom valley / Survival
+44 1200 d0e738d6ec08096e Mushroom valley / Survival
+45 60 262c1ae7d06ccf95 Elevating Explosives / Shy Guy Tag
+45 120 5c9257bb27ad3216 Elevating Explosives / Shy Guy Tag
+45 180 dd8285d39eae4b26 Elevating Explosives / Shy Guy Tag
+45 240 0905013fb8b10f7f Elevating Explosives / Shy Guy Tag
+45 300 c0f44e9464b50306 Elevating Explosives / Shy Guy Tag
+45 360 e225b5926f6ff2ef Elevating Explosives / Shy Guy Tag
+45 420 a8f68c682efa54cc Elevating Explosives / Shy Guy Tag
+45 480 1a3b35828ae88f83 Elevating Explosives / Shy Guy Tag
+45 540 0f8203501ae2c0c4 Elevating Explosives / Shy Guy Tag
+45 600 8a265f6c139865fe Elevating Explosives / Shy Guy Tag
+45 660 7b8c0077a6117dae Elevating Explosives / Shy Guy Tag
+45 720 6433dc8e35dc3a6c Elevating Explosives / Shy Guy Tag
+45 780 79bcba0952bd5fd4 Elevating Explosives / Shy Guy Tag
+45 840 c6020d54244da25e Elevating Explosives / Shy Guy Tag
+45 900 7dbec01b91f83b30 Elevating Explosives / Shy Guy Tag
+45 960 bf313514355ca4de Elevating Explosives / Shy Guy Tag
+45 1020 8af20fb87ddbac1f Elevating Explosives / Shy Guy Tag
+45 1080 2ad26a689d59d5d7 Elevating Explosives / Shy Guy Tag
+45 1140 a8ffd78c1df070f5 Elevating Explosives / Shy Guy Tag
+45 1200 ccbdfdc1a8494e1c Elevating Explosives / Shy Guy Tag
+46 60 177d741596d0738f Reznor pit / Coins
+46 120 4422c2f0e3ce1d35 Reznor pit / Coins
+46 180 5d62d955696598e0 Reznor pit / Coins
+46 240 feea06de846d3596 Reznor pit / Coins
+46 300 35e4f220420b20fd Reznor pit / Coins
+46 360 f7bc7e5a519481da Reznor pit / Coins
+46 420 76cecf67e891f140 Reznor pit / Coins
+46 480 fff5dacedab5ba8f Reznor pit / Coins
+46 540 cab8b1fdaf1bf973 Reznor pit / Coins
+46 600 d896e78aa415525d Reznor pit / Coins
+46 660 16caa05d96b898dc Reznor pit / Coins
+46 720 59635e8a8ced59c6 Reznor pit / Coins
+46 780 394e050ef6f31131 Reznor pit / Coins
+46 840 11604cc9e7b1cf14 Reznor pit / Coins
+46 900 970898a39e9863f2 Reznor pit / Coins
+46 960 e12d27447e1e829d Reznor pit / Coins
+46 1020 8997bccfaa97e026 Reznor pit / Coins
+46 1080 c1d7eaa9019cb2d2 Reznor pit / Coins
+46 1140 8f919d8d6821bccb Reznor pit / Coins
+46 1200 02f55293ca12a1f8 Reznor pit / Coins
+47 60 77f5409d4d1b12fc Log Balancing / Tag
+47 120 cf7784d3e913a974 Log Balancing / Tag
+47 180 ba6e85023fbfec17 Log Balancing / Tag
+47 240 da9d33e42788234b Log Balancing / Tag
+47 300 fbbcc07f586c5642 Log Balancing / Tag
+47 360 d4cc8ef6762fb9e1 Log Balancing / Tag
+47 420 837f878864b3a926 Log Balancing / Tag
+47 480 18550bc79428e214 Log Balancing / Tag
+47 540 6831a946504890e1 Log Balancing / Tag
+47 600 f99a6012a3be8fde Log Balancing / Tag
+47 660 cadf4468415c7001 Log Balancing / Tag
+47 720 dd4e045b1c8b0417 Log Balancing / Tag
+47 780 d8016689484a3a3e Log Balancing / Tag
+47 840 2e644e108f62ca24 Log Balancing / Tag
+47 900 144106645de5585b Log Balancing / Tag
+47 960 bf77cbc06f0e1a28 Log Balancing / Tag
+47 1020 ad835665c48069ca Log Balancing / Tag
+47 1080 c76bff33d0217286 Log Balancing / Tag
+47 1140 4e3ae76b2aac1b95 Log Balancing / Tag
+47 1200 6dbfcfbd7443fc99 Log Balancing / Tag
+48 60 391dedd1f97ea969 Snow Top / Owned
+48 120 dce68dab5a7e305c Snow Top / Owned
+48 180 ef8ad0109b7f77ec Snow Top / Owned
+48 240 4a61168bba4ee52c Snow Top / Owned
+48 300 01dd8f56616eb838 Snow Top / Owned
+48 360 89e968c7465d5432 Snow Top / Owned
+48 420 ae55fd444ebe76b9 Snow Top / Owned
+48 480 3c93552bb6bf792c Snow Top / Owned
+48 540 ccd9739c264c6a50 Snow Top / Owned
+48 600 edfce2c1021cb854 Snow Top / Owned
+48 660 50812afb949a819d Snow Top / Owned
+48 720 ebfb081c5d4ae672 Snow Top / Owned
+48 780 6d9119486cdbacd2 Snow Top / Owned
+48 840 9daaaf9f7fba9e43 Snow Top / Owned
+48 900 75a18c74cbd1df7d Snow Top / Owned
+48 960 f188613686288fd2 Snow Top / Owned
+48 1020 d34dc7f2dfac35c0 Snow Top / Owned
+48 1080 9e76a8a6e1ce37c2 Snow Top / Owned
+48 1140 5eb5e8e12ab2d505 Snow Top / Owned
+48 1200 1828cd01eea267cf Snow Top / Owned
+49 60 c904df42c532718d Destroyed Planet / Card Collection
+49 120 fd9d5e0947412953 Destroyed Planet / Card Collection
+49 180 6f071c1125121abd Destroyed Planet / Card Collection
+49 240 3abc7554444bdaf2 Destroyed Planet / Card Collection
+49 300 4bc8fbb8dafe5abb Destroyed Planet / Card Collection
+49 360 35f3b19ac47d8831 Destroyed Planet / Card Collection
+49 420 2a01c0bac25a4f15 Destroyed Planet / Card Collection
+49 480 b61f12a7f5c22d6b Destroyed Planet / Card Collection
+49 540 dca5ed486c61cf79 Destroyed Planet / Card Collection
+49 600 340f4f40653036b0 Destroyed Planet / Card Collection
+49 660 193a6c2f8734ac53 Destroyed Planet / Card Collection
+49 720 0626895ff09bf7bf Destroyed Planet / Card Collection
+49 780 ca2ef8eff7059c42 Destroyed Planet / Card Collection
+49 840 48ef89a2e5ebb937 Destroyed Planet / Card Collection
+49 900 da4df60d8a9c1185 Destroyed Planet / Card Collection
+49 960 1487f60d9cacc1a0 Destroyed Planet / Card Collection
+49 1020 ad30a11b44504ed0 Destroyed Planet / Card Collection
+49 1080 4baf3d23dbd3e14f Destroyed Planet / Card Collection
+49 1140 1638448776ac3eca Destroyed Planet / Card Collection
+49 1200 00d833a919ae9c82 Destroyed Planet / Card Collection
+50 60 d0a4aee6fd0b0eb3 Tower of the Sun / Time Limit
+50 120 a666f00c3fa07101 Tower of the Sun / Time Limit
+50 180 d9f741ea9af8d096 Tower of the Sun / Time Limit
+50 240 bb93ddbee1dd6a3f Tower of the Sun / Time Limit
+50 300 a9744c4e6b8e86bf Tower of the Sun / Time Limit
+50 360 b28e8974f0f05beb Tower of the Sun / Time Limit
+50 420 0c2a75d9aadb9999 Tower of the Sun / Time Limit
+50 480 2fcc2fc72038ff47 Tower of the Sun / Time Limit
+50 540 7ebe666bfe708072 Tower of the Sun / Time Limit
+50 600 7b5f264f6c0ff721 Tower of the Sun / Time Limit
+50 660 479cc490d64abf3d Tower of the Sun / Time Limit
+50 720 7371608aba663b27 Tower of the Sun / Time Limit
+50 780 af0f512760f5f1da Tower of the Sun / Time Limit
+50 840 3d7bc03305169b36 Tower of the Sun / Time Limit
+50 900 b39819673a2b0a24 Tower of the Sun / Time Limit
+50 960 520db0daa9ac1e95 Tower of the Sun / Time Limit
+50 1020 5f02b612ff2b81f8 Tower of the Sun / Time Limit
+50 1080 434dc2cf8584eb3d Tower of the Sun / Time Limit
+50 1140 f32b908bd9b467eb Tower of the Sun / Time Limit
+50 1200 1032b290459600b6 Tower of the Sun / Time Limit
+51 60 efc12845862f4156 Fire Temple / Capture the Flag
+51 120 642860d1adbc0022 Fire Temple / Capture the Flag
+51 180 59ef29d8726d6642 Fire Temple / Capture the Flag
+51 240 37ee426a406385ad Fire Temple / Capture the Flag
+51 300 3ffad95abde6267e Fire Temple / Capture the Flag
+51 360 a8f794aad43cb307 Fire Temple / Capture the Flag
+51 420 71f76cf56d6ddde9 Fire Temple / Capture the Flag
+51 480 ca2eae8d6f62e3c2 Fire Temple / Capture the Flag
+51 540 fe3478e7342a05f9 Fire Temple / Capture the Flag
+51 600 8f745b9e041cdb6a Fire Temple / Capture the Flag
+51 660 7f13309e927f5ea3 Fire Temple / Capture the Flag
+51 720 946e1d8575fd05ad Fire Temple / Capture the Flag
+51 780 bc516d2f8a5c2a07 Fire Temple / Capture the Flag
+51 840 bc763dd8bca3809a Fire Temple / Capture the Flag
+51 900 3b46593d9d7a6e09 Fire Temple / Capture the Flag
+51 960 64f3e757fc7a0fa5 Fire Temple / Capture the Flag
+51 1020 839824f33e0416e7 Fire Temple / Capture the Flag
+51 1080 ca24faec9e866f2a Fire Temple / Capture the Flag
+51 1140 665fbaa326806e42 Fire Temple / Capture the Flag
+51 1200 8a5f3ecbedff340e Fire Temple / Capture the Flag
+52 60 49b94db469c8ffa1 Triclyde Summit / King of the Hill
+52 120 9e182af3fcb0abd1 Triclyde Summit / King of the Hill
+52 180 8c8136bd29d2eb5c Triclyde Summit / King of the Hill
+52 240 bd8c719461ff8db2 Triclyde Summit / King of the Hill
+52 300 92ff8978264af43e Triclyde Summit / King of the Hill
+52 360 32862d0184252c6c Triclyde Summit / King of the Hill
+52 420 8ede0f07b8b3d0e2 Triclyde Summit / King of the Hill
+52 480 ac90e01a82153dfe Triclyde Summit / King of the Hill
+52 540 dcd18bb2fa1f44f5 Triclyde Summit / King of the Hill
+52 600 c02223fd11c83eff Triclyde Summit / King of the Hill
+52 660 75a5044406e72aed Triclyde Summit / King of the Hill
+52 720 1617d41dca38c896 Triclyde Summit / King of the Hill
+52 780 f20e6cd47745fc51 Triclyde Summit / King of the Hill
+52 840 1f45cc1f7548dcf7 Triclyde Summit / King of the Hill
+52 900 6bd83284bd403896 Triclyde Summit / King of the Hill
+52 960 1971c45beef6b2c2 Triclyde Summit / King of the Hill
+52 1020 0c8d1e5a6ea02c5a Triclyde Summit / King of the Hill
+52 1080 073bc83211738279 Triclyde Summit / King of the Hill
+52 1140 cd22a2c5a602ac33 Triclyde Summit / King of the Hill
+52 1200 c3ac86f41929e8e2 Triclyde Summit / King of the Hill
+53 60 26ecd30b344479b1 Der Ewige Garten / Greed
+53 120 d02d187e144a346c Der Ewige Garten / Greed
+53 180 5e1c3c6c69e335f8 Der Ewige Garten / Greed
+53 240 48df9b32e159fa0b Der Ewige Garten / Greed
+53 300 81f1d4631c24e97b Der Ewige Garten / Greed
+53 360 48c775c72f5acc16 Der Ewige Garten / Greed
+53 420 87117a99ad8ccf9f Der Ewige Garten / Greed
+53 480 b72817ef3bb76f88 Der Ewige Garten / Greed
+53 540 b751ec78da657d0d Der Ewige Garten / Greed
+53 600 2dee27f117e5cf4e Der Ewige Garten / Greed
+53 660 b59425a3c1673b99 Der Ewige Garten / Greed
+53 720 a187c8ed8f8b47f9 Der Ewige Garten / Greed
+53 780 9af5029fed190094 Der Ewige Garten / Greed
+53 840 ae91aa1777e2d989 Der Ewige Garten / Greed
+53 900 9ddba3dc219c75ec Der Ewige Garten / Greed
+53 960 6d4576bf804c30f4 Der Ewige Garten / Greed
+53 1020 a56bd1a2fe598aa5 Der Ewige Garten / Greed
+53 1080 68b60b82d642db45 Der Ewige Garten / Greed
+53 1140 e0f2328e3e865fa5 Der Ewige Garten / Greed
+53 1200 c0dd19d3703cfcee Der Ewige Garten / Greed
+54 60 33c1bc6a3e4e4b09 Bowsers Castle 2 / Classic
+54 120 fb4aa5976de4a731 Bowsers Castle 2 / Classic
+54 180 df704dae3a030e34 Bowsers Castle 2 / Classic
+54 240 faba53a46bb917bb Bowsers Castle 2 / Classic
+54 300 840dc6a35b736316 Bowsers Castle 2 / Classic
+54 360 3ab8340e88fccd00 Bowsers Castle 2 / Classic
+54 420 4591728370b7c967 Bowsers Castle 2 / Classic
+54 480 da30a27f2e63d07d Bowsers Castle 2 / Classic
+54 540 80c9390d3e08eecc Bowsers Castle 2 / Classic
+54 600 8e5238b992613c00 Bowsers Castle 2 / Classic
+54 660 36241293689355f2 Bowsers Castle 2 / Classic
+54 720 dd5c8b79dab05cbf Bowsers Castle 2 / Classic
+54 780 9ec70622aeb9643e Bowsers Castle 2 / Classic
+54 840 083172e44a5441ea Bowsers Castle 2 / Classic
+54 900 d2cfb9b068b37e53 Bowsers Castle 2 / Classic
+54 960 904b6e5b3cb035b2 Bowsers Castle 2 / Classic
+54 1020 672d98b80a099e0c Bowsers Castle 2 / Classic
+54 1080 8d19f3792f58efef Bowsers Castle 2 / Classic
+54 1140 722b29aa41d5c5d6 Bowsers Castle 2 / Classic
+54 1200 df769a83ba81a0b5 Bowsers Castle 2 / Classic
+55 60 9d857f8bcfc42bd1 Icy Fire Castle / Stomp
+55 120 6f51d0efa1e54637 Icy Fire Castle / Stomp
+55 180 6140834c6811ed12 Icy Fire Castle / Stomp
+55 240 c0f0078bf8781126 Icy Fire Castle / Stomp
+55 300 a1ecd5670a2002ef Icy Fire Castle / Stomp
+55 360 13b04e95c5d9e7ae Icy Fire Castle / Stomp
+55 420 26dd02572a8c37dd Icy Fire Castle / Stomp
+55 480 cc296658d0822f03 Icy Fire Castle / Stomp
+55 540 a4d593649ef1f118 Icy Fire Castle / Stomp
+55 600 31117e9889d96bfc Icy Fire Castle / Stomp
+55 660 cc1dc9d3ebe2d1df Icy Fire Castle / Stomp
+55 720 a2d5a1498cd50dc0 Icy Fire Castle / Stomp
+55 780 74d17af7bbdae036 Icy Fire Castle / Stomp
+55 840 f4c3de019bca2342 Icy Fire Castle / Stomp
+55 900 b0c018dd6e926879 Icy Fire Castle / Stomp
+55 960 3501071881e1f595 Icy Fire Castle / Stomp
+55 1020 5c688a87fe69ac48 Icy Fire Castle / Stomp
+55 1080 7d2172431afab836 Icy Fire Castle / Stomp
+55 1140 ca854045a330ec52 Icy Fire Castle / Stomp
+55 1200 b639e7c5dbcaf466 Icy Fire Castle / Stomp
+56 60 a1f6b73a4a9089d5 Burn Yourself / Star
+56 120 9c5ff4603d185cf5 Burn Yourself / Star
+56 180 c29e63ca14a1791b Burn Yourself / Star
+56 240 bcce8a8268dbb96b Burn Yourself / Star
+56 300 c09552327cbab3c4 Burn Yourself / Star
+56 360 22343d358ed83ad6 Burn Yourself / Star
+56 420 6661acd36cf901c2 Burn Yourself / Star
+56 480 e4c62428d75058ac Burn Yourself / Star
+56 540 b6f99541f676eaf8 Burn Yourself / Star
+56 600 04e26c2f2f205365 Burn Yourself / Star
+56 660 4dba3d17d9aa1c5a Burn Yourself / Star
+56 720 fa36936787f5d248 Burn Yourself / Star
+56 780 cb13e88fde0e8f17 Burn Yourself / Star
+56 840 1db0580343a40ec5 Burn Yourself / Star
+56 900 8bb1c35927cbcc79 Burn Yourself / Star
+56 960 9b5120508f1037b5 Burn Yourself / Star
+56 1020 7beca3585186bb05 Burn Yourself / Star
+56 1080 23227b19001774fc Burn Yourself / Star
+56 1140 76699540a678ae37 Burn Yourself / Star
+56 1200 889928b95ef101dd Burn Yourself / Star
+57 60 4f2762126ddd2fd0 Ice Shelf / Frenzy
+57 120 acf7fa7b6081a395 Ice Shelf / Frenzy
+57 180 d156b27ba77c13e1 Ice Shelf / Frenzy
+57 240 685a8233198ecaa6 Ice Shelf / Frenzy
+57 300 eb00a35cf036e529 Ice Shelf / Frenzy
+57 360 e56c2cee9c54bc8e Ice Shelf / Frenzy
+57 420 8cfcb6ead9ed7641 Ice Shelf / Frenzy
+57 480 9c0e0d5a55175b29 Ice Shelf / Frenzy
+57 540 44579092bba10acb Ice Shelf / Frenzy
+57 600 9c9d31c589b35b48 Ice Shelf / Frenzy
+57 660 00a6f1f43bd5edd5 Ice Shelf / Frenzy
+57 720 3595be1dd2dd68ba Ice Shelf / Frenzy
+57 780 352a7e5245651103 Ice Shelf / Frenzy
+57 840 5941f14f397220d0 Ice Shelf / Frenzy
+57 900 5b7d2bfd67630121 Ice Shelf / Frenzy
+57 960 df3bbb4b9295bdb7 Ice Shelf / Frenzy
+57 1020 8baa10cf25e5f195 Ice Shelf / Frenzy
+57 1080 3ef4c618a33236e8 Ice Shelf / Frenzy
+57 1140 8313bdd863bbca45 Ice Shelf / Frenzy
+57 1200 673c2f28361aa643 Ice Shelf / Frenzy
+58 60 f52539a862f7aa9b Crevice Canyon / Chase
+58 120 bdaf50b8cb2c7ae8 Crevice Canyon / Chase
+58 180 8f58248356962762 Crevice Canyon / Chase
+58 240 458f5c920c42742a Crevice Canyon / Chase
+58 300 7a9aa2b6d002fc3a Crevice Canyon / Chase
+58 360 9b956d4d64031f8a Crevice Canyon / Chase
+58 420 cfbe0a65377b0ddd Crevice Canyon / Chase
+58 480 f8e507a4436bf3f4 Crevice Canyon / Chase
+58 540 19ce30d385dc6b9e Crevice Canyon / Chase
+58 600 cef431a408921d11 Crevice Canyon / Chase
+58 660 d33c52cea3ba21f8 Crevice Canyon / Chase
+58 720 41d13f884aa56b57 Crevice Canyon / Chase
+58 780 1aef4496d09706f5 Crevice Canyon / Chase
+58 840 bc838dbef527651b Crevice Canyon / Chase
+58 900 33291f55557ac92b Crevice Canyon / Chase
+58 960 eb88f6c87e2dc603 Crevice Canyon / Chase
+58 1020 a6e53dcc479a6fca Crevice Canyon / Chase
+58 1080 ea8977a8cc4d62cc Crevice Canyon / Chase
+58 1140 2036db0e3a60b9bc Crevice Canyon / Chase
+58 1200 4b8b38ad12bbcbb8 Crevice Canyon / Chase
+59 60 435e1b932685ee32 Airshipz / Jail
+59 120 f9aed1eda95f8043 Airshipz / Jail
+59 180 e685e582e4a21f35 Airshipz / Jail
+59 240 ebd7521645f94689 Airshipz / Jail
+59 300 2c4f41cc39db6b48 Airshipz / Jail
+59 360 a5aec3f11d95ed38 Airshipz / Jail
+59 420 a122f98da5eb057b Airshipz / Jail
+59 480 4b3ddc632b7d85df Airshipz / Jail
+59 540 8c5136442ec1585d Airshipz / Jail
+59 600 20f749b387842674 Airshipz / Jail
+59 660 7b1cbe316a5aa4b7 Airshipz / Jail
+59 720 5b3e0158f2f123df Airshipz / Jail
+59 780 a70b5e0be629fd5c Airshipz / Jail
+59 840 efdce0ff1604bfa5 Airshipz / Jail
+59 900 913802001d97535b Airshipz / Jail
+59 960 34446282d0802a24 Airshipz / Jail
+59 1020 aca335a708c8480e Airshipz / Jail
+59 1080 13fc26f3f6bb597a Airshipz / Jail
+59 1140 a270a7cbcd1bf47d Airshipz / Jail
+59 1200 5f7ccb2626a49977 Airshipz / Jail
+60 60 732cb3309e0a643f Clocks on Fire / Chicken
+60 120 879fcbb404e384aa Clocks on Fire / Chicken
+60 180 a395d22419f46e9a Clocks on Fire / Chicken
+60 240 4ae0dcd4ddaaf9d8 Clocks on Fire / Chicken
+60 300 9f31e48533c791a9 Clocks on Fire / Chicken
+60 360 a8ae1d8ed92d3dc6 Clocks on Fire / Chicken
+60 420 4ca1a4bb5afbdb1f Clocks on Fire / Chicken
+60 480 c8aecc51e3ebc184 Clocks on Fire / Chicken
+60 540 c25ee30a6325e50d Clocks on Fire / Chicken
+60 600 6f1a8e32a1193fb6 Clocks on Fire / Chicken
+60 660 3bb0de14f5d73a6e Clocks on Fire / Chicken
+60 720 d7f736104b51cd46 Clocks on Fire / Chicken
+60 780 2c98d38cdf95cdc8 Clocks on Fire / Chicken
+60 840 4be702df77516a58 Clocks on Fire / Chicken
+60 900 29b4e79b0506e4f2 Clocks on Fire / Chicken
+60 960 0f6a75edd001d8c3 Clocks on Fire / Chicken
+60 1020 e3ae1cb83b78f469 Clocks on Fire / Chicken
+60 1080 97a3515a1ca2eb8a Clocks on Fire / Chicken
+60 1140 ecb24bac4ac36305 Clocks on Fire / Chicken
+60 1200 e303919e58a95537 Clocks on Fire / Chicken
+61 60 02aa50a258332842 0smw / Race
+61 120 dc33b4f13ca24186 0smw / Race
+61 180 0cd468377095bd7d 0smw / Race
+61 240 478e2bc68330e6a6 0smw / Race
+61 300 b21c21f447337c84 0smw / Race
+61 360 19a18a34c2c22157 0smw / Race
+61 420 1cdf307f08fcca42 0smw / Race
+61 480 fc47528b70eea3b8 0smw / Race
+61 540 57cd96df76241075 0smw / Race
+61 600 b3a2d6e25c5a6fb0 0smw / Race
+61 660 889d6f4dbde1000b 0smw / Race
+61 720 2414ef2a53075aaa 0smw / Race
+61 780 b397cca5e31a3840 0smw / Race
+61 840 f521b7559b90982b 0smw / Race
+61 900 7a3c5dd6033f4083 0smw / Race
+61 960 65ff303d7feef97f 0smw / Race
+61 1020 5f2a9d503b355da5 0smw / Race
+61 1080 36ee9e94d73db02d 0smw / Race
+61 1140 4d08b77da99ec845 0smw / Race
+61 1200 d770afa56ccb60de 0smw / Race
+62 60 6337a48e6e260570 Volcanic Rain / Health
+62 120 9d8793eb2cf43b68 Volcanic Rain / Health
+62 180 f025638a77311575 Volcanic Rain / Health
+62 240 3208798f2f226f6b Volcanic Rain / Health
+62 300 a92ad0d812715af4 Volcanic Rain / Health
+62 360 974a377b367dbbaa Volcanic Rain / Health
+62 420 fe2a3de50fbbe99e Volcanic Rain / Health
+62 480 fa03ae96109a6383 Volcanic Rain / Health
+62 540 6d57b84f33e74ab5 Volcanic Rain / Health
+62 600 2398b35813cf2f22 Volcanic Rain / Health
+62 660 a682bbe9241ecc66 Volcanic Rain / Health
+62 720 c4ba2c84bc965c10 Volcanic Rain / Health
+62 780 8b3278cf69f1e2b3 Volcanic Rain / Health
+62 840 3f59127ca606a196 Volcanic Rain / Health
+62 900 4ca2a6ebd06df1fa Volcanic Rain / Health
+62 960 09c4d1d1f63aabb3 Volcanic Rain / Health
+62 1020 f608dd9ed47a840b Volcanic Rain / Health
+62 1080 311a7a76099c5edc Volcanic Rain / Health
+62 1140 a3c7dbb6306f5d5f Volcanic Rain / Health
+62 1200 3913c747f0fc5c32 Volcanic Rain / Health
+63 60 a0ba913ded568374 Plant Infestion / Frag
+63 120 f7a4856a0c1c06a2 Plant Infestion / Frag
+63 180 cc8b0101b1399317 Plant Infestion / Frag
+63 240 9dc5aed7106d9b9b Plant Infestion / Frag
+63 300 b25c03ee727b7f72 Plant Infestion / Frag
+63 360 f3355b47d177b6c3 Plant Infestion / Frag
+63 420 2bd1d42e86681df3 Plant Infestion / Frag
+63 480 7842fedcdb39c03f Plant Infestion / Frag
+63 540 57a0847d8fd67b13 Plant Infestion / Frag
+63 600 2aaa3e2866a7f69b Plant Infestion / Frag
+63 660 fcd303f4b69b5b15 Plant Infestion / Frag
+63 720 a9b1b6952191eba0 Plant Infestion / Frag
+63 780 b82d86a6ed9021b6 Plant Infestion / Frag
+63 840 960b9ccaa4eceac2 Plant Infestion / Frag
+63 900 6876b518a2f88e2a Plant Infestion / Frag
+63 960 50273d94302ebbe8 Plant Infestion / Frag
+63 1020 a7f22d046dca3f33 Plant Infestion / Frag
+63 1080 529ddfd37359cf63 Plant Infestion / Frag
+63 1140 1a842728d6bce995 Plant Infestion / Frag
+63 1200 4d29f4da8653b6fd Plant Infestion / Frag
+64 60 0ea6bb3fae2865d8 Shy Guy Factory 2 / Eggs
+64 120 fcdd49ea3227ed12 Shy Guy Factory 2 / Eggs
+64 180 5ea68483e00a6ed3 Shy Guy Factory 2 / Eggs
+64 240 f6e4ea032e793c7c Shy Guy Factory 2 / Eggs
+64 300 a3b37123b7e5f503 Shy Guy Factory 2 / Eggs
+64 360 f4dfe3d0ffb96738 Shy Guy Factory 2 / Eggs
+64 420 a295ce29c6872ff9 Shy Guy Factory 2 / Eggs
+64 480 2b84aa3c346ef93a Shy Guy Factory 2 / Eggs
+64 540 571a14830ae6f1fe Shy Guy Factory 2 / Eggs
+64 600 3405a7d7c235b15a Shy Guy Factory 2 / Eggs
+64 660 447fe99994d51dd2 Shy Guy Factory 2 / Eggs
+64 720 744b1ad8b2bf8a90 Shy Guy Factory 2 / Eggs
+64 780 1bbb6d8b3f6fc1d5 Shy Guy Factory 2 / Eggs
+64 840 6021412308b4e4ff Shy Guy Factory 2 / Eggs
+64 900 57f15f1c47e852be Shy Guy Factory 2 / Eggs
+64 960 883a4e84e8a64ac2 Shy Guy Factory 2 / Eggs
+64 1020 aedcd06ee8de395d Shy Guy Factory 2 / Eggs
+64 1080 74b955452fbb5fbb Shy Guy Factory 2 / Eggs
+64 1140 9d64e7e813fd9808 Shy Guy Factory 2 / Eggs
+64 1200 110f3a4d13df6788 Shy Guy Factory 2 / Eggs
+65 60 653141078446bd70 Petey summit / Domination
+65 120 8fd1c254abff8e01 Petey summit / Domination
+65 180 47271cd980d4209e Petey summit / Domination
+65 240 04ee720d6a476b9c Petey summit / Domination
+65 300 3f9c8e80e3ec40c3 Petey summit / Domination
+65 360 c412e2cd380ad764 Petey summit / Domination
+65 420 b6215d7b2cd5f1ed Petey summit / Domination
+65 480 54a5ba5eca762b56 Petey summit / Domination
+65 540 b95ee8ee6f768839 Petey summit / Domination
+65 600 f447f81fe08cf4da Petey summit / Domination
+65 660 c5b3ebf9002e53ac Petey summit / Domination
+65 720 e73b3f1bc60e3cc2 Petey summit / Domination
+65 780 8c0cb0ce79efeca7 Petey summit / Domination
+65 840 97f0681507080dfd Petey summit / Domination
+65 900 817409ceb083e025 Petey summit / Domination
+65 960 b43f8efedd35c47e Petey summit / Domination
+65 1020 69da1d0371fa7fab Petey summit / Domination
+65 1080 bc7dac6b2662e210 Petey summit / Domination
+65 1140 c330623cceae67bf Petey summit / Domination
+65 1200 be7c2994dfbc217c Petey summit / Domination
+66 60 816ac7806b70d7f2 Moby Dick / Survival
+66 120 da6157f8cf74f0bb Moby Dick / Survival
+66 180 07c7c785ec947413 Moby Dick / Survival
+66 240 daebff6a72a8785a Moby Dick / Survival
+66 300 0425557050710dc7 Moby Dick / Survival
+66 360 2df910a2b4b99d70 Moby Dick / Survival
+66 420 8d320ec834ad4a8c Moby Dick / Survival
+66 480 bb568420aca046ae Moby Dick / Survival
+66 540 194e2555b3498518 Moby Dick / Survival
+66 600 ed9238a22d11ab73 Moby Dick / Survival
+66 660 f4ec829d9fe9dfb5 Moby Dick / Survival
+66 720 4c00b221af462805 Moby Dick / Survival
+66 780 6a5aefc8e61b6d2a Moby Dick / Survival
+66 840 3c6c3d7e9c2bf480 Moby Dick / Survival
+66 900 4645748670417828 Moby Dick / Survival
+66 960 9802cad66a771950 Moby Dick / Survival
+66 1020 624204995a23f026 Moby Dick / Survival
+66 1080 6ab75a82ff5adeb9 Moby Dick / Survival
+66 1140 764e94ea2313db90 Moby Dick / Survival
+66 1200 e95e0117b4f1d63b Moby Dick / Survival
+67 60 8669d6ad39f7a870 Foltermethoden / Shy Guy Tag
+67 120 7b925685c18e692b Foltermethoden / Shy Guy Tag
+67 180 1f2b6cb7426c2796 Foltermethoden / Shy Guy Tag
+67 240 017f7faa301e307d Foltermethoden / Shy Guy Tag
+67 300 39a1102c9ab6b1d4 Foltermethoden / Shy Guy Tag
+67 360 d5adca295e0ffacc Foltermethoden / Shy Guy Tag
+67 420 ca3853b3dd9eb9c0 Foltermethoden / Shy Guy Tag
+67 480 479474471bb015b4 Foltermethoden / Shy Guy Tag
+67 540 38e607b9ed811c03 Foltermethoden / Shy Guy Tag
+67 600 0938cca60c141299 Foltermethoden / Shy Guy Tag
+67 660 778181c7f04f0fec Foltermethoden / Shy Guy Tag
+67 720 9c2e35fa3b468ddb Foltermethoden / Shy Guy Tag
+67 780 1fe1595499a8bbee Foltermethoden / Shy Guy Tag
+67 840 52ad9bc112ff5dd6 Foltermethoden / Shy Guy Tag
+67 900 72ed580a42867384 Foltermethoden / Shy Guy Tag
+67 960 86f9b3f5847af192 Foltermethoden / Shy Guy Tag
+67 1020 90f0e852a5c5ae1d Foltermethoden / Shy Guy Tag
+67 1080 8bef1ab5c62ec5aa Foltermethoden / Shy Guy Tag
+67 1140 fd1841cb372603df Foltermethoden / Shy Guy Tag
+67 1200 a7d34170bef2ec01 Foltermethoden / Shy Guy Tag
+68 60 b35f533cb41e59f2 Clean Air / Coins
+68 120 17f849f7d960d137 Clean Air / Coins
+68 180 820c41136718b5ec Clean Air / Coins
+68 240 5e25eb7ef2cd4829 Clean Air / Coins
+68 300 590fbec1a7fa7ae9 Clean Air / Coins
+68 360 42907b1a76ea830a Clean Air / Coins
+68 420 7b6be8798b6b90b5 Clean Air / Coins
+68 480 d40fe01872194cfb Clean Air / Coins
+68 540 46ff45d1cbf691c6 Clean Air / Coins
+68 600 58ad68982d253041 Clean Air / Coins
+68 660 7f6ec78f9d570207 Clean Air / Coins
+68 720 66bf0b7e0b942360 Clean Air / Coins
+68 780 f8ac4c5ba8ac635a Clean Air / Coins
+68 840 90b1f8a96d0e69bd Clean Air / Coins
+68 900 1fd34f61919fb95d Clean Air / Coins
+68 960 b02388c553953fcf Clean Air / Coins
+68 1020 e286c6fe909f372e Clean Air / Coins
+68 1080 8e3031a1447c7377 Clean Air / Coins
+68 1140 8a04e6c7850078d2 Clean Air / Coins
+68 1200 31f124a750581291 Clean Air / Coins
+69 60 90847e7946b47efc Bullet Bill Air / Tag
+69 120 64db782bff0561ed Bullet Bill Air / Tag
+69 180 b41d1336631525ef Bullet Bill Air / Tag
+69 240 26856bda4e437bcb Bullet Bill Air / Tag
+69 300 05e4bc134820fd06 Bullet Bill Air / Tag
+69 360 2bdbd8e1095011c9 Bullet Bill Air / Tag
+69 420 68ef6d94dcb1cd38 Bullet Bill Air / Tag
+69 480 880692f7672af347 Bullet Bill Air / Tag
+69 540 6a97227f11739dbd Bullet Bill Air / Tag
+69 600 ca72cb178698288e Bullet Bill Air / Tag
+69 660 613d6043c4eee12d Bullet Bill Air / Tag
+69 720 fcbea0e0ce6c2bf1 Bullet Bill Air / Tag
+69 780 40025722082108c5 Bullet Bill Air / Tag
+69 840 721811809aebcc30 Bullet Bill Air / Tag
+69 900 d47204f435334d3e Bullet Bill Air / Tag
+69 960 5e016da05752b5cf Bullet Bill Air / Tag
+69 1020 305022affea23910 Bullet Bill Air / Tag
+69 1080 418f5af6ace5be49 Bullet Bill Air / Tag
+69 1140 9a13a24593dcb961 Bullet Bill Air / Tag
+69 1200 4286b7fa69a00c2d Bullet Bill Air / Tag
+70 60 e85a7210919059e3 Shy Guy Factory / Owned
+70 120 3b515d4c7b4fd14a Shy Guy Factory / Owned
+70 180 620e64d3184e4b00 Shy Guy Factory / Owned
+70 240 41df09dfffabdfdd Shy Guy Factory / Owned
+70 300 633ca77a5262b491 Shy Guy Factory / Owned
+70 360 0efa0454994a6436 Shy Guy Factory / Owned
+70 420 1b1197ffe8b892ef Shy Guy Factory / Owned
+70 480 aa11e6f86617a1ed Shy Guy Factory / Owned
+70 540 5992bdc6b0fced8f Shy Guy Factory / Owned
+70 600 1a0f5b2655dcb647 Shy Guy Factory / Owned
+70 660 720bddf6419954b8 Shy Guy Factory / Owned
+70 720 5fd963ac5805b02c Shy Guy Factory / Owned
+70 780 b3ba35ba71578a09 Shy Guy Factory / Owned
+70 840 a360ab80eb39ce78 Shy Guy Factory / Owned
+70 900 cd3c5847fae78948 Shy Guy Factory / Owned
+70 960 0153df5bf52f1b7c Shy Guy Factory / Owned
+70 1020 b29fe838405e14fe Shy Guy Factory / Owned
+70 1080 da5310254f204535 Shy Guy Factory / Owned
+70 1140 9a41d76db5a7b9a8 Shy Guy Factory / Owned
+70 1200 035ec4f3e3ab26e3 Shy Guy Factory / Owned
+71 60 74a1a26ce49b9f7e MileHigh Madness / Card Collection
+71 120 c0e9cbb6bcaece7a MileHigh Madness / Card Collection
+71 180 fcbef637de25640f MileHigh Madness / Card Collection
+71 240 4259dabb8edc8ec7 MileHigh Madness / Card Collection
+71 300 6518c2494b5abe48 MileHigh Madness / Card Collection
+71 360 c579c2524cd7001d MileHigh Madness / Card Collection
+71 420 0dfc28ebe704b168 MileHigh Madness / Card Collection
+71 480 a531ba78b5a2d169 MileHigh Madness / Card Collection
+71 540 31ed1628060e6e44 MileHigh Madness / Card Collection
+71 600 64fc83d4ce119f58 MileHigh Madness / Card Collection
+71 660 f95dec8bffc146a8 MileHigh Madness / Card Collection
+71 720 b908a95f075908a2 MileHigh Madness / Card Collection
+71 780 71b678b2c23e210b MileHigh Madness / Card Collection
+71 840 d4bce7413a18e271 MileHigh Madness / Card Collection
+71 900 bf12b34644395311 MileHigh Madness / Card Collection
+71 960 bfd0bf810b923749 MileHigh Madness / Card Collection
+71 1020 c2a48e25efd951b7 MileHigh Madness / Card Collection
+71 1080 052523270bda7963 MileHigh Madness / Card Collection
+71 1140 61dd37628cbd691e MileHigh Madness / Card Collection
+71 1200 b29762889a4806f3 MileHigh Madness / Card Collection
+72 60 69000a8ea85312d5 Switch 'n' Squish / Time Limit
+72 120 b267c02b79d8b45b Switch 'n' Squish / Time Limit
+72 180 450f91b09be051cd Switch 'n' Squish / Time Limit
+72 240 33c5f6b74c046571 Switch 'n' Squish / Time Limit
+72 300 3592e6f612749bae Switch 'n' Squish / Time Limit
+72 360 7880b7fd0f8b7b73 Switch 'n' Squish / Time Limit
+72 420 ce81e3c4855dd491 Switch 'n' Squish / Time Limit
+72 480 fb4e173ca7979fed Switch 'n' Squish / Time Limit
+72 540 9086855061ea1397 Switch 'n' Squish / Time Limit
+72 600 2d9d2b177540d762 Switch 'n' Squish / Time Limit
+72 660 26a3f5b7925fa086 Switch 'n' Squish / Time Limit
+72 720 d0fdf6f81d546aa0 Switch 'n' Squish / Time Limit
+72 780 bb026b060bc41f6c Switch 'n' Squish / Time Limit
+72 840 b7bd8cbae30e1273 Switch 'n' Squish / Time Limit
+72 900 b86d3005e0c6fa4d Switch 'n' Squish / Time Limit
+72 960 cd56d4124c23714b Switch 'n' Squish / Time Limit
+72 1020 0ac5aafc37d1254d Switch 'n' Squish / Time Limit
+72 1080 4b7d26ac9f8b114c Switch 'n' Squish / Time Limit
+72 1140 d394c3641cced583 Switch 'n' Squish / Time Limit
+72 1200 876bdf654acd2ffe Switch 'n' Squish / Time Limit
+73 60 050c4cdec3deebff Lake Blues / Capture the Flag
+73 120 9b55a14a7c96b05c Lake Blues / Capture the Flag
+73 180 935b3169ede47966 Lake Blues / Capture the Flag
+73 240 fb2570eb71761446 Lake Blues / Capture the Flag
+73 300 8a553784e17efd3a Lake Blues / Capture the Flag
+73 360 002bf06724154574 Lake Blues / Capture the Flag
+73 420 337fb1e78ed4d99a Lake Blues / Capture the Flag
+73 480 23c1b52f39e4df30 Lake Blues / Capture the Flag
+73 540 8c8c4cf913774e95 Lake Blues / Capture the Flag
+73 600 3b0785c42d412e4c Lake Blues / Capture the Flag
+73 660 12bfcea164de64a3 Lake Blues / Capture the Flag
+73 720 16f1685e9c2a709c Lake Blues / Capture the Flag
+73 780 62003f62bb2e3ce3 Lake Blues / Capture the Flag
+73 840 a131e4043eaa9d2a Lake Blues / Capture the Flag
+73 900 66488f4dc5c15ab6 Lake Blues / Capture the Flag
+73 960 f98af843a23f63bc Lake Blues / Capture the Flag
+73 1020 5c89d1396f84ba33 Lake Blues / Capture the Flag
+73 1080 89c02af68bf82a86 Lake Blues / Capture the Flag
+73 1140 b18fa6fa2a073281 Lake Blues / Capture the Flag
+73 1200 a6f633f21780c6f8 Lake Blues / Capture the Flag
+74 60 06388eb7a8cfc045 The Mausoleum / King of the Hill
+74 120 2fff29d2a6e2d3da The Mausoleum / King of the Hill
+74 180 a9899db68d628426 The Mausoleum / King of the Hill
+74 240 a612b458b22b5860 The Mausoleum / King of the Hill
+74 300 c87bdea1ed136f78 The Mausoleum / King of the Hill
+74 360 4ba92f845d044a33 The Mausoleum / King of the Hill
+74 420 175c9b0cef0fe575 The Mausoleum / King of the Hill
+74 480 bdce10bc8c383c98 The Mausoleum / King of the Hill
+74 540 89e92889324e4022 The Mausoleum / King of the Hill
+74 600 73979ca938ba8f63 The Mausoleum / King of the Hill
+74 660 0a8b975c03c75d92 The Mausoleum / King of the Hill
+74 720 f49d1760d964cd14 The Mausoleum / King of the Hill
+74 780 457febde21c9fda3 The Mausoleum / King of the Hill
+74 840 f5ee7a01d7a37007 The Mausoleum / King of the Hill
+74 900 7f520c0ded1e5fff The Mausoleum / King of the Hill
+74 960 cd77645452d715f8 The Mausoleum / King of the Hill
+74 1020 548af6c8e8d6d2fb The Mausoleum / King of the Hill
+74 1080 a54309c4e0aa2627 The Mausoleum / King of the Hill
+74 1140 956e327d7c80ce82 The Mausoleum / King of the Hill
+74 1200 260e922c5a85835a The Mausoleum / King of the Hill
+75 60 963a4d6cbea71d46 Plant Fortress / Greed
+75 120 dc1386a6eeed4384 Plant Fortress / Greed
+75 180 0ab60cdf4b6b9a70 Plant Fortress / Greed
+75 240 8ce94937d303c626 Plant Fortress / Greed
+75 300 3931cbc493ac25eb Plant Fortress / Greed
+75 360 1035df9af88a62f2 Plant Fortress / Greed
+75 420 586cf7c3be99e328 Plant Fortress / Greed
+75 480 90737f067885d79e Plant Fortress / Greed
+75 540 c09c6b7d7f1b7760 Plant Fortress / Greed
+75 600 646fa2e929c21b6c Plant Fortress / Greed
+75 660 31c9acd31dc2550f Plant Fortress / Greed
+75 720 4b3bf73dcda9a47c Plant Fortress / Greed
+75 780 5ccd848705abd381 Plant Fortress / Greed
+75 840 561c6f3ee98311c9 Plant Fortress / Greed
+75 900 fbb4f154e870b091 Plant Fortress / Greed
+75 960 0ac20ccdf7d5c9ac Plant Fortress / Greed
+75 1020 d01265ed501057e1 Plant Fortress / Greed
+75 1080 fdb15e878172417c Plant Fortress / Greed
+75 1140 6ce71d8b985d3508 Plant Fortress / Greed
+75 1200 d66c1a3d063b6518 Plant Fortress / Greed
+76 60 82dfaa6b7d3fac3c Lunar / Classic
+76 120 7c23993db85afee5 Lunar / Classic
+76 180 18e2c642ce5ff56a Lunar / Classic
+76 240 bfdca79703231374 Lunar / Classic
+76 300 f5ef02b13f2411ae Lunar / Classic
+76 360 baab1efd0e58e8d1 Lunar / Classic
+76 420 86ebe957eb843334 Lunar / Classic
+76 480 771eff2e826a1b6c Lunar / Classic
+76 540 cc1ce48c3e759f9e Lunar / Classic
+76 600 fd421fea45d42173 Lunar / Classic
+76 660 d403d2d59d6e1cae Lunar / Classic
+76 720 553e8c566e475428 Lunar / Classic
+76 780 7fe9fd43c35990b7 Lunar / Classic
+76 840 8a588c850408a0d2 Lunar / Classic
+76 900 21e028fdcb219b3c Lunar / Classic
+76 960 08be5d996b990d3a Lunar / Classic
+76 1020 b153e367bb475d80 Lunar / Classic
+76 1080 e75ed882c983ba1c Lunar / Classic
+76 1140 86579d88ec9f1004 Lunar / Classic
+76 1200 0f90dfc9db3365a4 Lunar / Classic
+77 60 25ea38143285142a Fluffy Falling / Stomp
+77 120 8468298e0f4d921c Fluffy Falling / Stomp
+77 180 7ebfba7a07c2a924 Fluffy Falling / Stomp
+77 240 4694d580f7bc6a7c Fluffy Falling / Stomp
+77 300 4199cb3a9cb21668 Fluffy Falling / Stomp
+77 360 794631414ad3dac1 Fluffy Falling / Stomp
+77 420 27ad0d264e4474c4 Fluffy Falling / Stomp
+77 480 4320c65dd0efdb02 Fluffy Falling / Stomp
+77 540 eb68780d4d564e8d Fluffy Falling / Stomp
+77 600 ccfdaa837c93b384 Fluffy Falling / Stomp
+77 660 0a0d9303d223f7e6 Fluffy Falling / Stomp
+77 720 c68be2f48db32b78 Fluffy Falling / Stomp
+77 780 71f6cef76f6b4b06 Fluffy Falling / Stomp
+77 840 da78d0784e35b661 Fluffy Falling / Stomp
+77 900 84aa3bdf88231c96 Fluffy Falling / Stomp
+77 960 f7ca7ee3bdf68864 Fluffy Falling / Stomp
+77 1020 454abedd31258f0a Fluffy Falling / Stomp
+77 1080 8f122ed212f24316 Fluffy Falling / Stomp
+77 1140 50331c4bd2d044e5 Fluffy Falling / Stomp
+77 1200 f9d7b3d5c4cc9d3f Fluffy Falling / Stomp
+78 60 41463096566b136e Pirhana Playground / Star
+78 120 07ac8e6802937b69 Pirhana Playground / Star
+78 180 e847e5efaf6dabd0 Pirhana Playground / Star
+78 240 f52761fede4c4107 Pirhana Playground / Star
+78 300 30ac6155c2eb0a6e Pirhana Playground / Star
+78 360 28048e4ca265b173 Pirhana Playground / Star
+78 420 00de4d2a508fa937 Pirhana Playground / Star
+78 480 f80b624f736ea4aa Pirhana Playground / Star
+78 540 3e9d6d15e2993733 Pirhana Playground / Star
+78 600 cb73de415c519174 Pirhana Playground / Star
+78 660 e82ec9e46c4b9ee4 Pirhana Playground / Star
+78 720 e937481220094ed3 Pirhana Playground / Star
+78 780 4f336672480e27de Pirhana Playground / Star
+78 840 0a8e1bf0245adb79 Pirhana Playground / Star
+78 900 bfccfa2aa7307db5 Pirhana Playground / Star
+78 960 6e70885ef7587980 Pirhana Playground / Star
+78 1020 dbd46709f1e710d4 Pirhana Playground / Star
+78 1080 680b346d556c4377 Pirhana Playground / Star
+78 1140 253c4cea1092cca8 Pirhana Playground / Star
+78 1200 5b5eec55880abef5 Pirhana Playground / Star
+79 60 0287fe3c72af7bf5 Black Hole / Frenzy
+79 120 c00b8d3948105218 Black Hole / Frenzy
+79 180 9173e87520f6cfc5 Black Hole / Frenzy
+79 240 d469de6e2e6bcec9 Black Hole / Frenzy
+79 300 57214c538199751b Black Hole / Frenzy
+79 360 c36379af3d2f2983 Black Hole / Frenzy
+79 420 66933554c555416c Black Hole / Frenzy
+79 480 f0808a4ccf4c21c6 Black Hole / Frenzy
+79 540 88cec3e35f977304 Black Hole / Frenzy
+79 600 1b17ee1c36b56603 Black Hole / Frenzy
+79 660 954d8e6b32058eb3 Black Hole / Frenzy
+79 720 1a26fa711ff05e31 Black Hole / Frenzy
+79 780 ad695d8811d413b3 Black Hole / Frenzy
+79 840 7863cf25a7f098e5 Black Hole / Frenzy
+79 900 c96d551ff0a404ef Black Hole / Frenzy
+79 960 68e2184d289efc25 Black Hole / Frenzy
+79 1020 8ce6337759c249c5 Black Hole / Frenzy
+79 1080 52b96aad14a02bc8 Black Hole / Frenzy
+79 1140 1b8cccc05940996b Black Hole / Frenzy
+79 1200 2c44669429b1085b Black Hole / Frenzy
+80 60 da1a7064a8e0b467 Castle Armada / Chase
+80 120 92300b051100a833 Castle Armada / Chase
+80 180 99eff09cd5d42c2b Castle Armada / Chase
+80 240 721b52d3f66df742 Castle Armada / Chase
+80 300 21adb6d205313d20 Castle Armada / Chase
+80 360 0116350f4b8eb20e Castle Armada / Chase
+80 420 6aa76c5ed0dda66e Castle Armada / Chase
+80 480 8cdfd10fded6b076 Castle Armada / Chase
+80 540 c50cd515d6245f26 Castle Armada / Chase
+80 600 8aee9ad47a57ce01 Castle Armada / Chase
+80 660 02e0b9df91d95019 Castle Armada / Chase
+80 720 f07389600c6851d4 Castle Armada / Chase
+80 780 beb1b8bf454e884d Castle Armada / Chase
+80 840 b20ae2a3f86198c5 Castle Armada / Chase
+80 900 e0c75e75df949ff8 Castle Armada / Chase
+80 960 c8631be564580193 Castle Armada / Chase
+80 1020 add40e9d1930374f Castle Armada / Chase
+80 1080 50fc3bf236027984 Castle Armada / Chase
+80 1140 e6c02c5c6211a0e3 Castle Armada / Chase
+80 1200 6ddc8cc67aca802a Castle Armada / Chase
+81 60 6e1811e0ee9f7636 Secret Pirate Cove / Jail
+81 120 3f67af543a708dbf Secret Pirate Cove / Jail
+81 180 f16cac9914a33c96 Secret Pirate Cove / Jail
+81 240 b923eb42e4a480ba Secret Pirate Cove / Jail
+81 300 b6ba9ca3c3fe87e7 Secret Pirate Cove / Jail
+81 360 a96d6403b2032e16 Secret Pirate Cove / Jail
+81 420 e7552e6725691542 Secret Pirate Cove / Jail
+81 480 3986dc965f012db0 Secret Pirate Cove / Jail
+81 540 c6e9b4a27dc168e7 Secret Pirate Cove / Jail
+81 600 7cda652533aee389 Secret Pirate Cove / Jail
+81 660 131facd8b59acf60 Secret Pirate Cove / Jail
+81 720 26442c96dd461e3f Secret Pirate Cove / Jail
+81 780 73df7e70b82079cb Secret Pirate Cove / Jail
+81 840 0c47428d08abcb76 Secret Pirate Cove / Jail
+81 900 5a6cc4068d42bb6c Secret Pirate Cove / Jail
+81 960 6fe596b19732794a Secret Pirate Cove / Jail
+81 1020 71e5fb0770cddf3c Secret Pirate Cove / Jail
+81 1080 193bf8dc23209cd5 Secret Pirate Cove / Jail
+81 1140 997ce4d2b74eaaa4 Secret Pirate Cove / Jail
+81 1200 31f831968dfd7e5a Secret Pirate Cove / Jail
+82 60 a7dc1bfb2955cfe9 Azul Montana / Chicken
+82 120 e5a05b2c00015f9a Azul Montana / Chicken
+82 180 d292b03b56fca579 Azul Montana / Chicken
+82 240 92fd4fb6e3640bf8 Azul Montana / Chicken
+82 300 28f63be8840eb465 Azul Montana / Chicken
+82 360 c0935f763b7d5ef3 Azul Montana / Chicken
+82 420 f41dc8f921cd7016 Azul Montana / Chicken
+82 480 b71f05d4a74f38b7 Azul Montana / Chicken
+82 540 be065bafe1057221 Azul Montana / Chicken
+82 600 c500b5f97b3c0d83 Azul Montana / Chicken
+82 660 b8010c213a07a006 Azul Montana / Chicken
+82 720 abdd438663dfc6a3 Azul Montana / Chicken
+82 780 c2d56d7ec9735d84 Azul Montana / Chicken
+82 840 8cc32079d8b3254c Azul Montana / Chicken
+82 900 c48016db3fcd677d Azul Montana / Chicken
+82 960 1144bd9b97c78ec5 Azul Montana / Chicken
+82 1020 32fe775e58af054b Azul Montana / Chicken
+82 1080 eca222534fe1560a Azul Montana / Chicken
+82 1140 02ce890601939c05 Azul Montana / Chicken
+82 1200 00484a5dd8a9561c Azul Montana / Chicken
+83 60 b34798d8395f1908 Ghost valley / Race
+83 120 2ba33c6f1228b145 Ghost valley / Race
+83 180 0fe10dd53dd623c3 Ghost valley / Race
+83 240 2566e7b7d88dbc02 Ghost valley / Race
+83 300 b17b365ef96f59a1 Ghost valley / Race
+83 360 c0675024bccf02e8 Ghost valley / Race
+83 420 da8f8b8e9e0444b5 Ghost valley / Race
+83 480 14bd74912559df36 Ghost valley / Race
+83 540 aa5bdbe8d8a2b757 Ghost valley / Race
+83 600 19ac147c5afa624e Ghost valley / Race
+83 660 234b174bd187eec4 Ghost valley / Race
+83 720 293c6a9293e5aa92 Ghost valley / Race
+83 780 d419a1a91858e4e9 Ghost valley / Race
+83 840 19137c9349deda88 Ghost valley / Race
+83 900 9ddbb9b5da0f340f Ghost valley / Race
+83 960 ce324ddd571e9e23 Ghost valley / Race
+83 1020 cb907afbb8340091 Ghost valley / Race
+83 1080 63ab4275ebf63791 Ghost valley / Race
+83 1140 6c3f4feaad01f148 Ghost valley / Race
+83 1200 9b7648998a28b848 Ghost valley / Race
+84 60 56e482f5709b16b1 Pipes at sea / Health
+84 120 c722bfc5eb9d2e2a Pipes at sea / Health
+84 180 57e663da4112ed7f Pipes at sea / Health
+84 240 2392cd641f66c929 Pipes at sea / Health
+84 300 5313a399aa7f13aa Pipes at sea / Health
+84 360 65b868b24dc4dc04 Pipes at sea / Health
+84 420 b5972ea803c3d680 Pipes at sea / Health
+84 480 3df6ed4d2b5919a8 Pipes at sea / Health
+84 540 b4e47b014ec73881 Pipes at sea / Health
+84 600 2c88d264a98b69f5 Pipes at sea / Health
+84 660 7984b8bf0c653240 Pipes at sea / Health
+84 720 f5f6a7cade168513 Pipes at sea / Health
+84 780 e8a8ef41b7aecbf1 Pipes at sea / Health
+84 840 543e2976bd7c5e84 Pipes at sea / Health
+84 900 14f274f1e3ac8817 Pipes at sea / Health
+84 960 16545c36811d79d1 Pipes at sea / Health
+84 1020 e3c50d191c7dae0f Pipes at sea / Health
+84 1080 28d66f3351cc695b Pipes at sea / Health
+84 1140 e4ece432b053fc79 Pipes at sea / Health
+84 1200 9b9d61148ed3a5b9 Pipes at sea / Health
+85 60 45839df4c49cd96e Occupation / Frag
+85 120 15b0ba2c834c0a17 Occupation / Frag
+85 180 673ad76c8ae0550c Occupation / Frag
+85 240 471ef580805517f8 Occupation / Frag
+85 300 b8fa952f161ebf16 Occupation / Frag
+85 360 d806043e2bc4bd7d Occupation / Frag
+85 420 057eab4dc6722cea Occupation / Frag
+85 480 23343d0cc37f4be7 Occupation / Frag
+85 540 90b376b9b987e3e9 Occupation / Frag
+85 600 25bc7bf26e3398c4 Occupation / Frag
+85 660 07603cb86a7fff39 Occupation / Frag
+85 720 ca1602fdc5b27866 Occupation / Frag
+85 780 94ef79e165d18252 Occupation / Frag
+85 840 66542a9e7fa88e9c Occupation / Frag
+85 900 ab6307617bf39c61 Occupation / Frag
+85 960 e61ba2d3f79d23de Occupation / Frag
+85 1020 e03f3b689fea1c99 Occupation / Frag
+85 1080 0c3f52347dea72f6 Occupation / Frag
+85 1140 954794cf4125a67a Occupation / Frag
+85 1200 174e61dec5ea26f2 Occupation / Frag
+86 60 4190b4f2f7af49ab Lorry loops / Eggs
+86 120 cbe61b22f0f9c19d Lorry loops / Eggs
+86 180 d37cafba89ac7cde Lorry loops / Eggs
+86 240 cc8b3b4679bdc59b Lorry loops / Eggs
+86 300 870c1d491ecd3c7b Lorry loops / Eggs
+86 360 99ae137f5bd21ca3 Lorry loops / Eggs
+86 420 919178290d255084 Lorry loops / Eggs
+86 480 7f2fbe36c2c29421 Lorry loops / Eggs
+86 540 ed28c45e697635c3 Lorry loops / Eggs
+86 600 1b9dd96e787d6b52 Lorry loops / Eggs
+86 660 bc5926c710d0dd3d Lorry loops / Eggs
+86 720 9d51d422ca8724ac Lorry loops / Eggs
+86 780 27dea501a4d14c38 Lorry loops / Eggs
+86 840 9185665e73a785ae Lorry loops / Eggs
+86 900 5386a50d449dc987 Lorry loops / Eggs
+86 960 a7b0de9279062d72 Lorry loops / Eggs
+86 1020 e77e6c07ba5c3ee5 Lorry loops / Eggs
+86 1080 6aee5a4a51975e86 Lorry loops / Eggs
+86 1140 5e4e4b092b006023 Lorry loops / Eggs
+86 1200 f3f659cee9020bb1 Lorry loops / Eggs
+87 60 ef40fd024e0eaa42 Fire Fortress / Domination
+87 120 52db39abc4905b41 Fire Fortress / Domination
+87 180 ec3397f758c7d3d0 Fire Fortress / Domination
+87 240 f48b5fb0a17049b6 Fire Fortress / Domination
+87 300 e0987408f2c5625e Fire Fortress / Domination
+87 360 47d891587a85fd81 Fire Fortress / Domination
+87 420 0963b8e5439a6ad6 Fire Fortress / Domination
+87 480 9c3338aae5d81765 Fire Fortress / Domination
+87 540 ee2a001abee49b85 Fire Fortress / Domination
+87 600 81135bf17f962214 Fire Fortress / Domination
+87 660 85033ca4eea71b6f Fire Fortress / Domination
+87 720 ea34110ffae302a5 Fire Fortress / Domination
+87 780 1c5c18c91bea5f28 Fire Fortress / Domination
+87 840 dfe10092743c5028 Fire Fortress / Domination
+87 900 1e374239bafd329b Fire Fortress / Domination
+87 960 b055199f8d1d240b Fire Fortress / Domination
+87 1020 46f71a24623e7406 Fire Fortress / Domination
+87 1080 a331231b64af27fa Fire Fortress / Domination
+87 1140 7793838f889d9153 Fire Fortress / Domination
+87 1200 914448e5a275a302 Fire Fortress / Domination
+88 60 5da27018fe2e0e78 Cross Fire / Survival
+88 120 7ab982339802213f Cross Fire / Survival
+88 180 905f03db97c89124 Cross Fire / Survival
+88 240 d0d363d9c2ef721c Cross Fire / Survival
+88 300 69968af1e364fc71 Cross Fire / Survival
+88 360 ef2442356197df35 Cross Fire / Survival
+88 420 f75ba6c156b94374 Cross Fire / Survival
+88 480 c9efd4d0ad715807 Cross Fire / Survival
+88 540 af987638380ee01c Cross Fire / Survival
+88 600 598df750b8f4c82d Cross Fire / Survival
+88 660 6b2c3e83a422b13b Cross Fire / Survival
+88 720 4d46624388625fc0 Cross Fire / Survival
+88 780 5eef9a52414258b5 Cross Fire / Survival
+88 840 feff78fcc1e86a51 Cross Fire / Survival
+88 900 389cac87e4b78415 Cross Fire / Survival
+88 960 da7f6683624d65f2 Cross Fire / Survival
+88 1020 fee9481218506936 Cross Fire / Survival
+88 1080 468209b78ed731e3 Cross Fire / Survival
+88 1140 e344690abcfa9ed6 Cross Fire / Survival
+88 1200 d067e46e52997110 Cross Fire / Survival
+89 60 1aa7505eebd538c5 Sandy Shelter / Shy Guy Tag
+89 120 613ad202de63f4f4 Sandy Shelter / Shy Guy Tag
+89 180 7bcc45ca1c4ca06a Sandy Shelter / Shy Guy Tag
+89 240 d1e334bed30552df Sandy Shelter / Shy Guy Tag
+89 300 b1f7fe6a24115f11 Sandy Shelter / Shy Guy Tag
+89 360 03121f717c1c8e7a Sandy Shelter / Shy Guy Tag
+89 420 835bf1a0d4bb41ba Sandy Shelter / Shy Guy Tag
+89 480 c514ff63ff218044 Sandy Shelter / Shy Guy Tag
+89 540 60c7d02b5dbd18de Sandy Shelter / Shy Guy Tag
+89 600 3aede9d539678bce Sandy Shelter / Shy Guy Tag
+89 660 6aeab3c436e30c0b Sandy Shelter / Shy Guy Tag
+89 720 077545ddc7341c8e Sandy Shelter / Shy Guy Tag
+89 780 0b03025a21d810fc Sandy Shelter / Shy Guy Tag
+89 840 2cc8609e03d602d1 Sandy Shelter / Shy Guy Tag
+89 900 4c925dfe0d351ecc Sandy Shelter / Shy Guy Tag
+89 960 3b87d4b207762c39 Sandy Shelter / Shy Guy Tag
+89 1020 449f7d164e8103ab Sandy Shelter / Shy Guy Tag
+89 1080 006d9f71f9eb681b Sandy Shelter / Shy Guy Tag
+89 1140 c700dd8f59d17854 Sandy Shelter / Shy Guy Tag
+89 1200 7539c5d98f6f7029 Sandy Shelter / Shy Guy Tag
+90 60 5accc44268ad6979 Death Valley / Coins
+90 120 d7a52375589021f6 Death Valley / Coins
+90 180 8130b01ba2026a4a Death Valley / Coins
+90 240 5300e566440206f7 Death Valley / Coins
+90 300 0f54f21b2dc9b598 Death Valley / Coins
+90 360 add60014a2b17e02 Death Valley / Coins
+90 420 9200e97217ed8f98 Death Valley / Coins
+90 480 cb5a172f7b3cb039 Death Valley / Coins
+90 540 d45ec6fd81cbface Death Valley / Coins
+90 600 b0a2860ce90d59bd Death Valley / Coins
+90 660 6fc9173253d1fa8a Death Valley / Coins
+90 720 019f7ae1b985de19 Death Valley / Coins
+90 780 1af2c4b78646643a Death Valley / Coins
+90 840 fb94da3c0e28032b Death Valley / Coins
+90 900 06a3d06910d7877c Death Valley / Coins
+90 960 3993832564648aff Death Valley / Coins
+90 1020 a1a1db372ea2a95f Death Valley / Coins
+90 1080 e793260088cf914e Death Valley / Coins
+90 1140 48fea1bff5737701 Death Valley / Coins
+90 1200 ffaa2b13e7088c0f Death Valley / Coins
+91 60 9eec59b3cd913729 Angry angels / Tag
+91 120 2d4c62e46020ae81 Angry angels / Tag
+91 180 1816201d26aab42e Angry angels / Tag
+91 240 c45a94d284ccd4d1 Angry angels / Tag
+91 300 786e022e087ceca1 Angry angels / Tag
+91 360 cc4262b6fb68e0a9 Angry angels / Tag
+91 420 94312417179dd94b Angry angels / Tag
+91 480 496f0db0ee3aeda0 Angry angels / Tag
+91 540 e4d7b597b03c3332 Angry angels / Tag
+91 600 11855fa3c0d1a725 Angry angels / Tag
+91 660 dcbfaf1e817a3ca4 Angry angels / Tag
+91 720 55c09bd98752157d Angry angels / Tag
+91 780 f99f635314dee83b Angry angels / Tag
+91 840 61aaedd1904e2a86 Angry angels / Tag
+91 900 7f0099fdf8102a6d Angry angels / Tag
+91 960 d7392eb136e5a461 Angry angels / Tag
+91 1020 5fa1650c3679343a Angry angels / Tag
+91 1080 fafb2dc909fa78e1 Angry angels / Tag
+91 1140 20c5a05dfb7dc4da Angry angels / Tag
+91 1200 bd8de90872d6c4ae Angry angels / Tag
+92 60 6866bb3800b68347 Shipwreck / Owned
+92 120 e271bfd16b4dc624 Shipwreck / Owned
+92 180 9c3f3ab2f28bd1f9 Shipwreck / Owned
+92 240 229b5e9bc5d73c62 Shipwreck / Owned
+92 300 ea76a76e022fedbc Shipwreck / Owned
+92 360 eaa619e75da6f5b6 Shipwreck / Owned
+92 420 e1c321508e292313 Shipwreck / Owned
+92 480 d6fa5838cfcf4d7e Shipwreck / Owned
+92 540 33096f37dc0aaa82 Shipwreck / Owned
+92 600 6538f33c9bb28553 Shipwreck / Owned
+92 660 b5c69e59971113a5 Shipwreck / Owned
+92 720 f0f95be56fc4c2d9 Shipwreck / Owned
+92 780 c74cce9c9931c8fd Shipwreck / Owned
+92 840 3b8f8aa24dea4d95 Shipwreck / Owned
+92 900 5535f331fff296f8 Shipwreck / Owned
+92 960 7b7760f2ca42fce3 Shipwreck / Owned
+92 1020 79db1949f2feccfe Shipwreck / Owned
+92 1080 22d8f4f8d847fa13 Shipwreck / Owned
+92 1140 ec4663bbf740e17a Shipwreck / Owned
+92 1200 994a3a590e82d26b Shipwreck / Owned
+93 60 5c1210560f455442 Deep Water Mace / Card Collection
+93 120 653b36114007c6a9 Deep Water Mace / Card Collection
+93 180 9370ccbc8fd8423f Deep Water Mace / Card Collection
+93 240 a4603f81a178cbfc Deep Water Mace / Card Collection
+93 300 e2c1e4ba33205857 Deep Water Mace / Card Collection
+93 360 2193cb5bb34f9813 Deep Water Mace / Card Collection
+93 420 1fba71e9b9ac4150 Deep Water Mace / Card Collection
+93 480 266ddbe2a1afa3ca Deep Water Mace / Card Collection
+93 540 3191a8a0ce0f3f00 Deep Water Mace / Card Collection
+93 600 6c6ee78a05cd9471 Deep Water Mace / Card Collection
+93 660 2c289895f0d38707 Deep Water Mace / Card Collection
+93 720 493b73ddbed50678 Deep Water Mace / Card Collection
+93 780 4692d3bdac2d2025 Deep Water Mace / Card Collection
+93 840 2aeea6d1552e902c Deep Water Mace / Card Collection
+93 900 57472a8d5537fee2 Deep Water Mace / Card Collection
+93 960 acdbcce97e1ed486 Deep Water Mace / Card Collection
+93 1020 85e580fb870ecf65 Deep Water Mace / Card Collection
+93 1080 c7374067d2405391 Deep Water Mace / Card Collection
+93 1140 5ae989b52aa22781 Deep Water Mace / Card Collection
+93 1200 bfe916d4615a23a1 Deep Water Mace / Card Collection
+94 60 8ac4336f9f300276 Blue Twilight / Time Limit
+94 120 81f491ba507b8397 Blue Twilight / Time Limit
+94 180 0bf706ff018e6385 Blue Twilight / Time Limit
+94 240 3fb545f384b4b240 Blue Twilight / Time Limit
+94 300 db5eb40c954ac38a Blue Twilight / Time Limit
+94 360 db7aa6a606ba96c0 Blue Twilight / Time Limit
+94 420 2dbcd740d0ec3970 Blue Twilight / Time Limit
+94 480 4fbddd831507df4c Blue Twilight / Time Limit
+94 540 188e6c2cb53cff16 Blue Twilight / Time Limit
+94 600 41f82072038ddf65 Blue Twilight / Time Limit
+94 660 7d8060d7da97f5b0 Blue Twilight / Time Limit
+94 720 a82aca36601667e3 Blue Twilight / Time Limit
+94 780 b2bb15b0e16bf0fa Blue Twilight / Time Limit
+94 840 43274b8491a1ebcd Blue Twilight / Time Limit
+94 900 b41ba7e6daab7fbb Blue Twilight / Time Limit
+94 960 3bcf29489a53633f Blue Twilight / Time Limit
+94 1020 d6217be2f41a2029 Blue Twilight / Time Limit
+94 1080 288f5efbbaaebd93 Blue Twilight / Time Limit
+94 1140 64b6a84c8bd835ed Blue Twilight / Time Limit
+94 1200 ab3a83d50be7e45d Blue Twilight / Time Limit
+95 60 26da0d71c1c6ac47 Flying Fortress / Capture the Flag
+95 120 61a043a2c59a5e9a Flying Fortress / Capture the Flag
+95 180 46f8ada5106be9a3 Flying Fortress / Capture the Flag
+95 240 35b3fffc257ff1a3 Flying Fortress / Capture the Flag
+95 300 aeca84ebd0b00072 Flying Fortress / Capture the Flag
+95 360 7c0d0baa6b81f201 Flying Fortress / Capture the Flag
+95 420 e67d9f5a8b423493 Flying Fortress / Capture the Flag
+95 480 5cc13132235b1143 Flying Fortress / Capture the Flag
+95 540 7480af309ad708a7 Flying Fortress / Capture the Flag
+95 600 bf5368b578fa8cda Flying Fortress / Capture the Flag
+95 660 6b179db8a3b40019 Flying Fortress / Capture the Flag
+95 720 f5328f4500a530f5 Flying Fortress / Capture the Flag
+95 780 c4d98d3ad905eaf7 Flying Fortress / Capture the Flag
+95 840 a09de6c7db1f359d Flying Fortress / Capture the Flag
+95 900 3420e3f280f21fba Flying Fortress / Capture the Flag
+95 960 bd32dca3869f7c43 Flying Fortress / Capture the Flag
+95 1020 2835dbe1d953659e Flying Fortress / Capture the Flag
+95 1080 3fdd2da2f35db74c Flying Fortress / Capture the Flag
+95 1140 55991bd7665d08aa Flying Fortress / Capture the Flag
+95 1200 1d2d9b2a715e3927 Flying Fortress / Capture the Flag
+96 60 247373e12369b960 Mushroom valley / King of the Hill
+96 120 d9735737f59d8769 Mushroom valley / King of the Hill
+96 180 5bb2505fb0dbf328 Mushroom valley / King of the Hill
+96 240 9648647e711c61f9 Mushroom valley / King of the Hill
+96 300 1c427087b8dbb9ac Mushroom valley / King of the Hill
+96 360 37f836650ab4cc75 Mushroom valley / King of the Hill
+96 420 5aef8f67fc147c16 Mushroom valley / King of the Hill
+96 480 7ada5fc1627c5c59 Mushroom valley / King of the Hill
+96 540 37bd37fd33a85305 Mushroom valley / King of the Hill
+96 600 e25e1f4e85bd4b9e Mushroom valley / King of the Hill
+96 660 e83baa4c8d0fc14c Mushroom valley / King of the Hill
+96 720 be1afad1f8084abf Mushroom valley / King of the Hill
+96 780 f16d1514df8f6271 Mushroom valley / King of the Hill
+96 840 76b6b7be1fb41227 Mushroom valley / King of the Hill
+96 900 6ccf17e8308654c8 Mushroom valley / King of the Hill
+96 960 13e27e0cb1ce8a96 Mushroom valley / King of the Hill
+96 1020 11ef04efdc2eafa9 Mushroom valley / King of the Hill
+96 1080 aaacc7ff93b513b2 Mushroom valley / King of the Hill
+96 1140 52de5dcc83c89ff3 Mushroom valley / King of the Hill
+96 1200 a16c7b9f815cf74a Mushroom valley / King of the Hill
+97 60 790110cb473891a2 Elevating Explosives / Greed
+97 120 00be41cead15180c Elevating Explosives / Greed
+97 180 f8fe3391da923c79 Elevating Explosives / Greed
+97 240 4beaaaed4dd11f8b Elevating Explosives / Greed
+97 300 77fa4971a602530d Elevating Explosives / Greed
+97 360 6d846b7e1f988ce8 Elevating Explosives / Greed
+97 420 422ef18cded06e04 Elevating Explosives / Greed
+97 480 ef6626d24653cdaa Elevating Explosives / Greed
+97 540 f61a1a5480b0c020 Elevating Explosives / Greed
+97 600 75502450b8188741 Elevating Explosives / Greed
+97 660 7258b04587616785 Elevating Explosives / Greed
+97 720 e7e17c979f4b34e4 Elevating Explosives / Greed
+97 780 079a8da5a3016a6e Elevating Explosives / Greed
+97 840 8089572d4f7eddb7 Elevating Explosives / Greed
+97 900 de23edd8c0554db0 Elevating Explosives / Greed
+97 960 65d20416a928043e Elevating Explosives / Greed
+97 1020 6da3a7a1f2995ead Elevating Explosives / Greed
+97 1080 08656b2cd2e15707 Elevating Explosives / Greed
+97 1140 8c961c1f1bd89ff1 Elevating Explosives / Greed
+97 1200 169ef7e0b38813c7 Elevating Explosives / Greed
+98 60 a2ec464a8cedcb13 Reznor pit / Classic
+98 120 efa0b571ff34cd80 Reznor pit / Classic
+98 180 e88f7241333979fa Reznor pit / Classic
+98 240 20f21afb9fe9e771 Reznor pit / Classic
+98 300 53972664abeb31c4 Reznor pit / Classic
+98 360 9eb1f1e1831f74bb Reznor pit / Classic
+98 420 8eb89825a1d5da1a Reznor pit / Classic
+98 480 f5b780364016bd84 Reznor pit / Classic
+98 540 dca5f50054ec9afc Reznor pit / Classic
+98 600 e166fe418a0b26ee Reznor pit / Classic
+98 660 bf4106e1ee7df9a6 Reznor pit / Classic
+98 720 edc64e0e64120a83 Reznor pit / Classic
+98 780 fedf0c9db35b1a22 Reznor pit / Classic
+98 840 8c8b84a2bfdd3a00 Reznor pit / Classic
+98 900 058c2b94495b7700 Reznor pit / Classic
+98 960 4d057a8acd9ff31b Reznor pit / Classic
+98 1020 04ffd938b4365326 Reznor pit / Classic
+98 1080 d5aad9efd10c9900 Reznor pit / Classic
+98 1140 76d5a8ede398c00b Reznor pit / Classic
+98 1200 f52e23b5bbd1a8ba Reznor pit / Classic
+99 60 25c78c72d54c8ee7 Log Balancing / Stomp
+99 120 ba339f9d4afc4ad0 Log Balancing / Stomp
+99 180 f8f794538227ad4d Log Balancing / Stomp
+99 240 5f00b10b75b0263c Log Balancing / Stomp
+99 300 6a9f31697343107f Log Balancing / Stomp
+99 360 7ef7d808c23ed37e Log Balancing / Stomp
+99 420 a7ecca1a37ee5d1a Log Balancing / Stomp
+99 480 18a66ae22e6a5b98 Log Balancing / Stomp
+99 540 7ff42938222d256b Log Balancing / Stomp
+99 600 e0771dccb423e7aa Log Balancing / Stomp
+99 660 b5315fe48794d3bd Log Balancing / Stomp
+99 720 b89f27b029fadd92 Log Balancing / Stomp
+99 780 41ae094c9ba40a60 Log Balancing / Stomp
+99 840 affcb4f7b1de4ade Log Balancing / Stomp
+99 900 a74a064e239356c9 Log Balancing / Stomp
+99 960 7cb613421f2828cc Log Balancing / Stomp
+99 1020 13dacf4c12af817d Log Balancing / Stomp
+99 1080 0f4ac45ec83c5f9b Log Balancing / Stomp
+99 1140 a27ade4ddcefd698 Log Balancing / Stomp
+99 1200 44a7e5c8a9571adb Log Balancing / Stomp
 F	0	1	0	62f36226	random numbers
 F	0	1	0	0	input 1
 F	0	1	0	0	input 2

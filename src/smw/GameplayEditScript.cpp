@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -99,6 +100,23 @@ void pressTab()
 }
 
 } // namespace
+
+// --at-match everything (the memory test): a Map Maker match, player 1 building at random (any of its
+// input bytes: the cursor, painting, erasing, the palette and its pages, the tools, undo and redo, Clear
+// map), back to building now and then if a byte switched it to playing
+void GameplayState::autoTestRandomBuild(int f)
+{
+    static std::mt19937 bytes(4242);
+    if (!mode() || !matchedit::allowed())
+        return;
+    if (!building(0)) {
+        if (f % 120 == 30)
+            pressTab();
+        return;
+    }
+    if (f % 2 == 0)
+        s_scriptByte[0] = static_cast<int>(bytes() & 0xFF);
+}
 
 // --at-role matchedit: a Map Maker match (started from the menus: MenuAutoTest); player 1 builds (Back) while the others play: a row
 // of tiles, a tile from the palette, ? blocks, a spring; done (Back), it plays; the pause screen, Save.

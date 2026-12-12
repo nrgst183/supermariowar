@@ -884,15 +884,30 @@ void drawLayerButton(int layer, int x, int y)
 // the map or the layer changes)
 bool s_layerViewDirty = true;
 bool s_layerViewOn = false;    // drawn this frame (the map's front picture see-through, from the next)
+namespace {
+SDL_Surface* s_layerVeil = nullptr;     // (only where the screen can't be darkened in place)
+SDL_Surface* s_layerMid = nullptr;      // the layer in use
+SDL_Surface* s_layerFront = nullptr;    // the layers in front of it
+} // namespace
+
+void freeLayerViewPictures()
+{
+    for (SDL_Surface** s : {&s_layerVeil, &s_layerMid, &s_layerFront}) {
+        if (*s)
+            SDL_DestroySurface(*s);
+        *s = nullptr;
+    }
+}
+
 void drawLayerView(int layer)
 {
     //(every frame it's up, so cheap: the screen darkened in place; the layer and the ones in front of it
     //kept as pictures in the screen's own pixel format (the Xbox's 16 bits: a 32-bit picture blended onto
     //it took the slowest way, pixel by pixel, the whole screen twice a frame), each put back only where
     //it has tiles)
-    static SDL_Surface* veil = nullptr;     // (only where the screen can't be darkened in place)
-    static SDL_Surface* mid = nullptr;      // the layer in use
-    static SDL_Surface* front = nullptr;    // the layers in front of it
+    SDL_Surface*& veil = s_layerVeil;
+    SDL_Surface*& mid = s_layerMid;
+    SDL_Surface*& front = s_layerFront;
     static SDL_Rect midRect {}, frontRect {};
     static int pictureOf = -1;
     SDL_Surface* const screen = blitdest;

@@ -9,6 +9,8 @@
 #include "ResourceManager.h"
 #include "SimulationState.h"
 #include "TilesetManager.h"
+
+#include <vector>
 #include "objects/IO_FlameCannon.h"
 #include "objects/moving/MO_BulletBill.h"
 #include "objects/moving/MO_PirhanaPlant.h"
@@ -58,6 +60,7 @@ std::unique_ptr<PreviewJob> s_job;
 // Update, unless the main thread loaded the map since: then it goes now)
 void waitForPreviewJob()
 {
+    prof::Scope profile(prof::Section::PreviewWait);
     if (!s_job)
         return;
     if (s_job->thread) {
@@ -126,6 +129,10 @@ int SDLCALL runPreviewJob(void* data)
 } // namespace
 
 
+namespace {
+std::vector<MI_MapPreview*> s_previews;    // (every preview: ReleaseAllForMatch)
+} // namespace
+
 MI_MapPreview::MI_MapPreview(gfxSprite * nspr, short x, short y, short width, short indent)
     : UI_Control(x, y)
     , spr(nspr)
@@ -136,6 +143,7 @@ MI_MapPreview::MI_MapPreview(gfxSprite * nspr, short x, short y, short width, sh
     surfaceMapBackground = gfxSprite::blankScreenFormat(App::screenWidth/2, App::screenHeight/2);
     surfaceMapBlockLayer = gfxSprite::blankScreenFormat(App::screenWidth/2, App::screenHeight/2);
     surfaceMapForeground = gfxSprite::blankScreenFormat(App::screenWidth/2, App::screenHeight/2);
+    s_previews.push_back(this);
     LoadCurrentMap();
 
     rectDst.x = x + 16;
@@ -163,6 +171,8 @@ void MI_MapPreview::Draw()
 {
     if (!m_visible)
         return;
+    if (m_released)
+        Restore(true);
 
     short iMapBoxX = m_pos.x + (iWidth >> 1) - 176 - iSlideListOut;
 
@@ -254,6 +264,37 @@ MI_MapPreview::~MI_MapPreview()
 {
     if (s_job && s_job->owner == this)
         s_job.reset();  //(waits for the worker)
+    std::erase(s_previews, this);
+}
+
+void MI_MapPreview::ReleaseAllForMatch()
+{
+    if (s_job)
+        s_job.reset();  //(waits for the worker; its pictures go too)
+    for (MI_MapPreview* preview : s_previews) {
+        if (preview->m_released)
+            continue;
+        preview->surfaceMapBackground = gfxSprite();
+        preview->surfaceMapBlockLayer = gfxSprite();
+        preview->surfaceMapForeground = gfxSprite();
+        preview->m_layers = gfxSprite();
+        preview->m_pendingPath.clear();
+        preview->m_pendingName.clear();
+        preview->m_released = true;
+    }
+}
+
+// Back in the menus after ReleaseAllForMatch: the pictures again, its map loaded again (in the
+// background: the menu keeps its frame rate)
+void MI_MapPreview::Restore(bool reload)
+{
+    m_released = false;
+    surfaceMapBackground = gfxSprite::blankScreenFormat(App::screenWidth / 2, App::screenHeight / 2);
+    surfaceMapBlockLayer = gfxSprite::blankScreenFormat(App::screenWidth / 2, App::screenHeight / 2);
+    surfaceMapForeground = gfxSprite::blankScreenFormat(App::screenWidth / 2, App::screenHeight / 2);
+    m_layersStale = true;
+    if (reload && !m_lastPath.empty())
+        StartBackgroundLoad(m_lastPath, szMapName);
 }
 
 void MI_MapPreview::LoadCurrentMapInBackground()
@@ -280,6 +321,7 @@ void MI_MapPreview::LoadCurrentMapInBackground()
 
 void MI_MapPreview::StartBackgroundLoad(const std::string& path, const std::string& name)
 {
+    m_lastPath = path;
     auto job = std::make_unique<PreviewJob>();
     job->owner = this;
     job->path = path;
@@ -323,6 +365,7 @@ void MI_MapPreview::ApplyBackgroundLoad()
             std::swap(surfaceMapBackground, job->background);
             std::swap(surfaceMapBlockLayer, job->blocks);
             std::swap(surfaceMapForeground, job->foreground);
+            m_released = false;    //(its pictures: the job's)
             m_layersStale = true;
             if (job->backgroundImage.getSurface())
                 setLoadedMapBackground(job->backgroundPath, std::move(job->backgroundImage));
@@ -346,6 +389,9 @@ void MI_MapPreview::ApplyBackgroundLoad()
 
 void MI_MapPreview::LoadMap(const std::string& szMapPath)
 {
+    m_lastPath = szMapPath;
+    if (m_released)
+        Restore(false);    //(its pictures first; the load below draws into them)
     //(this one now: a choice waiting to load in the background is older; one loading goes too)
     m_pendingPath.clear();
     m_pendingName.clear();

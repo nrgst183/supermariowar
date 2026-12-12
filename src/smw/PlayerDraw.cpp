@@ -237,9 +237,9 @@ void CPlayer::draw()
         if (bobomb)
             pScoreboardSprite = &rm->spr_bobomb[colorID];
         else if (chicken == this)
-            pScoreboardSprite = &rm->spr_chocobo[colorID];
+            pScoreboardSprite = &rm->chickenSkin(colorID);
         else if (shyguy)
-            pScoreboardSprite = &rm->spr_shyguy[colorID];
+            pScoreboardSprite = &rm->shyguySkin(colorID);
 
         tanookisuit.drawStatue(*this);
 
@@ -254,9 +254,9 @@ void CPlayer::draw()
             eyecandy[2].emplace<EC_SingleAnimation>(&rm->spr_bobombsmoke, ix + HALFPH - 8, iy - PHOFFSET - 8, 4, 4);
         }
     } else if (chicken == this) { //draw him as chicken
-        pScoreboardSprite = &rm->spr_chocobo[colorID];
+        pScoreboardSprite = &rm->chickenSkin(colorID);
     } else if (shyguy) { //draw him as chicken
-        pScoreboardSprite = &rm->spr_shyguy[colorID];
+        pScoreboardSprite = &rm->shyguySkin(colorID);
         rm->spr_ownedtags.draw(ix - PWOFFSET - 8, iy - PHOFFSET - 8, {ownerColorOffsetX, 0, 48, 48});
     }
 

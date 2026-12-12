@@ -98,6 +98,9 @@ StageStats takeStageStats()
     s.lowestFreeMb = static_cast<double>(SDL_XboxTakeStageLowest()) / (1024.0 * 1024.0);
     SDL_XboxTakeFrameStats(&s.frames, &s.averageMs, &s.worstMs, &s.slowFrames);
     SDL_XboxTakeImageCounts(&s.decoded, &s.cached);
+    char late[1024];
+    SDL_XboxTakeSlowFrames(late, sizeof(late));
+    s.lateFrames = late;
     return s;
 }
 
@@ -108,7 +111,7 @@ void setMemoryHud(bool on, const std::string& label)
 
 std::string memoryReport()
 {
-    char text[700];
+    char text[1400];
     SDL_XboxMemoryReport(text, sizeof(text));
     return text;
 }

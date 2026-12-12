@@ -183,7 +183,20 @@ const gfxSprite& CTileset::sprite(DrawSize size) const
     }
     if (!m_sprite_large) {
         const PreviewImageTimer timer;
+#ifdef SMW_XBOX
+        //(out of memory: the other tilesets freed, then once more; they load again when drawn)
+        try {
+            m_sprite_large = ImageLoader(m_tileset_dir / "large.png").compact().create();
+        } catch (const std::string& err) {
+            if (!g_tilesetmanager)
+                throw;
+            printf("tilesets: %s: freeing the other tilesets and trying again\n", err.c_str());
+            g_tilesetmanager->freeAllBut(this);
+            m_sprite_large = ImageLoader(m_tileset_dir / "large.png").compact().create();
+        }
+#else
         m_sprite_large = ImageLoader(m_tileset_dir / "large.png").compact().create();
+#endif
     }
     return m_sprite_large;
 }
@@ -446,6 +459,37 @@ void CTilesetManager::trackUse(size_t index)
         }
         total -= m_tilesets[i].loadedBytes();
         m_tilesets[i].unload();
+        it = m_recently_used.erase(it);
+    }
+
+    // All of them over their cap: the least recently used go, the current map's too (not the one
+    // used now, nor an edited one)
+    size_t all = 0;
+    for (size_t i : m_recently_used) {
+        if (!m_tilesets[i].isModified())
+            all += m_tilesets[i].loadedBytes();
+    }
+    for (auto it = m_recently_used.begin(); all > MAX_ALL_LOADED_BYTES && it != m_recently_used.end();) {
+        const size_t i = *it;
+        if (i == index || m_tilesets[i].isModified()) {
+            ++it;
+            continue;
+        }
+        all -= m_tilesets[i].loadedBytes();
+        m_tilesets[i].unload();
+        it = m_recently_used.erase(it);
+    }
+}
+
+void CTilesetManager::freeAllBut(const CTileset* keep)
+{
+    for (auto it = m_recently_used.begin(); it != m_recently_used.end();) {
+        CTileset& tileset = m_tilesets[*it];
+        if (&tileset == keep || tileset.isModified()) {
+            ++it;
+            continue;
+        }
+        tileset.unload();
         it = m_recently_used.erase(it);
     }
 }

@@ -168,6 +168,11 @@ std::vector<Uint8> ringAround(const std::vector<Uint8>& mask, int w, int h, int 
 // are drawn again over it all, at its sides. The darkened part: the control drawn alone on a
 // scratch surface (kept while the same control is changed: each frame only blits it and shades
 // the edges).
+namespace {
+SDL_Surface* s_focusScratch = nullptr;    // the screen's size: the changing focus's drawing (drawChangingFocus)
+bool s_focusReleased = false;             // freed for a match: the shadow cache goes too, when next drawn
+} // namespace
+
 void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, float wave)
 {
     SDL_Surface* const screen = blitdest;
@@ -176,7 +181,7 @@ void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, floa
     const int bpp = SDL_BYTESPERPIXEL(screen->format);
     if (bpp != 2 && bpp != 4)
         return;
-    static SDL_Surface* scratch = nullptr;
+    SDL_Surface*& scratch = s_focusScratch;
     if (!scratch || scratch->w != screen->w || scratch->h != screen->h || scratch->format != screen->format) {
         if (scratch)
             SDL_DestroySurface(scratch);
@@ -220,6 +225,15 @@ void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, floa
         std::vector<FramePixel> frame;
     };
     static Cache cache;
+    static bool releaseSeen = false;
+    if (s_focusReleased && !releaseSeen) {
+        //(freed for a match: its shadow too, made again below)
+        if (cache.shadow)
+            SDL_DestroySurface(cache.shadow);
+        cache = Cache();
+    }
+    releaseSeen = s_focusReleased;
+    s_focusReleased = false;
     static Uint64 lastMs = 0;
     const Uint64 nowMs = SDL_GetTicks();
     const bool stale = nowMs - lastMs > 250;    //(after a pause: another screen, maybe another control at that address)
@@ -385,6 +399,14 @@ void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, floa
 }
 
 } // namespace
+
+void releaseMenuLookSurfaces()
+{
+    if (s_focusScratch)
+        SDL_DestroySurface(s_focusScratch);
+    s_focusScratch = nullptr;
+    s_focusReleased = true;
+}
 
 // The frame around the focused control: a light band between two dark edges (so that it shows on
 // the green and gray buttons and on any backdrop), its corners round like the buttons' ends. It

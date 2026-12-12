@@ -64,7 +64,11 @@
 #include "menu/options/TeamOptionsMenu.h"
 
 #include "MenuLook.h"
+#include "DebugProfile.h"
 
+#include <cstring>
+#include <typeinfo>
+#include <optional>
 #include <algorithm>
 #include <string>
 #include <vector>
@@ -458,10 +462,25 @@ void MenuState::update()
     //Reset the keys that were down the last frame
     game_values.playerInput.ClearPressedKeys(1);
 
+    //(the test's report: which menu a slow frame was in; the crash screen's too)
+    if (cmd::g_autotest.enabled) {
+        static const UI_Menu* named = nullptr;
+        if (mCurrentMenu != named) {
+            named = mCurrentMenu;
+            const char* type = mCurrentMenu ? typeid(*mCurrentMenu).name() : "none";
+            while (*type >= '0' && *type <= '9')
+                type++;    //(clang's: the name's length first)
+            if (strncmp(type, "class ", 6) == 0)
+                type += 6;    //(MSVC's)
+            platform::setCrashContext(std::string("The menus: ") + type);
+        }
+    }
+    std::optional<prof::Scope> eventsProfile(std::in_place, prof::Section::MenuEvents);
     if (!PollMenuEvents())
         return;
     //(every controller, whether or not it's a player's: see MenuPad.h)
     menupad::update(game_values.playerInput);
+    eventsProfile.reset();
 
     //If AI is controlling the tournament menu, select the options
     if (game_values.matchtype == MatchType::Tournament && iTournamentAITimer > 0 && mCurrentMenu == mGameSettingsMenu.get() && mGameSettingsMenu->IsOnStartBtn()) {
@@ -509,6 +528,7 @@ void MenuState::update()
 #endif
 
     bool fGenerateMapThumbs = false;
+    std::optional<prof::Scope> onlineProfile(std::in_place, prof::Section::MenuOnline);
     HandleOnlineSeries();
     if (AppState::Menu == game_values.appstate) {
         if (!cmd::g_net.enabled())
@@ -579,6 +599,8 @@ void MenuState::update()
         }
 #endif
 
+        onlineProfile.reset();
+        std::optional<prof::Scope> inputProfile(std::in_place, prof::Section::MenuInput);
         MenuCodeEnum code = MENU_CODE_NONE;
         //(online, the world map runs only on the frames its lockstep has a tick for: OnlineSeriesWorldTick)
         mSeriesSkipUpdate = rollback::NetGame::instance().seriesActive();
@@ -597,10 +619,21 @@ void MenuState::update()
         //(the editors menu's own buttons: what they lead to)
         if (MENU_CODE_EDITORS_ACTION == code)
             code = mEditorsMenu->Act();
+        inputProfile.reset();
+        //(--at-world-map-only: a stage reached is won at once by the team in control, no match: the
+        //world map's turns go on)
+        if (cmd::g_autotest.worldMapOnly && mCurrentMenu == mWorldMenu.get() &&
+                (code == MENU_CODE_TOUR_STOP_CONTINUE_FORCED || code == MENU_CODE_WORLD_STAGE_START)) {
+            game_values.singleplayermode = -1;
+            mWorldMenu->miWorld->SetCurrentStageToCompleted(mWorldMenu->miWorld->ControllingTeam());
+            code = MENU_CODE_NONE;
+        }
 
         if (!HandleMenuCode(code, fGenerateMapThumbs))
             return;
     }
+
+    onlineProfile.reset();
 
     //--------------- draw everything ----------------------
 
@@ -610,16 +643,20 @@ void MenuState::update()
     //Don't draw backdrop for world
     if (!draw)
         ;
-    else if (mCurrentMenu != mWorldMenu.get())
+    else if (mCurrentMenu != mWorldMenu.get()) {
+        rm->ensureMenuBackdrop();    //(low memory: freed in a match)
         rm->menu_backdrop.draw(0, 0);
+    }
     else
         SDL_FillSurfaceRect(screen, nullptr, SDL_MapSurfaceRGB(screen, 0, 0, 0));
 
     //(online, the world map only runs with the ticks of its lockstep)
     const bool worldWaits = mCurrentMenu == mWorldMenu.get() && rollback::NetGame::instance().seriesActive() &&
         (mSeriesSkipUpdate || game_values.appstate != AppState::Menu);
-    if (!worldWaits)
+    if (!worldWaits) {
+        prof::Scope profile(prof::Section::MenuUpdate);
         mCurrentMenu->Update();
+    }
     menupanel::beginFrame();
     //(every menu has the footer of prompts: the ones that don't draw their own, the usual one; not
     //the screens the whole of which is their picture: the world map, the map thumbnails, the
@@ -627,6 +664,9 @@ void MenuState::update()
     const bool wholeScreen = mCurrentMenu == mWorldMenu.get() || mCurrentMenu == mMapFilterEditMenu.get() ||
         mCurrentMenu == mTournamentScoreboardMenu.get() || mCurrentMenu == mBonusWheelMenu.get() || mCurrentMenu == mTourStopMenu.get();
     setMenuHintsInTitle(wholeScreen);
+    std::optional<prof::Scope> drawProfile;
+    if (draw)
+        drawProfile.emplace(prof::Section::MenuDraw);
     if (draw) {
         mCurrentMenu->Draw();
         if (!menupanel::footerDrawn() && !wholeScreen) {
@@ -971,6 +1011,10 @@ void MenuState::LaunchMatch()
 #endif
     //(64 MB on the Xbox: the menus' memory goes before the match's map, music and sprites load)
     rm->freeMenuGraphicsForMatch(game_values.matchtype == MatchType::World);
+    if (platform::lowMemory()) {
+        MI_MapPreview::ReleaseAllForMatch();    //(the menus' map previews: 2.3 MB, made again in the menus)
+        releaseMenuLookSurfaces();    //(the menus' focus drawing: 600 KB)
+    }
     if (game_values.matchtype != MatchType::World)
         mWorldMenu->miWorld->releaseSurfaces();
     if (game_values.matchtype == MatchType::QuickGame)
@@ -1075,6 +1119,7 @@ void MenuState::LaunchMatch()
     replay::beginLocal(g_map->loadedFile());
     loadlog::mark("match: replay started");
 
+    rm->prepareModeSkins(game_values.gamemode ? game_values.gamemode->gamemode : -1);    //(low memory: Shy Guy's, the chicken's: their mode's only)
     BuildMatchMapLayers();
     loadlog::mark("match: the map's layers drawn");
     LoadMapObjects(false);

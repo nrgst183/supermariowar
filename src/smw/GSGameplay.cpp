@@ -55,6 +55,7 @@
 #include "objects/powerup/PU_Tanooki.h"
 #endif
 
+#include <optional>
 #include <format>
 #include <string>
 #include <algorithm>
@@ -683,14 +684,18 @@ void GameplayState::update_world()
     game_values.flags.playinvinciblesound = false;
     game_values.flags.playflyingsound = false;
 
-    for (CPlayer* player : g_sim.players)
-        player->move();    //move all objects before doing object-object collision detection in
-    //->think(), so we test against the new position after object-map collision detection
+    {
+        prof::Scope profile(prof::Section::Players);
+        for (CPlayer* player : g_sim.players)
+            player->move();    //move all objects before doing object-object collision detection in
+        //->think(), so we test against the new position after object-map collision detection
+    }
     determinism::checkFpu("the players' moves");
 
     playSFX();
     determinism::checkFpu("the sounds");
 
+    std::optional<prof::Scope> objectsProfile(std::in_place, prof::Section::Objects);
     g_sim.noncolcontainer.update(frozen);
     g_sim.objectcontainer[0].update(frozen);
     g_sim.objectcontainer[1].update(frozen);
@@ -713,6 +718,8 @@ void GameplayState::update_world()
     cleanDeadNonPlayerObjects();
     CleanDeadPlayers();
 
+    objectsProfile.reset();
+    prof::Scope effectsProfile(prof::Section::Effects);
     eyecandy[0].update();
     eyecandy[1].update();
     eyecandy[2].update();

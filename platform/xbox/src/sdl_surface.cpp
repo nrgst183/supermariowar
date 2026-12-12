@@ -512,6 +512,63 @@ int sdlx_biggest_surfaces(char (*lines)[64], int count)
     return have;
 }
 
+int sdlx_surface_groups(char* out, int size)
+{
+    if (!out || size <= 0)
+        return 0;
+    struct Group {
+        char name[24];
+        Uint32 bytes;
+        int count;
+    };
+    static Group groups[96];
+    int n = 0;
+    for (int i = 0; i < g_live_count; i++) {
+        const LiveSurface& live = g_live[i];
+        char name[24];
+        int k = 0;
+        if (live.name[0] == 0)
+            snprintf(name, sizeof(name), "(unnamed)");
+        else if (strncmp(live.name, "blank", 5) == 0)
+            snprintf(name, sizeof(name), "%s", live.name);    //(the made ones by size: "blank 288x32")
+        else {
+            while (live.name[k] && live.name[k] != '/' && k < static_cast<int>(sizeof(name)) - 1) {
+                name[k] = live.name[k];
+                k++;
+            }
+            name[k] = 0;
+        }
+        int g = 0;
+        while (g < n && strcmp(groups[g].name, name) != 0)
+            g++;
+        if (g == n) {
+            if (n == 96)
+                continue;
+            snprintf(groups[n].name, sizeof(groups[n].name), "%s", name);
+            groups[n].bytes = 0;
+            groups[n].count = 0;
+            n++;
+        }
+        groups[g].bytes += live.bytes;
+        groups[g].count++;
+    }
+    for (int a = 0; a < n; a++) {
+        for (int b = a + 1; b < n; b++) {
+            if (groups[b].bytes > groups[a].bytes) {
+                const Group t = groups[a];
+                groups[a] = groups[b];
+                groups[b] = t;
+            }
+        }
+    }
+    int used = 0;
+    out[0] = 0;
+    for (int g = 0; g < n && g < 18 && used < size; g++)
+        used += snprintf(out + used, static_cast<size_t>(size - used), "%s%s %.1f MB (%d)", g ? ", " : "", groups[g].name,
+            static_cast<double>(groups[g].bytes) / (1024.0 * 1024.0), groups[g].count);
+    return used;
+}
+
 SDL_Surface* sdlx_adopt_pixels(int w, int h, void* pixels)
 {
     SDL_Surface* surface = allocSurface(w, h, SDL_PIXELFORMAT_ARGB8888);

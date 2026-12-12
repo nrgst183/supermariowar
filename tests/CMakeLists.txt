@@ -39,5 +39,10 @@ if(TARGET smw)
 			--at-determinism-ref "${PROJECT_SOURCE_DIR}/tests/determinism/reference.txt")
 		set_tests_properties(determinism.reference PROPERTIES
 			ENVIRONMENT "SDL_VIDEO_DRIVER=dummy;SDL_AUDIO_DRIVER=dummy;SMW_HOME=${CMAKE_CURRENT_BINARY_DIR}/home" TIMEOUT 600 LABELS determinism)
+		#(the wide suite: 100 matches, on many maps in every mode; the same reference, its first 10 the suite's)
+		add_test(NAME determinism.wide COMMAND smw ${smw_determinism_args} --at-determinism-matches 100
+			--at-determinism-ref "${PROJECT_SOURCE_DIR}/tests/determinism/reference.txt")
+		set_tests_properties(determinism.wide PROPERTIES
+			ENVIRONMENT "SDL_VIDEO_DRIVER=dummy;SDL_AUDIO_DRIVER=dummy;SMW_HOME=${CMAKE_CURRENT_BINARY_DIR}/home_wide" TIMEOUT 900 LABELS determinism)
 	endif()
 endif()

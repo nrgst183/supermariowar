@@ -11,8 +11,14 @@
 // to determinism_result.txt in the settings folder and, on the Xbox, shown on the screen (it has
 // no console); a PC run's exit code is 0 if everything matched.
 //
+// The wide suite (--at-determinism-matches 100): those 10, then matches on many maps (the busiest) in
+// every mode in turn; the same reference (its first 10 matches are the suite's), checksums only past
+// the 10. The report lists every match that differs.
+//
 // The Xbox has no command line: a build with -DSMW_XBOX_DETERMINISM_TEST=ON puts the arguments
-// (tests/determinism/xbox_args.txt) and the PC's reference on its disc.
+// (tests/determinism/xbox_args.txt) and the PC's reference on its disc. The all-checks disc
+// (-DSMW_XBOX_ARGS_FILE=tests/xbox/all_checks.txt) runs the memory and frame-rate stages (--at-match
+// everything), then the wide suite, with one report at the end.
 
 #include <cstdint>
 #include <string>
@@ -47,5 +53,8 @@ bool finished();
 bool passed();
 /// The result, a line each (for the screen)
 const std::vector<std::string>& report();
+/// The all-checks run (--at-match everything with it): the test over, the checks after it go on; its
+/// result stays (report(), passed()), but it's no longer active() nor finished() (no result screen)
+void detach();
 
 } // namespace determinism

@@ -121,25 +121,36 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
         return MENU_CODE_EXIT_APPLICATION;
     }
 
+    //(the all-checks run: --at-determinism with --at-match everything: the stages (memory, frame rate,
+    //everything played), then the determinism test's matches, its result the report's last lines)
+    static bool afterDeterminism = false;    // (its result in the report: on to the last stage, the menus)
+    if (at.everything && determinism::active() && g_autoTestMatchesDone >= at.matches) {
+        determinism::finish();
+        determinism::detach();
+        for (const std::string& line : determinism::report())
+            g_autoTestStageReport += (line == determinism::report().front() ? "" : "   ") + line + "\n";
+        afterDeterminism = true;
+    }
+
     //--at-match everything: one kind after another, each until it's done (the memory test)
-    if (at.everything) {
+    if (at.everything && !determinism::active()) {
         struct Stage {
             Kind kind;
             int matches;
             int frames;
             const char* name;
-            int speed = 10;    // ticks per drawn frame, the menus' and the matches' (1: normal speed, as played)
+            int speed = 0;     // ticks per drawn frame, the menus' and the matches' (1: normal speed, as played; 0: the run's --at-speed)
         };
         static const Stage stages[] = {
             {Kind::History, 4, 900, "the history and the theater"},
-            {Kind::Editors, 4, 900, "the editors"},
+            {Kind::Editors, 4, 900, "the Map Maker and the world editor"},
             {Kind::Single, 4, 1800, "matches at normal speed (the frame rate as played)", 1},
             {Kind::Single, GAMEMODE_LAST, 700, "every mode, the busiest maps"},
-            {Kind::Screens, 22, 0, "every screen"},
+            {Kind::Screens, 23, 0, "every screen"},
             {Kind::Minigame, 5, 900, "minigames"},
-            {Kind::Tournament, 2, 700, "a tournament"},
-            {Kind::Tour, 4, 900, "a tour"},
-            {Kind::World, 4, 900, "a world"},
+            {Kind::Tournament, 2, 700, "a tournament (normal speed)", 1},
+            {Kind::Tour, 4, 900, "a tour (normal speed)", 1},
+            {Kind::World, 4, 900, "a world (normal speed)", 1},
             {Kind::Single, 6, 700, "more matches, the busiest maps"},
             {Kind::Menus, 0, 2400, "the menus"},
         };
@@ -149,35 +160,62 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
         //(a stage's matches done: its end, wherever the menus are: a tournament, a tour or a world
         //goes on to its next game by itself, and never back to the main menu)
         const bool stageDone = stage < 0 ||
-            (at.kind == Kind::Menus ? menuFrames - stageStart >= at.frames : g_autoTestMatchesDone >= at.matches);
+            (at.kind == Kind::Menus || (at.kind == Kind::World && at.worldMapOnly) ? menuFrames - stageStart >= at.frames
+                                                                                  : g_autoTestMatchesDone >= at.matches);
         if (stageDone) {
-            if (stage >= 0) {
+            if (stage >= 0 && !afterDeterminism) {
                 const platform::StageStats st = platform::takeStageStats();
                 g_autoTestStageReport += std::format("{}. {}: {} done", stage + 1, stages[stage].name,
                     stages[stage].kind == Kind::Menus ? at.frames : g_autoTestMatchesDone);
-                if (st.known) {
-                    g_autoTestStageReport += std::format(", lowest {:.1f} MB free, {:.0f} fps (worst {:.0f} ms, {} of {} frames slow)",
-                        st.lowestFreeMb, st.averageMs > 0 ? 1000.0 / st.averageMs : 0.0, st.worstMs, st.slowFrames, st.frames);
-                }
+                //(a line a stage, to fit the Xbox's screen: its memory and frame rate, its slowest load)
+                if (st.known)
+                    g_autoTestStageReport += std::format(", lowest {:.1f} MB free, {:.0f} fps", st.lowestFreeMb,
+                        st.averageMs > 0 ? 1000.0 / st.averageMs : 0.0);
+                if (g_autoTestSlowestLoadMs > 0)
+                    g_autoTestStageReport += std::format(", slowest load {:.1f} s ({})", g_autoTestSlowestLoadMs / 1000.0, g_autoTestSlowestLoadMap);
                 g_autoTestStageReport += "\n";
-                if (g_autoTestSlowestLoadMs > 0) {
-                    g_autoTestStageReport += std::format("   slowest load {:.1f} s ({})", g_autoTestSlowestLoadMs / 1000.0, g_autoTestSlowestLoadMap);
-                    if (st.known)
-                        g_autoTestStageReport += std::format("; images: {} decoded, {} from the cache", st.decoded, st.cached);
-                    g_autoTestStageReport += "\n";
-                }
+                //(the frames' refreshes: the stages played at normal speed only; the others draw a frame
+                //for several ticks)
+                if (st.known && !st.lateFrames.empty() && cmd::g_autotest.speed == 1)
+                    g_autoTestStageReport += "   frames: " + st.lateFrames + "\n";
                 g_autoTestSlowestLoadMs = 0;
             }
             else {
                 platform::takeStageStats();    //(the stages' count from the first)
             }
-            if (++stage >= STAGES)
+            afterDeterminism = false;
+            //(--at-stage N: that one only)
+            do
+                ++stage;
+            while (at.onlyStage > 0 && stage < STAGES && stage != at.onlyStage - 1);
+            if (stage >= STAGES)
                 return MENU_CODE_EXIT_APPLICATION;
+            //(the all-checks run: before the last stage (the menus' random keys, which may quit), the
+            //determinism test: its matches as fast as they go, nothing drawn)
+            static bool determinismRan = false;
+            if (stage == STAGES - 1 && at.determinism > 0 && !determinismRan && determinism::configure()) {
+                determinismRan = true;
+                stage--;
+                printf("autotest: the stages done; the determinism test\n");
+                platform::setMemoryHud(false, "");
+                cmd::g_autotest.norender = true;
+                g_autoTestMatchesDone = 0;
+                lastMatchesDone = 0;
+                scenario = 0;
+                phase = 0;
+                timer = 0;
+                mCurrentMenu = mMainMenu.get();
+                mCurrentMenu->ResetMenu();
+                return MENU_CODE_NONE;
+            }
             const Stage& next = stages[stage];
             cmd::g_autotest.kind = next.kind;
             cmd::g_autotest.matches = next.matches;
             cmd::g_autotest.frames = next.frames;
-            cmd::g_autotest.speed = next.speed;
+            if (next.kind == Kind::World && at.worldMapOnly)
+                cmd::g_autotest.frames = 600;    //(--at-world-map-only: ten seconds of its turns)
+            static const int runSpeed = at.speed > 0 ? at.speed : 1;    //(the command line's, as the run began)
+            cmd::g_autotest.speed = next.speed > 0 ? next.speed : runSpeed;
             g_autoTestMatchesDone = 0;
             phase = 0;
             timer = 0;
@@ -216,6 +254,7 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             MENU_CODE_TO_GAME_SETUP_MENU, MENU_CODE_TO_TEAM_SELECT_MENU, MENU_CODE_TO_MODE_SETTINGS_MENU,
             MENU_CODE_TO_MAP_FILTERS, MENU_CODE_TO_MAP_BROWSER_THUMBNAILS, MENU_CODE_TO_MATCH_SELECTION_MENU,
             MENU_CODE_TO_ONLINE_MENU, MENU_CODE_TO_SYSTEM_LINK_MENU, MENU_CODE_TO_HISTORY_MENU, MENU_CODE_TO_EDITORS_MENU,
+            MENU_CODE_TO_LOCAL_LOBBY,
         };
         constexpr int SCREENS = static_cast<int>(sizeof(screens) / sizeof(screens[0]));
         static int frames = 0;
@@ -230,6 +269,12 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             (rng() % 2 ? keys.menu_down : keys.menu_up).fPressed = true;
         }
         if (frames >= 80) {
+            //(the lobby: left as a person leaves it)
+            if (screens[g_autoTestMatchesDone % SCREENS] == MENU_CODE_TO_LOCAL_LOBBY) {
+                LeaveLobbyQuietly();
+                LeaveOnlineLobby({});
+                rollback::NetGame::instance().shutdown();    //(its lobby gone: not an online run's end)
+            }
             frames = 0;
             ++g_autoTestMatchesDone;
             mCurrentMenu = mMainMenu.get();
@@ -262,8 +307,6 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
     }
 #ifdef SMW_HAS_EDITORS
     if (at.kind == Kind::Editors) {
-        //An editor session of random editing (its test driver), closed after the stage's frames; the
-        //editor runs in the call that opens it, so the frame after is its end
         static bool driverSet = false;
         if (!driverSet) {
             driverSet = true;
@@ -299,9 +342,43 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             }, "", 1);
         }
         static int frames = 0;
+        static int started = -1;    // the Map Maker's: the matches done as it started (it's over when that grows)
         ++frames;
+        if (g_autoTestMatchesDone % 2 == 0 || started >= 0) {
+            //The Map Maker, as a person starts it: Editors > Map Maker, here (its lobby), its settings,
+            //Start; its match built at random (GameplayState::autoTestRandomBuild) until the stage's
+            //frames, then back from its lobby
+            if (started >= 0 && g_autoTestMatchesDone != started) {
+                started = -1;
+                frames = 0;
+                LeaveLobbyQuietly();
+                LeaveOnlineLobby({});
+                rollback::NetGame::instance().shutdown();    //(its lobby gone: not an online run's end)
+                mCurrentMenu = mMainMenu.get();
+                mCurrentMenu->ResetMenu();
+                return MENU_CODE_NONE;
+            }
+            if (frames == 1)
+                return MENU_CODE_TO_EDITORS_MENU;
+            if (frames == 5)
+                return MENU_CODE_MAPMAKER_LOCAL;
+            if (frames == 15)
+                return MENU_CODE_ONLINE_MATCH_SETTINGS;
+            if (frames == 30) {
+                started = g_autoTestMatchesDone;
+                return MENU_CODE_START_GAME;
+            }
+            if (started >= 0 && frames > 600) {
+                //(no match came of it: on to the next)
+                printf("autotest: the Map Maker didn't start\n");
+                ++g_autoTestMatchesDone;
+            }
+            return MENU_CODE_NONE;
+        }
+        //The world editor: a session of random editing (its test driver), closed after the stage's
+        //frames; it runs in the call that opens it, so the frame after is its end
         if (frames == 1)
-            return g_autoTestMatchesDone % 2 ? MENU_CODE_RUN_WORLD_EDITOR : MENU_CODE_RUN_LEVEL_EDITOR;
+            return MENU_CODE_RUN_WORLD_EDITOR;
         frames = 0;
         ++g_autoTestMatchesDone;
         mCurrentMenu = mMainMenu.get();

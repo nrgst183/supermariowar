@@ -284,7 +284,10 @@ bool GameplayState::updateAutoTest()
     //(--at-role matchedit: the editor in the match, worked by a script; it has the frame while editing)
     if (cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Shots && cmd::g_autotest.shotsRole == "matchedit" && autoTestEditScript(autoTestFrames))
         return true;
-    if (cmd::g_autotest.everything && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Single) {
+    //(the memory test's editors: the Map Maker built at random while it plays)
+    if (cmd::g_autotest.everything && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Editors)
+        autoTestRandomBuild(autoTestFrames);
+    if (cmd::g_autotest.everything && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Single && !determinism::active()) {
         if (autoTestFrames == 240)
             game_values.flags.pausegame = true;
         if (autoTestFrames == 300)

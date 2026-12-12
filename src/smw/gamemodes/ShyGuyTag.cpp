@@ -29,6 +29,7 @@ void CGM_ShyGuyTag::init()
     fReverseScoring = goal == -1;
 
     fRunClock = false;
+    scorecounter = 0;    //(the last match's count mustn't carry over: online peers and replays start from 0)
     gameClock.Init(0, true);
 
     for (short iScore = 0; iScore < g_sim.score_cnt; iScore++) {

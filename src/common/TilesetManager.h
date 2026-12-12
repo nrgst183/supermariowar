@@ -111,10 +111,17 @@ private:
     // going first. The tilesets of the current map always stay (else drawing
     // it would load them again and again): this is only what's kept of others.
     static constexpr size_t MAX_LOADED_BYTES = 4u << 20;
+    // ... and all of them, the current map's too, up to this much: the Map Maker's palette pages
+    // through every tileset during one map, and each would stay (a map's own few fit well under it)
+    static constexpr size_t MAX_ALL_LOADED_BYTES = 12u << 20;
     std::vector<size_t> m_recently_used;  // most recent last
     std::vector<unsigned> m_last_map;     // per tileset: the map it was last used in
     unsigned m_map = 0;
     void trackUse(size_t index);
+public:
+    // Out of memory loading `keep`'s images: every other tileset's are freed (not an edited one's),
+    // so it can be loaded again
+    void freeAllBut(const CTileset* keep);
 #endif
 
     static const std::array<SDL_Rect, CTileset::MAX_TILES> s_rects_ingame;

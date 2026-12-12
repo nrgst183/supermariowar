@@ -85,6 +85,17 @@ SDL_Point shownCell(int slot, const MapMakerBuilder& b)
 
 } // namespace
 
+namespace {
+SDL_Surface* s_barPicture = nullptr;    // the Map Maker's bar, kept as a picture (drawBar)
+} // namespace
+
+void mapmaker::freeBarPicture()
+{
+    if (s_barPicture)
+        SDL_DestroySurface(s_barPicture);
+    s_barPicture = nullptr;
+}
+
 void GameplayState::drawEditMode()
 {
     if (!mode())
@@ -430,7 +441,7 @@ void GameplayState::drawEditMode()
     //pixel), drawn again when what it shows changes and every few frames (the parts' pictures that move):
     //its hundreds of little squares, letters and icons were most of the Map Maker's drawing, every frame
     //(drawn as it is when the mouse is over it: the tooltips)
-    static SDL_Surface* barPicture = nullptr;
+    SDL_Surface*& barPicture = s_barPicture;
     static uint64_t barKey = 0;
     static int barAge = 0;
     static SDL_Rect barToolbarRect {};

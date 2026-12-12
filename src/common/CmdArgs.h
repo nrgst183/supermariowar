@@ -52,6 +52,9 @@ struct AutoTestArgs {
     int peersum = 0;         // print the cross-machine state checksum every N frames; 0 = off
     int determinism = 0;     // --at-determinism N: the determinism test's suite, N times (src/smw/Determinism.h)
     std::string determinismRef;  // --at-determinism-ref FILE: the checksums to compare with (another build's)
+    bool worldMapOnly = false;   // --at-world-map-only 1: a world's stages won at once by the team that reaches them (no match): its map's turns only
+    int onlyStage = 0;           // --at-stage N: --at-match everything plays only its stage N (1 = the first)
+    int determinismMatches = 0;  // --at-determinism-matches N: a pass's matches (more than the 10: the wide suite, maps and modes in turn)
     std::string determinismOut;  // --at-determinism-out FILE: where to write this run's
     int colors = -1;         // --at-colors N: the "Overlay Colors" option (0 night, 1 pipe, 2 castle, 3 SMB3)
     int prompts = -1;        // --at-prompts N: the "Button prompts" option (0 auto, 1 Xbox, 2 original Xbox)

@@ -1,0 +1,8 @@
+--autotest
+--at-match everything
+--at-players 4
+--at-speed 10
+"--at-maps" "D:\xboxtest\heavy_maps.txt"
+--at-determinism 2
+--at-determinism-matches 100
+"--at-determinism-ref" "D:\determinism\reference.txt"

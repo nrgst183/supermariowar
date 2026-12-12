@@ -526,7 +526,8 @@ bool allowed()
     //(the Map Maker, played here: not a replay's, not the determinism test's; the screenshots' script
     //of it: --at-role matchedit)
     const bool script = (cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Shots && cmd::g_autotest.shotsRole == "matchedit")
-        || cmd::g_autotest.onlinePanel;    //(--at-online-panel: the panel's screenshot, its Map Maker rows)
+        || cmd::g_autotest.onlinePanel    //(--at-online-panel: the panel's screenshot, its Map Maker rows)
+        || (cmd::g_autotest.everything && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Editors);    //(the memory test's)
     return mode() && !replay::playing() && !determinism::active() && (!cmd::g_autotest.enabled || script) && g_map && g_tilesetmanager;
 }
 
@@ -590,6 +591,8 @@ void reset()
             SDL_SetSurfaceAlphaMod(front.getSurface(), 255);
     }
     s_layerViewDirty = true;
+    freeLayerViewPictures();
+    freeBarPicture();
     s_rightsSlot = 1;
     s_pauseRow = 0;
     s_shownValid = false;

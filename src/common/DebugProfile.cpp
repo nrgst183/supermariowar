@@ -7,6 +7,9 @@ namespace prof {
 namespace {
 constexpr const char* k_sectionNames[] = {
     "UPDATE", "DRAW", "AI", "PATH GRAPH", "THEATER SEEK", "CHECKSUM", "SNAPSHOT SAVE", "SNAPSHOT LOAD", "MUSIC LOAD",
+    "WORLD DRAW", "WORLD AI", "WORLD UPDATE", "PREVIEW WAIT",
+    "PLAYERS", "OBJECTS", "EFFECTS", "MENU INPUT", "MENU UPDATE", "MENU DRAW", "MENU EVENTS", "MENU ONLINE",
+    "WORLD BLIT", "WORLD SPRITES",
 };
 static_assert(sizeof(k_sectionNames) / sizeof(k_sectionNames[0]) == static_cast<int>(Section::Count));
 

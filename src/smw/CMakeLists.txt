@@ -177,7 +177,8 @@ if(XBOXOG)
 	# it shows the memory report at its end)
 	set(SMW_XBOX_ARGS_FILE "" CACHE FILEPATH "Xbox: a disc that runs the game with these arguments (smw_args.txt on the disc)")
 	if(SMW_XBOX_ARGS_FILE)
-		list(APPEND smw_xbox_deploy "smw_args.txt=${SMW_XBOX_ARGS_FILE}" "xboxtest=${PROJECT_SOURCE_DIR}/tests/xbox")
+		list(APPEND smw_xbox_deploy "smw_args.txt=${SMW_XBOX_ARGS_FILE}" "xboxtest=${PROJECT_SOURCE_DIR}/tests/xbox"
+			"determinism=${PROJECT_SOURCE_DIR}/tests/determinism")    #(tests/xbox/all_checks.txt's reference)
 	endif()
 	# A normal disc: a test disc's arguments left in the disc's folder from before would start its test
 	# (deploying only adds files), so they go, and the disc image is made again

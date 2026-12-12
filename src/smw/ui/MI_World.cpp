@@ -1,5 +1,7 @@
 #include "MI_World.h"
 
+#include "DebugProfile.h"
+
 #include "eyecandy.h"
 #include "FileList.h"
 #include "Game.h"
@@ -39,8 +41,14 @@ void MI_World::ensureSurfaces()
         return;
     map_sprites[0] = gfxSprite::blankScreenFormat(768, 608);
     map_sprites[1] = gfxSprite::blankScreenFormat(768, 608);
-    g_worldmap.DrawMapToSurface(-1, true, map_sprites[0].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
-    g_worldmap.DrawMapToSurface(-1, true, map_sprites[1].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+    {
+        prof::Scope profile(prof::Section::WorldDraw);
+        g_worldmap.DrawMapToSurface(-1, true, map_sprites[0].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+    }
+    {
+        prof::Scope profile(prof::Section::WorldDraw);
+        g_worldmap.DrawMapToSurface(-1, true, map_sprites[1].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+    }
 }
 
 void MI_World::releaseSurfaces()
@@ -84,8 +92,14 @@ void MI_World::Init()
         map_sprites[0] = gfxSprite::blankScreenFormat(768, 608);
         map_sprites[1] = gfxSprite::blankScreenFormat(768, 608);
     }
-    g_worldmap.DrawMapToSurface(-1, true, map_sprites[0].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
-    g_worldmap.DrawMapToSurface(-1, true, map_sprites[1].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+    {
+        prof::Scope profile(prof::Section::WorldDraw);
+        g_worldmap.DrawMapToSurface(-1, true, map_sprites[0].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+    }
+    {
+        prof::Scope profile(prof::Section::WorldDraw);
+        g_worldmap.DrawMapToSurface(-1, true, map_sprites[1].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+    }
 
     dTeleportStarRadius = 300.0f;
     dTeleportStarAngle = 0.0f;
@@ -192,6 +206,7 @@ void MI_World::AdvanceTurn()
 
 void MI_World::Update()
 {
+    prof::Scope profile(prof::Section::WorldUpdate);
     ensureSurfaces();
     bool fPlayerVehicleCollision = false;
     bool fPlayerMoveDone = g_worldmap.Update(&fPlayerVehicleCollision);
@@ -334,7 +349,10 @@ void MI_World::Update()
 
             iDrawFullRefresh = 2; //Draw one full refresh to next surface
 
-            g_worldmap.DrawMapToSurface(-1, true, map_sprites[0].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+            {
+                prof::Scope profile(prof::Section::WorldDraw);
+                g_worldmap.DrawMapToSurface(-1, true, map_sprites[0].getSurface(), iMapDrawOffsetCol, iMapDrawOffsetRow, iAnimationFrame);
+            }
 
             iState = 5;
             iScreenfade = 255;
@@ -353,7 +371,10 @@ void MI_World::UpdateMapSurface(short iCycleIndex)
 {
     ensureSurfaces();
     if (iCycleIndex >= 0 && iCycleIndex <= 15)
-        g_worldmap.DrawMapToSurface(iCycleIndex, iDrawFullRefresh > 0, map_sprites[1 - iCurrentSurfaceIndex].getSurface(), iNextMapDrawOffsetCol, iNextMapDrawOffsetRow, iAnimationFrame);
+        {
+            prof::Scope profile(prof::Section::WorldDraw);
+            g_worldmap.DrawMapToSurface(iCycleIndex, iDrawFullRefresh > 0, map_sprites[1 - iCurrentSurfaceIndex].getSurface(), iNextMapDrawOffsetCol, iNextMapDrawOffsetRow, iAnimationFrame);
+        }
 }
 
 void MI_World::SetMapOffset()
@@ -424,9 +445,13 @@ void MI_World::Draw()
     rectSrcSurface = {iSrcOffsetX, iSrcOffsetY, iDrawWidth, iDrawHeight};
     rectDstSurface = {iDstOffsetX, iDstOffsetY, iDrawWidth, iDrawHeight};
 
-    map_sprites[iCurrentSurfaceIndex].draw(rectSrcSurface, blitdest, rectDstSurface);
+    {
+        prof::Scope profile(prof::Section::WorldBlit);
+        map_sprites[iCurrentSurfaceIndex].draw(rectSrcSurface, blitdest, rectDstSurface);
+    }
 
     //Draw the world, vehicles and player
+    prof::Scope spritesProfile(prof::Section::WorldSprites);
     g_worldmap.Draw(iMapOffsetX, iMapOffsetY, iState == -1 && !fUsingCloud, iSleepTurns > 0);
 
     //Draw the cloud if the player is one
@@ -579,7 +604,11 @@ MenuCodeEnum MI_World::SendInput(CPlayerInput * playerInput)
             if (fNeedAiControl) {
                 if (iPressSelectTimer == 0) {
                     const Vec2s iPlayerCurrentTile = g_worldmap.GetPlayerCurrentTile();
-                    short iNextMove = g_worldmap.GetNextInterestingMove(iPlayerCurrentTile.x, iPlayerCurrentTile.y);
+                    short iNextMove;
+                    {
+                        prof::Scope profile(prof::Section::WorldAi);
+                        iNextMove = g_worldmap.GetNextInterestingMove(iPlayerCurrentTile.x, iPlayerCurrentTile.y);
+                    }
 
                     //Clear out all input from cpu controlled team
                     COutputControl * playerKeys = nullptr;

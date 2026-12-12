@@ -36,6 +36,10 @@ public:
 
     virtual void SetDimensions(short iWidth, short iIndent);
 
+    /// A match starts (low memory, the Xbox's 64 MB): every preview's pictures are freed (four of
+    /// 320 x 240 each); a preview drawn again makes them and loads its map again
+    static void ReleaseAllForMatch();
+
 protected:
 
     //The map itself (its layers, platforms and hazards) at rectDst, without the frame
@@ -64,6 +68,10 @@ protected:
     std::string szMapName;
 
     short iSlideListOut;
+
+    std::string m_lastPath;     // the map shown (loaded again after ReleaseAllForMatch)
+    bool m_released = false;
+    void Restore(bool reload);    // (reload: its map loaded again into the pictures)
 };
 
 #endif // UI_MAP_PREVIEW

@@ -8,6 +8,7 @@
 #include "MapList.h"
 #include "NetGame.h"
 #include "path.h"
+#include "Platform.h"
 #include "ResourceManager.h"
 #include "SimulationState.h"
 #include "TilesetManager.h"
@@ -18,6 +19,8 @@
 #include "gamemodes/MiniBoss.h"
 #include "gamemodes/MiniBoxes.h"
 #include "gamemodes/MiniPipe.h"
+#include "ui/MI_MapPreview.h"
+#include "MenuLook.h"
 
 #include <SDL3/SDL.h>
 
@@ -794,6 +797,10 @@ void startConfiguredMatch(const MatchConfig& config)
     game_values.matchtype = config.matchType;
     //(64 MB on the Xbox: the menus' memory goes before the match's map, music and sprites load)
     rm->freeMenuGraphicsForMatch(game_values.matchtype == MatchType::World);
+    if (platform::lowMemory()) {
+        MI_MapPreview::ReleaseAllForMatch();    //(the menus' map previews: 2.3 MB, made again in the menus)
+        releaseMenuLookSurfaces();    //(the menus' focus drawing: 600 KB)
+    }
     switch (config.gameMode) {
         case game_mode_pipe_minigame:
             game_values.gamemode = pipegamemode;
@@ -873,6 +880,7 @@ void startConfiguredMatch(const MatchConfig& config)
 
     game_values.appstate = AppState::Game;
 
+    rm->prepareModeSkins(game_values.gamemode ? game_values.gamemode->gamemode : -1);    //(low memory: Shy Guy's, the chicken's: their mode's only)
     g_map->predrawbackground(rm->spr_background, rm->spr_backmap[0]);
     g_map->predrawforeground(rm->spr_frontmap[0]);
     //(the second copy, the animated tiles' other buffer: the same pixels, copied, not drawn again;

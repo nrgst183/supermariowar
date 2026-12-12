@@ -20,6 +20,20 @@ enum class Section : int {
     SaveState,   // a rollback snapshot taken
     LoadState,   // a rollback snapshot loaded
     Music,       // a song loaded
+    WorldDraw,   // the world map's picture drawn (a part each tick, or all of it)
+    WorldAi,     // the world map: a computer team's next move looked for
+    WorldUpdate, // the world map's update (its moves, its picture's part, the popups)
+    PreviewWait, // the menus waiting for a map preview loading in the background
+    Players,     // a match tick: the players' moves (their map collisions)
+    Objects,     // a match tick: the objects' updates and the collisions between everything
+    Effects,     // a match tick: the eyecandy, the mode's own thinking, the map's animation
+    MenuInput,   // the menus: the current menu's buttons (and the autotest's)
+    MenuUpdate,  // the menus: the current menu's controls updated
+    MenuDraw,    // the menus: the current menu drawn (the menus draw in their tick)
+    MenuEvents,  // the menus: the events and controllers read
+    MenuOnline,  // the menus: the online lobby's and series' handling, the theater, the editors' lobby
+    WorldBlit,   // the world map: its picture copied to the screen
+    WorldSprites,// the world map: its players, vehicles and popups drawn
     Count
 };
 

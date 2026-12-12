@@ -208,6 +208,9 @@ Args parse_args(int argc, char* argv[])
             else if (arg == "--at-peersum") at.peersum = atoi(val.c_str());
             else if (arg == "--at-determinism") at.determinism = atoi(val.c_str());
             else if (arg == "--at-determinism-ref") at.determinismRef = val;
+            else if (arg == "--at-determinism-matches") at.determinismMatches = atoi(val.c_str());
+            else if (arg == "--at-stage") at.onlyStage = atoi(val.c_str());
+            else if (arg == "--at-world-map-only") at.worldMapOnly = atoi(val.c_str()) != 0;
             else if (arg == "--at-determinism-out") at.determinismOut = val;
             else if (arg == "--at-norender") at.norender = atoi(val.c_str()) != 0;
             else if (arg == "--at-minimized") at.minimized = atoi(val.c_str()) != 0;

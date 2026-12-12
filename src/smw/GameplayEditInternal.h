@@ -451,6 +451,10 @@ void drawLayerButton(int layer, int x, int y);
 extern bool s_layerViewDirty;
 extern bool s_layerViewOn;
 void drawLayerView(int layer);
+// The Map Maker's screen-sized pictures (the layer view's, the toolbar's) freed: a match starts
+// (matchedit::reset); made again when the Map Maker draws them (2.4 MB the Xbox's other matches need)
+void freeLayerViewPictures();
+void freeBarPicture();
 extern bool s_toolbarTip;
 void drawBrushCard(int slot, const MapMakerBuilder& b, int barY, bool barAtTop);
 

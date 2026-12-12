@@ -11,6 +11,7 @@
 // The game reports its sections with SDL_XboxProfileAdd (src/common/DebugProfile.h).
 
 #include <xtl.h>
+#include <xfont.h>
 
 #include "sdl_internal.h"
 
@@ -23,7 +24,7 @@ extern int g_sdlx_back_buffers;
 namespace {
 constexpr int k_screen_w = 640;
 constexpr int k_screen_h = 480;
-constexpr int k_sections = 16;
+constexpr int k_sections = 32;
 constexpr int k_counters = 8;
 constexpr int k_history = 240;
 constexpr int k_parts = 6;      // the chart's: up to 4 of the game's, presenting, the rest
@@ -110,6 +111,27 @@ struct Overlay {
 };
 Overlay g;
 
+// A test stage's frames (SDL_XboxTakeSlowFrames): on time (one refresh, 16.7 ms), a refresh late, later;
+// the slow ones' causes: the part that took the most of the frame (and the longest section inside)
+bool g_stage_profile = false;    // (the memory line up: a test runs)
+struct SlowCause {
+    char label[96] = "";
+    Uint32 count = 0;
+    double worst_ms = 0;
+};
+constexpr int k_causes = 12;
+struct StageFrames {
+    Uint32 frames = 0, on_time = 0, one_late = 0, later = 0;
+    double late_ms[32] = {};     // the late frames' time in each section (sections by number)
+    double late_frame_ms = 0;    // and their whole time
+    SlowCause causes[k_causes];
+    int cause_count = 0;
+};
+StageFrames g_stage_frames;
+char g_pending_cause[96] = "";
+double g_pending_sections[32] = {};    // the frame being presented: each section's ms    // what took the most of the frame being presented (sdlx_overlay_vblanks)
+double g_pending_ms = 0;
+
 /* ---- Text ---------------------------------------------------------------- */
 
 // 5x7 font: digits, letters (lower case shows as upper) and a few symbols
@@ -191,8 +213,32 @@ const Uint8* glyph(char c)
     }
 }
 
-constexpr int k_char_w = 6;
-constexpr int k_line_h = 9;
+constexpr int k_char_w = 6;     // (about an average letter's width: wrapping, columns)
+constexpr int k_line_h = 11;    // a line of text: the small size's 10 pixels, and a gap
+constexpr int k_text_h = 10;    // the small size; `scale` 2: 20
+
+// The text: Arial, the Xbox library's default font (XFONT_OpenDefaultFont, 24 pixels high), drawn
+// into a buffer of its own and from there scaled to the size asked for (each pixel the share of the
+// letter over it), blended onto the picture in the color asked for
+XFONT* g_font = nullptr;
+bool g_fontTried = false;
+constexpr int k_font_h = 24;
+constexpr int k_font_buffer_w = 1600;
+Uint32 g_font_buffer[k_font_buffer_w * k_font_h];
+
+XFONT* font()
+{
+    if (!g_fontTried) {
+        g_fontTried = true;
+        if (FAILED(XFONT_OpenDefaultFont(&g_font)))
+            g_font = nullptr;
+        if (g_font) {
+            XFONT_SetBkMode(g_font, XFONT_TRANSPARENT);
+            XFONT_SetTextColor(g_font, 0xFFFFFFFFu);
+        }
+    }
+    return g_font;
+}
 
 // The pixels drawn on: 4 bytes (X8R8G8B8) or 2 (the screen's ARGB1555); set by the drawing's caller
 int g_canvas_bpp = 4;
@@ -252,8 +298,65 @@ struct Canvas {
         }
     }
 
-    // Returns where the text ends (`scale`: each of the font's pixels that many wide and high)
+    // A pixel `coverage` (0..255) of `color` over what's there
+    void blend(int x, int y, Uint32 color, unsigned coverage) const
+    {
+        if (x < 0 || x >= k_screen_w || y < 0 || y >= k_screen_h || coverage == 0)
+            return;
+        Uint32 under;
+        if (g_canvas_bpp == 2) {
+            const Uint16 p = row16(y)[x];
+            under = ((p & 0x7C00u) << 9) | ((p & 0x03E0u) << 6) | ((p & 0x001Fu) << 3);
+        } else {
+            under = row(y)[x];
+        }
+        auto mix = [coverage](Uint32 a, Uint32 b, int shift) {
+            const Uint32 ca = (a >> shift) & 0xFFu, cb = (b >> shift) & 0xFFu;
+            return ((cb * coverage + ca * (255u - coverage)) / 255u) << shift;
+        };
+        put(x, y, 0xFF000000u | mix(under, color, 16) | mix(under, color, 8) | mix(under, color, 0));
+    }
+
+    // Returns where the text ends (`scale` 1: the small size, 10 pixels high; 2: twice that)
     int text(int x, int y, Uint32 color, const char* s, int scale = 1) const
+    {
+        if (XFONT* f = font())
+            return arialText(f, x, y, color, s, scale);
+        return pixelText(x, y, color, s, scale);
+    }
+
+    int arialText(XFONT* f, int x, int y, Uint32 color, const char* s, int scale) const
+    {
+        WCHAR wide[192];
+        int n = 0;
+        for (; s[n] && n < 191; n++)
+            wide[n] = static_cast<unsigned char>(s[n]);
+        wide[n] = 0;
+        unsigned width = 0;
+        XFONT_GetTextExtent(f, wide, static_cast<unsigned>(n), &width);
+        width = SDL_min(width, static_cast<unsigned>(k_font_buffer_w));
+        memset(g_font_buffer, 0, sizeof(g_font_buffer));
+        XFONT_TextOutToMemory(f, g_font_buffer, k_font_buffer_w * 4, k_font_buffer_w, k_font_h, D3DFMT_LIN_X8R8G8B8, wide,
+            static_cast<unsigned>(n), 0, 0);
+        //(scaled: each target pixel the average of the font's pixels it covers)
+        const int h = k_text_h * scale;
+        const int w = static_cast<int>(width) * h / k_font_h;
+        for (int ty = 0; ty < h; ty++) {
+            const int sy0 = ty * k_font_h / h, sy1 = SDL_max(sy0 + 1, (ty + 1) * k_font_h / h);
+            for (int tx = 0; tx < w; tx++) {
+                const int sx0 = tx * k_font_h / h, sx1 = SDL_max(sx0 + 1, (tx + 1) * k_font_h / h);
+                unsigned sum = 0, count = 0;
+                for (int sy = sy0; sy < sy1; sy++)
+                    for (int sx = sx0; sx < sx1; sx++, count++)
+                        sum += g_font_buffer[sy * k_font_buffer_w + sx] & 0xFFu;
+                if (sum)
+                    blend(x + tx, y + ty, color, sum / count);
+            }
+        }
+        return x + w;
+    }
+
+    int pixelText(int x, int y, Uint32 color, const char* s, int scale) const
     {
         for (; *s; s++, x += k_char_w * scale) {
             const Uint8* g = glyph(*s);
@@ -421,7 +524,7 @@ void SDL_XboxProfileCount(int counter, const char* name, int value)
 
 bool SDL_XboxProfileOn(void)
 {
-    return g_sdlx_overlay;
+    return g_sdlx_overlay || g_stage_profile;
 }
 
 // At the start of each present (the game's frame is done): the frame into the chart and the second
@@ -475,6 +578,45 @@ void sdlx_overlay_frame()
         g.history[g.history_next][p] = toUnits(parts[p]);
     g.history_next = (g.history_next + 1) % k_history;
 
+    // The test stage's slow frames: what took the most of this one (counted, if the screen showed a
+    // frame twice, when its present comes: sdlx_overlay_vblanks)
+    if (g_stage_profile) {
+        const double ms = toMs(frame_ns);
+        g_pending_ms = ms;
+        for (int i = 0; i < k_sections && i < 32; i++)
+            g_pending_sections[i] = g.sections[i].name ? toMs(g.sections[i].frame_ns) : 0.0;
+        {
+            int big = k_parts - 1;
+            for (int p = 0; p < k_parts; p++) {
+                if (parts[p] > parts[big])
+                    big = p;
+            }
+            const char* part = big < g.parts_used ? g.part_names[big] : big == k_parts - 2 ? "PRESENT" : "OTHER";
+            //(where: in a match, or the menus (the world map's among them))
+            //(the menus: which one, as the game named it: "The menus: UI_TournamentScoreboardMenu")
+            const char* context = sdlx_crash_context();
+            const char* where = strncmp(context, "A match", 7) == 0 ? "match" : strncmp(context, "The menus: ", 11) == 0 ? context + 11 : "menus";
+            //(and every section inside it of 3 ms or more, the longest first: the one that holds the
+            //others, and the one inside it that took the time)
+            int n = snprintf(g_pending_cause, sizeof(g_pending_cause), "%s %s", where, part);
+            bool used[k_sections] = {};
+            for (int pick = 0; pick < 3; pick++) {
+                int best = -1;
+                for (int i = 0; i < k_sections; i++) {
+                    const Section& sec = g.sections[i];
+                    if (sec.name && !sec.top && !used[i] && toMs(sec.frame_ns) >= 3.0 &&
+                            (best < 0 || sec.frame_ns > g.sections[best].frame_ns))
+                        best = i;
+                }
+                if (best < 0)
+                    break;
+                used[best] = true;
+                if (n > 0 && n < static_cast<int>(sizeof(g_pending_cause)))
+                    n += snprintf(g_pending_cause + n, sizeof(g_pending_cause) - n, "/%s", g.sections[best].name);
+            }
+        }
+    }
+
     // A slow one: kept, with what took the time
     if (frame_ns >= k_spike_ns) {
         if (g.spike_count == k_spikes) {
@@ -525,22 +667,22 @@ void drawMemoryHud(Uint8* pixels, int pitch)
     const double mb = 1024.0 * 1024.0;
     const double freeMb = static_cast<double>(memory.dwAvailPhys) / mb;
     const double lowMb = static_cast<double>(sdlx_memory_lowest()) / mb;
-    c.fill(0, 0, k_screen_w, 50, 0xFF101830u);    //(solid: a paused match keeps its picture, so a darkening would add up)
+    c.fill(0, 0, k_screen_w, 58, 0xFF101830u);    //(solid: a paused match keeps its picture, so a darkening would add up)
     char line[128];
     snprintf(line, sizeof(line), "FREE %.1f MB", freeMb);
-    int x = c.text(16, 12, freeMb < 4.0 ? k_red : freeMb < 8.0 ? k_yellow : k_green, line, 2);
+    int x = c.text(16, 8, freeMb < 4.0 ? k_red : freeMb < 8.0 ? k_yellow : k_green, line, 2);
     snprintf(line, sizeof(line), "LOW %.1f", lowMb);
-    x = c.text(x + 14, 12, lowMb < 4.0 ? k_red : lowMb < 8.0 ? k_yellow : k_white, line, 2);
+    x = c.text(x + 14, 8, lowMb < 4.0 ? k_red : lowMb < 8.0 ? k_yellow : k_white, line, 2);
     snprintf(line, sizeof(line), "IMG %.1f  SND %.1f", static_cast<double>(g_sdlx_surface_bytes) / mb,
              static_cast<double>(g_sdlx_sound_bytes) / mb);
-    c.text(x + 14, 12, k_white, line, 2);
-    c.text(16, 29, k_gray, g_memory_hud_label);    //(below a TV's overscan)
+    c.text(x + 14, 8, k_white, line, 2);
+    c.text(16, 31, k_gray, g_memory_hud_label);    //(below a TV's overscan)
     //(the biggest images now: where the memory is)
     static char biggest[4][64];
     const int n = sdlx_biggest_surfaces(biggest, 4);
     for (int i = 0; i < n; i++) {
         biggest[i][24] = 0;    //(four side by side)
-        c.text(16 + i * 152, 39, k_dim + 0x00404040u, biggest[i]);
+        c.text(16 + i * 152, 44, k_dim + 0x00404040u, biggest[i]);
     }
 }
 } // namespace
@@ -548,6 +690,7 @@ void drawMemoryHud(Uint8* pixels, int pitch)
 void SDL_XboxSetMemoryHud(bool on, const char* label)
 {
     g_memory_hud = on;
+    g_stage_profile = on;
     snprintf(g_memory_hud_label, sizeof(g_memory_hud_label), "%s", label ? label : "");
 }
 
@@ -753,6 +896,19 @@ void sdlx_report_draw(Uint8* pixels, int pitch, int bpp, const char* heading, Ui
         }
         y += 4;
     }
+    //(all of them, by folder: two lines of it)
+    static char groups[512];
+    if (sdlx_surface_groups(groups, sizeof(groups)) > 0) {
+        c.text(x, y, k_gray, "Images by folder:");
+        y += k_line_h + 2;
+        const int per = 96;
+        for (int start = 0; start < static_cast<int>(strlen(groups)) && start < per * 5; start += per, y += k_line_h) {
+            char line[per + 1];
+            snprintf(line, sizeof(line), "%s", groups + start);
+            c.text(x, y, k_dim + 0x00404040u, line);
+        }
+        y += 4;
+    }
     const char* lines[12];
     const int have = sdlx_log_tail(lines, 12);
     const int fit = SDL_min(have, (bottom - y - k_line_h - 4) / k_line_h);
@@ -764,4 +920,72 @@ void sdlx_report_draw(Uint8* pixels, int pitch, int bpp, const char* heading, Ui
     }
 
     c.text(x, k_screen_h - 36 - k_line_h * 2, k_green, "Press A or Start: back to the dashboard", 2);
+}
+
+void SDL_XboxTakeSlowFrames(char* out, int size)
+{
+    if (!out || size <= 0)
+        return;
+    StageFrames& st = g_stage_frames;
+    //(the causes, the most frequent first)
+    for (int a = 0; a < st.cause_count; a++) {
+        for (int b = a + 1; b < st.cause_count; b++) {
+            if (st.causes[b].count > st.causes[a].count) {
+                const SlowCause t = st.causes[a];
+                st.causes[a] = st.causes[b];
+                st.causes[b] = t;
+            }
+        }
+    }
+    int n = snprintf(out, size, "%u on time, %u dropped one refresh, %u dropped more", st.on_time, st.one_late, st.later);
+    for (int i = 0; i < st.cause_count && i < 3 && n > 0 && n < size; i++)
+        n += snprintf(out + n, size - n, "%s%s %u (worst %.0f ms)", i == 0 ? "; late: " : ", ", st.causes[i].label,
+            st.causes[i].count, st.causes[i].worst_ms);
+    //(the late frames' average: the whole, and each section's, the biggest first)
+    const Uint32 late = st.one_late + st.later;
+    if (late > 0 && n > 0 && n < size) {
+        n += snprintf(out + n, size - n, "; a late frame %.1f ms:", st.late_frame_ms / late);
+        bool used[32] = {};
+        for (int pick = 0; pick < 4 && n > 0 && n < size; pick++) {
+            int best = -1;
+            for (int i = 0; i < k_sections && i < 32; i++) {
+                if (g.sections[i].name && !used[i] && st.late_ms[i] > 0.0 && (best < 0 || st.late_ms[i] > st.late_ms[best]))
+                    best = i;
+            }
+            if (best < 0)
+                break;
+            used[best] = true;
+            n += snprintf(out + n, size - n, " %s %.1f", g.sections[best].name, st.late_ms[best] / late);
+        }
+    }
+    g_stage_frames = StageFrames();
+}
+
+void sdlx_overlay_vblanks(unsigned refreshes)
+{
+    if (!g_stage_profile || refreshes == 0 || refreshes > 600)
+        return;
+    StageFrames& st = g_stage_frames;
+    st.frames++;
+    if (refreshes == 1) {
+        st.on_time++;
+        return;
+    }
+    if (refreshes == 2)
+        st.one_late++;
+    else
+        st.later++;
+    for (int i = 0; i < 32; i++)
+        st.late_ms[i] += g_pending_sections[i];
+    st.late_frame_ms += g_pending_ms;
+    int i = 0;
+    while (i < st.cause_count && strcmp(st.causes[i].label, g_pending_cause) != 0)
+        i++;
+    if (i == st.cause_count && st.cause_count < k_causes)
+        snprintf(st.causes[st.cause_count++].label, sizeof(st.causes[0].label), "%s", g_pending_cause);
+    if (i < st.cause_count) {
+        st.causes[i].count++;
+        if (g_pending_ms > st.causes[i].worst_ms)
+            st.causes[i].worst_ms = g_pending_ms;
+    }
 }

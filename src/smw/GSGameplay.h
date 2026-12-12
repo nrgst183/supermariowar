@@ -73,6 +73,7 @@ class GameplayState : public GameState
         void updateEditMode();
         void drawEditMode();
         bool autoTestEditScript(int frame);    // --at-role matchedit (true: it had the frame)
+        void autoTestRandomBuild(int frame);   // --at-match everything: the Map Maker's builder, at random
 
         void handleInput();
         bool updateAutoTest();

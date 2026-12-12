@@ -236,11 +236,11 @@ void CPlayer::die(PlayerDeathStyle deathStyle, bool fTeamRemoved, bool fKillCarr
 
         //If the player was a bobomb or chicken, make sure their death sprite matches
         if (diedas == 1 || (gmChicken && gmChicken->chicken() == this))
-            corpseSprite = &rm->spr_chocobo[colorID][iDeathSprite];
+            corpseSprite = &rm->chickenSkin(colorID)[iDeathSprite];
         else if (diedas == 2 || bobomb)
             corpseSprite = &rm->spr_bobomb[colorID][iDeathSprite];
         else if (diedas == 3 || shyguy)
-            corpseSprite = &rm->spr_shyguy[colorID][iDeathSprite];
+            corpseSprite = &rm->shyguySkin(colorID)[iDeathSprite];
 
         //Add eyecandy for the dead player
         if (deathStyle == PlayerDeathStyle::Shatter || frozen) {

@@ -51,7 +51,8 @@ int g_sdlx_back_buffers = 0;
 bool g_sdlx_no_audio = false;
 bool g_sdlx_fresh_cache = false;
 int g_sdlx_wanted_back_buffers = 1;
-int g_sdlx_video_mode = 0;    // (1: double buffering, 2: triple; the overlay shows it)
+int g_sdlx_video_mode = 0;
+char g_sdlx_video_desc[96] = "";    // the mode chosen, and the dashboard's settings it came from (the test report)    // (1: double buffering, 2: triple; the overlay shows it)
 
 namespace {
 constexpr int k_screen_w = 640;
@@ -109,11 +110,16 @@ bool createDevice(SDL_Renderer* renderer)
     };
     Mode modes[3];
     int modeCount = 0;
-    if (ntsc && wanted >= 1080 && (videoFlags & XC_VIDEO_FLAGS_HDTV_1080i))
+    //(720p and 1080i are 16:9: only for a TV the dashboard says is widescreen; a 4:3 one gets 480 lines)
+    const bool widescreenTv = (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) != 0;
+    if (ntsc && widescreenTv && wanted >= 1080 && (videoFlags & XC_VIDEO_FLAGS_HDTV_1080i))
         modes[modeCount++] = {1920, 1080, D3DPRESENTFLAG_INTERLACED | D3DPRESENTFLAG_WIDESCREEN, "1080i"};
-    if (ntsc && wanted >= 720 && (videoFlags & XC_VIDEO_FLAGS_HDTV_720p))
+    if (ntsc && widescreenTv && wanted >= 720 && (videoFlags & XC_VIDEO_FLAGS_HDTV_720p))
         modes[modeCount++] = {1280, 720, D3DPRESENTFLAG_PROGRESSIVE | D3DPRESENTFLAG_WIDESCREEN, "720p"};
-    modes[modeCount++] = {k_screen_w, k_screen_h, (videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? static_cast<DWORD>(D3DPRESENTFLAG_PROGRESSIVE) : 0u,
+    //(480 lines on a TV the dashboard says is widescreen: a widescreen signal, the 4:3 picture narrowed
+    //in the middle of it, which the TV stretches back to its shape. 720p and 1080i are widescreen always)
+    const DWORD wide480 = (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) ? static_cast<DWORD>(D3DPRESENTFLAG_WIDESCREEN) : 0u;
+    modes[modeCount++] = {k_screen_w, k_screen_h, ((videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? static_cast<DWORD>(D3DPRESENTFLAG_PROGRESSIVE) : 0u) | wide480,
         (videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? "480p" : "480i"};
     pp.BackBufferWidth = modes[0].w;
     pp.BackBufferHeight = modes[0].h;
@@ -172,14 +178,23 @@ bool createDevice(SDL_Renderer* renderer)
     if (FAILED(hr))
         return SDL_SetError("Direct3D_CreateDevice failed (0x%08x)", static_cast<unsigned>(hr));
     g_device_up = true;
-    //(the picture: 4:3, as tall as the display, in the middle)
+    //(the picture: 4:3, as tall as the display, in the middle; 480 lines widescreen: three quarters of
+    //its width, which the TV stretches to 16:9)
     g_out_w = static_cast<int>(pp.BackBufferWidth);
     g_out_h = static_cast<int>(pp.BackBufferHeight);
     g_pic_h = static_cast<float>(g_out_h);
-    g_pic_w = g_out_h == k_screen_h ? static_cast<float>(g_out_w) : static_cast<float>(g_out_h) * 4.0f / 3.0f;
+    if (g_out_h == k_screen_h)
+        g_pic_w = (pp.Flags & D3DPRESENTFLAG_WIDESCREEN) ? static_cast<float>(g_out_w) * 0.75f : static_cast<float>(g_out_w);
+    else
+        g_pic_w = static_cast<float>(g_out_h) * 4.0f / 3.0f;
     g_pic_x = (static_cast<float>(g_out_w) - g_pic_w) * 0.5f;
     g_pic_y = 0.0f;
-    sdlx_log("[xbox] Video: %d x %d%s\n", g_out_w, g_out_h, (pp.Flags & D3DPRESENTFLAG_INTERLACED) ? " interlaced" : (pp.Flags & D3DPRESENTFLAG_PROGRESSIVE) ? " progressive" : "");
+    snprintf(g_sdlx_video_desc, sizeof(g_sdlx_video_desc), "%d x %d%s%s (dashboard: %s%s%s%s)", g_out_w, g_out_h,
+        (pp.Flags & D3DPRESENTFLAG_INTERLACED) ? " interlaced" : (pp.Flags & D3DPRESENTFLAG_PROGRESSIVE) ? " progressive" : "",
+        (pp.Flags & D3DPRESENTFLAG_WIDESCREEN) ? " widescreen" : "",
+        (videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? "480p " : "", (videoFlags & XC_VIDEO_FLAGS_HDTV_720p) ? "720p " : "",
+        (videoFlags & XC_VIDEO_FLAGS_HDTV_1080i) ? "1080i " : "", (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) ? "widescreen" : "4:3");
+    sdlx_log("[xbox] Video: %s\n", g_sdlx_video_desc);
 
     D3DVIEWPORT8 vp;
     ZeroMemory(&vp, sizeof(vp));
@@ -272,7 +287,8 @@ void drawQuad(D3DTexture* texture)
     // overscan, gfx_setscreenscale), or an HD mode's (the 640 x 480 picture scaled up, bars at the
     // sides): the border black, and the picture filtered, not point sampled
     const bool hd = g_out_w != k_screen_w || g_out_h != k_screen_h;
-    const bool scaled = hd || (g_dst.w > 0 && (g_dst.w < k_screen_w || g_dst.h < k_screen_h));
+    const bool narrowed = !hd && g_pic_w != static_cast<float>(g_out_w);    //(480 lines widescreen)
+    const bool scaled = hd || narrowed || (g_dst.w > 0 && (g_dst.w < k_screen_w || g_dst.h < k_screen_h));
     const bool inset = g_dst.w > 0 && (g_dst.w < k_screen_w || g_dst.h < k_screen_h);
     const float sx = g_pic_w / static_cast<float>(k_screen_w), sy = g_pic_h / static_cast<float>(k_screen_h);
     const float x0 = g_pic_x + (inset ? g_dst.x : 0.0f) * sx - 0.5f, y0 = g_pic_y + (inset ? g_dst.y : 0.0f) * sy - 0.5f;
@@ -605,6 +621,15 @@ bool SDL_RenderPresent(SDL_Renderer* renderer)
     while (fence && D3DDevice_IsFencePending(fence))
         Sleep(1);
     const Uint64 swap_end = sdlx_cycles();
+    {
+        //(the refreshes since the last present: the video chip's own count)
+        static UINT lastVBlank = 0;
+        D3DFIELD_STATUS field;
+        D3DDevice_GetDisplayFieldStatus(&field);
+        if (lastVBlank != 0)
+            sdlx_overlay_vblanks(field.VBlankCount - lastVBlank);
+        lastVBlank = field.VBlankCount;
+    }
     sdlx_overlay_presented(swap_end - copy_start);
     g_sdlx_profile.copy = g_sdlx_profile.copy + (swap_start - copy_start);
     g_sdlx_profile.swap = g_sdlx_profile.swap + (swap_end - swap_start);

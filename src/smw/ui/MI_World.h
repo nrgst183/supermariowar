@@ -29,6 +29,10 @@ public:
     void DisplayTeamControlAnnouncement();
 
     void SetCurrentStageToCompleted(short iWinningTeam);
+    short ControllingTeam() const { return iControllingTeam; }
+    //(the whole screen is the map: no menu focus frame round it (drawn every frame over the whole
+    //screen, it was most of a world map frame on the Xbox); its box is for the mouse)
+    bool DrawsFocusFrame() const override { return false; }
     // For logs (--autotest)
     std::string DebugState() const;
     // A team's item popup is open (--autotest closes it again)

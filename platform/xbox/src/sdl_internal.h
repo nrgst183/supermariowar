@@ -37,7 +37,11 @@ extern bool g_sdlx_fresh_cache;    // --xbox-fresh-cache: the cache drive format
 
 // The debug overlay (sdl_overlay.cpp): a frame begins presenting (the game's work is done), the
 // present's own time (cycles), and the overlay drawn into the frame's pixels (when it's on)
+extern char g_sdlx_video_desc[96];
 void sdlx_overlay_frame();
+// After a present: the screen refreshes since the last one (1: every refresh had a new frame; 2: one
+// was shown twice, a dropped frame). The test stage's counts are by these
+void sdlx_overlay_vblanks(unsigned refreshes);
 void sdlx_overlay_presented(Uint64 cycles);
 // (`bpp`: the pixels' size: 4 for X8R8G8B8, 2 for the screen's ARGB1555)
 void sdlx_overlay_draw(Uint8* pixels, int pitch, int bpp);
@@ -99,6 +103,9 @@ void sdlx_free(void* block);
 void sdlx_surface_name(SDL_Surface* surface, const char* name);
 // The `count` biggest, as "1200K name" lines; returns how many
 int sdlx_biggest_surfaces(char (*lines)[64], int count);
+// The images by folder (a name's first part: "skins", "tilesets", "blank" for the made ones), the
+// biggest first: "skins 3.1 MB (40), ..." (the test's report: where the memory was at its lowest)
+int sdlx_surface_groups(char* out, int size);
 // An ARGB8888 surface of these pixels (from sdlx_malloc) (malloc'ed, w * 4 bytes a row), which it takes over (and frees)
 SDL_Surface* sdlx_adopt_pixels(int w, int h, void* pixels);
 extern Uint64 g_sdlx_sound_bytes;

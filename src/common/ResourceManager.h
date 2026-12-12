@@ -33,6 +33,14 @@ public:
     /// A match is about to load (its map, music and sprites): on the Xbox, the menus' sprites and
     /// (unless it's World mode's) World mode's are freed first, for the 64 MB
     void freeMenuGraphicsForMatch(bool worldMatch);
+    /// The menus' backdrop, freed for a match (low memory): loaded and shaded again
+    void ensureMenuBackdrop();
+    /// The modes' skins that only their mode uses (Shy Guy Tag's Shy Guy, Chicken's chicken): low
+    /// memory keeps them only for a match of that mode (four colors, 1.4 MB each); elsewhere, made when
+    /// first used (shyguySkin, chickenSkin)
+    void prepareModeSkins(int gamemode);
+    SpriteStrip& shyguySkin(short color);
+    SpriteStrip& chickenSkin(short color);
     void ensureFullWorldGraphics();
     void freeFullWorldGraphics();
     void loadStartGraphics();
@@ -54,6 +62,7 @@ public:
     std::array<SpriteStrip, 4> spr_shyguy;
     std::array<SpriteStrip, 4> spr_chocobo;
     std::array<SpriteStrip, 4> spr_bobomb;
+    std::string modeSkinShyguyPath, modeSkinChickenPath;
 
         std::array<LoadedSpriteInfo, 4> loaded_player_sprites;
 
@@ -366,6 +375,9 @@ public:
     sfxSound		sfx_pickup;
 
     sfxMusic		backgroundmusic[6];
+private:
+    void loadMenuBackdrop();
+    std::string m_menuBackdropPath, m_menuShadePath;
 };
 
 // Defined in global.cpp

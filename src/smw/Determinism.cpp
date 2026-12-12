@@ -39,6 +39,25 @@ const Case SUITE[] = {
     {"0smw", 8, "Chicken"},
 };
 constexpr int SUITE_SIZE = static_cast<int>(sizeof(SUITE) / sizeof(SUITE[0]));
+
+// The wide suite (--at-determinism-matches N, more than the 10 above): after those, matches on these
+// maps (the busiest of tests/xbox/heavy_maps.txt, and more) in every mode (not the Map Maker), in turn
+const char* const WIDE_MAPS[] = {
+    "Volcanic Rain", "Plant Infestion", "Shy Guy Factory 2", "Petey summit", "Moby Dick", "Foltermethoden", "Clean Air",
+    "Bullet Bill Air", "Shy Guy Factory", "MileHigh Madness", "Switch 'n' Squish", "Lake Blues", "The Mausoleum",
+    "Plant Fortress", "Lunar", "Fluffy Falling", "Pirhana Playground", "Black Hole", "Castle Armada", "Secret Pirate Cove",
+    "Azul Montana", "Ghost valley", "Pipes at sea", "Occupation", "Lorry loops", "Fire Fortress", "Cross Fire",
+    "Sandy Shelter", "Death Valley", "Angry angels", "Shipwreck", "Deep Water Mace", "Blue Twilight", "Flying Fortress",
+    "Mushroom valley", "Elevating Explosives", "Reznor pit", "Log Balancing", "Snow Top", "Destroyed Planet",
+    "Tower of the Sun", "Fire Temple", "Triclyde Summit", "Der Ewige Garten", "Bowsers Castle 2", "Icy Fire Castle",
+    "Burn Yourself", "Ice Shelf", "Crevice Canyon", "Airshipz", "Clocks on Fire", "0smw",
+};
+constexpr int WIDE_MAP_COUNT = static_cast<int>(sizeof(WIDE_MAPS) / sizeof(WIDE_MAPS[0]));
+const char* const MODE_NAMES[] = {"Classic", "Frag", "Time Limit", "Jail", "Coins", "Stomp", "Eggs", "Capture the Flag",
+    "Chicken", "Tag", "Star", "Domination", "King of the Hill", "Race", "Owned", "Frenzy", "Survival", "Greed", "Health",
+    "Card Collection", "Chase", "Shy Guy Tag"};
+constexpr int WIDE_MODES = static_cast<int>(sizeof(MODE_NAMES) / sizeof(MODE_NAMES[0]));
+int g_suiteSize = SUITE_SIZE;    // the matches a pass
 constexpr int FRAMES = 1200;
 constexpr int EVERY = 60;           // the state checksum
 constexpr int FIELDS_EVERY = 10;    // the state's values one by one: what differs first, and where
@@ -91,14 +110,20 @@ struct State {
 };
 State g;
 
-const Case& caseOf(int index)
+Case caseOf(int index)
 {
-    return SUITE[((index % SUITE_SIZE) + SUITE_SIZE) % SUITE_SIZE];
+    const int k = ((index % g_suiteSize) + g_suiteSize) % g_suiteSize;
+    if (k < SUITE_SIZE)
+        return SUITE[k];
+    //(the wide suite's: the maps one after another, the modes 5 apart, so each map gets several)
+    const int w = k - SUITE_SIZE;
+    const int mode = (w * 5) % WIDE_MODES;
+    return {WIDE_MAPS[w % WIDE_MAP_COUNT], mode, MODE_NAMES[mode]};
 }
 
 std::string describe(int suiteIndex, int frame)
 {
-    const Case& c = caseOf(suiteIndex);
+    const Case c = caseOf(suiteIndex);
     char line[160];
     snprintf(line, sizeof(line), "match %d (%s, %s) at tick %d", suiteIndex + 1, c.map, c.name, frame);
     return line;
@@ -118,6 +143,49 @@ std::string firstDifference(const Sums& expected, const Sums& run, int& compared
             return describe(key.first, key.second);
     }
     return {};
+}
+
+void say(const std::string& line);
+
+// Every match of `run` with a checksum `expected` has otherwise: the match and its first such tick;
+// `compared`: the matches compared
+std::vector<std::pair<int, int>> differentMatches(const Sums& expected, const Sums& run, int& compared)
+{
+    std::vector<std::pair<int, int>> found;
+    std::map<int, bool> seen;
+    for (const auto& [key, sum] : run) {
+        auto it = expected.find(key);
+        if (it == expected.end())
+            continue;
+        seen[key.first] = true;
+        if (it->second != sum && (found.empty() || found.back().first != key.first))
+            found.push_back(key);
+    }
+    compared = static_cast<int>(seen.size());
+    return found;
+}
+
+// The matches that differ, a few to a line: "match 4 (Crevice Canyon, Race) from tick 180"
+void sayMatches(const std::vector<std::pair<int, int>>& found)
+{
+    std::string line;
+    int listed = 0;
+    for (const auto& [match, tick] : found) {
+        if (listed == 24) {
+            line += ", and " + std::to_string(found.size() - 24) + " more";
+            break;
+        }
+        const Case c = caseOf(match);
+        const std::string part = std::to_string(match + 1) + " " + c.map + "/" + c.name + " @" + std::to_string(tick);
+        if (!line.empty() && line.size() + part.size() > 90) {
+            say(line + ",");
+            line.clear();
+        }
+        line += (line.empty() ? "" : ", ") + part;
+        listed++;
+    }
+    if (!line.empty())
+        say(line);
 }
 
 std::string valueText(uint16_t id, uint32_t value)
@@ -303,11 +371,12 @@ bool configure()
     at.players = 4;
     at.humans = 0;
     at.frames = FRAMES;
-    at.matches = SUITE_SIZE * g.passes;
+    g_suiteSize = at.determinismMatches > SUITE_SIZE ? at.determinismMatches : SUITE_SIZE;
+    at.matches = g_suiteSize * g.passes;
     at.start = 0;
     if (at.seed == 0)
         at.seed = 1;
-    printf("determinism: %d matches, %d pass(es), checksums every %d ticks\n", SUITE_SIZE, g.passes, EVERY);
+    printf("determinism: %d matches, %d pass(es), checksums every %d ticks\n", g_suiteSize, g.passes, EVERY);
     g.floatTest = floatSelfTest();
     printf("determinism: %s\n", g.floatTest.c_str());
     return true;
@@ -332,7 +401,7 @@ void matchStarting(int index)
 {
     //(each match from a seed of its own: what the menus took from the random numbers before it
     //doesn't matter, and every pass plays the same matches)
-    const uint32_t seed = static_cast<uint32_t>(cmd::g_autotest.seed) * 2654435761u + static_cast<uint32_t>(index % SUITE_SIZE) + 1u;
+    const uint32_t seed = static_cast<uint32_t>(cmd::g_autotest.seed) * 2654435761u + static_cast<uint32_t>(index % g_suiteSize) + 1u;
     RandomNumberGenerator::gameplay().seed(seed);
 }
 
@@ -360,14 +429,17 @@ void checkFpu(const char* where)
 
 void sample(int index, int frame, uint64_t sum)
 {
-    if (!g.active || (frame % FIELDS_EVERY != 0 && !(index % SUITE_SIZE == 0 && frame <= EVERY_TICK_UNTIL)))
+    if (!g.active || (frame % FIELDS_EVERY != 0 && !(index % g_suiteSize == 0 && frame <= EVERY_TICK_UNTIL)))
         return;
-    const int pass = index / SUITE_SIZE;
+    const int pass = index / g_suiteSize;
     if (pass < 0 || pass >= g.passes)
         return;
-    const std::pair<int, int> key {index % SUITE_SIZE, frame};
+    const std::pair<int, int> key {index % g_suiteSize, frame};
     if (frame % EVERY == 0)
         g.runs[static_cast<size_t>(pass)][key] = sum;
+    //(the state's values: the first 10 matches' only; the Xbox's 64 MB has no room for more)
+    if (key.first >= SUITE_SIZE)
+        return;
     Sample sample;
     for (const rollback::StateField& f : rollback::stateFields()) {
         sample.ids.push_back(g_names.id(f.name, f.isFloat));
@@ -399,7 +471,7 @@ void finish()
 #else
     say("Determinism test (PC)");
 #endif
-    say(std::to_string(SUITE_SIZE) + " matches, " + std::to_string(first.size()) + " checksums a pass");
+    say(std::to_string(g_suiteSize) + " matches, " + std::to_string(first.size()) + " checksums a pass");
 
     //The same machine: every pass as the first
     for (int p = 1; p < g.passes; p++) {
@@ -407,8 +479,12 @@ void finish()
         const std::string diff = firstDifference(first, g.runs[static_cast<size_t>(p)], compared);
         if (!diff.empty()) {
             ok = false;
-            say("Run " + std::to_string(p + 1) + " vs run 1: DIFFERENT");
+            int matches = 0;
+            const auto found = differentMatches(first, g.runs[static_cast<size_t>(p)], matches);
+            say("Run " + std::to_string(p + 1) + " vs run 1: DIFFERENT in " + std::to_string(found.size()) + " of " +
+                std::to_string(matches) + " matches");
             say("from " + diff);
+            sayMatches(found);
             for (const std::string& line : g.laterDifference)
                 say(line);
         } else {
@@ -431,8 +507,11 @@ void finish()
                 say("The reference has none of these checksums");
             } else if (!diff.empty()) {
                 ok = false;
-                say("Vs the reference: DIFFERENT");
+                int matches = 0;
+                const auto found = differentMatches(reference, first, matches);
+                say("Vs the reference: DIFFERENT in " + std::to_string(found.size()) + " of " + std::to_string(matches) + " matches");
                 say("from " + diff);
+                sayMatches(found);
                 for (const std::string& line : firstFieldDifference(referenceFields, g.fields, "reference"))
                     say(line);
             } else {
@@ -484,6 +563,12 @@ bool passed()
 const std::vector<std::string>& report()
 {
     return g.report;
+}
+
+void detach()
+{
+    g.active = false;
+    g.finished = false;
 }
 
 } // namespace determinism

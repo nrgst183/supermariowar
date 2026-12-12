@@ -2,6 +2,7 @@
 
 #include "FileList.h"
 #include "Game.h"
+#include "GameModeType.h"
 #include "GameValues.h"
 #include "gfx.h"
 #include "TilesetManager.h"
@@ -132,9 +133,14 @@ void CResourceManager::loadAllSprites() {
     //bits, whose colors no longer match the palette's exactly: the Xbox showed them green)
     {
         const gfxSprite::LoadingGroup none(SpriteGroup::None);
+        modeSkinShyguyPath = shyguyPath;
+        modeSkinChickenPath = chickenPath;
         for (short k = 0; k < MAX_PLAYERS; k++) {
-            spr_shyguy[k] = LoadFullSkin(shyguyPath, k);
-            spr_chocobo[k] = LoadFullSkin(chickenPath, k);
+            //(low memory: Shy Guy's and the chicken's when their mode is played, prepareModeSkins)
+            if (!platform::lowMemory()) {
+                spr_shyguy[k] = LoadFullSkin(shyguyPath, k);
+                spr_chocobo[k] = LoadFullSkin(chickenPath, k);
+            }
             spr_bobomb[k] = LoadFullSkin(bobombPath, k);
         }
     }
@@ -369,6 +375,7 @@ void CResourceManager::loadMenuGraphics()
     //(checked: now compact, as the other images; it's drawn from only)
     if (SDL_Surface* small = platform::compactSurface(menu_shade.getSurface()))
         menu_shade = gfxSprite(SdlSurfacePtr(small), std::nullopt);
+    m_menuShadePath = convertPath("gfx/packs/menu/menu_shade.png", graphicspack);
 
     spr_scoreboard = builder("gfx/packs/menu/scoreboard.png").create();
     menu_slider_bar = builder("gfx/packs/menu/menu_slider_bar.png").create();
@@ -492,10 +499,8 @@ void CResourceManager::loadStartGraphics()
     menu_font_large = gfxFont(convertPath("gfx/packs/menu/menu_font_large.png", graphicspack));
 
     //load basic stuff
-    menu_backdrop = builder("gfx/packs/menu/menu_background.png").withoutColorKey().create();
-    //(compact, as the screen: drawn on and copied to it)
-    if (SDL_Surface* small = platform::compactSurface(menu_backdrop.getSurface()))
-        menu_backdrop = gfxSprite(SdlSurfacePtr(small), std::nullopt);
+    m_menuBackdropPath = convertPath("gfx/packs/menu/menu_background.png", graphicspack);
+    loadMenuBackdrop();
     menu_smw = builder("gfx/packs/menu/menu_smw.png").create();
     menu_version = builder("gfx/packs/menu/menu_version.png").create();
 }
@@ -528,17 +533,85 @@ void CResourceManager::loadAllGraphics()
         ensureSpotlightOverlay();
 }
 
+void CResourceManager::loadMenuBackdrop()
+{
+    menu_backdrop = ImageLoader(m_menuBackdropPath).withoutColorKey().create();
+    //(compact, as the screen: drawn on and copied to it)
+    if (SDL_Surface* small = platform::compactSurface(menu_backdrop.getSurface()))
+        menu_backdrop = gfxSprite(SdlSurfacePtr(small), std::nullopt);
+}
+
+void CResourceManager::ensureMenuBackdrop()
+{
+    if (menu_backdrop)
+        return;
+    if (!menu_shade) {
+        const gfxSprite::LoadingGroup none(SpriteGroup::None);
+        menu_shade = ImageLoader(m_menuShadePath).withAlpha(App::menuTransparency).withChangingAlpha().withoutColorKey().create();
+        if (SDL_Surface* small = platform::compactSurface(menu_shade.getSurface()))
+            menu_shade = gfxSprite(SdlSurfacePtr(small), std::nullopt);
+    }
+    loadMenuBackdrop();
+    //(shaded once, as the splash screen does)
+    SDL_Surface* const previous = blitdest;
+    blitdest = menu_backdrop.getSurface();
+    drawShade(App::menuTransparency);
+    blitdest = previous;
+}
+
 void CResourceManager::freeMenuGraphicsForMatch(bool worldMatch)
 {
     if (!platform::lowMemory())
         return;
     mapPreviewWaitForLoads();
+    //(the menus' backdrop (made again in the menus: ensureMenuBackdrop), and the shade when it's plain
+    //black: a match's shading darkens the screen in place then)
+    menu_backdrop = gfxSprite();
+    if (menu_shade_black)
+        menu_shade = gfxSprite();
     gfxSprite::unloadGroup(SpriteGroup::Menu);
     g_tilesetmanager->unloadImages();
     if (!worldMatch) {
         gfxSprite::unloadGroup(SpriteGroup::World);
         freeFullWorldGraphics();
     }
+}
+
+void CResourceManager::prepareModeSkins(int gamemode)
+{
+    if (!platform::lowMemory())
+        return;
+    const gfxSprite::LoadingGroup none(SpriteGroup::None);    //(full color: as loadAllSprites)
+    for (short k = 0; k < MAX_PLAYERS; k++) {
+        if (gamemode == game_mode_shyguytag)
+            shyguySkin(k);
+        else
+            spr_shyguy[k] = SpriteStrip();
+        if (gamemode == game_mode_chicken)
+            chickenSkin(k);
+        else
+            spr_chocobo[k] = SpriteStrip();
+    }
+}
+
+SpriteStrip& CResourceManager::shyguySkin(short color)
+{
+    SpriteStrip& strip = spr_shyguy[static_cast<size_t>(color) & 3];
+    if (!strip[0]) {
+        const gfxSprite::LoadingGroup none(SpriteGroup::None);
+        strip = LoadFullSkin(modeSkinShyguyPath, color);
+    }
+    return strip;
+}
+
+SpriteStrip& CResourceManager::chickenSkin(short color)
+{
+    SpriteStrip& strip = spr_chocobo[static_cast<size_t>(color) & 3];
+    if (!strip[0]) {
+        const gfxSprite::LoadingGroup none(SpriteGroup::None);
+        strip = LoadFullSkin(modeSkinChickenPath, color);
+    }
+    return strip;
 }
 
 bool CResourceManager::useSecondMapLayers(bool animated)

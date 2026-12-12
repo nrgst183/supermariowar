@@ -105,6 +105,7 @@ struct MemoryWatch {
     Uint64 surfacesPeak = 0;
     char where[128] = "";
     char logLine[104] = "";
+    char groups[512] = "";    // the images by folder, then
 };
 MemoryWatch g_watch;
 } // namespace
@@ -124,6 +125,7 @@ void sdlx_memory_sample()
         snprintf(g_watch.where, sizeof(g_watch.where), "%s", g_crash_context);
         const LONG next = g_log_next;
         snprintf(g_watch.logLine, sizeof(g_watch.logLine), "%s", next > 0 ? g_log_tail[(next - 1) % k_log_lines] : "");
+        sdlx_surface_groups(g_watch.groups, sizeof(g_watch.groups));
     }
 }
 
@@ -189,12 +191,12 @@ int SDL_XboxMemoryReport(char* text, int size)
     return snprintf(text, static_cast<size_t>(size),
         "Lowest free: %.1f MB, while: %s\n"
         "(the log then: %s)\n"
-        "Images then: %.1f MB (most ever: %.1f MB)\n"
-        "Now: %.1f MB free of %.0f; images %.1f MB, sounds %.1f MB",
+        "Images then: %.1f MB (most ever: %.1f MB): %s\n"
+        "Now: %.1f MB free of %.0f; images %.1f MB, sounds %.1f MB\nVideo: %s",
         static_cast<double>(g_watch.lowest) / mb, g_watch.where, g_watch.logLine,
-        static_cast<double>(g_watch.surfacesAtLowest) / mb, static_cast<double>(g_watch.surfacesPeak) / mb,
+        static_cast<double>(g_watch.surfacesAtLowest) / mb, static_cast<double>(g_watch.surfacesPeak) / mb, g_watch.groups,
         static_cast<double>(memory.dwAvailPhys) / mb, static_cast<double>(memory.dwTotalPhys) / mb,
-        static_cast<double>(g_sdlx_surface_bytes) / mb, static_cast<double>(g_sdlx_sound_bytes) / mb);
+        static_cast<double>(g_sdlx_surface_bytes) / mb, static_cast<double>(g_sdlx_sound_bytes) / mb, g_sdlx_video_desc);
 }
 
 Uint64 SDL_XboxImageBytes(void)

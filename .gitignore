@@ -1,1 +1,5 @@
 build*/
+# test runs' reports, written where the game runs
+/smw_test_report.txt
+/determinism_checksums.txt
+/determinism_result.txt

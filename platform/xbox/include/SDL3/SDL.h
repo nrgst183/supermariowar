@@ -909,6 +909,9 @@ int SDL_XboxErrorReport(char* text, int size);
 // A line at the top of every frame: the free memory now and the lowest seen, the images' and
 // sounds', and `label` (what's being tested): the memory test's readout
 void SDL_XboxSetMemoryHud(bool on, const char* label);
+/* A test stage's frames, since the last call: how late they were, and what took the time in the slow
+   ones (the profiler's sections, measured while the memory line is up), as a line of text */
+void SDL_XboxTakeSlowFrames(char* out, int size);
 // A report on the screen (the crash screen's look, `heading` in green) until a button is pressed
 void SDL_XboxShowReport(const char* heading, const char* title, const char* text);
 

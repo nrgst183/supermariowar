@@ -59,6 +59,7 @@ struct StageStats {
     int slowFrames = 0;    // over 20 ms
     int decoded = 0;
     int cached = 0;
+    std::string lateFrames;    // how late the frames were, and what took the time in the slow ones
 };
 StageStats takeStageStats();
 /// A line at the top of the screen: the memory, and `label` (the test's stage); the Xbox's

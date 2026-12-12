@@ -11,3 +11,5 @@ void drawMenuHints(const UI_Menu& menu);
 void setMenuHintsInTitle(bool inTitle);
 // The focus frame round the control the cursor is on (`modifying`: its value being changed)
 void drawMenuFocus(const UI_Control& control, bool modifying);
+// A match starts (low memory): the focus's screen-sized drawing surface freed (made again when needed)
+void releaseMenuLookSurfaces();
