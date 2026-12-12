@@ -102,8 +102,8 @@ public:
 
     void setalpha(Uint8 alpha);
 
-    int getWidth() const { return picture()->w; }
-    int getHeight() const { return picture()->h; }
+    int getWidth() const { return picture() ? picture()->w : 0; }
+    int getHeight() const { return picture() ? picture()->h : 0; }
 
     SDL_Surface* getSurface() const { return picture(); }
 
@@ -129,6 +129,7 @@ private:
     std::optional<int> m_wrap_x = std::nullopt;
     Uint8 m_bakedAlpha = 255;    // the loading alpha, made part of the pixels (ImageLoader::withAlpha)
     mutable bool m_opaque = false;    // loaded opaque all over: copied when not see-through (setalpha 255)
+    mutable Uint16 m_reloadWait = 0;  // draws to wait before loading again after a load failed (reload)
     friend class ImageLoader;
 
     void blit(const SDL_Rect* srcRect, SDL_Surface* dst, Vec2i dstPos) const;

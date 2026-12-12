@@ -221,6 +221,7 @@ gfxSprite::gfxSprite(gfxSprite&& other) noexcept
     , m_wrap_x(other.m_wrap_x)
     , m_bakedAlpha(other.m_bakedAlpha)
     , m_opaque(other.m_opaque)
+    , m_reloadWait(other.m_reloadWait)
 {
     other.untrack();
     other.m_group = SpriteGroup::None;
@@ -240,6 +241,7 @@ gfxSprite& gfxSprite::operator=(gfxSprite&& other) noexcept
     m_wrap_x = other.m_wrap_x;
     m_bakedAlpha = other.m_bakedAlpha;
     m_opaque = other.m_opaque;
+    m_reloadWait = other.m_reloadWait;
     other.m_group = SpriteGroup::None;
     track();
     return *this;
@@ -296,8 +298,22 @@ void gfxSprite::reload() const
     const std::lock_guard<std::mutex> lock(s_reloading);
     if (m_picture)
         return;
+    //(it failed lately: not every frame's draws decoding it again)
+    if (m_reloadWait > 0) {
+        m_reloadWait--;
+        return;
+    }
     const ImageLoader& from = *m_source;
-    m_picture = from.load(true);
+    //(out of memory, a low memory match on the Xbox: this one isn't drawn rather than the game
+    //stopping. It's eye candy or a sprite, the game's state doesn't depend on it, and the error is in
+    //the test's report. Tried again after a few hundred draws)
+    try {
+        m_picture = from.load(true);
+    } catch (const std::string& error) {
+        platform::log(error);
+        m_picture.reset();
+        m_reloadWait = 300;
+    }
     SDL_BlendMode mode = SDL_BLENDMODE_BLEND;
     m_opaque = m_picture && SDL_GetSurfaceBlendMode(m_picture.get(), &mode) && mode == SDL_BLENDMODE_NONE;
     if (m_picture && m_alphaSet)
@@ -337,7 +353,9 @@ void gfxSprite::draw(int x, int y, const SDL_Rect& srcRect) const
 
 void gfxSprite::blit(const SDL_Rect* srcRect, SDL_Surface* dst, Vec2i dstPos) const
 {
-    assert(picture());
+    //(not loaded: out of memory, see reload)
+    if (!picture())
+        return;
 
     SDL_Rect dstRect { dstPos.x, dstPos.y, 0, 0 };
     blitSurface(picture(), srcRect, dst, &dstRect);

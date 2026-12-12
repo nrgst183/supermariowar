@@ -3,6 +3,7 @@
 #include "gfx/Color.h"
 #include "gfx/gfxPalette.h"
 #include "gfx/gfxSDL.h"
+#include "Platform.h"
 
 #include <SDL3_image/SDL_image.h>
 
@@ -87,6 +88,12 @@ gfxSprite createSkinSurface(
     if (!SDL_SetSurfaceColorKey(out.getSurface(), true, color_key)) {
         throw std::format("Couldn't set color key for new skin surface: {}", SDL_GetError());
     }
+
+    //(compact where the platform has it, as the game's other images: 16 bits on the Xbox. A match's
+    //skins, 4 players' 10 frames in 9 colorings each and the modes' (the chicken, the shy guy), were
+    //3.4 MB in 32 bits)
+    if (SDL_Surface* compacted = platform::compactSurface(out.getSurface()))
+        return gfxSprite(SdlSurfacePtr(compacted));
 
     return out;
 }
