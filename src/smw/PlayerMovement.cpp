@@ -210,7 +210,8 @@ void CPlayer::tryFallingThroughPlatform(short movement_direction)
 
 void CPlayer::trySuperJumping(short movement_direction)
 {
-    assert(superjumptype > 0);
+    //(0: a plain note block, which bounces but gives no super jump; the jump is used up)
+    assert(superjumptype >= 0);
 
     if (superjumptype == 3) { //Kuribo's Shoe Jump
         Jump(movement_direction, 1.0f, false);

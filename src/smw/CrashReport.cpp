@@ -95,6 +95,7 @@ void installCrashReport()
     signal(SIGABRT, reportAbort);
     //(the debug runtime's asserts and checks: to stderr, not a dialog waiting for a click)
     _set_abort_behavior(0, _WRITE_ABORT_MSG | _CALL_REPORTFAULT);
+    _set_error_mode(_OUT_TO_STDERR);    //(assert() in a windowed program: a message box otherwise)
     const int kinds[] = {_CRT_WARN, _CRT_ERROR, _CRT_ASSERT};
     for (const int kind : kinds) {
         _CrtSetReportMode(kind, _CRTDBG_MODE_FILE);

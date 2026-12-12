@@ -258,13 +258,18 @@ bool sharpTarget()
     return g_sharpSurface != nullptr;
 }
 
-void drawTextured(D3DTexture* texture, float x0, float y0, float x1, float y1, float u1, float v1)
+// `inset`: texels kept off each edge of the texture (a filtered, scaled draw: its edge pixels would
+// otherwise blend in what lies past the picture: a pink line along the right and bottom edges)
+void drawTextured(D3DTexture* texture, float x0, float y0, float x1, float y1, float u1, float v1, float inset = 0.0f)
 {
+    const float u0 = inset, v0 = inset;
+    u1 -= inset;
+    v1 -= inset;
     const QuadVertex quad[4] = {
-        {x0, y0, 0.0f, 1.0f, 0.0f, 0.0f},
-        {x1, y0, 0.0f, 1.0f, u1, 0.0f},
+        {x0, y0, 0.0f, 1.0f, u0, v0},
+        {x1, y0, 0.0f, 1.0f, u1, v0},
         {x1, y1, 0.0f, 1.0f, u1, v1},
-        {x0, y1, 0.0f, 1.0f, 0.0f, v1},
+        {x0, y1, 0.0f, 1.0f, u0, v1},
     };
     D3DDevice_SetTexture(0, reinterpret_cast<D3DBaseTexture*>(texture));
     D3DDevice_DrawVerticesUP(D3DPT_QUADLIST, 4, quad, sizeof(QuadVertex));
@@ -316,9 +321,9 @@ void drawQuad(D3DTexture* texture)
         setViewport(g_out_w, g_out_h);
         D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
         D3DDevice_SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
-        drawTextured(g_sharp, x0, y0, x1, y1, static_cast<float>(k_sharp_w), static_cast<float>(k_sharp_h));
+        drawTextured(g_sharp, x0, y0, x1, y1, static_cast<float>(k_sharp_w), static_cast<float>(k_sharp_h), 0.5f);
     } else {
-        drawTextured(texture, x0, y0, x1, y1, u1, v1);
+        drawTextured(texture, x0, y0, x1, y1, u1, v1, scaled ? 0.5f : 0.0f);
     }
     D3DDevice_EndScene();
     if (scaled) {

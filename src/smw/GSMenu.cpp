@@ -669,6 +669,12 @@ void MenuState::update()
         drawProfile.emplace(prof::Section::MenuDraw);
     if (draw) {
         mCurrentMenu->Draw();
+        //(--at-world-map-only with --at-shot-dir: the world map's picture every 100 frames)
+        if (cmd::g_autotest.worldMapOnly && !cmd::g_autotest.shotDir.empty() && mCurrentMenu == mWorldMenu.get()) {
+            static int worldShots = 0;
+            if (++worldShots % 100 == 0)
+                gfx_save_screenshot(cmd::g_autotest.shotDir + "/world_" + std::to_string(worldShots / 100) + ".png");
+        }
         if (!menupanel::footerDrawn() && !wholeScreen) {
             if (mCurrentMenu == mMainMenu.get())
                 menupanel::footer(menupanel::standardPrompts(false, nullptr), mMainMenu->focusHint());
