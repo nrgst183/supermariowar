@@ -14,6 +14,13 @@ constexpr float MAX_SMOOTHED = 64.0f;
 // How much of the offset is left after each tick (0.7: a tenth after 6 ticks, ~100 ms)
 constexpr float KEEP_PER_TICK = 0.7f;
 
+// To the nearest whole pixel, as a float (not lround: on the Xbox that goes through the x87's
+// rounding switch, after which xemu rounds the SSE floats of the next ticks toward zero for a while)
+short roundedPixels(float v)
+{
+    return static_cast<short>(v + (v < 0.0f ? -0.5f : 0.5f));
+}
+
 int slotOf(const CPlayer& player)
 {
     const int id = player.getGlobalID();
@@ -116,8 +123,8 @@ void CorrectionSmoother::apply()
         auto moved = [&offset](RenderPosition position) {
             position.fx += offset.x;
             position.fy += offset.y;
-            position.ix = static_cast<short>(position.ix + static_cast<short>(std::lround(offset.x)));
-            position.iy = static_cast<short>(position.iy + static_cast<short>(std::lround(offset.y)));
+            position.ix = static_cast<short>(position.ix + roundedPixels(offset.x));
+            position.iy = static_cast<short>(position.iy + roundedPixels(offset.y));
             return position;
         };
         Saved& saved = m_saved[static_cast<size_t>(m_savedCount++)];

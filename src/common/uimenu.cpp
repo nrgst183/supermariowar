@@ -3,6 +3,7 @@
 #include "GameValues.h" // UI_Menu::SendInput
 #include "GSGameplay.h"
 #include "uicontrol.h"
+#include "DebugProfile.h"
 #include "ResourceManager.h"
 #include "ui/MI_Image.h"
 #include "ui/MI_Text.h"
@@ -159,13 +160,18 @@ void UI_Menu::Draw()
         control->Draw();
     }
 
-    if (drawFocus && m_currentFocus && m_currentFocus->IsVisible())
-        drawFocus(*m_currentFocus, fModifyingItem);
-    if (m_currentFocus && m_currentFocus->IsVisible())
-        m_currentFocus->DrawOverlay();
+    {
+        prof::Scope profile(prof::Section::MenuFocus);
+        if (drawFocus && m_currentFocus && m_currentFocus->IsVisible())
+            drawFocus(*m_currentFocus, fModifyingItem);
+        if (m_currentFocus && m_currentFocus->IsVisible())
+            m_currentFocus->DrawOverlay();
+    }
 
-    if (drawHints && m_title && m_hints)
+    if (drawHints && m_title && m_hints) {
+        prof::Scope profile(prof::Section::MenuHints);
         drawHints(*this);
+    }
 
     eyeCandy.draw();
 }

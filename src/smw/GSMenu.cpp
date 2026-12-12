@@ -676,6 +676,7 @@ void MenuState::update()
                 gfx_save_screenshot(cmd::g_autotest.shotDir + "/world_" + std::to_string(worldShots / 100) + ".png");
         }
         if (!menupanel::footerDrawn() && !wholeScreen) {
+            prof::Scope hintsProfile(prof::Section::MenuHints);
             if (mCurrentMenu == mMainMenu.get())
                 menupanel::footer(menupanel::standardPrompts(false, nullptr), mMainMenu->focusHint());
             else
@@ -737,6 +738,7 @@ void MenuState::update()
     }
 
     if (draw && game_values.screenfade > 0) {
+        prof::Scope shadeProfile(prof::Section::MenuShade);
         rm->drawShade(static_cast<Uint8>(game_values.screenfade));
     }
 

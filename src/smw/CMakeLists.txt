@@ -53,6 +53,7 @@ add_executable(smw WIN32
 	MenuLook.cpp
 	MenuLook.h
 	Determinism.cpp
+	NetSimPass.cpp
 	Determinism.h
 	MenuAutoTest.cpp
 	MenuAutoTestEditors.cpp

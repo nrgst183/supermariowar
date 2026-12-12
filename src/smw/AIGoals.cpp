@@ -339,7 +339,7 @@ void CPlayerAI::EvadeThreat(COutputControl * playerKeys, short ix, short iy)
             seen.push_back({obj->networkId(), ox, oy, now});
             dangers.push_back({ox, oy, ovx, ovy, static_cast<float>(obj->w() + PW) * 0.5f + 6.0f});
         }
-        seenHazards = std::move(seen);
+        seenHazards.assign(seen.begin(), seen.end());
 
         const LandingState state {static_cast<float>(pPlayer->ix), static_cast<float>(pPlayer->iy), pPlayer->velx, pPlayer->vely,
                                  pPlayer->inair, &g_map->platforms, false, false};

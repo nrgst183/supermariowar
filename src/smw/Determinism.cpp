@@ -1,4 +1,6 @@
 #include "Determinism.h"
+#include "GSGameplay.h"
+#include "NetSimPass.h"
 
 #include "CmdArgs.h"
 #include "path.h"
@@ -7,6 +9,7 @@
 #include "RandomNumberGenerator.h"
 #include "rollback/StateChecksum.h"
 
+#include <algorithm>
 #include <cinttypes>
 #include <cstdio>
 #include <cstring>
@@ -100,6 +103,8 @@ struct State {
     bool passed = false;
     int passes = 1;
     std::vector<Sums> runs;      // one per pass
+    bool network = false;        // the second pass is the network pass (NetSimPass.h)
+    std::vector<std::vector<InputFrame>> inputs;    // the first pass's, a match each, for it
     Fields fields;               // the first pass's
     std::vector<std::string> laterDifference;    // a later pass's first values different from the first's
     std::vector<std::string> report;
@@ -367,16 +372,19 @@ bool configure()
     g.passes = at.determinism;
     g.runs.assign(static_cast<size_t>(g.passes), {});
     g.fields.clear();
+    g.network = g.passes >= 2 && at.determinismNet;
     at.kind = cmd::AutoTestArgs::Kind::Single;
     at.players = 4;
     at.humans = 0;
     at.frames = FRAMES;
     g_suiteSize = at.determinismMatches > SUITE_SIZE ? at.determinismMatches : SUITE_SIZE;
     at.matches = g_suiteSize * g.passes;
+    g.inputs.assign(g.network ? static_cast<size_t>(g_suiteSize) : 0u, {});
     at.start = 0;
     if (at.seed == 0)
         at.seed = 1;
-    printf("determinism: %d matches, %d pass(es), checksums every %d ticks\n", g_suiteSize, g.passes, EVERY);
+    printf("determinism: %d matches, %d pass(es)%s, checksums every %d ticks\n", g_suiteSize, g.passes,
+        g.network ? " (the second over a simulated network)" : "", EVERY);
     g.floatTest = floatSelfTest();
     printf("determinism: %s\n", g.floatTest.c_str());
     return true;
@@ -455,6 +463,37 @@ void sample(int index, int frame, uint64_t sum)
     }
 }
 
+bool networkPass(int index)
+{
+    return g.active && g.network && index / std::max(1, g_suiteSize) == 1;
+}
+
+void recordInput(int index, int tick, const InputFrame& input)
+{
+    if (!g.active || !g.network || index < 0 || index >= g_suiteSize)
+        return;
+    std::vector<InputFrame>& ticks = g.inputs[static_cast<size_t>(index)];
+    if (tick == 0)
+        ticks.clear();
+    if (tick == static_cast<int>(ticks.size()))
+        ticks.push_back(input);
+}
+
+const std::vector<InputFrame>* recordedInputs(int index)
+{
+    if (!g.active || !g.network || g_suiteSize <= 0)
+        return nullptr;
+    return &g.inputs[static_cast<size_t>(index % g_suiteSize)];
+}
+
+void sampleConfirmed(int frame, uint64_t sum)
+{
+    const int index = g_autoTestMatchesDone;
+    if (!networkPass(index) || frame % EVERY != 0)
+        return;
+    g.runs[1][{index % g_suiteSize, frame}] = sum;
+}
+
 void finish()
 {
     if (!g.active || g.finished)
@@ -473,22 +512,34 @@ void finish()
 #endif
     say(std::to_string(g_suiteSize) + " matches, " + std::to_string(first.size()) + " checksums a pass");
 
-    //The same machine: every pass as the first
+    //The same machine: every pass as the first (the second over the simulated network)
     for (int p = 1; p < g.passes; p++) {
         int compared = 0;
         const std::string diff = firstDifference(first, g.runs[static_cast<size_t>(p)], compared);
-        if (!diff.empty()) {
+        const bool network = g.network && p == 1;
+        if (network) {
+            for (const std::string& line : netsim::report())
+                say(line);
+            if (!netsim::keptUp())
+                ok = false;
+        }
+        //(a pass that compared far fewer than the first's checksums hasn't really been checked)
+        if (diff.empty() && static_cast<size_t>(compared) * 10 < first.size() * 9) {
+            ok = false;
+            say("Run " + std::to_string(p + 1) + (network ? " (network)" : "") + ": only " + std::to_string(compared) + " of " +
+                std::to_string(first.size()) + " checksums to compare");
+        } else if (!diff.empty()) {
             ok = false;
             int matches = 0;
             const auto found = differentMatches(first, g.runs[static_cast<size_t>(p)], matches);
-            say("Run " + std::to_string(p + 1) + " vs run 1: DIFFERENT in " + std::to_string(found.size()) + " of " +
+            say("Run " + std::to_string(p + 1) + (network ? " (network)" : "") + " vs run 1: DIFFERENT in " + std::to_string(found.size()) + " of " +
                 std::to_string(matches) + " matches");
             say("from " + diff);
             sayMatches(found);
             for (const std::string& line : g.laterDifference)
                 say(line);
         } else {
-            say("Run " + std::to_string(p + 1) + " vs run 1: the same (" + std::to_string(compared) + " checksums)");
+            say("Run " + std::to_string(p + 1) + (network ? " (network)" : "") + " vs run 1: the same (" + std::to_string(compared) + " checksums)");
         }
     }
 

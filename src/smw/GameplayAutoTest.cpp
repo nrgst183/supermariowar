@@ -6,6 +6,7 @@
 
 #include "CmdArgs.h"
 #include "Determinism.h"
+#include "NetSimPass.h"
 #include "GameValues.h"
 #include "GSMenu.h"
 #include "map.h"
@@ -269,6 +270,10 @@ void resetAutoTestFrames()
 {
     autoTestFrames = 0;
     autoTestOverFrames = 0;
+    if (determinism::networkPass(g_autoTestMatchesDone))
+        netsim::start(determinism::recordedInputs(g_autoTestMatchesDone));
+    else
+        netsim::stop();
 }
 
 // Opt-in --autotest harness: ends the match after a frame limit (or shortly
@@ -298,10 +303,14 @@ bool GameplayState::updateAutoTest()
     if (cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Shots && cmd::g_autotest.shotsRole == "testplay" && autoTestFrames == 90 &&
             !cmd::g_autotest.norender)
         gfx_save_screenshot(cmd::g_autotest.shotsDir + "/p2_playing.png");
-    const bool autoTestEnd = autoTestFrames >= cmd::g_autotest.frames || autoTestOverFrames >= 120;
+    //(the determinism test's network pass: when every recorded tick is confirmed)
+    const bool netPass = determinism::networkPass(g_autoTestMatchesDone);
+    const bool autoTestEnd = netPass ? netsim::finished() : (autoTestFrames >= cmd::g_autotest.frames || autoTestOverFrames >= 120);
     if (autoTestEnd || autoTestFrames % 250 == 0)
         printf("atsum: frame %d %08x\n", autoTestFrames, autoTestChecksum());
-    determinism::sample(g_autoTestMatchesDone, autoTestFrames, rollback::peerChecksum());
+    //(the state after g_sim.tick ticks: the network pass's confirmed frames are counted so too)
+    if (!netPass)
+        determinism::sample(g_autoTestMatchesDone, g_sim.tick, rollback::peerChecksum());
     //(the determinism test run without drawing, fast: how far it is, on a plain screen, now and then)
     if (determinism::active() && cmd::g_autotest.norender && autoTestFrames % 300 == 1 && screen) {
         SDL_FillSurfaceRect(screen, nullptr, SDL_MapSurfaceRGB(screen, 0, 40, 104));
@@ -336,6 +345,7 @@ bool GameplayState::updateAutoTest()
     if (cmd::g_autotest.perf)
         perfstats::report(g_map->szLoadedFile, game_values.gamemode ? game_values.gamemode->gamemode : -1);
 
+    netsim::stop();
     CleanUp();
     game_values.flags.exitinggame = false;
     game_values.flags.pausegame = false;

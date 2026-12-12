@@ -34,6 +34,10 @@ enum class Section : int {
     MenuOnline,  // the menus: the online lobby's and series' handling, the theater, the editors' lobby
     WorldBlit,   // the world map: its picture copied to the screen
     WorldSprites,// the world map: its players, vehicles and popups drawn
+    MenuPreview, // the menus: a map preview drawn (the game's settings, a tour's stop)
+    MenuFocus,   // the menus: the focused control's frame (and a value being changed)
+    MenuHints,   // the menus: the title bar's hints and the footer's prompts
+    MenuShade,   // the menus: the fade to or from black
     Count
 };
 

@@ -407,6 +407,8 @@ class CMap
             }
             return false;
         }
+        /// A platform drawPlatforms(x, y, layer) draws on this layer
+        bool hasPlatformsToDraw(short layer) const { return layer >= 0 && layer < PLATFORMDRAWLAYERS && !platformdrawlayer[layer].empty(); }
         const sim::list<MovingPlatform*>& temporaryPlatforms() const { return tempPlatforms; }
 
         // Calls fn(void* data, size_t size, const char* name) for each part of

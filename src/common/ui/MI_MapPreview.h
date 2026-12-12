@@ -7,6 +7,7 @@
 #include <SDL3/SDL.h>
 
 #include <string>
+#include <vector>
 
 
 class MI_MapPreview : public UI_Control
@@ -63,6 +64,14 @@ protected:
     gfxSprite m_layers;
     bool m_layersStale = true;
     bool m_layersTop = false;
+    //A map with things moving over it: m_layers is the background and the blocks in one (no platform
+    //between them, layer 0: most), copied without looking at its pixels; and the see-through layers
+    //(the blocks, the foreground) drawn only where they have something, in runs of 16-pixel cells (on
+    //the Xbox, a blit with a color key looks at each pixel: two whole layers were most of the menu's
+    //frame). Made again with the layers (m_layersStale).
+    bool m_layersBottom = false;    // m_layers holds the background and the blocks, not all three
+    std::vector<SDL_Rect> m_blockRuns, m_foregroundRuns;
+    static std::vector<SDL_Rect> drawnRuns(SDL_Surface* layer);
 
     short iWidth, iIndent;
     std::string szMapName;

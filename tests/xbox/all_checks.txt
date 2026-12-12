@@ -6,3 +6,4 @@
 --at-determinism 2
 --at-determinism-matches 100
 "--at-determinism-ref" "D:\determinism\reference.txt"
+--xbox-fresh-cache

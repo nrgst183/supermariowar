@@ -15,10 +15,17 @@
 // every mode in turn; the same reference (its first 10 matches are the suite's), checksums only past
 // the 10. The report lists every match that differs.
 //
+// With 2 passes, the second is the NETWORK PASS (NetSimPass.h): the first pass's inputs, recorded,
+// played again by three peers (this game and two simulated ones) over a simulated network with set
+// pings and ping spikes, rolling back and re-simulating as online. Its confirmed checksums must be the
+// first pass's, and its frames must keep up with 60 Hz (--at-determinism-net 0: a plain second pass).
+//
 // The Xbox has no command line: a build with -DSMW_XBOX_DETERMINISM_TEST=ON puts the arguments
 // (tests/determinism/xbox_args.txt) and the PC's reference on its disc. The all-checks disc
 // (-DSMW_XBOX_ARGS_FILE=tests/xbox/all_checks.txt) runs the memory and frame-rate stages (--at-match
 // everything), then the wide suite, with one report at the end.
+
+#include "InputFrame.h"
 
 #include <cstdint>
 #include <string>
@@ -46,6 +53,15 @@ void checkFpu(const char* where);
 
 /// A state checksum of the match being played, `frame` ticks in
 void sample(int index, int frame, uint64_t sum);
+
+/// The network pass (see above): whether the match `index` is one of it
+bool networkPass(int index);
+/// The first pass: the input of a match's tick, kept for the network pass (in tick order)
+void recordInput(int index, int tick, const InputFrame& input);
+/// A match's recorded inputs, a tick each (the network pass plays them)
+const std::vector<InputFrame>* recordedInputs(int index);
+/// The network pass: a confirmed frame's checksum (the session's), of the match being played
+void sampleConfirmed(int frame, uint64_t sum);
 
 /// All matches played: compares, writes and prints the result
 void finish();

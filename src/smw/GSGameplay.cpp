@@ -5,6 +5,7 @@
 #include "CmdArgs.h"
 #include "DebugProfile.h"
 #include "Determinism.h"
+#include "NetSimPass.h"
 #include "eyecandy.h"
 #include "FileList.h"
 #include "GameValues.h"
@@ -769,6 +770,15 @@ void GameplayState::update()
         return;
     }
 
+    //(the determinism test's network pass: the recorded inputs, through simulated peers)
+    if (determinism::networkPass(g_autoTestMatchesDone)) {
+        if (updateAutoTest())
+            return;
+        netsim::frame();
+        lastUpdateTicked = true;
+        return;
+    }
+
 #ifdef _DEBUG
     debug_gameplay();
 #endif
@@ -819,6 +829,7 @@ void GameplayState::update()
             sim::ResimulationScope resim;
             simulateTick(input);
         } else {
+            determinism::recordInput(g_autoTestMatchesDone, g_sim.tick, input);
             runRealTick(input);
         }
         lastUpdateTicked = true;

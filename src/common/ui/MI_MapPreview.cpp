@@ -10,6 +10,7 @@
 #include "SimulationState.h"
 #include "TilesetManager.h"
 
+#include <algorithm>
 #include <vector>
 #include "objects/IO_FlameCannon.h"
 #include "objects/moving/MO_BulletBill.h"
@@ -171,6 +172,7 @@ void MI_MapPreview::Draw()
 {
     if (!m_visible)
         return;
+    prof::Scope profile(prof::Section::MenuPreview);
     if (m_released)
         Restore(true);
 
@@ -206,7 +208,7 @@ void MI_MapPreview::DrawContent()
         }
     }
     if (still) {
-        if (m_layersStale || m_layersTop != game_values.toplayer || !m_layers.getSurface()) {
+        if (m_layersStale || m_layersBottom || m_layersTop != game_values.toplayer || !m_layers.getSurface()) {
             if (!m_layers.getSurface())
                 m_layers = gfxSprite::blankScreenFormat(App::screenWidth / 2, App::screenHeight / 2);
             SDL_Surface* layers = m_layers.getSurface();
@@ -215,17 +217,39 @@ void MI_MapPreview::DrawContent()
             if (game_values.toplayer)
                 surfaceMapForeground.draw(layers, Vec2i {0, 0});
             m_layersStale = false;
+            m_layersBottom = false;
             m_layersTop = game_values.toplayer;
         }
         m_layers.draw(blitdest, rectDst);
         return;
     }
 
-    surfaceMapBackground.draw(blitdest, rectDst);
+    //(things move over it: the layers drawn each frame, the cheap way, see m_layersBottom)
+    const bool bottomInOne = !g_map->hasPlatformsToDraw(0);
+    if (m_layersStale || (bottomInOne && (!m_layersBottom || !m_layers.getSurface()))) {
+        m_blockRuns = drawnRuns(surfaceMapBlockLayer.getSurface());
+        m_foregroundRuns = drawnRuns(surfaceMapForeground.getSurface());
+        if (bottomInOne) {
+            if (!m_layers.getSurface())
+                m_layers = gfxSprite::blankScreenFormat(App::screenWidth / 2, App::screenHeight / 2);
+            surfaceMapBackground.draw(m_layers.getSurface(), Vec2i {0, 0});
+            surfaceMapBlockLayer.draw(m_layers.getSurface(), Vec2i {0, 0});
+            m_layersBottom = true;
+        }
+        m_layersStale = false;
+    }
+    auto drawRuns = [this](const gfxSprite& layer, const std::vector<SDL_Rect>& runs) {
+        for (const SDL_Rect& run : runs)
+            layer.draw(run, blitdest, Vec2i {rectDst.x + run.x, rectDst.y + run.y});
+    };
 
-    g_map->drawPlatforms(rectDst.x, rectDst.y, 0);
-
-    surfaceMapBlockLayer.draw(blitdest, rectDst);
+    if (bottomInOne && m_layersBottom) {
+        m_layers.draw(blitdest, rectDst);
+    } else {
+        surfaceMapBackground.draw(blitdest, rectDst);
+        g_map->drawPlatforms(rectDst.x, rectDst.y, 0);
+        drawRuns(surfaceMapBlockLayer, m_blockRuns);
+    }
 
     g_map->drawPlatforms(rectDst.x, rectDst.y, 1);
 
@@ -247,10 +271,61 @@ void MI_MapPreview::DrawContent()
     g_map->drawPlatforms(rectDst.x, rectDst.y, 2);
 
     if (game_values.toplayer)
-        surfaceMapForeground.draw(blitdest, rectDst);
+        drawRuns(surfaceMapForeground, m_foregroundRuns);
 
     g_map->drawPlatforms(rectDst.x, rectDst.y, 3);
     g_map->drawPlatforms(rectDst.x, rectDst.y, 4);
+}
+
+// The parts of a see-through layer (magenta: see-through) that have something: in rows of 16-pixel
+// cells, the runs of cells with a pixel that isn't the see-through magenta
+std::vector<SDL_Rect> MI_MapPreview::drawnRuns(SDL_Surface* layer)
+{
+    std::vector<SDL_Rect> runs;
+    if (!layer)
+        return runs;
+    constexpr int CELL = 16;
+    const int bpp = SDL_BYTESPERPIXEL(layer->format);
+    if (bpp != 2 && bpp != 4) {
+        runs.push_back({0, 0, layer->w, layer->h});    //(another format: all of it, as before)
+        return runs;
+    }
+    const Uint32 key = SDL_MapSurfaceRGB(layer, 255, 0, 255);
+    const SDL_PixelFormatDetails* details = SDL_GetPixelFormatDetails(layer->format);
+    const Uint32 rgb = details ? (details->Rmask | details->Gmask | details->Bmask) : 0xFFFFFFFFu;
+    if (SDL_MUSTLOCK(layer))
+        SDL_LockSurface(layer);
+    const int cols = (layer->w + CELL - 1) / CELL;
+    for (int cy = 0; cy < layer->h; cy += CELL) {
+        const int h = std::min(CELL, layer->h - cy);
+        int runStart = -1;
+        for (int c = 0; c <= cols; c++) {
+            bool drawn = false;
+            if (c < cols) {
+                const int x0 = c * CELL, x1 = std::min(x0 + CELL, layer->w);
+                for (int y = cy; y < cy + h && !drawn; y++) {
+                    const Uint8* row = static_cast<const Uint8*>(layer->pixels) + static_cast<ptrdiff_t>(y) * layer->pitch;
+                    for (int x = x0; x < x1; x++) {
+                        const Uint32 p = bpp == 4 ? reinterpret_cast<const Uint32*>(row)[x] : reinterpret_cast<const Uint16*>(row)[x];
+                        if ((p & rgb) != (key & rgb)) {
+                            drawn = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (drawn && runStart < 0)
+                runStart = c;
+            if (!drawn && runStart >= 0) {
+                const int x0 = runStart * CELL;
+                runs.push_back({x0, cy, std::min(c * CELL, layer->w) - x0, h});
+                runStart = -1;
+            }
+        }
+    }
+    if (SDL_MUSTLOCK(layer))
+        SDL_UnlockSurface(layer);
+    return runs;
 }
 
 void MI_MapPreview::LoadCurrentMap()

@@ -184,10 +184,10 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
                 platform::takeStageStats();    //(the stages' count from the first)
             }
             afterDeterminism = false;
-            //(--at-stage N: that one only)
+            //(--at-stage N[,M...]: those only)
             do
                 ++stage;
-            while (at.onlyStage > 0 && stage < STAGES && stage != at.onlyStage - 1);
+            while (at.onlyStages && stage < STAGES && !(at.onlyStages & (1u << stage)));
             if (stage >= STAGES)
                 return MENU_CODE_EXIT_APPLICATION;
             //(the all-checks run: before the last stage (the menus' random keys, which may quit), the

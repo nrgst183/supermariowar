@@ -438,7 +438,10 @@ void RollbackSession::sendInputs(uint32_t nowMs)
         const int start = std::max(peer.acked, m_localReceived - INPUT_HISTORY + 1);
         const int count = std::clamp(m_localReceived - start, 0, net::MAX_INPUT_FRAMES_PER_PACKET);
         //(in 1/64 frames: time sync slows the clock for fractions of a frame)
-        const int advantage = static_cast<int>(std::lround(std::clamp(localAdvantage(peer, nowMs), -500.0f, 500.0f) * 64.0f));
+        //(rounded as a float, not with lround: on the Xbox that goes through the x87's rounding switch,
+        //after which xemu rounds the SSE floats of the ticks that follow toward zero for a while)
+        const float scaled = std::clamp(localAdvantage(peer, nowMs), -500.0f, 500.0f) * 64.0f;
+        const int advantage = static_cast<int>(scaled + (scaled < 0.0f ? -0.5f : 0.5f));
         const uint32_t hold = peer.echoTime ? static_cast<uint32_t>(std::max(0, msDiff(nowMs, peer.echoReceivedMs))) : 0;
 
         //The inputs: as they are, or as runs of the same input when that is shorter

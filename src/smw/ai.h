@@ -209,7 +209,10 @@ private:
         float x, y;
         int tick;
     };
-    std::vector<SeenHazard> seenHazards;
+    //(in the simulation's arena, as the player it is part of: a snapshot restores it with them. A
+    //std::vector's buffer outside it, freed when the player went and the snapshot brought back,
+    //was freed again when a rollback's re-simulation removed the player again)
+    sim::vector<SeenHazard> seenHazards;
     // A jump at a ? block (from under it) in progress: the block, and the tick of the jump; kept at
     // until we're down again (switching to a player mid-jump let go of jump: short, a miss)
     CObject* boxJumpBlock = nullptr;

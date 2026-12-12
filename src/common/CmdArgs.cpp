@@ -209,7 +209,16 @@ Args parse_args(int argc, char* argv[])
             else if (arg == "--at-determinism") at.determinism = atoi(val.c_str());
             else if (arg == "--at-determinism-ref") at.determinismRef = val;
             else if (arg == "--at-determinism-matches") at.determinismMatches = atoi(val.c_str());
-            else if (arg == "--at-stage") at.onlyStage = atoi(val.c_str());
+            else if (arg == "--at-determinism-net") at.determinismNet = atoi(val.c_str()) != 0;
+            else if (arg == "--at-stage") {
+                for (size_t from = 0; from < val.size();) {
+                    const size_t comma = (std::min)(val.find(',', from), val.size());
+                    const int n = atoi(val.substr(from, comma - from).c_str());
+                    if (n >= 1 && n <= 32)
+                        at.onlyStages |= 1u << (n - 1);
+                    from = comma + 1;
+                }
+            }
             else if (arg == "--at-world-map-only") at.worldMapOnly = atoi(val.c_str()) != 0;
             else if (arg == "--at-determinism-out") at.determinismOut = val;
             else if (arg == "--at-norender") at.norender = atoi(val.c_str()) != 0;

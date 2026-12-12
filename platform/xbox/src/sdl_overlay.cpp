@@ -118,6 +118,7 @@ struct SlowCause {
     char label[96] = "";
     Uint32 count = 0;
     double worst_ms = 0;
+    double ms[32] = {};    // its frames' time in each section (sections by number)
 };
 constexpr int k_causes = 12;
 struct StageFrames {
@@ -983,9 +984,25 @@ void SDL_XboxTakeSlowFrames(char* out, int size)
         }
     }
     int n = snprintf(out, size, "%u on time, %u dropped one refresh, %u dropped more", st.on_time, st.one_late, st.later);
-    for (int i = 0; i < st.cause_count && i < 3 && n > 0 && n < size; i++)
-        n += snprintf(out + n, size - n, "%s%s %u (worst %.0f ms)", i == 0 ? "; late: " : ", ", st.causes[i].label,
-            st.causes[i].count, st.causes[i].worst_ms);
+    for (int i = 0; i < st.cause_count && i < 3 && n > 0 && n < size; i++) {
+        const SlowCause& c = st.causes[i];
+        n += snprintf(out + n, size - n, "%s%s %u (worst %.0f ms", i == 0 ? "; late: " : ", ", c.label, c.count, c.worst_ms);
+        //(its frames' average in their biggest sections: where its time goes)
+        bool used[32] = {};
+        for (int pick = 0; pick < 4 && n > 0 && n < size; pick++) {
+            int best = -1;
+            for (int k = 0; k < k_sections && k < 32; k++) {
+                if (g.sections[k].name && !used[k] && c.ms[k] >= 0.05 * c.count && (best < 0 || c.ms[k] > c.ms[best]))
+                    best = k;
+            }
+            if (best < 0)
+                break;
+            used[best] = true;
+            n += snprintf(out + n, size - n, "%s%s %.1f", pick == 0 ? "; " : " ", g.sections[best].name, c.ms[best] / c.count);
+        }
+        if (n > 0 && n < size)
+            n += snprintf(out + n, size - n, ")");
+    }
     //(the late frames' average: the whole, and each section's, the biggest first)
     const Uint32 late = st.one_late + st.later;
     if (late > 0 && n > 0 && n < size) {
@@ -1032,5 +1049,7 @@ void sdlx_overlay_vblanks(unsigned refreshes)
         st.causes[i].count++;
         if (g_pending_ms > st.causes[i].worst_ms)
             st.causes[i].worst_ms = g_pending_ms;
+        for (int k = 0; k < 32; k++)
+            st.causes[i].ms[k] += g_pending_sections[k];
     }
 }
