@@ -284,6 +284,10 @@ bool heardRecently(const sfxSound* sound, int tick, Uint32 now)
 
 bool sfxSound::play()
 {
+    //(none loaded: an announcer's "[none]", or one not loaded for this match: silence, not a track
+    //asked to play nothing)
+    if (!m_audio)
+        return false;
     const Uint32 current_time = SDL_GetTicks();
     int tick = sim::detail::shownTick;
     if (sim::isResimulating()) {
@@ -318,7 +322,7 @@ void sfxSound::ownChannel(MIX_Track* track, size_t idx)
 
 void sfxSound::playLoop(int loops)
 {
-    if (sim::isResimulating())
+    if (sim::isResimulating() || !m_audio)
         return;
 
     const auto [track_ptr, track_idx] = s_audiosys->playAsEffect(m_audio, loops, m_long);

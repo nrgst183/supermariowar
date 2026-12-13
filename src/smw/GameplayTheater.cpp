@@ -537,6 +537,12 @@ bool testScripts(Theater& th, const replay::PlaybackStatus& status)
     if (cmd::g_autotest.everything && cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::History) {
         static int frames = 0;
         static uint32_t rng = 777;
+        //(each replay from its start: one that ended by itself left its count behind, and the next was cut short)
+        static int playback = -1;
+        if (playback != replay::playbacksStarted()) {
+            playback = replay::playbacksStarted();
+            frames = 0;
+        }
         ++frames;
         if (frames % 90 == 0)
             th.speedChange = (frames / 90) % 3 == 0 ? -1 : 1;

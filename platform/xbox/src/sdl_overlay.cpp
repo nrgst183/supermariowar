@@ -729,6 +729,87 @@ void drawMemoryHud(Uint8* pixels, int pitch)
 }
 } // namespace
 
+namespace {
+// The test strip: a status line and the log's last lines (repeats counted on one line, not scrolled)
+constexpr int k_test_lines = 4;
+constexpr int k_test_h = 6 + 12 + k_line_h * k_test_lines + 4;
+constexpr int k_test_y = k_screen_h - 12 - k_test_h;    //(above a TV's overscan)
+bool g_test_hud = false;
+volatile LONG g_test_dirty = 1;
+char g_test_status[120] = "";
+struct TestLine {
+    char text[100];
+    int count;
+    bool error;
+};
+TestLine g_test_log[k_test_lines] = {};
+int g_test_log_count = 0;
+int g_test_errors = 0;
+
+void testAppend(const char* text, bool error)
+{
+    if (error)
+        g_test_errors++;
+    if (g_test_log_count > 0) {
+        TestLine& last = g_test_log[(g_test_log_count - 1) % k_test_lines];
+        if (strncmp(last.text, text, sizeof(last.text) - 1) == 0) {
+            last.count++;
+            g_test_dirty = 1;
+            return;
+        }
+    }
+    TestLine& line = g_test_log[g_test_log_count % k_test_lines];
+    snprintf(line.text, sizeof(line.text), "%s", text);
+    line.count = 1;
+    line.error = error;
+    g_test_log_count++;
+    g_test_dirty = 1;
+}
+
+void drawTestStrip(Uint8* pixels, int pitch)
+{
+    const Canvas c {pixels, pitch};
+    c.fill(0, 0, k_screen_w, k_test_h, 0xFF101830u);
+    c.fill(0, 0, k_screen_w, 1, k_dim);
+    int x = c.text(16, 6, k_white, g_test_status);
+    char errors[32];
+    snprintf(errors, sizeof(errors), "ERRORS %d", g_test_errors);
+    c.text(SDL_max(x + 12, k_screen_w - 96), 6, g_test_errors ? k_red : k_green, errors);
+    const int shown = SDL_min(g_test_log_count, k_test_lines);
+    if (shown == 0)
+        c.text(16, 18, k_dim, "(no errors)");
+    for (int i = 0; i < shown; i++) {
+        const TestLine& line = g_test_log[(g_test_log_count - shown + i) % k_test_lines];
+        char text[120];
+        if (line.count > 1)
+            snprintf(text, sizeof(text), "%s  (x%d)", line.text, line.count);
+        else
+            snprintf(text, sizeof(text), "%s", line.text);
+        c.text(16, 18 + i * k_line_h, line.error ? k_red : k_yellow, text);
+    }
+}
+} // namespace
+
+void sdlx_test_note_error(const char* text)
+{
+    testAppend(text, true);
+}
+
+void SDL_XboxSetTestStatus(const char* line)
+{
+    g_test_hud = true;
+    if (strncmp(g_test_status, line ? line : "", sizeof(g_test_status) - 1) != 0) {
+        snprintf(g_test_status, sizeof(g_test_status), "%s", line ? line : "");
+        g_test_dirty = 1;
+    }
+}
+
+void SDL_XboxTestLog(const char* line)
+{
+    sdlx_log("[test] %s\n", line ? line : "");
+    testAppend(line ? line : "", true);
+}
+
 void SDL_XboxSetMemoryHud(bool on, const char* label)
 {
     g_memory_hud = on;
@@ -755,6 +836,21 @@ void sdlx_overlay_draw(Uint8* pixels, int pitch, int bpp)
         }
         for (int y = 0; y < k_hud_h; y++)
             memcpy(pixels + static_cast<size_t>(y) * pitch, strip + static_cast<size_t>(y) * stripPitch, static_cast<size_t>(stripPitch));
+    }
+    if (g_test_hud) {
+        //(as the memory line: drawn into a strip of its own when it changes, the strip copied onto each frame)
+        static Uint8 strip[k_screen_w * 4 * k_test_h];
+        static int stripBpp = 0;
+        const int stripPitch = k_screen_w * bpp;
+        if (stripBpp != bpp || InterlockedExchange(&g_test_dirty, 0)) {
+            const Uint64 hudStart = sdlx_cycles();
+            stripBpp = bpp;
+            drawTestStrip(strip, stripPitch);
+            g_hud_cycles += sdlx_cycles() - hudStart;
+        }
+        for (int y = 0; y < k_test_h; y++)
+            memcpy(pixels + static_cast<size_t>(k_test_y + y) * pitch, strip + static_cast<size_t>(y) * stripPitch,
+                   static_cast<size_t>(stripPitch));
     }
     if (!g_sdlx_overlay)
         return;

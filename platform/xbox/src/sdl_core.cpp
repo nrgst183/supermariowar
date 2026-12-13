@@ -146,6 +146,7 @@ void sdlx_note_error(const char* text)
     if (strstr(text, "doesn't have a colorkey"))
         return;
     g_error_total++;
+    sdlx_test_note_error(text);
     for (int i = 0; i < g_error_kinds; i++) {
         if (strncmp(g_errors[i].text, text, sizeof(g_errors[i].text) - 1) == 0) {
             g_errors[i].count++;

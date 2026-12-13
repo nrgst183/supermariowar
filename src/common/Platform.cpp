@@ -104,6 +104,16 @@ void perfFlush(const std::string& heading)
     SDL_XboxPerfDumpFlush(heading.c_str());
 }
 
+void setTestStatus(const std::string& line)
+{
+    SDL_XboxSetTestStatus(line.c_str());
+}
+
+void testLog(const std::string& line)
+{
+    SDL_XboxTestLog(line.c_str());
+}
+
 void setMemoryHud(bool on, const std::string& label)
 {
     SDL_XboxSetMemoryHud(on, label.c_str());
@@ -192,6 +202,12 @@ void setVideoMode(int) {}
 void perfFlush(const std::string&) {}
 
 void setMemoryHud(bool, const std::string&) {}
+void setTestStatus(const std::string&) {}
+
+void testLog(const std::string& line)
+{
+    fprintf(stderr, "test: %s\n", line.c_str());
+}
 
 std::string memoryReport()
 {

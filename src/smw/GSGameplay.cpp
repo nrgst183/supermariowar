@@ -302,6 +302,14 @@ void GameplayState::onEnterState()
     //(a crash report says what was played)
     platform::setCrashContext(std::format("{}: {}, {}", replay::playing() ? "A replay" : "A match",
         maplist ? maplist->currentShortmapname() : "", game_values.gamemode ? game_values.gamemode->GetModeName() : ""));
+    //(a test run: what's played now, on its strip)
+    if (cmd::g_autotest.enabled) {
+        const std::string which = determinism::active()
+            ? determinism::describe(g_autoTestMatchesDone)
+            : std::format("{} {} of {}", replay::playing() ? "Replay" : "Match", g_autoTestMatchesDone + 1, cmd::g_autotest.matches);
+        platform::setTestStatus(std::format("{}: {}, {}", which, maplist ? maplist->currentShortmapname() : "",
+            game_values.gamemode ? game_values.gamemode->GetModeName() : ""));
+    }
     //(low memory: the menus' graphics went as the match was set up; the match's sprites are loaded now,
     //not one by one as they're first drawn)
     if (platform::lowMemory()) {
@@ -820,6 +828,9 @@ void GameplayState::update()
                 input.players[slot] = matchedit::inputByte(slot, slot, input.players[slot]);
         if (cmd::g_autotest.enabled && cmd::g_autotest.humans > 0)
             input = autoTestHumanInput();
+        //(the FPUs settled first, as each tick settles them: what ran since the last tick (drawing, a test's
+        //sampling) may have left them otherwise, and the AI's choices would round differently)
+        platform::settleFpu(nullptr, nullptr);
         //The CPU players' buttons: their AI runs here, outside the simulation
         for (int slot = 0; slot < INPUT_MAX_PLAYERS; slot++) {
             if (cpudriver::playsByInput(slot))

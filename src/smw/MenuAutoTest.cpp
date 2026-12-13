@@ -217,6 +217,8 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
                 determinismRan = true;
                 stage--;
                 printf("autotest: the stages done; the determinism test\n");
+                platform::setTestStatus("The determinism test");
+                platform::setVideoMode(480);    //(its matches as fast as they go: the least to send out)
                 platform::setMemoryHud(false, "");
                 cmd::g_autotest.norender = true;
                 g_autoTestMatchesDone = 0;
@@ -248,6 +250,7 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             printf("autotest: %s\n", label.c_str());
             loadlog::mark(label.c_str());
             platform::setMemoryHud(true, label);
+            platform::setTestStatus(label);
         }
     }
 
@@ -306,9 +309,14 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
         //(the theater counts a replay done when it leaves it; one that won't play counts too)
         static int frames = 0;
         static int asked = -1;
+        static int startedBefore = 0;
         if (asked >= 0 && asked == g_autoTestMatchesDone && game_values.appstate == AppState::Menu && frames > 40) {
             ++g_autoTestMatchesDone;
-            printf("autotest: a replay didn't play\n");
+            //(one shorter than the stage's frames ran to its end and came back by itself: done too)
+            if (replay::playbacksStarted() == startedBefore) {
+                printf("autotest: a replay didn't play\n");
+                platform::testLog("The theater: a replay didn't play");
+            }
         }
         if (asked >= 0 && asked != g_autoTestMatchesDone) {
             asked = -1;
@@ -321,6 +329,7 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             game_values.playerInput.outputControls[0].menu_down.fPressed = true;
         if (frames == 40) {
             asked = g_autoTestMatchesDone;
+            startedBefore = replay::playbacksStarted();
             return MENU_CODE_HISTORY_PLAY_REPLAY;
         }
         return MENU_CODE_NONE;

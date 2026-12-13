@@ -137,6 +137,7 @@ bool MenuState::HandleMenuCode(MenuCodeEnum code, bool& fGenerateMapThumbs)
         const std::string replayFile = mMatchHistoryMenu->miHistory->selectedReplay();
         if (!replay::startPlayback(replayFile, error)) {
             mMatchHistoryMenu->miHistory->setMessage("Can't play it: " + error);
+            platform::testLog("The theater: can't play " + replayFile + ": " + error);    //(a test run: on its strip)
         } else {
             //(picked from the lobby: the others watch it too)
             rollback::NetGame& net = rollback::NetGame::instance();

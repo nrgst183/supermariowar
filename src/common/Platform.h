@@ -69,6 +69,10 @@ void perfNote(const std::string& line);
 void perfFlush(const std::string& heading);
 /// A line at the top of the screen: the memory, and `label` (the test's stage); the Xbox's
 void setMemoryHud(bool on, const std::string& label);
+/// A test run's status (what's played now: the stage, the match, its map and mode) and its log (errors
+/// and failures as they happen): a strip at the bottom of the screen on the Xbox; elsewhere printed
+void setTestStatus(const std::string& line);
+void testLog(const std::string& line);
 /// The memory and the errors seen, as text (empty where not known)
 std::string memoryReport();
 std::string errorReport();

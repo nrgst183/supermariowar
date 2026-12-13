@@ -3,6 +3,7 @@
 #include "NetSimPass.h"
 
 #include "CmdArgs.h"
+#include "GameValues.h"
 #include "path.h"
 #include "Platform.h"
 #include "SimulationState.h"
@@ -13,6 +14,7 @@
 #include <cinttypes>
 #include <cstdio>
 #include <cstring>
+#include <format>
 #include <fstream>
 #include <map>
 #include <sstream>
@@ -107,6 +109,7 @@ struct State {
     std::vector<std::vector<InputFrame>> inputs;    // the first pass's, a match each, for it
     Fields fields;               // the first pass's
     std::vector<std::string> laterDifference;    // a later pass's first values different from the first's
+    int reportedMatch = -1;      // the last match whose difference went to the test's log (one line a match)
     std::vector<std::string> report;
     std::map<std::pair<unsigned, unsigned>, long> fpuSeen;    // (x87 control word, MXCSR) -> ticks
     std::map<std::string, long> fpuChanged;    // a tick's points where the modes weren't the simulation's -> times
@@ -435,6 +438,29 @@ void checkFpu(const char* where)
     }
 }
 
+namespace {
+// A later pass's checksum different from the first pass's: onto the test's log at once (the screen's
+// strip), not only in the result at the end
+void noteDifference(int pass, const std::pair<int, int>& key, uint64_t sum)
+{
+    const Sums& first = g.runs.front();
+    const auto it = first.find(key);
+    if (it == first.end() || it->second == sum || g.reportedMatch == key.first)
+        return;
+    g.reportedMatch = key.first;
+    const Case c = caseOf(key.first);
+    platform::testLog(std::format("Determinism: pass {}{} differs from pass 1: match {} ({}, {}) at tick {}", pass + 1,
+        networkPass(pass * g_suiteSize) ? " (network)" : "", key.first + 1, c.map, c.name, key.second));
+}
+} // namespace
+
+std::string describe(int index)
+{
+    const int suite = std::max(1, g_suiteSize);
+    return std::format("Determinism pass {}/{}{}: match {} of {}", index / suite + 1, g.passes,
+        networkPass(index) ? " (network)" : "", index % suite + 1, suite);
+}
+
 void sample(int index, int frame, uint64_t sum)
 {
     if (!g.active || (frame % FIELDS_EVERY != 0 && !(index % g_suiteSize == 0 && frame <= EVERY_TICK_UNTIL)))
@@ -443,10 +469,14 @@ void sample(int index, int frame, uint64_t sum)
     if (pass < 0 || pass >= g.passes)
         return;
     const std::pair<int, int> key {index % g_suiteSize, frame};
-    if (frame % EVERY == 0)
+    if (frame % EVERY == 0) {
         g.runs[static_cast<size_t>(pass)][key] = sum;
-    //(the state's values: the first 10 matches' only; the Xbox's 64 MB has no room for more)
-    if (key.first >= SUITE_SIZE)
+        if (pass > 0)
+            noteDifference(pass, key, sum);
+    }
+    //(the state's values: the first 10 matches' every 10 ticks, the others' with each checksum (every 60):
+    //a difference in any match says what differs, in the Xbox's 64 MB)
+    if (key.first >= SUITE_SIZE && frame % EVERY != 0)
         return;
     Sample sample;
     for (const rollback::StateField& f : rollback::stateFields()) {
@@ -460,6 +490,9 @@ void sample(int index, int frame, uint64_t sum)
         Fields one;
         one[key] = std::move(sample);
         g.laterDifference = firstFieldDifference(g.fields, one, "run 1");
+        //(what differs, on the test's strip at once)
+        for (size_t i = 0; i < g.laterDifference.size() && i < 3; i++)
+            platform::testLog("Determinism: " + g.laterDifference[i]);
     }
 }
 
@@ -491,7 +524,9 @@ void sampleConfirmed(int frame, uint64_t sum)
     const int index = g_autoTestMatchesDone;
     if (!networkPass(index) || frame % EVERY != 0)
         return;
-    g.runs[1][{index % g_suiteSize, frame}] = sum;
+    const std::pair<int, int> key {index % g_suiteSize, frame};
+    g.runs[1][key] = sum;
+    noteDifference(1, key, sum);
 }
 
 void finish()
@@ -499,8 +534,10 @@ void finish()
     if (!g.active || g.finished)
         return;
     g.finished = true;
-    //(the matches may have run without drawing, fast: the result is drawn)
+    //(the matches may have run without drawing, fast: the result is drawn, in the player's video mode again
+    //(the test ran at 480 lines: less for each frame to scale and send out))
     cmd::g_autotest.norender = false;
+    platform::setVideoMode(game_values.videomode);
     const cmd::AutoTestArgs& at = cmd::g_autotest;
     const Sums& first = g.runs.front();
     bool ok = !first.empty();

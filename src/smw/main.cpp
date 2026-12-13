@@ -612,7 +612,9 @@ void main_game()
     }
 
     //(a TV's overscan: the picture smaller, as the Graphics options say)
-    platform::setVideoMode(game_values.videomode);    //(the Xbox: the Resolution option's, if it isn't the best)
+    //(the Xbox: the Resolution option's, if it isn't the best; the determinism test's run: 480 lines, the
+    //least for each frame to scale and send out)
+    platform::setVideoMode(determinism::active() ? 480 : game_values.videomode);
     gfx_setpicturesize(game_values.screensize, game_values.screenx, game_values.screeny, game_values.screenw, game_values.screenh);
     if (game_values.fullscreen) {
         gfx_changefullscreen(true);

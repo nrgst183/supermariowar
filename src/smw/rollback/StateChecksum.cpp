@@ -261,6 +261,54 @@ std::vector<StateField> stateFields()
                 h.add(g_map->block(x, y) ? g_map->block(x, y)->networkId() : -1);
         out.push_back({"blocks", h.value()});
     }
+    //(the rest of peerChecksum's state, one value each: a checksum that differs with every value above
+    //the same says which of these)
+    const auto value = [&out](const char* name, int64_t v) { out.push_back({name, static_cast<uint64_t>(v)}); };
+    //(a float as its bits, as the checksum takes it: converting it to an integer would switch the x87's
+    //rounding, and xemu then rounds the SSE floats that follow wrongly, the simulation's among them)
+    const auto floatValue = [&out](const char* name, float v) {
+        uint32_t bits = 0;
+        std::memcpy(&bits, &v, sizeof(bits));
+        out.push_back({name, bits, true});
+    };
+    value("tick", g_sim.tick);
+    value("countdown state", g_sim.countdownState);
+    value("countdown timer", g_sim.countdownTimer);
+    value("wind timer", g_sim.windTimer);
+    floatValue("next wind", g_sim.nextWind);
+    value("cpu takeover", g_sim.cpuTakeover);
+    value("human takeover", g_sim.humanTakeover);
+    for (short i = 0; i < g_sim.score_cnt; i++) {
+        Hasher h;
+        for (short subscore : g_sim.score[i].subscore)
+            h.add(subscore);
+        out.push_back({"subscores " + std::to_string(i + 1), h.value()});
+    }
+    {
+        Hasher h;
+        for (const CObjectContainer* container : {&g_sim.noncolcontainer, &g_sim.objectcontainer[0], &g_sim.objectcontainer[1], &g_sim.objectcontainer[2]})
+            for (const std::unique_ptr<CObject>& obj : container->list())
+                if (const auto* moving = dynamic_cast<const IO_MovingObject*>(obj.get()))
+                    h.add(moving->getMovingObjectType());
+        out.push_back({"moving objects' types", h.value()});
+    }
+    if (const CGameMode* mode = game_values.gamemode) {
+        value("mode", mode->gamemode);
+        value("mode game over", mode->gameover);
+        value("mode winning team", mode->winningteam);
+        value("mode goal", mode->goal);
+    }
+    const GameplayFlags& flags = game_values.flags;
+    value("screen shake timer", flags.screenshaketimer);
+    value("slowdown on", flags.slowdownon);
+    value("slowdown counter", flags.slowdowncounter);
+    value("swap players", flags.swapplayers);
+    floatValue("game wind x", flags.gamewindx);
+    value("force exit timer", flags.forceexittimer);
+    value("screen fade", game_values.screenfade);
+    value("screen fade speed", game_values.screenfadespeed);
+    value("app state", static_cast<int64_t>(game_values.appstate));
+    value("level", matchedit::levelHash());
     return out;
 }
 

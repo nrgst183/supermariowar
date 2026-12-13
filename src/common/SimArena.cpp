@@ -1,4 +1,5 @@
 #include "SimArena.h"
+#include "Platform.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -137,8 +138,10 @@ void* Arena::allocate(size_t size)
         block = m_base + h.used;
         h.used += blockSize;
     } else {
-        if (!m_overflowed)
+        if (!m_overflowed) {
             fprintf(stderr, "[sim] The simulation arena is full (%zu bytes): rollback snapshots are incomplete from now on\n", m_capacity);
+            platform::testLog("The simulation arena is full: rollback snapshots are incomplete from now on");
+        }
         m_overflowed = true;
         return ::operator new(size);
     }

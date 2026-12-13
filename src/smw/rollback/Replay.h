@@ -184,6 +184,10 @@ const std::string& mapName();
 int64_t startTime();
 // Restores the menu's settings
 void stopPlayback();
+/// How many playbacks have started and ended since the game started (a test telling a replay that ran to
+/// its end from one that never started)
+int playbacksStarted();
+int playbacksEnded();
 // The menu, once: true if it is back from a replay (it shows the match history)
 bool takeReturnedFromReplay();
 

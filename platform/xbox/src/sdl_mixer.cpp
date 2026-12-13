@@ -29,16 +29,21 @@ extern "C" {
 #include <string>
 #include <vector>
 
+namespace {
+// IMA ADPCM blocks (the WAVs' samples in memory): k_adpcm_block frames of a channel, the decoder's
+// state before the first (predictor, step index: 4 bytes) then a nibble a sample
+constexpr int k_adpcm_block = 64;
+constexpr int k_adpcm_bytes = 4 + k_adpcm_block / 2;
+} // namespace
+
 struct MIX_Audio {
     bool vorbis = false;
-    // PCM: interleaved 16-bit samples
-    std::vector<Sint16> pcm;
-    // 8-bit WAVs: their samples as they are (unsigned), half the memory of widening them (the
-    // sound effects: 64 MB)
-    std::vector<Uint8> pcm8;
-    ~MIX_Audio() { g_sdlx_sound_bytes -= pcm.size() * sizeof(Sint16) + pcm8.size(); }    //(counted: the memory watch)
+    // WAVs: IMA ADPCM, 4 bits a sample (a quarter of the 16-bit samples, half of the 8-bit ones),
+    // encoded when loaded: the files stay WAVs. Block after block, each block a channel's after the
+    // other's. The sound effects stay loaded all the time, in the Xbox's 64 MB
+    std::vector<Uint8> adpcm;
+    ~MIX_Audio() { g_sdlx_sound_bytes -= adpcm.size(); }    //(counted: the memory watch)
 
-    int sample(size_t i) const { return pcm8.empty() ? pcm[i] : (static_cast<int>(pcm8[i]) - 128) << 8; }
     int channels = 2;
     int rate = 44100;
     size_t frames = 0;
@@ -86,6 +91,12 @@ struct MIX_Track {
 
     // Vorbis decoding (decoded ahead, VorbisStream)
     VorbisStream* stream = nullptr;
+
+    // A WAV's ADPCM block being played, decoded (of adpcmAudio; -1: none yet): a block decoded
+    // once each k_adpcm_block frames, not a sample at a time
+    const MIX_Audio* adpcmAudio = nullptr;
+    Sint64 adpcmBlock = -1;
+    Sint16 adpcmFrames[2][k_adpcm_block];
 };
 
 struct MIX_Mixer {
@@ -276,6 +287,7 @@ bool startLocked(MIX_Track* track, Sint64 loops, VorbisStream* stream, int error
     track->paused = false;
     track->pos = 0;
     track->loops = loops < -1 ? -1 : loops;
+    track->adpcmAudio = nullptr;    //(the same address may be another sound's now)
 
     MIX_Audio* audio = track->audio;
     if (!audio || !audio->vorbis)
@@ -295,6 +307,49 @@ bool startLocked(MIX_Track* track, Sint64 loops, VorbisStream* stream, int error
     }
     track->playing = true;
     return true;
+}
+
+const int k_ima_index[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+const Sint16 k_ima_step[89] = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50,
+    55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449,
+    494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749,
+    3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899,
+    15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
+
+// One ADPCM sample: the decoder's state moved on by `nibble`, its sample returned
+inline int imaDecode(int nibble, int& predictor, int& index)
+{
+    const int step = k_ima_step[index];
+    int diff = step >> 3;
+    if (nibble & 4)
+        diff += step;
+    if (nibble & 2)
+        diff += step >> 1;
+    if (nibble & 1)
+        diff += step >> 2;
+    predictor += (nibble & 8) ? -diff : diff;
+    predictor = predictor < -32768 ? -32768 : predictor > 32767 ? 32767 : predictor;
+    index += k_ima_index[nibble];
+    index = index < 0 ? 0 : index > 88 ? 88 : index;
+    return predictor;
+}
+
+// A WAV's block `block` decoded into the track's frames (its channels' samples)
+void decodeAdpcmBlock(MIX_Track* track, const MIX_Audio* audio, Sint64 block)
+{
+    for (int c = 0; c < audio->channels; c++) {
+        const Uint8* in = audio->adpcm.data() + (static_cast<size_t>(block) * audio->channels + c) * k_adpcm_bytes;
+        int predictor = static_cast<Sint16>(in[0] | (in[1] << 8));
+        int index = in[2];
+        Sint16* out = track->adpcmFrames[c];
+        for (int j = 0; j < k_adpcm_block; j += 2) {
+            const int pair = in[4 + j / 2];
+            out[j] = static_cast<Sint16>(imaDecode(pair & 15, predictor, index));
+            out[j + 1] = static_cast<Sint16>(imaDecode(pair >> 4, predictor, index));
+        }
+    }
+    track->adpcmAudio = audio;
+    track->adpcmBlock = block;
 }
 
 // Loops back to the start or stops at the end (PCM; a Vorbis stream loops itself); false if the
@@ -341,12 +396,12 @@ void mixTrack(MIX_Track* track, int* out, int frames)
                     break;
                 idx = 0;
             }
-            if (audio->channels == 2) {
-                left = audio->sample(idx * 2);
-                right = audio->sample(idx * 2 + 1);
-            } else {
-                left = right = audio->sample(idx);
-            }
+            const Sint64 block = static_cast<Sint64>(idx / k_adpcm_block);
+            if (track->adpcmAudio != audio || track->adpcmBlock != block)
+                decodeAdpcmBlock(track, audio, block);
+            const int j = static_cast<int>(idx % k_adpcm_block);
+            left = track->adpcmFrames[0][j];
+            right = audio->channels == 2 ? track->adpcmFrames[1][j] : left;
         }
 
         out[i * 2] += (left * gain) >> 8;
@@ -534,6 +589,81 @@ void streamSource(const char* path, std::string& file, long& offset)
 Uint32 le32(const unsigned char* p) { return p[0] | (p[1] << 8) | (p[2] << 16) | (static_cast<Uint32>(p[3]) << 24); }
 Uint16 le16(const unsigned char* p) { return static_cast<Uint16>(p[0] | (p[1] << 8)); }
 
+// One channel's block (from frame `first`) as ADPCM into `out`, from step index `index` (left at the
+// block's end): its squared error returned. The predictor starts at the first sample exactly; past
+// the end, the last sample again
+template <typename SampleAt>
+Uint64 encodeAdpcmBlock(const SampleAt& sampleAt, size_t first, size_t frames, int c, int& index, Uint8* out)
+{
+    int predictor = sampleAt(first, c);
+    out[0] = static_cast<Uint8>(predictor & 0xFF);
+    out[1] = static_cast<Uint8>((predictor >> 8) & 0xFF);
+    out[2] = static_cast<Uint8>(index);
+    out[3] = 0;
+    memset(out + 4, 0, k_adpcm_block / 2);
+    Uint64 error = 0;
+    for (int j = 0; j < k_adpcm_block; j++) {
+        const int sample = sampleAt(first + j < frames ? first + j : frames - 1, c);
+        int diff = sample - predictor;
+        int nibble = 0;
+        if (diff < 0) {
+            nibble = 8;
+            diff = -diff;
+        }
+        int step = k_ima_step[index];
+        if (diff >= step) {
+            nibble |= 4;
+            diff -= step;
+        }
+        step >>= 1;
+        if (diff >= step) {
+            nibble |= 2;
+            diff -= step;
+        }
+        step >>= 1;
+        if (diff >= step)
+            nibble |= 1;
+        imaDecode(nibble, predictor, index);    //(the decoder's state, followed exactly)
+        out[4 + j / 2] |= static_cast<Uint8>(j & 1 ? nibble << 4 : nibble);
+        const Sint64 e = sample - predictor;
+        error += static_cast<Uint64>(e * e);
+    }
+    return error;
+}
+
+// The samples (`sampleAt(frame, channel)`) as IMA ADPCM blocks. A block's step index (where its
+// steps start) is the best of the one the block before left and a spread of others: a sharp sound
+// (a square wave's edge) starting a block is caught at once instead of the steps growing to it
+// (the worst effects: 16 -> 20 dB)
+template <typename SampleAt>
+void encodeAdpcm(MIX_Audio& audio, size_t frames, int channels, const SampleAt& sampleAt)
+{
+    const size_t blocks = (frames + k_adpcm_block - 1) / k_adpcm_block;
+    audio.adpcm.assign(blocks * channels * k_adpcm_bytes, 0);
+    Uint8 trial[k_adpcm_bytes];
+    for (int c = 0; c < channels; c++) {
+        int index = 0;
+        for (size_t b = 0; b < blocks; b++) {
+            Uint8* out = audio.adpcm.data() + (b * channels + c) * k_adpcm_bytes;
+            const size_t first = b * k_adpcm_block;
+            int bestEnd = index;
+            Uint64 best = encodeAdpcmBlock(sampleAt, first, frames, c, bestEnd, out);
+            for (int start = 0; start <= 88 && best > 0; start += 6) {
+                if (start == index)
+                    continue;
+                int end = start;
+                const Uint64 error = encodeAdpcmBlock(sampleAt, first, frames, c, end, trial);
+                if (error < best) {
+                    best = error;
+                    bestEnd = end;
+                    memcpy(out, trial, k_adpcm_bytes);
+                }
+            }
+            index = bestEnd;
+        }
+    }
+}
+
 bool parseWav(const std::vector<unsigned char>& data, MIX_Audio& audio, const char* path)
 {
     if (data.size() < 12 || memcmp(data.data(), "RIFF", 4) != 0 || memcmp(data.data() + 8, "WAVE", 4) != 0)
@@ -579,29 +709,22 @@ bool parseWav(const std::vector<unsigned char>& data, MIX_Audio& audio, const ch
         }
         sameSides = difference * 50 <= peak;
     }
-    if (bits == 16 && channels == 2 && sameSides) {
-        //(as mono, both sides mixed: half the memory, nothing lost. The really stereo ones stay
-        //stereo, below)
-        audio.pcm.resize(count / 2);
-        for (size_t i = 0; i < count / 2; i++)
-            audio.pcm[i] = static_cast<Sint16>((static_cast<int>(static_cast<Sint16>(le16(samples + i * 4))) +
-                                                static_cast<int>(static_cast<Sint16>(le16(samples + i * 4 + 2)))) / 2);
-        g_sdlx_sound_bytes += audio.pcm.size() * sizeof(Sint16);
-        audio.channels = 1;
-        audio.rate = rate;
-        audio.frames = audio.pcm.size();
-        return true;
-    } else if (bits == 16) {
-        audio.pcm.resize(count);
-        for (size_t i = 0; i < count; i++)
-            audio.pcm[i] = static_cast<Sint16>(le16(samples + i * 2));
-    } else {
-        audio.pcm8.assign(samples, samples + count);
-    }
-    g_sdlx_sound_bytes += audio.pcm.size() * sizeof(Sint16) + audio.pcm8.size();
-    audio.channels = channels;
+    //(as mono, both sides mixed: half the memory, nothing lost. The really stereo ones stay stereo)
+    const int outChannels = sameSides ? 1 : channels;
+    const size_t frames = count / static_cast<size_t>(channels);
+    auto sampleAt = [&](size_t frame, int c) -> int {
+        if (bits == 8)
+            return (static_cast<int>(samples[frame * channels + c]) - 128) << 8;
+        const unsigned char* at = samples + frame * channels * 2;
+        if (sameSides)
+            return (static_cast<int>(static_cast<Sint16>(le16(at))) + static_cast<int>(static_cast<Sint16>(le16(at + 2)))) / 2;
+        return static_cast<Sint16>(le16(at + c * 2));
+    };
+    encodeAdpcm(audio, frames, outChannels, sampleAt);
+    g_sdlx_sound_bytes += audio.adpcm.size();
+    audio.channels = outChannels;
     audio.rate = rate;
-    audio.frames = count / static_cast<size_t>(channels);
+    audio.frames = frames;
     return true;
 }
 } // namespace

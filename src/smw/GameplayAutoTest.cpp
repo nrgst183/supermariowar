@@ -319,8 +319,8 @@ bool GameplayState::updateAutoTest()
     //(the determinism test run without drawing, fast: how far it is, on a plain screen, now and then)
     if (determinism::active() && cmd::g_autotest.norender && autoTestFrames % 300 == 1 && screen) {
         SDL_FillSurfaceRect(screen, nullptr, SDL_MapSurfaceRGB(screen, 0, 40, 104));
-        const std::string line = "Determinism test: match " + std::to_string(g_autoTestMatchesDone + 1) + " of " +
-                                 std::to_string(cmd::g_autotest.matches);
+        //(as the test strip says it: the pass, and the match in it)
+        const std::string line = determinism::describe(g_autoTestMatchesDone);
         rm->menu_font_large.drawCentered(320, 220, line.c_str());
         rm->menu_font_small.drawCentered(320, 250, "Running without drawing, as fast as it goes");
         gfx_flipscreen();

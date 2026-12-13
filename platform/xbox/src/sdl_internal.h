@@ -82,6 +82,8 @@ int sdlx_log_tail(const char** lines, int count);
 // The crash screen's picture (sdl_overlay.cpp) and the game's last context (sdl_core.cpp)
 void sdlx_fatal_draw(Uint8* pixels, int pitch, int bpp, const char* title, const char* message);
 const char* sdlx_crash_context();
+// An error reported (SDL_SetError): onto the test strip's log, if a test shows it
+void sdlx_test_note_error(const char* text);
 // Waits for a controller's button to be pressed, after all were released (sdl_events.cpp)
 void sdlx_wait_for_button();
 

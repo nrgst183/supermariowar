@@ -46,6 +46,8 @@ namespace {
 
 constexpr char MAGIC[10] = {'S', 'M', 'W', 'R', 'E', 'P', 'L', 'A', 'Y', 0};
 constexpr uint32_t CHECKSUM_EVERY = 60;
+int g_playbacksStarted = 0;
+int g_playbacksEnded = 0;
 constexpr size_t MAX_REPLAYS = 200;
 
 // ---- byte streams (little-endian, growable)
@@ -899,6 +901,7 @@ bool startPlayback(const std::string& file, std::string& error)
         g_play.cpuKeysBySlot[change.slot].push_back(change);
     saveMenu(g_play.backup);
     g_play.active = true;
+    g_playbacksStarted++;
     g_play.status.total = static_cast<int>(g_play.replay.ticks.size());
 
     //The skins: the file here if it is the same skin, else the replay's copy
@@ -1119,10 +1122,21 @@ int64_t startTime()
     return g_play.replay.startTime;
 }
 
+int playbacksStarted()
+{
+    return g_playbacksStarted;
+}
+
+int playbacksEnded()
+{
+    return g_playbacksEnded;
+}
+
 void stopPlayback()
 {
     if (!g_play.active)
         return;
+    g_playbacksEnded++;
     printf("replay: done at tick %d of %d, %d checksums matched%s\n", g_play.status.tick, g_play.status.total, g_play.status.checksumsMatched,
         g_play.status.diverged ? ", it played differently" : "");
     restoreMenu(g_play.backup);

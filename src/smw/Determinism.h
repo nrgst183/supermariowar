@@ -56,6 +56,8 @@ void sample(int index, int frame, uint64_t sum);
 
 /// The network pass (see above): whether the match `index` is one of it
 bool networkPass(int index);
+/// What match `index` is, for the test's status line: its pass and number in the suite
+std::string describe(int index);
 /// The first pass: the input of a match's tick, kept for the network pass (in tick order)
 void recordInput(int index, int tick, const InputFrame& input);
 /// A match's recorded inputs, a tick each (the network pass plays them)
