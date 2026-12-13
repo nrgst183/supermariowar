@@ -26,6 +26,13 @@ target_include_directories(sdl3_xbox
 )
 target_compile_features(sdl3_xbox PRIVATE cxx_std_20)
 
+# Allocation tracking (sdl_memory.cpp): each block's call site, for SDL_XboxDumpAllocations (the
+# game's --at-alloc-dump). 16 more bytes a block, and a little time: a diagnostic build's
+option(SMW_XBOX_ALLOC_TRACK "Xbox: track every allocation's call site, for allocation dumps" OFF)
+if(SMW_XBOX_ALLOC_TRACK)
+    target_compile_definitions(sdl3_xbox PRIVATE SMW_XBOX_ALLOC_TRACK)
+endif()
+
 # The game code talks to these as if they were the real SDL libraries
 add_library(SDL3::SDL3 ALIAS sdl3_xbox)
 add_library(SDL3_image::SDL3_image ALIAS sdl3_xbox)

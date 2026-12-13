@@ -34,14 +34,9 @@ SDL_Surface* compactSurface(SDL_Surface* surface)
     return SDL_XboxCompactSurface(surface);
 }
 
-SDL_Surface* loadCompactImage(const std::string& file, const std::string& key)
+bool keyToAlphaInPlace(SDL_Surface* surface)
 {
-    return SDL_XboxLoadCompactImage(file.c_str(), key.c_str());
-}
-
-void saveCompactImage(const std::string& file, const std::string& key, SDL_Surface* surface)
-{
-    SDL_XboxSaveCompactImage(file.c_str(), key.c_str(), surface);
+    return SDL_XboxKeyToAlpha(surface);
 }
 
 void setCrashContext(const std::string& what)
@@ -57,6 +52,11 @@ void log(const std::string& line)
 uint64_t freeMemory()
 {
     return SDL_XboxFreeMemory(nullptr);
+}
+
+bool dumpAllocations(const std::string& path, const std::string& label)
+{
+    return SDL_XboxDumpAllocations(path.c_str(), label.c_str());
 }
 
 uint64_t imageBytes()
@@ -76,21 +76,6 @@ bool peekFpu(unsigned short* x87, unsigned int* mxcsr)
     return true;
 }
 
-bool cacheMarked(const std::string& name)
-{
-    if (FILE* file = fopen((std::string(SDL_XboxGetCachePath()) + name).c_str(), "rb")) {
-        fclose(file);
-        return true;
-    }
-    return false;
-}
-
-void markCache(const std::string& name)
-{
-    if (FILE* file = fopen((std::string(SDL_XboxGetCachePath()) + name).c_str(), "wb"))
-        fclose(file);
-}
-
 StageStats takeStageStats()
 {
     StageStats s;
@@ -102,6 +87,16 @@ StageStats takeStageStats()
     SDL_XboxTakeSlowFrames(late, sizeof(late));
     s.lateFrames = late;
     return s;
+}
+
+void perfNote(const std::string& line)
+{
+    SDL_XboxPerfNote(line.c_str());
+}
+
+void perfFlush(const std::string& heading)
+{
+    SDL_XboxPerfDumpFlush(heading.c_str());
 }
 
 void setMemoryHud(bool on, const std::string& label)
@@ -145,12 +140,10 @@ SDL_Surface* compactSurface(SDL_Surface*)
     return nullptr;
 }
 
-SDL_Surface* loadCompactImage(const std::string&, const std::string&)
+bool keyToAlphaInPlace(SDL_Surface*)
 {
-    return nullptr;
+    return false;
 }
-
-void saveCompactImage(const std::string&, const std::string&, SDL_Surface*) {}
 
 void setCrashContext(const std::string&) {}
 
@@ -162,6 +155,11 @@ void log(const std::string& line)
 uint64_t freeMemory()
 {
     return 0;
+}
+
+bool dumpAllocations(const std::string&, const std::string&)
+{
+    return false;
 }
 
 uint64_t imageBytes()
@@ -179,19 +177,13 @@ bool peekFpu(unsigned short*, unsigned int*)
     return false;
 }
 
-bool cacheMarked(const std::string&)
-{
-    return true;
-}
-
-void markCache(const std::string&)
-{
-}
-
 StageStats takeStageStats()
 {
     return {};
 }
+
+void perfNote(const std::string&) {}
+void perfFlush(const std::string&) {}
 
 void setMemoryHud(bool, const std::string&) {}
 

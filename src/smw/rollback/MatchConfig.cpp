@@ -799,7 +799,7 @@ void startConfiguredMatch(const MatchConfig& config)
     rm->freeMenuGraphicsForMatch(game_values.matchtype == MatchType::World);
     if (platform::lowMemory()) {
         MI_MapPreview::ReleaseAllForMatch();    //(the menus' map previews: 2.3 MB, made again in the menus)
-        releaseMenuLookSurfaces();    //(the menus' focus drawing: 600 KB)
+        releaseMenuLookSurfaces();    //(the menus' focus drawing: nothing kept now)
     }
     switch (config.gameMode) {
         case game_mode_pipe_minigame:

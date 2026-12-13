@@ -29,8 +29,9 @@ void sdlx_video_shutdown();
 [[noreturn]] void sdlx_leave_to_dashboard();
 // The back buffers wanted: 1 (double buffering), 2 (triple); the disc's --xbox-buffers N (sdl_main_xbox.cpp)
 extern int g_sdlx_wanted_back_buffers;
-// The highest video mode wanted (the disc's --xbox-video 480 / 720 / 1080; 0: the highest the dashboard
-// allows). The game draws 640 x 480 either way; an HD mode shows it scaled up, 4:3 in the middle
+// The highest video mode wanted (the disc's --xbox-video 480 / 720; 0: 720p if the dashboard allows it
+// and says the TV is widescreen). The game draws 640 x 480 either way: 480 lines show it unscaled, 720p
+// 1.5 times, 4:3 in the middle
 extern int g_sdlx_video_mode;
 extern bool g_sdlx_no_audio;
 extern bool g_sdlx_fresh_cache;    // --xbox-fresh-cache: the cache drive formatted at the start (a first boot; tests)    // --xbox-no-audio: no DirectSound, no mixer thread (tests)
@@ -48,10 +49,6 @@ void sdlx_overlay_draw(Uint8* pixels, int pitch, int bpp);
 
 // Time (sdl_core.cpp)
 Uint64 sdlx_ticks_ns();
-
-// Files (sdl_core.cpp): a folder made (true if it's there), and the total size of the files in one
-bool sdlx_make_dir(const char* path);
-Uint64 sdlx_dir_bytes(const char* path);
 
 // Files read and written with the system's calls, in big blocks (sdl_core.cpp). The C library's stdio
 // goes through a 512-byte buffer: a big file read with fread is thousands of small reads, about
@@ -97,6 +94,9 @@ void* sdlx_malloc(size_t size);
 void* sdlx_calloc(size_t count, size_t size);
 void* sdlx_realloc(void* block, size_t size);
 void sdlx_free(void* block);
+// A block made smaller where it is: a big one's pages past `size` given back (true); a small one
+// can't be (false: it stays as it was)
+bool sdlx_shrink(void* block, size_t size);
 }
 // The live surfaces, named (an image's file; "blank WxH" otherwise): the crash and report screens
 // list the biggest, to see where the memory is
@@ -136,6 +136,11 @@ struct SdlxProfile {
 };
 extern SdlxProfile g_sdlx_profile;
 extern bool g_sdlx_overlay;
+// The blits' time and pixels by the way they went (sdl_surface.cpp; a test's perf dump shows them)
+constexpr int k_blit_paths = 8;
+extern volatile Uint64 g_sdlx_blit_path_cycles[k_blit_paths];
+extern volatile Uint32 g_sdlx_blit_path_px[k_blit_paths];
+extern const char* const g_sdlx_blit_path_names[k_blit_paths];
 
 inline Uint64 sdlx_cycles()
 {

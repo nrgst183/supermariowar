@@ -804,7 +804,26 @@ struct ProfileScope {
     explicit ProfileScope(volatile Uint64& c) : counter(c), start(sdlx_cycles()) {}
     ~ProfileScope() { counter = counter + (sdlx_cycles() - start); }
 };
+
+// A blit's time and pixels, under the way it went (`kind`: set once it's known; -1: none, nothing drew)
+struct BlitPathScope {
+    int kind = -1;
+    Uint32 pixels;
+    Uint64 start;
+    explicit BlitPathScope(Uint32 px) : pixels(px), start(sdlx_cycles()) {}
+    ~BlitPathScope()
+    {
+        if (kind >= 0) {
+            g_sdlx_blit_path_cycles[kind] = g_sdlx_blit_path_cycles[kind] + (sdlx_cycles() - start);
+            g_sdlx_blit_path_px[kind] = g_sdlx_blit_path_px[kind] + pixels;
+        }
+    }
+};
 } // namespace
+
+volatile Uint64 g_sdlx_blit_path_cycles[k_blit_paths] = {};
+volatile Uint32 g_sdlx_blit_path_px[k_blit_paths] = {};
+const char* const g_sdlx_blit_path_names[k_blit_paths] = {"16copy", "16sprite", "16alpha", "32on16", "16other", "32simple", "32other", "scaled"};
 
 bool SDL_SetSurfaceClipRect(SDL_Surface* surface, const SDL_Rect* rect)
 {
@@ -893,6 +912,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
     if (!clipBlit(src, srcrect, dst, dstrect, area))
         return true;
     g_sdlx_profile.blit_pixels = g_sdlx_profile.blit_pixels + static_cast<Uint32>(area.w * area.h);
+    BlitPathScope path(static_cast<Uint32>(area.w * area.h));
 
     if (dst->format == SDL_PIXELFORMAT_ARGB4444)
         return SDL_SetError("Can't draw on an ARGB4444 surface");
@@ -912,6 +932,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
         // 16 bits onto 16: a copy is the rows' bytes (an alpha modulation without blending is one
         // too, as in SDL); a sprite (opaque or see-through) a bit test
         if (src1555 && !op.colorkey && (op.alpha_mod == 255 || !op.blend)) {
+            path.kind = op.blend ? 1 : 0;
             if (!op.blend) {
                 for (int y = 0; y < area.h; y++)
                     memcpy(dstRow(y), srcRow16(y), static_cast<size_t>(area.w) * 2);
@@ -933,6 +954,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
         // place (red and blue in one multiply, 16 bits apart so they can't carry into each other),
         // not widened to 32 bits and packed back. Within a level of the pixel rules' result
         if (src1555 && !op.colorkey && op.blend) {
+            path.kind = 2;
             const Uint32 sa = op.alpha_mod;
             if (sa == 0)
                 return true;
@@ -960,6 +982,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
         // 32 bits onto 16: packed; only partly see-through pixels blended (with the target's pixel)
         const Widen& wd = widenTable(dst->format);
         if (!src1555 && !is16(src->format) && op.alpha_mod == 255 && (!op.colorkey || !op.blend)) {
+            path.kind = 3;
             for (int y = 0; y < area.h; y++) {
                 const Uint32* s = rowPtr(static_cast<const SDL_Surface*>(src), area.sy + y) + area.sx;
                 Uint16* d = dstRow(y);
@@ -990,6 +1013,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
         }
 
         // The rest (an alpha modulation, a fade): each row widened, the pixel rules, packed back
+        path.kind = 4;
         TargetRow target(dst);
         const bool copy = !op.blend && !op.colorkey;
         for (int y = 0; y < area.h; y++) {
@@ -1012,6 +1036,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
         return true;
     }
 
+    path.kind = 5;
     // Plain copy
     if (!op.blend && !op.colorkey && (op.src_alpha || !op.dst_alpha)) {
         for (int y = 0; y < area.h; y++) {
@@ -1081,6 +1106,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
         return true;
     }
 
+    path.kind = 6;
     for (int y = 0; y < area.h; y++) {
         const Uint32* s = rows.row(area.sy + y, area.sx, area.w);
         Uint32* d = rowPtr(dst, area.dy + y) + area.dx;
@@ -1122,6 +1148,8 @@ bool SDL_BlitSurfaceScaled(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surfac
 
     ProfileScope profile(g_sdlx_profile.blit);
     g_sdlx_profile.blits = g_sdlx_profile.blits + 1;
+    BlitPathScope path(static_cast<Uint32>(dr.w * dr.h));
+    path.kind = 7;
 
     if (dst->format == SDL_PIXELFORMAT_ARGB4444)
         return SDL_SetError("Can't draw on an ARGB4444 surface");
@@ -1202,7 +1230,23 @@ SDL_Surface* SDL_XboxCompactSurface(SDL_Surface* surface)
     if (partial)
         return nullptr;
     const SDL_PixelFormat format = SDL_PIXELFORMAT_ARGB1555;
-    SDL_Surface* out = SDL_CreateSurface(surface->w, surface->h, format);
+    //(a big image (pages of its own): converted where it is, the new surface taking its pixels and the
+    //half they no longer need given back. A 1024x1024 tileset was its 4 MB and a 2 MB copy at once, at
+    //a match's start, when memory is lowest. A small one: a new block, the old one freed (a small
+    //block can't give its half back))
+    const size_t bytes32 = static_cast<size_t>(surface->pitch) * static_cast<size_t>(surface->h);
+    const bool inPlace = !(surface->flags & SDL_SURFACE_PREALLOCATED) && surface->pitch == surface->w * 4 && bytes32 >= 64 * 1024;
+    SDL_Surface* out = nullptr;
+    if (inPlace) {
+        out = allocSurface(surface->w, surface->h, format);
+        if (!out)
+            return nullptr;
+        out->pixels = surface->pixels;
+        g_sdlx_surface_bytes += static_cast<Uint64>(out->pitch) * out->h;
+        trackSurface(out);
+    } else {
+        out = SDL_CreateSurface(surface->w, surface->h, format);
+    }
     if (!out)
         return nullptr;
     {
@@ -1239,7 +1283,34 @@ SDL_Surface* SDL_XboxCompactSurface(SDL_Surface* surface)
     }
     out->alpha_mod = surface->alpha_mod;
     out->blend_mode = opaqueAll ? SDL_BLENDMODE_NONE : SDL_BLENDMODE_BLEND;
+    if (inPlace) {
+        //(each 16-bit row went where its 32-bit row began: never past a pixel not read yet. The old
+        //surface keeps no pixels (its destroy frees only itself), the block's second half goes back)
+        g_sdlx_surface_bytes -= bytes32;
+        untrackSurface(surface);
+        surface->pixels = nullptr;
+        surface->flags |= SDL_SURFACE_PREALLOCATED;
+        sdlx_shrink(out->pixels, static_cast<size_t>(out->pitch) * static_cast<size_t>(out->h));
+    }
     return out;
+}
+
+bool SDL_XboxKeyToAlpha(SDL_Surface* surface)
+{
+    //(as SDL_ConvertSurface to ARGB8888 does with a color key, in the surface's own pixels: no copy)
+    if (!checkSurface(surface, "surface") || surface->format != SDL_PIXELFORMAT_ARGB8888 || !surface->has_colorkey)
+        return false;
+    const Uint32 key = surface->colorkey & RGB_MASK;
+    for (int y = 0; y < surface->h; y++) {
+        Uint32* d = rowPtr(surface, y);
+        for (int x = 0; x < surface->w; x++) {
+            if ((d[x] & RGB_MASK) == key)
+                d[x] = key;  // alpha 0
+        }
+    }
+    surface->has_colorkey = false;
+    surface->blend_mode = SDL_BLENDMODE_BLEND;
+    return true;
 }
 
 bool SDL_GetRectIntersection(const SDL_Rect* a, const SDL_Rect* b, SDL_Rect* result)

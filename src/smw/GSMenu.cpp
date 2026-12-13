@@ -1021,7 +1021,7 @@ void MenuState::LaunchMatch()
     rm->freeMenuGraphicsForMatch(game_values.matchtype == MatchType::World);
     if (platform::lowMemory()) {
         MI_MapPreview::ReleaseAllForMatch();    //(the menus' map previews: 2.3 MB, made again in the menus)
-        releaseMenuLookSurfaces();    //(the menus' focus drawing: 600 KB)
+        releaseMenuLookSurfaces();    //(the menus' focus drawing: nothing kept now)
     }
     if (game_values.matchtype != MatchType::World)
         mWorldMenu->miWorld->releaseSurfaces();

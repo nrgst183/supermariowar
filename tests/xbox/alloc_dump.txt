@@ -1,0 +1,7 @@
+--autotest
+--at-match single
+--at-players 4
+--at-matches 1
+--at-frames 1200
+--at-alloc-dump 1
+--xbox-fresh-cache

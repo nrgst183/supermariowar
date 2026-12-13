@@ -7,6 +7,8 @@
 #include "CmdArgs.h"
 #include "Determinism.h"
 #include "NetSimPass.h"
+#include "Platform.h"
+#include "path.h"
 #include "GameValues.h"
 #include "GSMenu.h"
 #include "map.h"
@@ -286,6 +288,9 @@ bool GameplayState::updateAutoTest()
     ++autoTestFrames;
     if (game_values.gamemode->gameover)
         ++autoTestOverFrames;
+    //(--at-alloc-dump: the allocations written out 10 s into the first match)
+    if (cmd::g_autotest.allocDump && g_autoTestMatchesDone == 0 && autoTestFrames == 600)
+        platform::dumpAllocations(writablePath("alloc_dump_game.txt"), "game");
     //(--at-role matchedit: the editor in the match, worked by a script; it has the frame while editing)
     if (cmd::g_autotest.kind == cmd::AutoTestArgs::Kind::Shots && cmd::g_autotest.shotsRole == "matchedit" && autoTestEditScript(autoTestFrames))
         return true;

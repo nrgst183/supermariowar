@@ -190,15 +190,6 @@ void SplashScreenState::update()
         loadscreen::phase("Loading graphics");
         rm->loadAllGraphics();
         loadlog::mark("all graphics");
-        //(low memory, the first boot (or the cache emptied): the matches' sprites converted for the
-        //cache now, under "Loading...", not as the first match starts; they're loaded from it then)
-        if (platform::lowMemory() && !platform::cacheMarked("sprites_prepared_1")) {
-            loadscreen::phase("Loading graphics");
-            gfxSprite::prepareGroup(SpriteGroup::Game);
-            gfxSprite::prepareGroup(SpriteGroup::Shared);
-            platform::markCache("sprites_prepared_1");
-            loadlog::mark("the matches' sprites prepared (first boot)");
-        }
         loadscreen::phase("Loading sounds");
         rm->LoadGameSounds();
         loadlog::mark("game sounds");

@@ -2,6 +2,8 @@
 
 #include "MenuLook.h"
 
+#include "DebugProfile.h"
+
 #include "ui/MI_MenuPanel.h"
 #include "ResourceManager.h"
 #include "SimulationState.h"
@@ -98,28 +100,52 @@ int roundInset(int row, int h)
     return 0;
 }
 
+// A shape's rows, each one or two spans (x, width): the rows in a run with the same spans filled
+// as one rectangle. A rounded box's sides are straight but for its corners: one fill each, not one a
+// row (a tall control's focus frame was some 1400 fills a frame; on the Xbox each is a call to the
+// drawing, and the frame took most of the menu's frame time)
+struct RowSpans {
+    int a, aw, b, bw;
+    bool operator==(const RowSpans&) const = default;
+};
+template <typename Spans>
+void fillRows(int y, int h, Spans&& spansOf, SDL_Color c)
+{
+    if (h <= 0)
+        return;
+    int start = 0;
+    RowSpans run = spansOf(0);
+    for (int row = 1; row <= h; row++) {
+        const RowSpans next = row < h ? spansOf(row) : RowSpans {};
+        if (row < h && next == run)
+            continue;
+        prompts::fill(run.a, y + start, run.aw, row - start, c);
+        if (run.bw > 0)
+            prompts::fill(run.b, y + start, run.bw, row - start, c);
+        start = row;
+        run = next;
+    }
+}
+
 // A filled rounded box
 void roundBox(int x, int y, int w, int h, SDL_Color c)
 {
-    for (int row = 0; row < h; row++) {
+    fillRows(y, h, [&](int row) {
         const int in = roundInset(row, h);
-        prompts::fill(x + in, y + row, w - 2 * in, 1, c);
-    }
+        return RowSpans {x + in, w - 2 * in, 0, 0};
+    }, c);
 }
 
 // A rounded ring `t` pixels thick (only the ring: what's inside shows through)
 void roundRing(int x, int y, int w, int h, int t, SDL_Color c)
 {
-    for (int row = 0; row < h; row++) {
+    fillRows(y, h, [&](int row) {
         const int outer = roundInset(row, h);
-        if (row < t || row >= h - t) {
-            prompts::fill(x + outer, y + row, w - 2 * outer, 1, c);
-            continue;
-        }
+        if (row < t || row >= h - t)
+            return RowSpans {x + outer, w - 2 * outer, 0, 0};
         const int inner = t + roundInset(row - t, h - 2 * t);
-        prompts::fill(x + outer, y + row, inner - outer, 1, c);
-        prompts::fill(x + w - inner, y + row, inner - outer, 1, c);
-    }
+        return RowSpans {x + outer, inner - outer, x + w - inner, inner - outer};
+    }, c);
 }
 
 SDL_Color mix(SDL_Color a, SDL_Color b, float t)
@@ -163,193 +189,76 @@ std::vector<Uint8> ringAround(const std::vector<Uint8>& mask, int w, int h, int 
 
 // While a value is being changed (after A), on the value's part of the control (ValueBox: between
 // its arrows), the row's own frame staying as it is: the value is pressed in, recessed into the
-// pipe: darker, a shadow along its top and left inside edges, light along the bottom and right
-// (the pixels there made darker or lighter, so that it works on any field's color); the arrows
-// are drawn again over it all, at its sides. The darkened part: the control drawn alone on a
-// scratch surface (kept while the same control is changed: each frame only blits it and shades
-// the edges).
-namespace {
-SDL_Surface* s_focusScratch = nullptr;    // the screen's size: the changing focus's drawing (drawChangingFocus)
-bool s_focusReleased = false;             // freed for a match: the shadow cache goes too, when next drawn
-} // namespace
+// pipe: the pipe's pixels there darker (what the field draws on it, its text, a slider's track and
+// marks, keeps its colors), a shadow along its top and left inside edges, light along the bottom and
+// right (the pixels there made darker or lighter, so that it works on any field's color); the arrows
+// are drawn again over it all, at its sides. One pass over the screen's own pixels: it was the
+// control drawn twice more, alone, on a scratch surface, and a color conversion for each edge pixel
+// (60 ms of a slider screen's frame on the Xbox)
+constexpr int k_pressDarken = 40;    // the pipe's darkening, of 255 (what a black shadow at alpha 40 was)
 
 void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, float wave)
 {
+    (void)wave;
     SDL_Surface* const screen = blitdest;
     if (!screen || v.w <= 8 || v.h <= 8)
         return;
     const int bpp = SDL_BYTESPERPIXEL(screen->format);
     if (bpp != 2 && bpp != 4)
         return;
-    SDL_Surface*& scratch = s_focusScratch;
-    if (!scratch || scratch->w != screen->w || scratch->h != screen->h || scratch->format != screen->format) {
-        if (scratch)
-            SDL_DestroySurface(scratch);
-        scratch = SDL_CreateSurface(screen->w, screen->h, screen->format);
-        if (!scratch)
-            return;
-    }
+    const int x0 = std::max(0, static_cast<int>(v.x)), y0 = std::max(0, static_cast<int>(v.y));
+    const SDL_Rect r {x0, y0, std::min(screen->w, v.x + v.w) - x0, std::min(screen->h, v.y + v.h) - y0};
+    if (r.w <= 8 || r.h <= 8)
+        return;
     const SDL_PixelFormatDetails* format = SDL_GetPixelFormatDetails(screen->format);
-    const Uint32 key = SDL_MapRGB(format, nullptr, 255, 0, 255);    //(nothing draws the see-through magenta)
+    const bool fast = screen->format == SDL_PIXELFORMAT_ARGB1555;    //(the Xbox's screen)
 
-    auto pixel = [bpp](SDL_Surface* s, int x, int y) -> Uint8* {
-        return static_cast<Uint8*>(s->pixels) + static_cast<ptrdiff_t>(y) * s->pitch + x * bpp;
-    };
-    auto read = [&](SDL_Surface* s, int x, int y) -> Uint32 {
-        const Uint8* p = pixel(s, x, y);
-        return bpp == 4 ? *reinterpret_cast<const Uint32*>(p) : *reinterpret_cast<const Uint16*>(p);
-    };
-    auto write = [&](SDL_Surface* s, int x, int y, Uint32 value) {
-        Uint8* p = pixel(s, x, y);
-        if (bpp == 4)
-            *reinterpret_cast<Uint32*>(p) = value;
-        else
-            *reinterpret_cast<Uint16*>(p) = static_cast<Uint16>(value);
-    };
+    //The pipe's colors: the fields' pipe art's (what a field draws on it keeps its colors). A 16-bit
+    //screen's: a table of every value (either alpha bit), one look a pixel; a 32-bit one's: a set
+    static std::unordered_set<Uint32> pipeColors;
+    static std::vector<bool> pipeTable;
+    static SDL_PixelFormat pipeFormat = SDL_PIXELFORMAT_UNKNOWN;
+    if (pipeFormat != screen->format) {
+        pipeFormat = screen->format;
+        pipeColors.clear();
+        pipeTable.assign(bpp == 2 ? 65536u : 0u, false);
+        for (const gfxSprite* art : {&rm->spr_selectfield, &rm->spr_selectfielddisabled}) {
+            SDL_Surface* surface = art->getSurface();
+            if (!surface)
+                continue;
+            if (SDL_MUSTLOCK(surface))
+                SDL_LockSurface(surface);
+            for (int y = 0; y < surface->h; y++) {
+                for (int x = 0; x < surface->w; x++) {
+                    const RGB c = getRgb(surface, x, y);
+                    if (c.r == 255 && c.g == 0 && c.b == 255)
+                        continue;
+                    const Uint32 mapped = SDL_MapRGB(format, nullptr, c.r, c.g, c.b);
+                    pipeColors.insert(mapped);
+                    if (bpp == 2) {
+                        pipeTable[mapped & 0xFFFFu] = true;
+                        if (fast)
+                            pipeTable[(mapped ^ 0x8000u) & 0xFFFFu] = true;
+                    }
+                }
+            }
+            SDL_UnlockSurface(surface);
+        }
+    }
 
-    constexpr int EDGE = 3;    // the shaded edges' width
-    const std::array<MI_Image*, 2> arrows = control.ModifyArrows();
-
+    //The edges: EDGE pixels just inside the value part, its corners round; shadow on the sides
+    //nearest the top and the left, light on the others, strongest at the very edge (by the part's
+    //size only: made again for another size)
+    constexpr int EDGE = 3;
     struct FramePixel {
         short x, y;
         signed char shade;    // -100..100: darker (shadow) or lighter (light), in percent
     };
-    //The value part's light and frame: made again for another control (or if it moved)
-    struct Cache {
-        const UI_Control* control = nullptr;
-        UI_Control::Box box;
-        SDL_PixelFormat format = SDL_PIXELFORMAT_UNKNOWN;
-        SDL_Rect r {};
-        SDL_Surface* shadow = nullptr;    // black where the control is, in the value part; see-through elsewhere
-        Uint32 drawn = 0;                 // a sum of what the screen showed there (its text changes: made again)
-        std::vector<FramePixel> frame;
-    };
-    static Cache cache;
-    static bool releaseSeen = false;
-    if (s_focusReleased && !releaseSeen) {
-        //(freed for a match: its shadow too, made again below)
-        if (cache.shadow)
-            SDL_DestroySurface(cache.shadow);
-        cache = Cache();
-    }
-    releaseSeen = s_focusReleased;
-    s_focusReleased = false;
-    static Uint64 lastMs = 0;
-    const Uint64 nowMs = SDL_GetTicks();
-    const bool stale = nowMs - lastMs > 250;    //(after a pause: another screen, maybe another control at that address)
-    lastMs = nowMs;
-    const int x0 = std::max(0, static_cast<int>(v.x)), y0 = std::max(0, static_cast<int>(v.y));
-    const SDL_Rect area {x0, y0, std::min(screen->w, v.x + v.w) - x0, std::min(screen->h, v.y + v.h) - y0};
-    if (area.w <= 8 || area.h <= 8)
-        return;
-    //(what the control drew there this frame, but its arrows, which move: another value, the text
-    //scrolling, is another shape to keep out of the shadow)
-    Uint32 drawn = 2166136261u;
-    {
-        std::array<SDL_Rect, 2> skip {};
-        for (size_t i = 0; i < arrows.size(); i++) {
-            if (arrows[i]) {
-                short ax, ay, aw, ah;
-                arrows[i]->GetPositionAndSize(ax, ay, aw, ah);
-                skip[i] = {ax, ay, aw, ah};
-            }
-        }
-        if (SDL_MUSTLOCK(screen))
-            SDL_LockSurface(screen);
-        for (int y = area.y; y < area.y + area.h; y++) {
-            for (int x = area.x; x < area.x + area.w; x++) {
-                bool arrow = false;
-                for (const SDL_Rect& s : skip)
-                    arrow = arrow || (x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h);
-                if (!arrow)
-                    drawn = (drawn ^ read(screen, x, y)) * 16777619u;
-            }
-        }
-        SDL_UnlockSurface(screen);
-    }
-    if (stale || cache.control != &control || cache.box.x != v.x || cache.box.y != v.y || cache.box.w != v.w || cache.box.h != v.h
-        || cache.format != screen->format || !cache.shadow || cache.drawn != drawn) {
-        cache.control = &control;
-        cache.box = v;
-        cache.format = screen->format;
-        cache.drawn = drawn;
-        cache.r = area;
-        const SDL_Rect& r = cache.r;
-
-        //The control without its arrows, only its value part
-        for (MI_Image* arrow : arrows)
-            if (arrow)
-                arrow->setVisible(false);
-        //(twice: as it is, then without its text, which stays out of the shadow: it keeps its colors)
-        auto drawAlone = [&](bool text) {
-            SDL_FillSurfaceRect(scratch, &r, key);
-            SDL_SetSurfaceClipRect(scratch, &r);
-            SDL_Surface* const saved = blitdest;
-            blitdest = scratch;
-            gfxFont::s_hidden = !text;
-            const_cast<UI_Control&>(control).Draw();
-            gfxFont::s_hidden = false;
-            blitdest = saved;
-            SDL_SetSurfaceClipRect(scratch, nullptr);
-            std::vector<Uint32> pixels(static_cast<size_t>(r.w) * r.h);
-            if (SDL_MUSTLOCK(scratch))
-                SDL_LockSurface(scratch);
-            for (int y = 0; y < r.h; y++)
-                for (int x = 0; x < r.w; x++)
-                    pixels[static_cast<size_t>(y) * r.w + x] = read(scratch, r.x + x, r.y + y);
-            SDL_UnlockSurface(scratch);
-            return pixels;
-        };
-        const std::vector<Uint32> withText = drawAlone(true);
-        const std::vector<Uint32> noText = drawAlone(false);
-        for (MI_Image* arrow : arrows)
-            if (arrow)
-                arrow->setVisible(true);
-
-        if (cache.shadow)
-            SDL_DestroySurface(cache.shadow);
-        cache.shadow = SDL_CreateSurface(r.w, r.h, screen->format);
-        if (!cache.shadow)
-            return;
-        //(only the pipe goes into the shadow: the pixels of the fields' pipe art's colors; what a
-        //field draws on it, a slider's track and marks, keeps its colors as the text does)
-        static std::unordered_set<Uint32> pipeColors;
-        static SDL_PixelFormat pipeFormat = SDL_PIXELFORMAT_UNKNOWN;
-        if (pipeFormat != screen->format) {
-            pipeFormat = screen->format;
-            pipeColors.clear();
-            for (const gfxSprite* art : {&rm->spr_selectfield, &rm->spr_selectfielddisabled}) {
-                SDL_Surface* surface = art->getSurface();
-                if (!surface)
-                    continue;
-                if (SDL_MUSTLOCK(surface))
-                    SDL_LockSurface(surface);
-                for (int y = 0; y < surface->h; y++) {
-                    for (int x = 0; x < surface->w; x++) {
-                        const RGB c = getRgb(surface, x, y);
-                        if (!(c.r == 255 && c.g == 0 && c.b == 255))
-                            pipeColors.insert(SDL_MapRGB(format, nullptr, c.r, c.g, c.b));
-                    }
-                }
-                SDL_UnlockSurface(surface);
-            }
-        }
-        const Uint32 black = SDL_MapRGB(format, nullptr, 0, 0, 0);
-        if (SDL_MUSTLOCK(cache.shadow))
-            SDL_LockSurface(cache.shadow);
-        for (int y = 0; y < r.h; y++) {
-            for (int x = 0; x < r.w; x++) {
-                const size_t i = static_cast<size_t>(y) * r.w + x;
-                const bool pipe = noText[i] != key && noText[i] == withText[i] && pipeColors.count(noText[i]) != 0;
-                write(cache.shadow, x, y, pipe ? black : key);
-            }
-        }
-        SDL_UnlockSurface(cache.shadow);
-        SDL_SetSurfaceColorKey(cache.shadow, true, key);
-        SDL_SetSurfaceBlendMode(cache.shadow, SDL_BLENDMODE_BLEND);
-
-        //The edges: EDGE pixels just inside the value part, its corners round; shadow on the sides
-        //nearest the top and the left, light on the others, strongest at the very edge
+    static int frameW = 0, frameH = 0;
+    static std::vector<FramePixel> frame;
+    if (frameW != r.w || frameH != r.h) {
+        frameW = r.w;
+        frameH = r.h;
         std::vector<Uint8> inner(static_cast<size_t>(r.w) * r.h, 0);
         for (int y = EDGE + 1; y < r.h - EDGE - 1; y++) {
             const int in = roundInset(y - EDGE - 1, r.h - 2 * EDGE - 2);
@@ -359,7 +268,7 @@ void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, floa
         const std::vector<Uint8> dist = ringAround(inner, r.w, r.h, EDGE);
         static constexpr signed char SHADOW[EDGE + 1] = {0, -42, -60, -74};
         static constexpr signed char LIGHT[EDGE + 1] = {0, 14, 34, 56};
-        cache.frame.clear();
+        frame.clear();
         for (int y = 0; y < r.h; y++) {
             for (int x = 0; x < r.w; x++) {
                 const Uint8 d = dist[static_cast<size_t>(y) * r.w + x];
@@ -369,31 +278,82 @@ void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, floa
                 const bool shaded = std::min(top, left) <= std::min(bottom, right);
                 const signed char shade = shaded ? SHADOW[d] : LIGHT[d];
                 if (shade != 0)
-                    cache.frame.push_back({static_cast<short>(r.x + x), static_cast<short>(r.y + y), shade});
+                    frame.push_back({static_cast<short>(x), static_cast<short>(y), shade});
             }
         }
     }
 
-    (void)wave;
-    //The value, pressed in: darker
-    SDL_SetSurfaceAlphaMod(cache.shadow, 40);
-    SDL_Rect to = cache.r;
-    SDL_BlitSurface(cache.shadow, nullptr, screen, &to);
-
-    //Its edges: shadow at the top and left, light at the bottom and right
+    prof::Scope edgesProfile(prof::Section::FocusEdges);
     if (SDL_MUSTLOCK(screen))
         SDL_LockSurface(screen);
-    for (const FramePixel& p : cache.frame) {
-        Uint8 cr, cg, cb;
-        SDL_GetRGB(read(screen, p.x, p.y), format, nullptr, &cr, &cg, &cb);
-        const SDL_Color to = p.shade < 0 ? SDL_Color {0, 0, 0, 255} : SDL_Color {255, 255, 255, 255};
-        const SDL_Color c = mix({cr, cg, cb, 255}, to, static_cast<float>(p.shade < 0 ? -p.shade : p.shade) / 100.0f);
-        write(screen, p.x, p.y, SDL_MapRGB(format, nullptr, c.r, c.g, c.b));
+    Uint8* const pixels = static_cast<Uint8*>(screen->pixels);
+    if (fast) {
+        //(each 5-bit channel through a table: the press, and each edge's shade, made when first needed)
+        static Uint8 press[32];
+        static Uint8 shadeTable[201][32];
+        static bool shadeMade[201] = {};
+        static bool pressMade = false;
+        if (!pressMade) {
+            pressMade = true;
+            for (int c = 0; c < 32; c++)
+                press[c] = static_cast<Uint8>((c * (255 - k_pressDarken) + 127) / 255);
+        }
+        auto through = [](Uint16 p, const Uint8* t) {
+            return static_cast<Uint16>((p & 0x8000u) | (t[(p >> 10) & 31] << 10) | (t[(p >> 5) & 31] << 5) | t[p & 31]);
+        };
+        for (int y = r.y; y < r.y + r.h; y++) {
+            Uint16* const row = reinterpret_cast<Uint16*>(pixels + static_cast<ptrdiff_t>(y) * screen->pitch) + r.x;
+            for (int x = 0; x < r.w; x++) {
+                if (pipeTable[row[x]])
+                    row[x] = through(row[x], press);
+            }
+        }
+        for (const FramePixel& p : frame) {
+            const int s = p.shade + 100;
+            if (!shadeMade[s]) {
+                shadeMade[s] = true;
+                const int t = p.shade < 0 ? -p.shade : p.shade, to = p.shade < 0 ? 0 : 31;
+                for (int c = 0; c < 32; c++)
+                    shadeTable[s][c] = static_cast<Uint8>((c * (100 - t) + to * t + 50) / 100);
+            }
+            Uint16* const at = reinterpret_cast<Uint16*>(pixels + static_cast<ptrdiff_t>(r.y + p.y) * screen->pitch) + r.x + p.x;
+            *at = through(*at, shadeTable[s]);
+        }
+    } else {
+        //(another screen format (the other platforms'): a color at a time)
+        auto at = [&](int x, int y) { return pixels + static_cast<ptrdiff_t>(y) * screen->pitch + x * bpp; };
+        auto read = [&](int x, int y) -> Uint32 {
+            const Uint8* p = at(x, y);
+            return bpp == 4 ? *reinterpret_cast<const Uint32*>(p) : *reinterpret_cast<const Uint16*>(p);
+        };
+        auto write = [&](int x, int y, Uint32 value) {
+            Uint8* p = at(x, y);
+            if (bpp == 4)
+                *reinterpret_cast<Uint32*>(p) = value;
+            else
+                *reinterpret_cast<Uint16*>(p) = static_cast<Uint16>(value);
+        };
+        auto shadeTo = [&](int x, int y, SDL_Color to, int percent) {
+            Uint8 cr, cg, cb;
+            SDL_GetRGB(read(x, y), format, nullptr, &cr, &cg, &cb);
+            auto m = [percent](Uint8 c, Uint8 t) { return static_cast<Uint8>((c * (100 - percent) + t * percent + 50) / 100); };
+            write(x, y, SDL_MapRGB(format, nullptr, m(cr, to.r), m(cg, to.g), m(cb, to.b)));
+        };
+        const int pressPercent = (k_pressDarken * 100 + 127) / 255;
+        for (int y = r.y; y < r.y + r.h; y++) {
+            for (int x = r.x; x < r.x + r.w; x++) {
+                const Uint32 p = read(x, y);
+                if (bpp == 2 ? pipeTable[p & 0xFFFFu] : pipeColors.count(p) != 0)
+                    shadeTo(x, y, {0, 0, 0, 255}, pressPercent);
+            }
+        }
+        for (const FramePixel& p : frame)
+            shadeTo(r.x + p.x, r.y + p.y, p.shade < 0 ? SDL_Color {0, 0, 0, 255} : SDL_Color {255, 255, 255, 255}, p.shade < 0 ? -p.shade : p.shade);
     }
     SDL_UnlockSurface(screen);
 
     //The arrows over it all, at its sides
-    for (MI_Image* arrow : arrows)
+    for (MI_Image* arrow : control.ModifyArrows())
         if (arrow)
             arrow->Draw();
 }
@@ -402,10 +362,7 @@ void drawChangingFocus(const UI_Control& control, const UI_Control::Box& v, floa
 
 void releaseMenuLookSurfaces()
 {
-    if (s_focusScratch)
-        SDL_DestroySurface(s_focusScratch);
-    s_focusScratch = nullptr;
-    s_focusReleased = true;
+    //(the changing focus keeps no surfaces now: nothing to free for a match)
 }
 
 // The frame around the focused control: a light band between two dark edges (so that it shows on
@@ -427,8 +384,11 @@ void drawMenuFocus(const UI_Control& control, bool modifying)
     //(2 pixels each, dark, light, dark: no 1-pixel line to flicker on an interlaced TV; 2 more at the
     //sides: a lit pipe's ends reach 8 past its box, the frame goes round them)
     constexpr int LIP = 2;
-    roundRing(b.x - 6 - LIP, b.y - 6, b.w + 12 + 2 * LIP, b.h + 12, 6, dark);
-    roundRing(b.x - 4 - LIP, b.y - 4, b.w + 8 + 2 * LIP, b.h + 8, 2, light);
+    {
+        prof::Scope ringProfile(prof::Section::FocusRing);
+        roundRing(b.x - 6 - LIP, b.y - 6, b.w + 12 + 2 * LIP, b.h + 12, 6, dark);
+        roundRing(b.x - 4 - LIP, b.y - 4, b.w + 8 + 2 * LIP, b.h + 8, 2, light);
+    }
     //(its value being changed: that part of it, in gold)
     if (modifying)
         drawChangingFocus(control, control.ValueBox(), wave);

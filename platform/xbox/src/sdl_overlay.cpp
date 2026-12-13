@@ -62,7 +62,11 @@ struct Counter {
 struct LayerMark {
     Uint64 blit = 0, fill = 0, copy = 0, swap = 0, mixer = 0;
     Uint32 blits = 0, pixels = 0;
+    Uint64 hud = 0;                        // the test's memory line drawn (its strip made again)
+    Uint64 path_cycles[k_blit_paths] = {}; // the blits by the way they went
+    Uint32 path_px[k_blit_paths] = {};
 };
+Uint64 g_hud_cycles = 0;
 
 struct Spike {
     double at_s = 0;             // since the console started the title
@@ -129,6 +133,11 @@ struct StageFrames {
     int cause_count = 0;
 };
 StageFrames g_stage_frames;
+// The frame being presented: the layer's own share of it (blits, fills; the last present's copy
+// and swap), for the late frames' dump
+LayerMark g_pending_layer;
+Uint64 g_pending_present_cycles = 0;
+void noteMatchFrame();    // the dump's slowest match frames (below)
 char g_pending_cause[96] = "";
 double g_pending_sections[32] = {};    // the frame being presented: each section's ms    // what took the most of the frame being presented (sdlx_overlay_vblanks)
 double g_pending_ms = 0;
@@ -409,6 +418,11 @@ LayerMark layerNow()
     m.mixer = g_sdlx_profile.mixer;
     m.blits = g_sdlx_profile.blits;
     m.pixels = g_sdlx_profile.blit_pixels;
+    m.hud = g_hud_cycles;
+    for (int i = 0; i < k_blit_paths; i++) {
+        m.path_cycles[i] = g_sdlx_blit_path_cycles[i];
+        m.path_px[i] = g_sdlx_blit_path_px[i];
+    }
     return m;
 }
 
@@ -648,7 +662,25 @@ void sdlx_overlay_frame()
         s.frame_ns = 0;
         s.frame_calls = 0;
     }
-    g.frame_mark = layerNow();
+    {
+        const LayerMark now = layerNow();
+        g_pending_layer.blit = now.blit - g.frame_mark.blit;
+        g_pending_layer.fill = now.fill - g.frame_mark.fill;
+        g_pending_layer.mixer = now.mixer - g.frame_mark.mixer;
+        g_pending_layer.copy = now.copy - g.frame_mark.copy;
+        g_pending_layer.swap = now.swap - g.frame_mark.swap;
+        g_pending_layer.blits = now.blits - g.frame_mark.blits;
+        g_pending_layer.pixels = now.pixels - g.frame_mark.pixels;
+        g_pending_layer.hud = now.hud - g.frame_mark.hud;
+        for (int i = 0; i < k_blit_paths; i++) {
+            g_pending_layer.path_cycles[i] = now.path_cycles[i] - g.frame_mark.path_cycles[i];
+            g_pending_layer.path_px[i] = now.path_px[i] - g.frame_mark.path_px[i];
+        }
+        g_pending_present_cycles = g.last_present_cycles;
+        g.frame_mark = now;
+    }
+    if (g_stage_profile)
+        noteMatchFrame();
 
     if (now_ns - g.window_start_ns >= 1000000000ull) {
         closeWindow(now_ns, now_cycles);
@@ -707,8 +739,23 @@ void SDL_XboxSetMemoryHud(bool on, const char* label)
 void sdlx_overlay_draw(Uint8* pixels, int pitch, int bpp)
 {
     g_canvas_bpp = bpp;
-    if (g_memory_hud)
-        drawMemoryHud(pixels, pitch);
+    if (g_memory_hud) {
+        //(drawn into a strip of its own every 2 seconds, and the strip copied onto each frame: drawn on
+        //each frame, it was about 4 ms of every frame of a test, and each drawing takes several)
+        constexpr int k_hud_h = 58;
+        static Uint8 strip[k_screen_w * 4 * k_hud_h];
+        static int stripBpp = 0;
+        static unsigned frames = 0;
+        const int stripPitch = k_screen_w * bpp;
+        if (stripBpp != bpp || frames++ % 120 == 0) {
+            const Uint64 hudStart = sdlx_cycles();
+            stripBpp = bpp;
+            drawMemoryHud(strip, stripPitch);
+            g_hud_cycles += sdlx_cycles() - hudStart;
+        }
+        for (int y = 0; y < k_hud_h; y++)
+            memcpy(pixels + static_cast<size_t>(y) * pitch, strip + static_cast<size_t>(y) * stripPitch, static_cast<size_t>(stripPitch));
+    }
     if (!g_sdlx_overlay)
         return;
     const Uint64 start = sdlx_cycles();
@@ -1023,6 +1070,158 @@ void SDL_XboxTakeSlowFrames(char* out, int size)
     g_stage_frames = StageFrames();
 }
 
+/* ---- The late frames' dump (a test run: T:\perf_dump.txt) ---------------- */
+
+namespace {
+char g_dump[192 * 1024];
+size_t g_dump_len = 0;
+bool g_dump_started = false;
+
+void dumpf(const char* fmt, ...)
+{
+    if (g_dump_len + 512 > sizeof(g_dump))
+        return;    //(full until the next write)
+    va_list args;
+    va_start(args, fmt);
+    const int n = vsnprintf(g_dump + g_dump_len, sizeof(g_dump) - g_dump_len, fmt, args);
+    va_end(args);
+    if (n > 0)
+        g_dump_len += static_cast<size_t>(n) < sizeof(g_dump) - g_dump_len ? static_cast<size_t>(n) : 0;
+}
+
+// The blit paths that took 0.5 ms or more, and the memory line's drawing
+void dumpLayerDetail(const LayerMark& m)
+{
+    for (int i = 0; i < k_blit_paths; i++) {
+        const double ms = toMs(cyclesToNs(m.path_cycles[i]));
+        if (ms >= 0.5)
+            dumpf("  %s %.1f/%uK", g_sdlx_blit_path_names[i], ms, static_cast<unsigned>(m.path_px[i] / 1000));
+    }
+    if (m.hud)
+        dumpf("  hud %.1f", toMs(cyclesToNs(m.hud)));
+}
+
+// One late frame: its time, the refreshes it took, where, each section of 0.3 ms or more, and the
+// layer's own share (blits, fills, the present)
+void dumpLateFrame(unsigned refreshes)
+{
+    const char* context = sdlx_crash_context();
+    dumpf("%7.1f s  %5.1f ms  x%u  %-40.40s", static_cast<double>(sdlx_ticks_ns()) / 1e9, g_pending_ms, refreshes, context);
+    for (int i = 0; i < k_sections && i < 32; i++) {
+        if (g.sections[i].name && g_pending_sections[i] >= 0.3)
+            dumpf("  %s %.1f", g.sections[i].name, g_pending_sections[i]);
+    }
+    dumpf("  | blit %.1f (%u, %uK px)  fill %.1f  present %.1f (copy %.1f, swap+wait %.1f)  mixer %.1f\n",
+        toMs(cyclesToNs(g_pending_layer.blit)), static_cast<unsigned>(g_pending_layer.blits),
+        static_cast<unsigned>(g_pending_layer.pixels / 1000), toMs(cyclesToNs(g_pending_layer.fill)),
+        toMs(cyclesToNs(g_pending_present_cycles)), toMs(cyclesToNs(g_pending_layer.copy)), toMs(cyclesToNs(g_pending_layer.swap)),
+        toMs(cyclesToNs(g_pending_layer.mixer)));
+    g_dump_len -= g_dump_len > 0 && g_dump[g_dump_len - 1] == '\n' ? 1 : 0;
+    dumpLayerDetail(g_pending_layer);
+    dumpf("\n");
+}
+
+// The match frames that took the most of their refresh: their work (the frame less the wait in the
+// last present's swap: an on-time frame is a refresh long whatever it did), kept for the stage's
+// end. A match's loading frame (100 ms or more) is not one of them
+struct WorkFrame {
+    double work_ms = 0, frame_ms = 0, at_s = 0;
+    double sections[32] = {};
+    LayerMark layer;
+    Uint64 present_cycles = 0;
+    char where[48] = "";
+};
+constexpr int k_work_frames = 10;
+WorkFrame g_work[k_work_frames];
+int g_work_count = 0;
+Uint32 g_match_frames = 0;
+double g_match_work_total = 0;
+
+void noteMatchFrame()
+{
+    const char* context = sdlx_crash_context();
+    if (strncmp(context, "A match", 7) != 0 || g_pending_ms >= 100.0)
+        return;
+    const double work = g_pending_ms - toMs(cyclesToNs(g_pending_layer.swap));
+    g_match_frames++;
+    g_match_work_total += work;
+    int slot = g_work_count;
+    if (g_work_count == k_work_frames) {
+        slot = 0;
+        for (int i = 1; i < k_work_frames; i++) {
+            if (g_work[i].work_ms < g_work[slot].work_ms)
+                slot = i;
+        }
+        if (g_work[slot].work_ms >= work)
+            return;
+    } else {
+        g_work_count++;
+    }
+    WorkFrame& f = g_work[slot];
+    f.work_ms = work;
+    f.frame_ms = g_pending_ms;
+    f.at_s = static_cast<double>(sdlx_ticks_ns()) / 1e9;
+    memcpy(f.sections, g_pending_sections, sizeof(f.sections));
+    f.layer = g_pending_layer;
+    f.present_cycles = g_pending_present_cycles;
+    snprintf(f.where, sizeof(f.where), "%s", context);
+}
+
+void dumpMatchFrames()
+{
+    if (g_match_frames == 0)
+        return;
+    dumpf("  match frames: %u, their work %.1f ms on average; the slowest:\n", static_cast<unsigned>(g_match_frames),
+        g_match_work_total / g_match_frames);
+    for (int a = 0; a < g_work_count; a++) {
+        for (int b = a + 1; b < g_work_count; b++) {
+            if (g_work[b].work_ms > g_work[a].work_ms) {
+                const WorkFrame t = g_work[a];
+                g_work[a] = g_work[b];
+                g_work[b] = t;
+            }
+        }
+    }
+    for (int i = 0; i < g_work_count; i++) {
+        const WorkFrame& f = g_work[i];
+        dumpf("%7.1f s  work %5.1f ms (frame %.1f)  %-40.40s", f.at_s, f.work_ms, f.frame_ms, f.where);
+        for (int k = 0; k < k_sections && k < 32; k++) {
+            if (g.sections[k].name && f.sections[k] >= 0.3)
+                dumpf("  %s %.1f", g.sections[k].name, f.sections[k]);
+        }
+        dumpf("  | blit %.1f (%u, %uK px)  fill %.1f  copy %.1f  mixer %.1f", toMs(cyclesToNs(f.layer.blit)),
+            static_cast<unsigned>(f.layer.blits), static_cast<unsigned>(f.layer.pixels / 1000), toMs(cyclesToNs(f.layer.fill)),
+            toMs(cyclesToNs(f.layer.copy)), toMs(cyclesToNs(f.layer.mixer)));
+        dumpLayerDetail(f.layer);
+        dumpf("\n");
+    }
+    g_work_count = 0;
+    g_match_frames = 0;
+    g_match_work_total = 0;
+}
+} // namespace
+
+void SDL_XboxPerfNote(const char* line)
+{
+    if (line)
+        dumpf("%7.1f s  note: %s\n", static_cast<double>(sdlx_ticks_ns()) / 1e9, line);
+}
+
+void SDL_XboxPerfDumpFlush(const char* heading)
+{
+    dumpMatchFrames();
+    //(the first write of the run starts the file again)
+    FILE* out = fopen("T:\\perf_dump.txt", g_dump_started ? "ab" : "wb");
+    g_dump_started = true;
+    if (!out)
+        return;
+    if (heading)
+        fprintf(out, "==== %s\n", heading);
+    fwrite(g_dump, 1, g_dump_len, out);
+    fclose(out);
+    g_dump_len = 0;
+}
+
 void sdlx_overlay_vblanks(unsigned refreshes)
 {
     if (!g_stage_profile || refreshes == 0 || refreshes > 600)
@@ -1033,6 +1232,7 @@ void sdlx_overlay_vblanks(unsigned refreshes)
         st.on_time++;
         return;
     }
+    dumpLateFrame(refreshes);
     if (refreshes == 2)
         st.one_late++;
     else

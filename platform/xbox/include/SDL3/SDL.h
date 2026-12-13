@@ -880,13 +880,12 @@ void SDL_XboxSetCrashContext(const char* context);
 // becomes see-through); one with partly see-through pixels isn't made compact (NULL). Its blend
 // mode and alpha modulation are kept. Only images
 // that are drawn from, not drawn on or read: the blits read the 16-bit pixels, nothing else does.
-// Returns the new surface (the old one stays the caller's), or NULL (keep the old one).
+// Returns the new surface (the old one stays the caller's, to destroy: a big one's pixels were made
+// the new one's, it has none left), or NULL (keep the old one).
 SDL_Surface* SDL_XboxCompactSurface(SDL_Surface* surface);
-// The compact images, kept on the cache drive as they are (16 bits, ready to draw): a reload is
-// half the bytes of the 32-bit cache's and nothing to convert. `file` is the image's file (its size
-// tells a changed one), `key` that and how it was loaded (color key, alpha). NULL: not cached.
-SDL_Surface* SDL_XboxLoadCompactImage(const char* file, const char* key);
-void SDL_XboxSaveCompactImage(const char* file, const char* key, SDL_Surface* surface);
+// An ARGB8888 surface's color key made transparency in its own pixels, as SDL_ConvertSurface to
+// ARGB8888 does into a copy (false: not ARGB8888, or no key; nothing done)
+bool SDL_XboxKeyToAlpha(SDL_Surface* surface);
 
 // The free memory (bytes), and the total
 Uint64 SDL_XboxFreeMemory(Uint64* total);
@@ -898,6 +897,10 @@ void SDL_XboxLog(const char* line);
 // The memory watch: the lowest free memory seen (sampled at each frame and log line), what the game
 // was doing then, and what the images and sounds take. Its text, in `text`
 int SDL_XboxMemoryReport(char* text, int size);
+// Every live allocation written to `path` (a build with SMW_XBOX_ALLOC_TRACK=ON; without it, only the
+// totals): grouped by where each was allocated (return addresses: platform/xbox/alloc_dump.py names
+// them), the largest blocks, a size histogram, the heap's free pieces
+bool SDL_XboxDumpAllocations(const char* path, const char* label);
 // The lowest free memory (bytes) since the last call (a test stage's)
 Uint64 SDL_XboxTakeStageLowest(void);
 // The frames presented since the last call (a test stage's): how many, their average and worst
@@ -912,6 +915,10 @@ void SDL_XboxSetMemoryHud(bool on, const char* label);
 /* A test stage's frames, since the last call: how late they were, and what took the time in the slow
    ones (the profiler's sections, measured while the memory line is up), as a line of text */
 void SDL_XboxTakeSlowFrames(char* out, int size);
+/* A test run's late frames, each in full (its sections, the layer's blits, fills and present), and
+   notes: kept in memory, written to T:\perf_dump.txt (under `heading`) by the flush */
+void SDL_XboxPerfNote(const char* line);
+void SDL_XboxPerfDumpFlush(const char* heading);
 // A report on the screen (the crash screen's look, `heading` in green) until a button is pressed
 void SDL_XboxShowReport(const char* heading, const char* title, const char* text);
 

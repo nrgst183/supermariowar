@@ -27,6 +27,7 @@
 
 #include "LoadLog.h"
 #include "Platform.h"
+#include "path.h"
 #include "map.h"
 
 #include <SDL3_image/SDL_image.h>
@@ -95,6 +96,24 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
 
     ++menuFrames;
 
+    //(--at-alloc-dump: the allocations written out in the menu, settled (120 frames), before the first
+    //match and after it; the menu waits for it)
+    if (at.allocDump && g_autoTestMatchesDone <= 1) {
+        static int dumpedFor = -1, since = 0, sinceFor = -1;
+        if (sinceFor != g_autoTestMatchesDone) {
+            sinceFor = g_autoTestMatchesDone;
+            since = 0;
+        }
+        if (dumpedFor != g_autoTestMatchesDone) {
+            if (++since < 120)
+                return MENU_CODE_NONE;
+            dumpedFor = g_autoTestMatchesDone;
+            const std::string label = g_autoTestMatchesDone == 0 ? "menu" : "menu_after";
+            const bool ok = platform::dumpAllocations(writablePath("alloc_dump_" + label + ".txt"), label);
+            printf("autotest: allocation dump (%s): %s\n", label.c_str(), ok ? "written" : "not on this platform");
+        }
+    }
+
     if (at.kind == Kind::Shots)
         return ShotsMenuUpdate();
 
@@ -146,7 +165,7 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             {Kind::Editors, 4, 900, "the Map Maker and the world editor"},
             {Kind::Single, 4, 1800, "matches at normal speed (the frame rate as played)", 1},
             {Kind::Single, GAMEMODE_LAST, 700, "every mode, the busiest maps"},
-            {Kind::Screens, 23, 0, "every screen"},
+            {Kind::Screens, 23, 0, "every screen (normal speed: its frames timed)", 1},
             {Kind::Minigame, 5, 900, "minigames"},
             {Kind::Tournament, 2, 700, "a tournament (normal speed)", 1},
             {Kind::Tour, 4, 900, "a tour (normal speed)", 1},
@@ -165,6 +184,7 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
         if (stageDone) {
             if (stage >= 0 && !afterDeterminism) {
                 const platform::StageStats st = platform::takeStageStats();
+                platform::perfFlush(std::format("{}. {}", stage + 1, stages[stage].name));
                 g_autoTestStageReport += std::format("{}. {}: {} done", stage + 1, stages[stage].name,
                     stages[stage].kind == Kind::Menus ? at.frames : g_autoTestMatchesDone);
                 //(a line a stage, to fit the Xbox's screen: its memory and frame rate, its slowest load)

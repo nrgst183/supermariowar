@@ -346,17 +346,26 @@ bool gfx_darken(SDL_Surface* surface, Uint8 alpha)
     if (surface->format == SDL_PIXELFORMAT_ARGB1555) {
         if (!SDL_LockSurface(surface))
             return false;
-        const Uint32 keep = 255u - alpha;
-        Uint16 scale[32];
-        for (Uint32 v = 0; v < 32; v++)
-            scale[v] = static_cast<Uint16>((v * keep + 127) / 255);
+        //(every 15-bit color's darkened one in a table, made again only for another alpha: one look a
+        //pixel, not three; a fade's whole screen each frame was 2.5 ms on the Xbox)
+        static Uint16 table[32768];
+        static int tableAlpha = -1;
+        if (tableAlpha != alpha) {
+            tableAlpha = alpha;
+            const Uint32 keep = 255u - alpha;
+            Uint16 scale[32];
+            for (Uint32 v = 0; v < 32; v++)
+                scale[v] = static_cast<Uint16>((v * keep + 127) / 255);
+            for (Uint32 p = 0; p < 32768; p++)
+                table[p] = static_cast<Uint16>((scale[(p >> 10) & 31] << 10) | (scale[(p >> 5) & 31] << 5) | scale[p & 31]);
+        }
         const int w = surface->w, h = surface->h, pitch = surface->pitch;
         Uint8* const pixels = static_cast<Uint8*>(surface->pixels);
         for (int y = 0; y < h; y++) {
             Uint16* const row = reinterpret_cast<Uint16*>(pixels + static_cast<ptrdiff_t>(y) * pitch);
             for (int x = 0; x < w; x++) {
                 const Uint32 p = row[x];
-                row[x] = static_cast<Uint16>((p & 0x8000u) | (scale[(p >> 10) & 31] << 10) | (scale[(p >> 5) & 31] << 5) | scale[p & 31]);
+                row[x] = static_cast<Uint16>((p & 0x8000u) | table[p & 0x7FFFu]);
             }
         }
         SDL_UnlockSurface(surface);

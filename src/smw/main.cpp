@@ -578,7 +578,8 @@ void main_game()
     //(an auto-play run: the last run's reports gone, so what's there after it is this run's own; the
     //Xbox's crash report is in the same folder, T:)
     if (cmd::g_autotest.enabled) {
-        for (const char* old : {"smw_test_report.txt", "determinism_checksums.txt", "determinism_result.txt", "crash_report.txt"})
+        for (const char* old : {"smw_test_report.txt", "determinism_checksums.txt", "determinism_result.txt", "crash_report.txt",
+                 "alloc_dump_menu.txt", "alloc_dump_game.txt", "alloc_dump_menu_after.txt"})
             std::remove(writablePath(old).c_str());
     }
     if (cmd::g_autotest.enabled && cmd::g_autotest.prompts >= 0)

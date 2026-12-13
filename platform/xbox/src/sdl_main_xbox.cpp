@@ -160,6 +160,10 @@ int main(void)
 
     sdlx_set_fpu_precision();
 
+    // The cache drive mounted now, not when something first needs it: that also empties it
+    // (--xbox-fresh-cache) and deletes an older version's image and sound copies
+    SDL_XboxGetCachePath();
+
     // The network starts now: its address (DHCP) comes while the menus are up
     SDL_XboxStartNetwork();
 

@@ -2,6 +2,8 @@
 #include "LoadLog.h"
 #include "GSGameplay.h"
 
+#include "AINav.h"
+
 #include "CmdArgs.h"
 #include "DebugProfile.h"
 #include "Determinism.h"
@@ -329,6 +331,8 @@ void GameplayState::onEnterState()
     previous_playerKeys = *current_playerKeys;
 
     initRunGame();
+    //(the CPU players' path graph made while the match loads, behind the fade, not in its first frame)
+    ainav::Prepare();
 
     //The wind step of the first tick (each tick ends with the next one's, see simulateTick)
     updateWind();

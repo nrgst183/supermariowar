@@ -258,8 +258,11 @@ void refillStreams()
             }
         }
     }
+    //(a chunk each time (about a Vorbis packet), not the ring filled: the mixer wakes every 2 ms and
+    //a packet of the music lasts 11.6, so a chunk at a time keeps it full. Filled at once, up to three
+    //packets were decoded in a row, on the thread above the game's: a match frame lost 3-5 ms to it)
     for (int i = 0; i < n; i++) {
-        decodeAhead(streams[i], k_ring_frames);
+        decodeAhead(streams[i], streams[i]->count + k_vorbis_chunk_frames);
         releaseStream(streams[i]);
     }
 }
@@ -507,165 +510,25 @@ bool readFile(const char* path, std::vector<unsigned char>& out)
     return true;
 }
 
-// ---- Sounds and music from the disc, copied to the cache drive
-//
-// The sound effects (50 WAVs, 6 MB) are read at startup and a match's music when it starts: each a
-// DVD seek and a slow read. The first time, a file from the disc is copied to the cache drive as it
-// is, and read from there afterwards (as the decoded images are, in sdl_image.cpp). An entry is the
-// file's path (hashed) and its size (a changed file: copied again).
-constexpr Uint32 SOUND_CACHE_MAGIC = 0x53574D53;    // "SMWS"
-constexpr Uint64 SOUND_CACHE_BUDGET = 200ull << 20;
-
-Sint64 g_sound_cache_used = -1;    // (bytes in the cache folder: counted at the first write)
-
-std::string soundCacheDir()
-{
-    return std::string(SDL_XboxGetCachePath()) + "snd/";
-}
-
-std::string soundCacheFile(const char* file)
-{
-    //(FNV-1a of the path, its case and slashes evened out)
-    Uint64 hash = 1469598103934665603ull;
-    for (const char* c = file; *c; c++) {
-        char ch = *c == '\\' ? '/' : *c;
-        if (ch >= 'A' && ch <= 'Z')
-            ch = static_cast<char>(ch - 'A' + 'a');
-        hash = (hash ^ static_cast<unsigned char>(ch)) * 1099511628211ull;
-    }
-    char name[32];
-    snprintf(name, sizeof(name), "%016llx.snd", static_cast<unsigned long long>(hash));
-    return soundCacheDir() + name;
-}
-
+// ---- Sounds and music: read from their files each time (the game runs from the hard disk, its files
+// copied there: a copy of each on the cache drive was the same read, from the same disk)
 bool readSoundFile(const char* path, std::vector<unsigned char>& out)
 {
-    if (!((path[0] == 'D' || path[0] == 'd') && path[1] == ':'))
-        return readFile(path, out);
-
     SDL_XboxLoadStats& stats = g_sdlx_sound_stats;
-
-    //(its size from its folder's listing: no DVD seek to the file)
-    Uint64 t = sdlx_ticks_ns();
-    long size = SDL_XboxDiscFileSize(path);
-    if (size <= 0) {
-        void* file = sdlx_open(path, false);
-        size = static_cast<long>(sdlx_size(file));
-        sdlx_close(file);
-    }
-    stats.sizeChecks++;
-    stats.sizeCheckNs += sdlx_ticks_ns() - t;
-    if (size <= 0)
-        return readFile(path, out);
-
-    t = sdlx_ticks_ns();
-    const std::string cached = soundCacheFile(path);
-    if (void* in = sdlx_open(cached.c_str(), false)) {
-        Uint32 header[2] = {};
-        bool ok = sdlx_read(in, header, sizeof(header)) && header[0] == SOUND_CACHE_MAGIC && header[1] == static_cast<Uint32>(size);
-        if (ok) {
-            out.resize(static_cast<size_t>(size));
-            ok = sdlx_read(in, out.data(), out.size());
-        }
-        sdlx_close(in);
-        stats.cacheReadNs += sdlx_ticks_ns() - t;
-        if (ok) {
-            stats.cacheHits++;
-            stats.cacheReadBytes += out.size();
-            return true;
-        }
-    }
-
-    t = sdlx_ticks_ns();
+    const Uint64 t = sdlx_ticks_ns();
     if (!readFile(path, out))
         return false;
     stats.discReads++;
     stats.discReadNs += sdlx_ticks_ns() - t;
     stats.discReadBytes += out.size();
-    t = sdlx_ticks_ns();
-    const Uint64 bytes = sizeof(Uint32) * 2 + out.size();
-    if (g_sound_cache_used < 0)
-        g_sound_cache_used = static_cast<Sint64>(sdlx_dir_bytes(soundCacheDir().c_str()));
-    if (static_cast<Uint64>(g_sound_cache_used) + bytes > SOUND_CACHE_BUDGET || !sdlx_make_dir(soundCacheDir().c_str())) {
-        stats.cacheWritesSkipped++;
-        return true;
-    }
-    bool written = false;
-    if (void* copy = sdlx_open(cached.c_str(), true)) {
-        const Uint32 header[2] = {SOUND_CACHE_MAGIC, static_cast<Uint32>(size)};
-        const bool ok = sdlx_write(copy, header, sizeof(header)) && sdlx_write(copy, out.data(), out.size());
-        sdlx_close(copy);
-        if (ok)
-            g_sound_cache_used += static_cast<Sint64>(bytes);
-        else
-            std::remove(cached.c_str());    //(the drive is full: not kept half written)
-        written = ok;
-    }
-    if (written) {
-        stats.cacheWrites++;
-        stats.cacheWriteBytes += bytes;
-    } else {
-        stats.cacheWritesSkipped++;
-    }
-    stats.cacheWriteNs += sdlx_ticks_ns() - t;
     return true;
 }
 
-// The file a Vorbis stream reads: the cache drive's copy of a disc file (made now if there's none:
-// copied a block at a time, never all in memory) after its header, or the file itself
+// The file a Vorbis stream reads, and where in it the stream starts: the file itself
 void streamSource(const char* path, std::string& file, long& offset)
 {
     file = path;
     offset = 0;
-    if (!((path[0] == 'D' || path[0] == 'd') && path[1] == ':'))
-        return;
-    long size = SDL_XboxDiscFileSize(path);
-    if (size <= 0) {
-        void* in = sdlx_open(path, false);
-        size = in ? static_cast<long>(sdlx_size(in)) : 0;
-        sdlx_close(in);
-    }
-    if (size <= 0)
-        return;
-    const std::string cached = soundCacheFile(path);
-    if (void* in = sdlx_open(cached.c_str(), false)) {
-        Uint32 header[2] = {};
-        const bool ok = sdlx_read(in, header, sizeof(header)) && header[0] == SOUND_CACHE_MAGIC &&
-                        header[1] == static_cast<Uint32>(size) && sdlx_size(in) == static_cast<Sint64>(sizeof(header)) + size;
-        sdlx_close(in);
-        if (ok) {
-            file = cached;
-            offset = sizeof(header);
-            return;
-        }
-    }
-    const Uint64 bytes = sizeof(Uint32) * 2 + static_cast<Uint64>(size);
-    if (g_sound_cache_used < 0)
-        g_sound_cache_used = static_cast<Sint64>(sdlx_dir_bytes(soundCacheDir().c_str()));
-    if (static_cast<Uint64>(g_sound_cache_used) + bytes > SOUND_CACHE_BUDGET || !sdlx_make_dir(soundCacheDir().c_str()))
-        return;
-    void* in = sdlx_open(path, false);
-    void* out = in ? sdlx_open(cached.c_str(), true) : nullptr;
-    bool ok = in && out;
-    if (ok) {
-        const Uint32 header[2] = {SOUND_CACHE_MAGIC, static_cast<Uint32>(size)};
-        ok = sdlx_write(out, header, sizeof(header));
-        std::vector<unsigned char> block(256 * 1024);
-        for (long left = size; ok && left > 0;) {
-            const long n = left < static_cast<long>(block.size()) ? left : static_cast<long>(block.size());
-            ok = sdlx_read(in, block.data(), static_cast<Uint64>(n)) && sdlx_write(out, block.data(), static_cast<Uint64>(n));
-            left -= n;
-        }
-    }
-    sdlx_close(out);
-    sdlx_close(in);
-    if (ok) {
-        g_sound_cache_used += static_cast<Sint64>(bytes);
-        file = cached;
-        offset = sizeof(Uint32) * 2;
-    } else if (out) {
-        std::remove(cached.c_str());    //(the drive is full: not kept half written)
-    }
 }
 
 Uint32 le32(const unsigned char* p) { return p[0] | (p[1] << 8) | (p[2] << 16) | (static_cast<Uint32>(p[3]) << 24); }

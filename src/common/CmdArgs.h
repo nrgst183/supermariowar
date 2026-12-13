@@ -69,6 +69,7 @@ struct AutoTestArgs {
     int powerup = -1;        // --at-powerup N: every player (re)spawns with powerup N (3 feather, 8 P-Wings...: AI comparisons)
     int itemRespawn = -1;    // --at-item-respawn N: ticks before a ? block gives an item again (the option)       // --at-perf 1: each match's cost per tick and per frame (perf: lines)        // --at-pad 1: the prompts as for a controller (as if one had been used last)
     int replaySeeks = 0;     // --replay: jump to a random tick every N frames (tests the theater's seeking)
+    bool allocDump = false;  // --at-alloc-dump 1: the Xbox's allocations written out, in the menu, in the first match and after it
     bool norender = false;   // skip drawing and presenting (much faster under valgrind or sanitizers)
     bool minimized = false;  // --at-minimized 1: the window opens minimized (runs in the background)
     int shotEvery = 0;       // save a PNG of the screen every N drawn frames of an online match; 0 = off

@@ -485,13 +485,25 @@ const char* SDL_XboxGetCachePath(void)
             sdlx_log("[xbox] No cache partition: nothing is cached\n");
             path = "Z:/";
         }
+        std::string dir = path;
+        for (char& c : dir)
+            c = c == '/' ? '\\' : c;
         if (g_sdlx_fresh_cache) {
-            std::string dir = path;
-            for (char& c : dir)
-                c = c == '/' ? '\\' : c;
             emptyFolder(dir);
             sdlx_log("[xbox] The cache emptied (--xbox-fresh-cache)\n");
         }
+        //(the decoded images' and the sounds' copies an older version kept here (up to 600 MB): images and
+        //sounds are read from their files now)
+        for (const char* old : {"img", "snd"}) {
+            const std::string folder = dir + old;
+            if (GetFileAttributesA(folder.c_str()) != INVALID_FILE_ATTRIBUTES) {
+                emptyFolder(folder + "\\");
+                RemoveDirectoryA(folder.c_str());
+                sdlx_log("[xbox] Removed the old cache folder %s\n", folder.c_str());
+            }
+        }
+        //(and the marker of its first boot's work for them)
+        DeleteFileA((dir + "sprites_prepared_1").c_str());
     }
     return path;
 }
@@ -895,33 +907,6 @@ std::string xboxPath(const char* path)
 }
 } // namespace
 
-bool sdlx_make_dir(const char* path)
-{
-    std::string p = xboxPath(path);
-    while (!p.empty() && p.back() == '\\')
-        p.pop_back();
-    return CreateDirectoryA(p.c_str(), NULL) || GetLastError() == ERROR_ALREADY_EXISTS;
-}
-
-Uint64 sdlx_dir_bytes(const char* path)
-{
-    std::string pattern = xboxPath(path);
-    if (!pattern.empty() && pattern.back() != '\\')
-        pattern += '\\';
-    pattern += '*';
-    WIN32_FIND_DATAA data;
-    HANDLE find = FindFirstFileA(pattern.c_str(), &data);
-    if (find == INVALID_HANDLE_VALUE)
-        return 0;
-    Uint64 total = 0;
-    do {
-        if (!(data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
-            total += (static_cast<Uint64>(data.nFileSizeHigh) << 32) | data.nFileSizeLow;
-    } while (FindNextFileA(find, &data));
-    FindClose(find);
-    return total;
-}
-
 /* ---- Load stats, and the disc's file sizes ------------------------------ */
 
 SDL_XboxLoadStats g_sdlx_image_stats {};
@@ -1046,3 +1031,4 @@ void sdlx_close(void* file)
     if (file)
         CloseHandle(static_cast<HANDLE>(file));
 }
+

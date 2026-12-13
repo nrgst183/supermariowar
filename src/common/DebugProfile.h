@@ -38,6 +38,8 @@ enum class Section : int {
     MenuFocus,   // the menus: the focused control's frame (and a value being changed)
     MenuHints,   // the menus: the title bar's hints and the footer's prompts
     MenuShade,   // the menus: the fade to or from black
+    FocusRing,   // the focus frame's rings
+    FocusEdges,  // a value being changed: its part pressed in, its edges shaded
     Count
 };
 

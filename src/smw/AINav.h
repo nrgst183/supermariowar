@@ -55,6 +55,10 @@ struct Step {
     int pipeRow = -1;    // WarpSide: the pipe's lowest row over our floor
 };
 
+// The graph built now for the map as it is (a match's loading: otherwise its first CPU player's
+// first tick builds it, a frame's time); it's the same either way
+void Prepare();
+
 // The spot a player at (ix,iy) (top left) stands on, or lands on; false when none
 bool PlayerSpot(int ix, int iy, int& col, int& row);
 

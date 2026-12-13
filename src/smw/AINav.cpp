@@ -881,6 +881,12 @@ bool columnOpen(int c, int fromRow, int toRow)
 
 }  // namespace
 
+void Prepare()
+{
+    if (g_map)
+        ensureGraph();
+}
+
 int SpotBelow(int col, int row)
 {
     if (!g_map)

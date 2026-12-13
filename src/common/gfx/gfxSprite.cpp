@@ -113,7 +113,10 @@ SdlSurfacePtr loadImage(
     //(32 bits, the loading's rules work on those (an image is made compact after, ImageLoader::load;
     //the Xbox's screen is 16). Loaded in 32 bits already, and no key to turn into transparency: the
     //conversion would only copy it, a second big allocation for an ingame tileset)
-    const bool convert = color_key || raw->format != SDL_PIXELFORMAT_ARGB8888;
+    //A key made transparency where the image is, where the platform can (the Xbox: a big tileset's
+    //second 4 MB at a match's start, when memory is lowest, was the conversion's copy)
+    const bool keyedInPlace = color_key && raw->format == SDL_PIXELFORMAT_ARGB8888 && platform::keyToAlphaInPlace(raw.get());
+    const bool convert = (color_key && !keyedInPlace) || raw->format != SDL_PIXELFORMAT_ARGB8888;
     auto img = !convert ? std::move(raw) : SdlSurfacePtr(SDL_ConvertSurface(raw.get(), SDL_PIXELFORMAT_ARGB8888));
     if (img && convert)
         loadlog::count("images converted (their color key)", loadlog::nowNs() - t, static_cast<Uint64>(img->w) * img->h * 4);
@@ -283,14 +286,6 @@ void gfxSprite::loadGroup(SpriteGroup group)
     }
 }
 
-void gfxSprite::prepareGroup(SpriteGroup group)
-{
-    for (gfxSprite* sprite : groupSprites()) {
-        if (sprite->m_group == group && !sprite->m_picture && sprite->m_source)
-            sprite->m_source->load(true);    //(into the cache; the picture let go at once)
-    }
-}
-
 void gfxSprite::reload() const
 {
     //(the map preview's worker draws sprites too: one load at a time, and not twice)
@@ -450,40 +445,25 @@ void gfxSprite::setWrap(short wrapsize)
 
 SdlSurfacePtr ImageLoader::load(bool compact) const
 {
-    //(compact, in less memory where the platform has it (16 bits on the Xbox, as the original game's
-    //images), and kept on its cache drive as it's drawn: the next load reads that, half the bytes and
-    //nothing to convert)
+    //(compact, in less memory where the platform has it: 16 bits on the Xbox, as the original game's
+    //images)
     const bool small = compact || m_compact;
-    const std::string file = m_path.string();
     loadscreen::step();    //(the loading screen's bar, while it's up)
-    std::string key;
     const unsigned long long t0 = loadlog::nowNs();
-    if (small) {
-        key = file + (m_color_key ? std::format("|k{:02x}{:02x}{:02x}", m_color_key->r, m_color_key->g, m_color_key->b) : "|-") +
-              (m_alpha ? std::format("|a{}", *m_alpha) : "|-") + (m_changingAlpha ? "|c" : "|-");
-        if (SDL_Surface* cached = platform::loadCompactImage(file, key)) {
-            loadlog::count("compact images from the cache drive", loadlog::nowNs() - t0);
-            return SdlSurfacePtr(cached);
-        }
-    }
-    const unsigned long long t1 = loadlog::nowNs();
     SdlSurfacePtr picture = loadImage(m_path, m_color_key, m_alpha, !m_changingAlpha);
-    const unsigned long long t2 = loadlog::nowNs();
-    unsigned long long t3 = t2, t4 = t2;
+    const unsigned long long t1 = loadlog::nowNs();
+    unsigned long long t2 = t1;
     if (picture && small) {
         if (SDL_Surface* compacted = platform::compactSurface(picture.get())) {
             picture.reset(compacted);
-            t3 = loadlog::nowNs();
-            platform::saveCompactImage(file, key, picture.get());
-            t4 = loadlog::nowNs();
-            loadlog::count("images compacted (16 bits)", t3 - t2);
-            loadlog::count("compact images written to the cache drive", t4 - t3);
+            t2 = loadlog::nowNs();
+            loadlog::count("images compacted (16 bits)", t2 - t1);
         }
     }
-    //(a slow one by name: where a first load's time goes)
-    if (t4 - t0 > 40000000ull) {
-        const std::string text = std::format("slow image {} ms: {} (cache look {}, load {}, compact {}, save {})", (t4 - t0) / 1000000,
-            file, (t1 - t0) / 1000000, (t2 - t1) / 1000000, (t3 - t2) / 1000000, (t4 - t3) / 1000000);
+    //(a slow one by name: where the loading's time goes)
+    if (t2 - t0 > 40000000ull) {
+        const std::string text = std::format("slow image {} ms: {} (load {}, compact {})", (t2 - t0) / 1000000, m_path.string(),
+            (t1 - t0) / 1000000, (t2 - t1) / 1000000);
         loadlog::note(text.c_str());
     }
     return picture;
