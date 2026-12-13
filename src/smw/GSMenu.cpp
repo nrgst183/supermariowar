@@ -160,10 +160,13 @@ bool MenuState::init()
 void MenuState::onEnterState()
 {
     platform::setCrashContext("The menus");
-    //(low memory: the matches' sprites go; the few the menus draw are loaded again when drawn)
+    //(low memory: the matches' sprites go; the few the menus draw are loaded again when drawn. A test
+    //run without drawing keeps them: its next match would only decode them all again, about 170 images,
+    //half a second a match, and its menus aren't drawn (their sprites aren't loaded again either))
     if (platform::lowMemory()) {
         mapPreviewWaitForLoads();
-        gfxSprite::unloadGroup(SpriteGroup::Game);
+        if (!(cmd::g_autotest.enabled && cmd::g_autotest.norender))
+            gfxSprite::unloadGroup(SpriteGroup::Game);
     }
     iUnlockMinigameOptionIndex = 0;
 
@@ -989,6 +992,12 @@ MenuCodeEnum MenuState::OptionsPageCode(int dir) const
 // second copies) and its animated tiles: a match's start, and the editor in the match after an edit
 void BuildMatchMapLayers()
 {
+    //(a test run without drawing: the layers are pictures only (nothing the simulation reads), and
+    //never shown; drawing them, the tilesets loaded for it, was a third of a second of each match)
+    if (cmd::g_autotest.enabled && cmd::g_autotest.norender) {
+        g_map->SetupAnimatedTiles();
+        return;
+    }
     //(low memory, not the Map Maker: the tiles the map draws gathered onto small pages one tileset at a
     //time, so only one tileset's whole image is ever loaded; the layers below draw from the pages)
     g_map->prepareMatchTiles(platform::lowMemory() &&

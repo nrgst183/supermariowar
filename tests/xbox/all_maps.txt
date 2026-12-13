@@ -1,0 +1,10 @@
+--autotest
+--at-all-maps 1
+--at-matches 100
+--at-norender 1
+--at-speed 10
+--at-frames 3600
+--at-determinism 3
+--at-determinism-matches 100
+"--at-determinism-ref" "D:\determinism\reference.txt"
+--xbox-fresh-cache

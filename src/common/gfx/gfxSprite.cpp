@@ -303,7 +303,13 @@ void gfxSprite::reload() const
     //stopping. It's eye candy or a sprite, the game's state doesn't depend on it, and the error is in
     //the test's report. Tried again after a few hundred draws)
     try {
+        const Uint64 start = SDL_GetTicksNS();
         m_picture = from.load(true);
+        //(loaded when first drawn, not with its group: in a match, a frame drawn late. Noted (the
+        //Xbox's perf dump) with the image, to be loaded with its group instead)
+        const double ms = static_cast<double>(SDL_GetTicksNS() - start) / 1e6;
+        if (ms >= 2.0)
+            platform::perfNote(std::format("image loaded when first drawn: {} ({:.0f} ms)", from.path().generic_string(), ms));
     } catch (const std::string& error) {
         platform::log(error);
         m_picture.reset();

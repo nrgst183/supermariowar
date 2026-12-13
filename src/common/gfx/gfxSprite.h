@@ -168,6 +168,7 @@ public:
     }
     gfxSprite create() const;
 
+    const std::filesystem::path& path() const { return m_path; }
 private:
     friend class gfxSprite;
     std::filesystem::path m_path;

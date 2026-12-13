@@ -482,7 +482,8 @@ int main(int argc, char *argv[])
     if (cmd.lowMemory)
         platform::setLowMemory(true);
     //(the all-checks run, --at-match everything with it: the determinism test after the stages)
-    if (!cmd::g_autotest.everything)
+    //(--at-all-maps: every map and mode first, the determinism test after them, see MenuAutoTest)
+    if (!cmd::g_autotest.everything && !cmd::g_autotest.allMaps)
         determinism::configure();
 
     try {

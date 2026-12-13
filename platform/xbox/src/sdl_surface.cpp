@@ -405,6 +405,20 @@ SDL_Surface* SDL_CreateSurface(int width, int height, SDL_PixelFormat format)
 }
 
 namespace {
+// The 32-bit images drawn onto the 16-bit screen (the slow way: widened and blended a pixel at a time),
+// the costliest of them: which images to make 16-bit (the perf dump lists them, a stage at a time)
+struct Slow32 {
+    const SDL_Surface* surface;    // (nullptr once it's freed: what's below stays, it isn't read again)
+    Uint64 cycles;
+    Uint32 pixels;
+    Uint32 blits;
+    char name[48];                 // its name and size, taken when it's first noted: the dump comes
+    int w, h;                      // at the stage's end, when the surface may be gone
+};
+constexpr int k_slow32 = 32;
+Slow32 g_slow32[k_slow32];
+int g_slow32_count = 0;
+
 // The live surfaces with pixels of their own (a fixed table: listed on the crash screen, which
 // mustn't allocate)
 struct LiveSurface {
@@ -445,6 +459,10 @@ void trackSurface(SDL_Surface* surface)
 
 void untrackSurface(SDL_Surface* surface)
 {
+    //(a slow blit's source freed: its line stays, the pointer isn't matched or read again)
+    for (int i = 0; i < g_slow32_count; i++)
+        if (g_slow32[i].surface == surface)
+            g_slow32[i].surface = nullptr;
     LiveLock lock;
     for (int i = 0; i < g_live_count; i++) {
         if (g_live[i].surface == surface) {
@@ -806,16 +824,50 @@ struct ProfileScope {
 };
 
 // A blit's time and pixels, under the way it went (`kind`: set once it's known; -1: none, nothing drew)
+
+void noteSlow32(const SDL_Surface* src, Uint64 cycles, Uint32 pixels)
+{
+    for (int i = 0; i < g_slow32_count; i++) {
+        if (g_slow32[i].surface == src) {
+            g_slow32[i].cycles += cycles;
+            g_slow32[i].pixels += pixels;
+            g_slow32[i].blits++;
+            return;
+        }
+    }
+    int slot = g_slow32_count;
+    if (g_slow32_count < k_slow32) {
+        g_slow32_count++;
+    } else {
+        //(full: the cheapest one makes room, if this costs more)
+        slot = 0;
+        for (int i = 1; i < k_slow32; i++)
+            if (g_slow32[i].cycles < g_slow32[slot].cycles)
+                slot = i;
+        if (cycles <= g_slow32[slot].cycles)
+            return;
+    }
+    Slow32& s = g_slow32[slot];
+    s = {src, cycles, pixels, 1, {}, src->w, src->h};
+    LiveLock lock;
+    const char* name = nameOf(src);
+    snprintf(s.name, sizeof(s.name), "%s", name ? name : "?");
+}
+
 struct BlitPathScope {
     int kind = -1;
     Uint32 pixels;
     Uint64 start;
-    explicit BlitPathScope(Uint32 px) : pixels(px), start(sdlx_cycles()) {}
+    const SDL_Surface* source = nullptr;
+    explicit BlitPathScope(Uint32 px, const SDL_Surface* src = nullptr) : pixels(px), start(sdlx_cycles()), source(src) {}
     ~BlitPathScope()
     {
         if (kind >= 0) {
-            g_sdlx_blit_path_cycles[kind] = g_sdlx_blit_path_cycles[kind] + (sdlx_cycles() - start);
+            const Uint64 cycles = sdlx_cycles() - start;
+            g_sdlx_blit_path_cycles[kind] = g_sdlx_blit_path_cycles[kind] + cycles;
             g_sdlx_blit_path_px[kind] = g_sdlx_blit_path_px[kind] + pixels;
+            if (kind == 3 && source)
+                noteSlow32(source, cycles, pixels);
         }
     }
 };
@@ -824,6 +876,28 @@ struct BlitPathScope {
 volatile Uint64 g_sdlx_blit_path_cycles[k_blit_paths] = {};
 volatile Uint32 g_sdlx_blit_path_px[k_blit_paths] = {};
 const char* const g_sdlx_blit_path_names[k_blit_paths] = {"16copy", "16sprite", "16alpha", "32on16", "16other", "32simple", "32other", "scaled"};
+
+int sdlx_take_slow32(char* out, int size, double nsPerMillionCycles)
+{
+    //(the costliest first)
+    for (int a = 0; a < g_slow32_count; a++)
+        for (int b = a + 1; b < g_slow32_count; b++)
+            if (g_slow32[b].cycles > g_slow32[a].cycles) {
+                const Slow32 t = g_slow32[a];
+                g_slow32[a] = g_slow32[b];
+                g_slow32[b] = t;
+            }
+    int n = 0;
+    out[0] = 0;
+    for (int i = 0; i < g_slow32_count && i < 10 && n < size - 1; i++) {
+        const Slow32& s = g_slow32[i];
+        const double ms = static_cast<double>(s.cycles) / 1e6 * nsPerMillionCycles / 1e6;
+        n += snprintf(out + n, static_cast<size_t>(size - n), "    %7.1f ms  %6u blits  %7uK px  %s (%dx%d)\n", ms, s.blits, s.pixels / 1024,
+                      s.name, s.w, s.h);
+    }
+    g_slow32_count = 0;
+    return n;
+}
 
 bool SDL_SetSurfaceClipRect(SDL_Surface* surface, const SDL_Rect* rect)
 {
@@ -912,7 +986,7 @@ bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst
     if (!clipBlit(src, srcrect, dst, dstrect, area))
         return true;
     g_sdlx_profile.blit_pixels = g_sdlx_profile.blit_pixels + static_cast<Uint32>(area.w * area.h);
-    BlitPathScope path(static_cast<Uint32>(area.w * area.h));
+    BlitPathScope path(static_cast<Uint32>(area.w * area.h), src);
 
     if (dst->format == SDL_PIXELFORMAT_ARGB4444)
         return SDL_SetError("Can't draw on an ARGB4444 surface");

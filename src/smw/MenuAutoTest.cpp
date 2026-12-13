@@ -477,6 +477,28 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             return MENU_CODE_NONE;
     }
 
+    //(--at-all-maps with --at-determinism: every map and mode done, the determinism test (its network
+    //pass too) right after, without drawing, at 480 lines, as the all-checks run has it)
+    static bool allMapsDeterminism = false;
+    if (at.allMaps && at.determinism > 0 && !allMapsDeterminism && !determinism::active() &&
+            g_autoTestMatchesDone >= at.matches + g_autoTestMigratedMatches) {
+        allMapsDeterminism = true;
+        if (determinism::configure()) {
+            printf("autotest: every map and mode done; the determinism test\n");
+            platform::setTestStatus("The determinism test");
+            platform::setVideoMode(480);
+            cmd::g_autotest.norender = true;
+            g_autoTestMatchesDone = 0;
+            lastMatchesDone = 0;
+            scenario = 0;
+            phase = 0;
+            timer = 0;
+            mCurrentMenu = mMainMenu.get();
+            mCurrentMenu->ResetMenu();
+            return MENU_CODE_NONE;
+        }
+    }
+
     if (g_autoTestMatchesDone >= at.matches + g_autoTestMigratedMatches && !at.everything) {
         //The determinism test: its result; the Xbox shows it until a button is pressed (no console)
         if (determinism::active()) {
@@ -584,7 +606,13 @@ MenuCodeEnum MenuState::AutoTestMenuUpdate()
             } else if (!at.map.empty()) {
                 maplist->findexact(at.map.c_str(), false);
             } else {
-                for (int k = 0; k < 5; k++)
+                //(--at-all-maps: a map's every mode, then the next map (the first one first); else five
+                //maps on each match, the modes and maps changing together)
+                const int step = at.allMaps ? (scenario > 1 && idx % GAMEMODE_LAST == 0 ? 1 : 0) : 5;
+                //(every mode on every map, unless --at-matches says otherwise)
+                if (at.allMaps && scenario == 1 && cmd::g_autotest.matches <= 1)
+                    cmd::g_autotest.matches = static_cast<int>(maplist->count()) * GAMEMODE_LAST;
+                for (int k = 0; k < step; k++)
                     maplist->next(false);
             }
             mGameSettingsMenu->miMapField->LoadCurrentMap();

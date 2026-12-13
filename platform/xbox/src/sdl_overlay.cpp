@@ -60,7 +60,7 @@ struct Counter {
 
 // The layer's own timings, in cycles (g_sdlx_profile keeps adding up: these are where they were)
 struct LayerMark {
-    Uint64 blit = 0, fill = 0, copy = 0, swap = 0, mixer = 0;
+    Uint64 blit = 0, fill = 0, copy = 0, swap = 0, mixer = 0, decode = 0;
     Uint32 blits = 0, pixels = 0;
     Uint64 hud = 0;                        // the test's memory line drawn (its strip made again)
     Uint64 path_cycles[k_blit_paths] = {}; // the blits by the way they went
@@ -416,6 +416,7 @@ LayerMark layerNow()
     m.copy = g_sdlx_profile.copy;
     m.swap = g_sdlx_profile.swap;
     m.mixer = g_sdlx_profile.mixer;
+    m.decode = g_sdlx_profile.decode;
     m.blits = g_sdlx_profile.blits;
     m.pixels = g_sdlx_profile.blit_pixels;
     m.hud = g_hud_cycles;
@@ -667,6 +668,7 @@ void sdlx_overlay_frame()
         g_pending_layer.blit = now.blit - g.frame_mark.blit;
         g_pending_layer.fill = now.fill - g.frame_mark.fill;
         g_pending_layer.mixer = now.mixer - g.frame_mark.mixer;
+        g_pending_layer.decode = now.decode - g.frame_mark.decode;
         g_pending_layer.copy = now.copy - g.frame_mark.copy;
         g_pending_layer.swap = now.swap - g.frame_mark.swap;
         g_pending_layer.blits = now.blits - g.frame_mark.blits;
@@ -700,16 +702,34 @@ namespace {
 bool g_memory_hud = false;
 char g_memory_hud_label[96] = "";
 
-void drawMemoryHud(Uint8* pixels, int pitch)
+// The memory line in three parts, one a frame (all of it at once was up to 13 ms of one frame, a late
+// frame in the very test that measures them): 0 the numbers, 1 the label, 2 the biggest images
+void drawMemoryHud(Uint8* pixels, int pitch, int part)
 {
     const Canvas c {pixels, pitch};
+    if (part == 1) {
+        c.fill(0, 29, k_screen_w, 14, 0xFF101830u);
+        c.text(16, 31, k_gray, g_memory_hud_label);    //(below a TV's overscan)
+        return;
+    }
+    if (part == 2) {
+        c.fill(0, 43, k_screen_w, 15, 0xFF101830u);
+        //(the biggest images now: where the memory is)
+        static char biggest[4][64];
+        const int n = sdlx_biggest_surfaces(biggest, 4);
+        for (int i = 0; i < n; i++) {
+            biggest[i][24] = 0;    //(four side by side)
+            c.text(16 + i * 152, 44, k_dim + 0x00404040u, biggest[i]);
+        }
+        return;
+    }
     MEMORYSTATUS memory;
     memory.dwLength = sizeof(memory);
     GlobalMemoryStatus(&memory);
     const double mb = 1024.0 * 1024.0;
     const double freeMb = static_cast<double>(memory.dwAvailPhys) / mb;
     const double lowMb = static_cast<double>(sdlx_memory_lowest()) / mb;
-    c.fill(0, 0, k_screen_w, 58, 0xFF101830u);    //(solid: a paused match keeps its picture, so a darkening would add up)
+    c.fill(0, 0, k_screen_w, 29, 0xFF101830u);    //(solid: a paused match keeps its picture, so a darkening would add up)
     char line[128];
     snprintf(line, sizeof(line), "FREE %.1f MB", freeMb);
     int x = c.text(16, 8, freeMb < 4.0 ? k_red : freeMb < 8.0 ? k_yellow : k_green, line, 2);
@@ -718,14 +738,6 @@ void drawMemoryHud(Uint8* pixels, int pitch)
     snprintf(line, sizeof(line), "IMG %.1f  SND %.1f", static_cast<double>(g_sdlx_surface_bytes) / mb,
              static_cast<double>(g_sdlx_sound_bytes) / mb);
     c.text(x + 14, 8, k_white, line, 2);
-    c.text(16, 31, k_gray, g_memory_hud_label);    //(below a TV's overscan)
-    //(the biggest images now: where the memory is)
-    static char biggest[4][64];
-    const int n = sdlx_biggest_surfaces(biggest, 4);
-    for (int i = 0; i < n; i++) {
-        biggest[i][24] = 0;    //(four side by side)
-        c.text(16 + i * 152, 44, k_dim + 0x00404040u, biggest[i]);
-    }
 }
 } // namespace
 
@@ -828,10 +840,15 @@ void sdlx_overlay_draw(Uint8* pixels, int pitch, int bpp)
         static int stripBpp = 0;
         static unsigned frames = 0;
         const int stripPitch = k_screen_w * bpp;
-        if (stripBpp != bpp || frames++ % 120 == 0) {
+        //(its three parts on three frames in a row, every 2 seconds; all three when the format changes)
+        const unsigned phase = frames++ % 120;
+        if (stripBpp != bpp || phase < 3) {
             const Uint64 hudStart = sdlx_cycles();
+            const bool all = stripBpp != bpp;
             stripBpp = bpp;
-            drawMemoryHud(strip, stripPitch);
+            for (int part = 0; part < 3; part++)
+                if (all || static_cast<unsigned>(part) == phase)
+                    drawMemoryHud(strip, stripPitch, part);
             g_hud_cycles += sdlx_cycles() - hudStart;
         }
         for (int y = 0; y < k_hud_h; y++)
@@ -1207,11 +1224,11 @@ void dumpLateFrame(unsigned refreshes)
         if (g.sections[i].name && g_pending_sections[i] >= 0.3)
             dumpf("  %s %.1f", g.sections[i].name, g_pending_sections[i]);
     }
-    dumpf("  | blit %.1f (%u, %uK px)  fill %.1f  present %.1f (copy %.1f, swap+wait %.1f)  mixer %.1f\n",
+    dumpf("  | blit %.1f (%u, %uK px)  fill %.1f  present %.1f (copy %.1f, swap+wait %.1f)  mixer %.1f  decode %.1f\n",
         toMs(cyclesToNs(g_pending_layer.blit)), static_cast<unsigned>(g_pending_layer.blits),
         static_cast<unsigned>(g_pending_layer.pixels / 1000), toMs(cyclesToNs(g_pending_layer.fill)),
         toMs(cyclesToNs(g_pending_present_cycles)), toMs(cyclesToNs(g_pending_layer.copy)), toMs(cyclesToNs(g_pending_layer.swap)),
-        toMs(cyclesToNs(g_pending_layer.mixer)));
+        toMs(cyclesToNs(g_pending_layer.mixer)), toMs(cyclesToNs(g_pending_layer.decode)));
     g_dump_len -= g_dump_len > 0 && g_dump[g_dump_len - 1] == '\n' ? 1 : 0;
     dumpLayerDetail(g_pending_layer);
     dumpf("\n");
@@ -1285,9 +1302,9 @@ void dumpMatchFrames()
             if (g.sections[k].name && f.sections[k] >= 0.3)
                 dumpf("  %s %.1f", g.sections[k].name, f.sections[k]);
         }
-        dumpf("  | blit %.1f (%u, %uK px)  fill %.1f  copy %.1f  mixer %.1f", toMs(cyclesToNs(f.layer.blit)),
+        dumpf("  | blit %.1f (%u, %uK px)  fill %.1f  copy %.1f  mixer %.1f  decode %.1f", toMs(cyclesToNs(f.layer.blit)),
             static_cast<unsigned>(f.layer.blits), static_cast<unsigned>(f.layer.pixels / 1000), toMs(cyclesToNs(f.layer.fill)),
-            toMs(cyclesToNs(f.layer.copy)), toMs(cyclesToNs(f.layer.mixer)));
+            toMs(cyclesToNs(f.layer.copy)), toMs(cyclesToNs(f.layer.mixer)), toMs(cyclesToNs(f.layer.decode)));
         dumpLayerDetail(f.layer);
         dumpf("\n");
     }
@@ -1306,6 +1323,10 @@ void SDL_XboxPerfNote(const char* line)
 void SDL_XboxPerfDumpFlush(const char* heading)
 {
     dumpMatchFrames();
+    //(the 32-bit images drawn onto the 16-bit screen this stage, the costliest first)
+    static char slow32[1400];
+    if (sdlx_take_slow32(slow32, sizeof(slow32), static_cast<double>(cyclesToNs(1000000))) > 0)
+        dumpf("  32-bit images drawn on the 16-bit screen (the slow way), the costliest:\n%s", slow32);
     //(the first write of the run starts the file again)
     FILE* out = fopen("T:\\perf_dump.txt", g_dump_started ? "ab" : "wb");
     g_dump_started = true;

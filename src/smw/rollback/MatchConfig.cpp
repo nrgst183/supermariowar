@@ -1,3 +1,4 @@
+#include "CmdArgs.h"
 #include "MatchConfig.h"
 #include "LoadLog.h"
 #include "Replay.h"
@@ -883,27 +884,30 @@ void startConfiguredMatch(const MatchConfig& config)
     game_values.appstate = AppState::Game;
 
     rm->prepareModeSkins(game_values.gamemode ? game_values.gamemode->gamemode : -1);    //(low memory: Shy Guy's, the chicken's: their mode's only)
-    //(low memory, not the Map Maker: the tiles the map draws gathered onto small pages one tileset at a
-    //time, so only one tileset's whole image is ever loaded; the layers below draw from the pages)
-    g_map->prepareMatchTiles(platform::lowMemory() &&
-        !(game_values.gamemode && game_values.gamemode->gamemode == game_mode_mapmaker));
-    g_map->predrawbackground(rm->spr_background, rm->spr_backmap[0]);
-    g_map->predrawforeground(rm->spr_frontmap[0]);
-    //(the second copy, the animated tiles' other buffer: the same pixels, copied, not drawn again;
-    //set up as the drawing sets it: the back layer opaque, the front one blended)
-    if (rm->useSecondMapLayers(g_map->hasAnimatedTiles())) {
-        if (gfx_copypixels(rm->spr_backmap[0].getSurface(), rm->spr_backmap[1].getSurface()))
-            SDL_SetSurfaceBlendMode(rm->spr_backmap[1].getSurface(), SDL_BLENDMODE_NONE);
-        else
-            g_map->predrawbackground(rm->spr_background, rm->spr_backmap[1]);
-        if (gfx_copypixels(rm->spr_frontmap[0].getSurface(), rm->spr_frontmap[1].getSurface())) {
-            SDL_SetSurfaceColorKey(rm->spr_frontmap[1].getSurface(), false, 0);
-            SDL_SetSurfaceBlendMode(rm->spr_frontmap[1].getSurface(), SDL_BLENDMODE_BLEND);
-        } else {
-            g_map->predrawforeground(rm->spr_frontmap[1]);
+    //(a test run without drawing: the layers are pictures only, never shown; see BuildMatchMapLayers)
+    if (!(cmd::g_autotest.enabled && cmd::g_autotest.norender)) {
+        //(low memory, not the Map Maker: the tiles the map draws gathered onto small pages one tileset at a
+        //time, so only one tileset's whole image is ever loaded; the layers below draw from the pages)
+        g_map->prepareMatchTiles(platform::lowMemory() &&
+            !(game_values.gamemode && game_values.gamemode->gamemode == game_mode_mapmaker));
+        g_map->predrawbackground(rm->spr_background, rm->spr_backmap[0]);
+        g_map->predrawforeground(rm->spr_frontmap[0]);
+        //(the second copy, the animated tiles' other buffer: the same pixels, copied, not drawn again;
+        //set up as the drawing sets it: the back layer opaque, the front one blended)
+        if (rm->useSecondMapLayers(g_map->hasAnimatedTiles())) {
+            if (gfx_copypixels(rm->spr_backmap[0].getSurface(), rm->spr_backmap[1].getSurface()))
+                SDL_SetSurfaceBlendMode(rm->spr_backmap[1].getSurface(), SDL_BLENDMODE_NONE);
+            else
+                g_map->predrawbackground(rm->spr_background, rm->spr_backmap[1]);
+            if (gfx_copypixels(rm->spr_frontmap[0].getSurface(), rm->spr_frontmap[1].getSurface())) {
+                SDL_SetSurfaceColorKey(rm->spr_frontmap[1].getSurface(), false, 0);
+                SDL_SetSurfaceBlendMode(rm->spr_frontmap[1].getSurface(), SDL_BLENDMODE_BLEND);
+            } else {
+                g_map->predrawforeground(rm->spr_frontmap[1]);
+            }
         }
+        g_map->fitDrawAreas(rm->spr_frontmap[0]);    //(only where it shows)
     }
-    g_map->fitDrawAreas(rm->spr_frontmap[0]);    //(only where it shows)
     loadlog::mark("match (lobby's): the map's layers drawn");
     g_map->SetupAnimatedTiles();
     LoadMapObjects(false);

@@ -67,7 +67,8 @@ struct VorbisStream {
     Sint64 loops = 0;     // the extra loops left (-1: forever): the decoder starts over itself
     bool ended = false;   // nothing more to decode
     int read = 0;         // the ring's first frame not mixed yet
-    int count = 0;        // and how many are decoded from there
+    int count = 0;        // and how many are decoded from there (both under the lock)
+    bool decoding = false;    // a thread decodes into it now (under the lock): one at a time
     volatile LONG refs = 1;
     Sint16 ring[k_frames * 2];
 };
@@ -118,6 +119,7 @@ MIX_Mixer* g_mixer = nullptr;
 LPDIRECTSOUND g_dsound = nullptr;
 LPDIRECTSOUNDSTREAM g_stream = nullptr;
 HANDLE g_thread = nullptr;
+HANDLE g_decode_thread = nullptr;
 volatile bool g_thread_running = false;
 
 Sint16 g_packet_data[k_packets][k_packet_frames * 2];
@@ -214,12 +216,21 @@ void decodeAhead(VorbisStream* stream, int upTo)
     if (upTo > k_ring_frames)
         upTo = k_ring_frames;
     int restarts = 0;
-    while (!stream->ended && stream->count < upTo) {
-        const int write = (stream->read + stream->count) & (k_ring_frames - 1);
-        int n = SDL_min(k_ring_frames - write, upTo - stream->count);
+    while (!stream->ended) {
+        //(where to write and how much, under the lock: the mixing moves read and count meanwhile; the
+        //free part decoded into is the mixing's to leave alone)
+        int write = 0, n = 0;
+        {
+            Lock lock;
+            if (stream->count >= upTo)
+                break;
+            write = (stream->read + stream->count) & (k_ring_frames - 1);
+            n = SDL_min(k_ring_frames - write, upTo - stream->count);
+        }
         n = SDL_min(n, k_vorbis_chunk_frames);
         const int frames = stb_vorbis_get_samples_short_interleaved(stream->decoder, 2, &stream->ring[write * 2], n * 2);
         if (frames > 0) {
+            Lock lock;
             stream->count += frames;
             restarts = 0;
             continue;
@@ -251,9 +262,12 @@ VorbisStream* openStream(const MIX_Audio& audio, Sint64 loops, int* error)
     return stream;
 }
 
-// Refills the Vorbis tracks' rings (the mixer thread): the streams are taken under the lock, and
-// decoded outside it
-void refillStreams()
+// Refills the Vorbis tracks' rings: the streams are taken under the lock, and decoded outside it.
+// The decoding thread (below the game's) refills them whenever there's room; the mixer thread (above
+// it) only those about to run dry (`urgentBelow`: fewer frames left than that), as during a load,
+// when the game's thread leaves no time for the other. A packet of Vorbis is several ms of the 733
+// MHz CPU: on the mixer's thread, it cut into the game's frames (the screen's copy, 2 ms, took 10)
+void refillStreams(int urgentBelow = k_ring_frames)
 {
     VorbisStream* streams[16];
     int n = 0;
@@ -263,8 +277,10 @@ void refillStreams()
             return;
         for (MIX_Track* track : g_mixer->tracks) {
             VorbisStream* stream = track->stream;
-            if (stream && !stream->ended && k_ring_frames - stream->count >= k_vorbis_chunk_frames && n < 16) {
+            if (stream && !stream->ended && !stream->decoding && k_ring_frames - stream->count >= k_vorbis_chunk_frames &&
+                stream->count < urgentBelow && n < 16) {
                 InterlockedIncrement(&stream->refs);
+                stream->decoding = true;
                 streams[n++] = stream;
             }
         }
@@ -273,7 +289,16 @@ void refillStreams()
     //a packet of the music lasts 11.6, so a chunk at a time keeps it full. Filled at once, up to three
     //packets were decoded in a row, on the thread above the game's: a match frame lost 3-5 ms to it)
     for (int i = 0; i < n; i++) {
-        decodeAhead(streams[i], streams[i]->count + k_vorbis_chunk_frames);
+        int upTo = 0;
+        {
+            Lock lock;
+            upTo = streams[i]->count + k_vorbis_chunk_frames;
+        }
+        decodeAhead(streams[i], upTo);
+        {
+            Lock lock;
+            streams[i]->decoding = false;
+        }
         releaseStream(streams[i]);
     }
 }
@@ -434,6 +459,18 @@ void mixPacket(Sint16* dst)
         dst[i] = static_cast<Sint16>(std::clamp(g_mix_buffer[i], -32768, 32767));
 }
 
+// The music's decoding, below the game's thread: it runs when the game waits (for the next refresh)
+DWORD WINAPI decodeThread(LPVOID)
+{
+    while (g_thread_running) {
+        const Uint64 start = sdlx_cycles();
+        refillStreams();
+        g_sdlx_profile.decode = g_sdlx_profile.decode + (sdlx_cycles() - start);
+        Sleep(2);
+    }
+    return 0;
+}
+
 DWORD WINAPI mixerThread(LPVOID)
 {
     while (g_thread_running) {
@@ -443,9 +480,10 @@ DWORD WINAPI mixerThread(LPVOID)
             if (g_packet_status[i] == static_cast<DWORD>(XMEDIAPACKET_STATUS_PENDING))
                 continue;
 
-            //(the music decoded ahead, outside the lock: its file is read here, not while the
-            //game's thread may be waiting for the lock)
-            refillStreams();
+            //(the music decoded ahead by the decoding thread, in the game's spare time; here only a
+            //ring about to run dry (under ~46 ms left), outside the lock: its file is read here, not
+            //while the game's thread may be waiting for the lock)
+            refillStreams(2 * k_vorbis_chunk_frames);
             mixPacket(g_packet_data[i]);
 
             XMEDIAPACKET packet;
@@ -514,6 +552,9 @@ bool startOutput()
         return SDL_SetError("Couldn't start the audio thread");
     }
     SetThreadPriority(g_thread, THREAD_PRIORITY_HIGHEST);
+    g_decode_thread = CreateThread(NULL, 64 * 1024, decodeThread, NULL, 0, NULL);
+    if (g_decode_thread)
+        SetThreadPriority(g_decode_thread, THREAD_PRIORITY_BELOW_NORMAL);
     return true;
 }
 
@@ -524,6 +565,11 @@ void stopOutput()
         WaitForSingleObject(g_thread, INFINITE);
         CloseHandle(g_thread);
         g_thread = nullptr;
+    }
+    if (g_decode_thread) {
+        WaitForSingleObject(g_decode_thread, INFINITE);
+        CloseHandle(g_decode_thread);
+        g_decode_thread = nullptr;
     }
     if (g_stream) {
         IDirectSoundStream_Release(g_stream);

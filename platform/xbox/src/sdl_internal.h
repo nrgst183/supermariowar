@@ -84,6 +84,8 @@ void sdlx_fatal_draw(Uint8* pixels, int pitch, int bpp, const char* title, const
 const char* sdlx_crash_context();
 // An error reported (SDL_SetError): onto the test strip's log, if a test shows it
 void sdlx_test_note_error(const char* text);
+// The 32-bit images drawn onto the 16-bit screen since the last call, the costliest first, as lines
+int sdlx_take_slow32(char* out, int size, double nsPerMillionCycles);
 // Waits for a controller's button to be pressed, after all were released (sdl_events.cpp)
 void sdlx_wait_for_button();
 
@@ -133,7 +135,8 @@ struct SdlxProfile {
     volatile Uint64 fill = 0;      // SDL_FillSurfaceRect
     volatile Uint64 copy = 0;      // frame copy into the back buffer
     volatile Uint64 swap = 0;      // D3D swap (includes the wait for the vertical blank)
-    volatile Uint64 mixer = 0;     // audio mixing and decoding (mixer thread)
+    volatile Uint64 mixer = 0;     // audio mixing (mixer thread, above the game's)
+    volatile Uint64 decode = 0;    // the music's decoding (its own thread, below the game's)
     volatile Uint32 blits = 0;
     volatile Uint32 blit_pixels = 0;
 };

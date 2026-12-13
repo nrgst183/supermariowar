@@ -49,6 +49,8 @@ void print_help(const char* title, const char* version)
     printf("      --at-map <NAME>     Map short name (e.g. 0smw); default: cycle the map list\n"
            "                          (tour, world: the file name of the tour or world, e.g. 0smw)\n");
     printf("      --at-maps <FILE>    Each match's map at random from FILE's (a name a line; a new order each run)\n");
+    printf("      --at-all-maps 1     Every map in turn, one match each, the modes in turn too (with\n"
+           "                          --at-norender 1 --at-speed 10 --at-frames 600: a quick pass over all)\n");
     printf("      --at-players <N>    Players 1..4 (default 4, 0 = cycle 2..4)\n");
     printf("      --at-frames <N>     Max frames per match (menus: total frames), default 3000\n");
     printf("      --at-matches <N>    Quit after N matches (tour/world: stages), default 1\n");
@@ -171,6 +173,7 @@ Args parse_args(int argc, char* argv[])
             }
             else if (arg == "--at-mode") at.mode = atoi(val.c_str());
             else if (arg == "--at-map") at.map = val;
+            else if (arg == "--at-all-maps") at.allMaps = atoi(val.c_str()) != 0;
             else if (arg == "--at-maps") at.mapsFile = val;
             else if (arg == "--at-rank-maps") at.rankMapsFile = val;
             else if (arg == "--at-players") at.players = atoi(val.c_str());

@@ -17,6 +17,7 @@ struct AutoTestArgs {
     Kind kind = Kind::Single;
     int mode = -1;           // game mode index (0..21, or 0..2 for minigames); -1 = cycle through all
     std::string map;         // exact map name; empty = cycle through the map list
+    bool allMaps = false;    // --at-all-maps: each map in turn, one match each (the modes in turn too)
     std::string rankMapsFile;    // --at-rank-maps FILE: every map loaded and scored (CMap::busyScore), the busiest
                                  // written to FILE (a name a line: an --at-maps list), then quit
     std::string mapsFile;    // --at-maps FILE: each match's map picked at random from these (a name a line),

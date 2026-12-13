@@ -12,6 +12,7 @@
 #include "GameValues.h"
 #include "GSMenu.h"
 #include "map.h"
+#include "MapList.h"
 #include "ResourceManager.h"
 #include "SimulationState.h"
 #ifndef NETWORK_DISABLED
@@ -21,6 +22,7 @@
 #include "rollback/SyncTest.h"
 #include "gamemodes/Tag.h"
 
+#include <format>
 #include <string>
 #include <algorithm>
 
@@ -317,12 +319,18 @@ bool GameplayState::updateAutoTest()
     if (!netPass)
         determinism::sample(g_autoTestMatchesDone, g_sim.tick, rollback::peerChecksum());
     //(the determinism test run without drawing, fast: how far it is, on a plain screen, now and then)
-    if (determinism::active() && cmd::g_autotest.norender && autoTestFrames % 300 == 1 && screen) {
+    //(any test run without drawing: the same, its match, map and mode; the screen kept the splash otherwise)
+    if (cmd::g_autotest.norender && autoTestFrames % 300 == 1 && screen) {
         SDL_FillSurfaceRect(screen, nullptr, SDL_MapSurfaceRGB(screen, 0, 40, 104));
         //(as the test strip says it: the pass, and the match in it)
-        const std::string line = determinism::describe(g_autoTestMatchesDone);
-        rm->menu_font_large.drawCentered(320, 220, line.c_str());
-        rm->menu_font_small.drawCentered(320, 250, "Running without drawing, as fast as it goes");
+        const std::string line = determinism::active()
+            ? determinism::describe(g_autoTestMatchesDone)
+            : std::format("Match {} of {}", g_autoTestMatchesDone + 1, cmd::g_autotest.matches);
+        rm->menu_font_large.drawCentered(320, 210, line.c_str());
+        const std::string what = std::format("{}, {}", maplist ? maplist->currentShortmapname() : "",
+            game_values.gamemode ? game_values.gamemode->GetModeName() : "");
+        rm->menu_font_small.drawCentered(320, 240, what.c_str());
+        rm->menu_font_small.drawCentered(320, 262, "Running without drawing, as fast as it goes");
         gfx_flipscreen();
     }
     if (cmd::g_autotest.peersum > 0 && (autoTestEnd || autoTestFrames % cmd::g_autotest.peersum == 0))
