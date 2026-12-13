@@ -35,7 +35,7 @@ int editor_warp()
         }
 
         drawmap(false, TILESIZE);
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         r.x = 0;
         r.y = 0;
@@ -102,7 +102,7 @@ int editor_eyecandy()
         }
 
         drawmap(false, TILESIZE);
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         short ix = 165;
         for (short iLayer = 0; iLayer < 3; iLayer++) {

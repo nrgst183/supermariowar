@@ -52,7 +52,11 @@ MovingPlatform::MovingPlatform(const std::vector<TilesetTile>& tiledata, const s
 
     ResetPath();
 
-    for (short iSurface = 0; iSurface < 2; iSurface++) {
+    for (const TilesetTile& tile : iTileData)
+        animatedTiles = animatedTiles || tile.iID == TILESETANIMATED;
+    const short surfaceCount = animatedTiles ? 2 : 1;
+
+    for (short iSurface = 0; iSurface < surfaceCount; iSurface++) {
         sprites[iSurface] = gfxSprite::blank(w * iTileSize, h * iTileSize);
         sprites[iSurface].setWrap();
 
@@ -64,7 +68,7 @@ MovingPlatform::MovingPlatform(const std::vector<TilesetTile>& tiledata, const s
 
     //Run through all tiles in the platform, detect unknown and blank tiles,
     //and draw all static tiles to the platform surface
-    for (short iSurface = 0; iSurface < 2; iSurface++) {
+    for (short iSurface = 0; iSurface < surfaceCount; iSurface++) {
         for (short iCol = 0; iCol < iTileWidth; iCol++) {
             for (short iRow = 0; iRow < iTileHeight; iRow++) {
                 const TilesetTile& tile = iTileData[iCol * iTileHeight + iRow];
@@ -91,7 +95,7 @@ MovingPlatform::MovingPlatform(const std::vector<TilesetTile>& tiledata, const s
     //frames change it) without a pixel of the color key on either surface
     std::vector<bool> opaque(iTileData.size(), false);
     if (kCopyOpaqueParts) {
-        SDL_Surface* surfaces[2] = {sprites[0].getSurface(), sprites[1].getSurface()};
+        SDL_Surface* surfaces[2] = {sprites[0].getSurface(), drawnSprite(1).getSurface()};
         const Uint32 key = surfaces[0] ? SDL_MapSurfaceRGB(surfaces[0], 255, 0, 255) & 0x00FFFFFFu : 0;
         const bool locked = surfaces[0] && surfaces[1] && SDL_LockSurface(surfaces[0]) && SDL_LockSurface(surfaces[1]);
         for (short iCol = 0; locked && iCol < iTileWidth; iCol++) {
@@ -295,7 +299,7 @@ void MovingPlatform::draw()
     } else {
         //Each part where the whole would put it, and its copies wrapped around the screen's edges
         //where they show (a platform as wide as the screen can show on both sides)
-        SDL_Surface* surface = sprites[1 - g_iCurrentDrawIndex].getSurface();
+        SDL_Surface* surface = drawnSprite(1 - g_iCurrentDrawIndex).getSurface();
         const int w = App::screenWidth;
         const auto drawAll = [&](const sim::vector<SDL_Rect>& parts) {
             for (const SDL_Rect& part : parts) {

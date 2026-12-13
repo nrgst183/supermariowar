@@ -372,8 +372,11 @@ void CResourceManager::loadMenuGraphics()
         menu_shade = builder("gfx/packs/menu/menu_shade.png").withAlpha(App::menuTransparency).withChangingAlpha().withoutColorKey().create();
     }
     menu_shade_black = isAllBlack(menu_shade);
-    //(checked: now compact, as the other images; it's drawn from only)
-    if (SDL_Surface* small = platform::compactSurface(menu_shade.getSurface()))
+    //(low memory, plain black: never drawn, the screen darkened where it is instead (drawShade), so
+    //its 600 KB go. Else checked: now compact, as the other images; it's drawn from only)
+    if (menu_shade_black && platform::lowMemory())
+        menu_shade = gfxSprite();
+    else if (SDL_Surface* small = platform::compactSurface(menu_shade.getSurface()))
         menu_shade = gfxSprite(SdlSurfacePtr(small), std::nullopt);
     m_menuShadePath = convertPath("gfx/packs/menu/menu_shade.png", graphicspack);
 
@@ -545,7 +548,7 @@ void CResourceManager::ensureMenuBackdrop()
 {
     if (menu_backdrop)
         return;
-    if (!menu_shade) {
+    if (!menu_shade && !menu_shade_black) {
         const gfxSprite::LoadingGroup none(SpriteGroup::None);
         menu_shade = ImageLoader(m_menuShadePath).withAlpha(App::menuTransparency).withChangingAlpha().withoutColorKey().create();
         if (SDL_Surface* small = platform::compactSurface(menu_shade.getSurface()))

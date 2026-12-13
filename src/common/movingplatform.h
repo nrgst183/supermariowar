@@ -117,8 +117,12 @@ class MovingPlatform : public sim::ArenaAllocated
 
         //The prerendered tiles (front and back buffer of the tile animation),
         //created when the map is loaded. Empty for a platform drawn with
-        //customSprite.
+        //customSprite. The second only for a platform with animated tiles: without them the two
+        //were the same pixels (a big platform's 440 KB again, of the Xbox's 64 MB)
         std::array<gfxSprite, 2> sprites;
+        bool animatedTiles = false;
+        // The copy to draw this frame (an animated platform's back or front buffer, else the one)
+        gfxSprite& drawnSprite(int index) { return sprites[animatedTiles ? index : 0]; }
         const gfxSprite* customSprite = nullptr;
         bool drawTiles = false;    // its tiles drawn from the tilesets each frame (no sprites)
 

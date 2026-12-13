@@ -25,9 +25,23 @@ constexpr short TOP = 42;
 constexpr short ROW_H = 134;
 } // namespace
 
+MI_MapBrowser::~MI_MapBrowser()
+{
+    std::erase(s_all, this);
+}
+
+void MI_MapBrowser::ReleaseAllForMatch()
+{
+    for (MI_MapBrowser* browser : s_all) {
+        for (gfxSprite& thumbnail : browser->mapSurfaces)
+            thumbnail = gfxSprite();
+    }
+}
+
 MI_MapBrowser::MI_MapBrowser()
     : UI_Control(0, 0)
 {
+    s_all.push_back(this);
     srcRectBackground.x = 0;
     srcRectBackground.y = 0;
     srcRectBackground.w = App::screenWidth;

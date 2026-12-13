@@ -21,6 +21,7 @@
 #include "SimulationState.h"
 #include "gamemodes/MiniBoss.h"
 #include "ui/MI_BonusWheel.h"
+#include "ui/MI_MapBrowser.h"
 #include "ui/MI_MapField.h"
 #include "ui/MI_SelectField.h"
 #include "ui/MI_TournamentScoreboard.h"
@@ -1025,6 +1026,7 @@ void MenuState::LaunchMatch()
     rm->freeMenuGraphicsForMatch(game_values.matchtype == MatchType::World);
     if (platform::lowMemory()) {
         MI_MapPreview::ReleaseAllForMatch();    //(the menus' map previews: 2.3 MB, made again in the menus)
+        MI_MapBrowser::ReleaseAllForMatch();    //(the map browser's thumbnails: 0.7 MB, loaded again when it opens)
         releaseMenuLookSurfaces();    //(the menus' focus drawing: nothing kept now)
     }
     if (game_values.matchtype != MatchType::World)

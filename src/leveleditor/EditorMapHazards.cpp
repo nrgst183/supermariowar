@@ -373,7 +373,7 @@ int editor_maphazards()
         //Draw platform editing
         drawmap(false, TILESIZE);
 
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         if (MAPHAZARD_EDIT_STATE_SELECT == iEditState) {
             s_platform.draw(rBackground[0], screen, rBackground[1]);

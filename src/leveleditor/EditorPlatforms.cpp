@@ -523,7 +523,7 @@ int editor_platforms()
 
         if (PLATFORM_EDIT_STATE_TEST != iPlatformEditState) {
             drawmap(false, TILESIZE);
-            rm->menu_shade.draw(0, 0);
+            rm->drawShade(App::menuTransparency);
         }
 
         if (PLATFORM_EDIT_STATE_SELECT == iPlatformEditState || PLATFORM_EDIT_STATE_MOVE == iPlatformEditState) {

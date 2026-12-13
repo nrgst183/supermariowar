@@ -130,7 +130,7 @@ int editor_modeitems()
         }
 
         drawmap(false, TILESIZE);
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         //rm->spr_mapitems[0].draw(0, 0, 0, 0, 96, 32);
 

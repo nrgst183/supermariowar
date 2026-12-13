@@ -263,7 +263,7 @@ int editor_tiletype()
         }
 
         drawmap(false, TILESIZE);
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         rm->spr_transparenttiles.draw(0, 0);
 

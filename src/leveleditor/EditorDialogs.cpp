@@ -5,7 +5,7 @@ int display_help()
     //unsigned int currentChar = 0;
 
     drawmap(false, TILESIZE);
-    rm->menu_shade.draw(0, 0);
+    rm->drawShade(App::menuTransparency);
     //rm->menu_font_large.drawCentered(320, 15, "Help");
 #ifdef SMW_EMBEDDED_EDITOR
     //(in the game: the controller's buttons or the mouse's and the keys', the overlay's table)
@@ -177,7 +177,7 @@ bool dialog(const char * title, const char * instructions, char * input, int inp
     unsigned int currentChar = 0;
 
     drawmap(false, TILESIZE);
-    rm->menu_shade.draw(0, 0);
+    rm->drawShade(App::menuTransparency);
     rm->spr_dialog.draw(224, 176, {0, 0, 192, 128});
     rm->menu_font_large.drawCentered(320, 200, title);
     rm->menu_font_small.draw(240, 235, instructions);
@@ -205,7 +205,7 @@ bool dialog(const char * title, const char * instructions, char * input, int inp
                             input[currentChar-1] = '\0';
 
                             drawmap(false, TILESIZE);
-                            rm->menu_shade.draw(0, 0);
+                            rm->drawShade(App::menuTransparency);
                             rm->spr_dialog.draw(224, 176, {0, 0, 192, 128});
                             rm->menu_font_large.drawCentered(320, 200, title);
                             rm->menu_font_small.draw(240, 235, instructions);
@@ -256,7 +256,7 @@ bool dialog(const char * title, const char * instructions, char * input, int inp
                             input[currentChar] = '\0';
 
                             drawmap(false, TILESIZE);
-                            rm->menu_shade.draw(0, 0);
+                            rm->drawShade(App::menuTransparency);
                             rm->spr_dialog.draw(224, 176, {0, 0, 192, 128});
                             rm->menu_font_large.drawCentered(320, 200, title);
                             rm->menu_font_small.draw(240, 235, instructions);

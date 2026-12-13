@@ -140,7 +140,7 @@ int editor_properties(short iBlockCol, short iBlockRow)
         }
 
         drawmap(false, TILESIZE);
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         short iHiddenCheckboxY = 0;
 
@@ -262,7 +262,7 @@ int editor_blocks()
         }
 
         drawmap(false, TILESIZE);
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         SDL_Rect rSrc = {0, 0, 224, 32};
         SDL_Rect rDst = {0, 0, 224, 32};
@@ -332,7 +332,7 @@ int editor_mapitems()
         }
 
         drawmap(false, TILESIZE);
-        rm->menu_shade.draw(0, 0);
+        rm->drawShade(App::menuTransparency);
 
         rm->spr_mapitems[0].draw(0, 0, {0, 0, 192, 32});
 

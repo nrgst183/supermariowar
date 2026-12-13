@@ -20,6 +20,7 @@
 #include "gamemodes/MiniBoxes.h"
 #include "gamemodes/MiniPipe.h"
 #include "ui/MI_MapPreview.h"
+#include "ui/MI_MapBrowser.h"
 #include "MenuLook.h"
 
 #include <SDL3/SDL.h>
@@ -799,6 +800,7 @@ void startConfiguredMatch(const MatchConfig& config)
     rm->freeMenuGraphicsForMatch(game_values.matchtype == MatchType::World);
     if (platform::lowMemory()) {
         MI_MapPreview::ReleaseAllForMatch();    //(the menus' map previews: 2.3 MB, made again in the menus)
+        MI_MapBrowser::ReleaseAllForMatch();    //(the map browser's thumbnails: 0.7 MB, loaded again when it opens)
         releaseMenuLookSurfaces();    //(the menus' focus drawing: nothing kept now)
     }
     switch (config.gameMode) {

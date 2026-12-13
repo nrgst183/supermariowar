@@ -27,6 +27,10 @@ public:
     // choosing a map (of those the filters leave); FAVORITES, choosing one of the favorite maps
     static constexpr short FILTER = 0, THUMBNAILS = 1, FAVORITES = 2;
     void Reset(short type);
+    /// A match starts (low memory): every browser's thumbnails are freed (loaded again when it's
+    /// opened: Reset)
+    static void ReleaseAllForMatch();
+    ~MI_MapBrowser() override;
 
     // The mouse: the thumbnails; one pointed at is chosen, clicked as A; the wheel turns the pages
     Box FocusBox() const override;
@@ -50,6 +54,7 @@ private:
     short iSelectedIndex = 0;
 
     std::array<gfxSprite, 9> mapSurfaces;
+    static inline std::vector<MI_MapBrowser*> s_all;
     MapListNode* mapListNodes[9];
     std::string mapNames[9];
     std::map<std::string, MapListNode>::iterator mapListItr[9];
