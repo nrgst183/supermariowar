@@ -10,6 +10,7 @@
 #include "GSGameplay.h"
 #include "MapFavorites.h"
 #include "MapList.h"
+#include "Platform.h"
 #include "ResourceManager.h"
 #include "SimulationState.h"
 #include "gamemodes/BonusHouse.h"
@@ -411,8 +412,10 @@ bool MenuState::HandleMenuCode(MenuCodeEnum code, bool& fGenerateMapThumbs)
         gfx_setwindowsize(game_values.windowsize);
     } else if (MENU_CODE_CURSOR_STYLE_CHANGED == code) {
         gfx_setcursorstyle(game_values.cursorstyle);
+    } else if (MENU_CODE_VIDEO_MODE_CHANGED == code) {
+        platform::setVideoMode(game_values.videomode);
     } else if (MENU_CODE_SCREEN_SIZE_CHANGED == code) {
-        gfx_setscreenscale(game_values.screensize == 2 ? 0.90f : game_values.screensize == 1 ? 0.95f : 1.0f);
+        gfx_setpicturesize(game_values.screensize, game_values.screenx, game_values.screeny, game_values.screenw, game_values.screenh);
     } else if (MENU_CODE_SOUND_VOLUME_CHANGED == code) {
         game_values.sound = game_values.soundvolume > 0;
         sfx_setsoundvolume(game_values.soundvolume);

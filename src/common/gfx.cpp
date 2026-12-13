@@ -193,6 +193,14 @@ void gfx_setscreenscale(float scale)
     gfx.setScreenScale(scale);
 }
 
+void gfx_setpicturesize(short size, int x, int y, int w, int h)
+{
+    if (size == 3)
+        gfx.setScreenRect(x, y, w, h);
+    else
+        gfx.setScreenScale(size == 2 ? 0.90f : size == 1 ? 0.95f : 1.0f);
+}
+
 void gfx_setwindowsize(int mode)
 {
 #ifdef SMW_XBOX

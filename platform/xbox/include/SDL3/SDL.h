@@ -915,6 +915,11 @@ void SDL_XboxSetMemoryHud(bool on, const char* label);
 /* A test stage's frames, since the last call: how late they were, and what took the time in the slow
    ones (the profiler's sections, measured while the memory line is up), as a line of text */
 void SDL_XboxTakeSlowFrames(char* out, int size);
+/* The video mode (the Graphics Options' Resolution): the best the dashboard allows up to `lines` (1080:
+   1080i, 720: 720p, 480; 0: the best), the device reset into it now; false: a lower one (no room, or the
+   dashboard doesn't allow it). A disc's --xbox-video keeps its own. The mode now, as text */
+bool SDL_XboxSetVideoMode(int lines);
+const char* SDL_XboxVideoDescription(void);
 /* A test run's late frames, each in full (its sections, the layer's blits, fills and present), and
    notes: kept in memory, written to T:\perf_dump.txt (under `heading`) by the flush */
 void SDL_XboxPerfNote(const char* line);

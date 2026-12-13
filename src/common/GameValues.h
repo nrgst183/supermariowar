@@ -171,7 +171,9 @@ public:
     short		runahead = -1;          // online run-ahead: show the match this many ticks ahead (0..10, -1 Auto: the input delay), less input lag
     bool		shownetstats = false;   // online: the network info line (ping, input delay, rollbacks)
     bool		showpingbars = true;    // online and in online replays: signal bars on the other players' score panels
-    short		screensize = 0;         // the picture on the TV: 0 all of it (pixel for pixel), 1 95%, 2 90% (a TV crops its edges: overscan; smaller is scaled, softer)
+    short		screensize = 0;         // the picture on the TV: 0 all of it (pixel for pixel), 1 95%, 2 90%, 3 the rectangle below (a TV crops its edges: overscan; smaller is scaled, softer)
+    short		screenx = 0, screeny = 0, screenw = 640, screenh = 480;  // the picture's place with screensize 3: in the 640x480 screen's pixels (Adjust Picture)
+    short		videomode = 0;          // the Xbox's video mode: 0 the best the dashboard allows, 1080 (1080i), 720 (720p), 480 (480 lines)
     short		windowsize = 0;         // in a window: 0 as the player sized it, 1..3 that many times 640x480, 4 the biggest that fits
     short		cursorstyle = 0;        // the mouse pointer: 0 the system's, 1..3 a high-contrast arrow, bigger with each
     short		overlaycolors = 3;      // the theater's and the editors' colors: 0 night, 1 pipe (green), 2 castle, 3 SMB3 (the status bar's blue, as the menus': the default)

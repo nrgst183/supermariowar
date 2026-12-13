@@ -62,6 +62,8 @@ struct StageStats {
     std::string lateFrames;    // how late the frames were, and what took the time in the slow ones
 };
 StageStats takeStageStats();
+/// The video mode (the Xbox's Resolution option: 0 the best, 1080, 720, 480 lines); elsewhere nothing
+void setVideoMode(int lines);
 /// A test run's late frames in full, and notes: written out (the Xbox: T:\perf_dump.txt) by the flush
 void perfNote(const std::string& line);
 void perfFlush(const std::string& heading);

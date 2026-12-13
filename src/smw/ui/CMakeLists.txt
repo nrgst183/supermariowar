@@ -25,6 +25,8 @@ target_sources(smw PRIVATE
     MI_MapFilterScroll.h
     MI_PacksField.cpp
     MI_PacksField.h
+    MI_PictureAdjust.cpp
+    MI_PictureAdjust.h
     MI_PlayerSelect.cpp
     MI_PlayerSelect.h
     MI_PlaylistField.cpp

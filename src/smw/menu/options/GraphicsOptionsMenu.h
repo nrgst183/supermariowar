@@ -5,6 +5,7 @@
 class MI_Button;
 class MI_Image;
 class MI_PacksField;
+class MI_PictureAdjust;
 class MI_Text;
 template<typename T> class MI_SelectField;
 
@@ -24,6 +25,8 @@ private:
     MI_SelectField<bool>* miTopLayerField;
     MI_SelectField<short>* miFrameRateField;
     MI_SelectField<bool>* miFullscreenField;
+    MI_SelectField<short>* miResolutionField;     // (the Xbox's only)
+    MI_PictureAdjust* miPictureAdjust;
 
     MI_PacksField* miMenuGraphicsPackField;
     MI_PacksField* miWorldGraphicsPackField;

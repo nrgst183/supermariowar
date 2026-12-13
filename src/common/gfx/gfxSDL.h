@@ -26,6 +26,9 @@ public:
     // screen's 640x480 (the window can be any size, or fullscreen with borders)
     void eventToScreen(SDL_Event& event) const;
     void setScreenScale(float scale);
+    /// The picture anywhere on the screen (a TV's overscan: the corners where the TV shows them), in the
+    /// 640x480 screen's pixels; at least half its size each way, and inside it
+    void setScreenRect(int x, int y, int w, int h);
     void windowToScreen(float& x, float& y) const;
     /// The window's size when not full screen: 0 as the player left it, 1..3 that many times
     /// 640x480, 4 the largest whole number of times that fits the screen
@@ -40,7 +43,9 @@ private:
 #ifndef SMW_XBOX
     SDL_Cursor* m_cursor = nullptr;    // (setCursorStyle's; null: the system's)
 #endif
-    float m_screenScale = 1.0f;    // the picture's share of the screen (setScreenScale)
+    SDL_FRect m_picture {0.0f, 0.0f, 640.0f, 480.0f};    // where the picture goes (setScreenScale, setScreenRect)
+    bool pictureFull() const;
+    void pictureChanged();
     // Where the picture goes in the 640x480 of the screen
     SDL_FRect pictureRect() const;
     // surface -> texture -> renderer -> window

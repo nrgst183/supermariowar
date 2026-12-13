@@ -94,6 +94,11 @@ void perfNote(const std::string& line)
     SDL_XboxPerfNote(line.c_str());
 }
 
+void setVideoMode(int lines)
+{
+    SDL_XboxSetVideoMode(lines);
+}
+
 void perfFlush(const std::string& heading)
 {
     SDL_XboxPerfDumpFlush(heading.c_str());
@@ -183,6 +188,7 @@ StageStats takeStageStats()
 }
 
 void perfNote(const std::string&) {}
+void setVideoMode(int) {}
 void perfFlush(const std::string&) {}
 
 void setMemoryHud(bool, const std::string&) {}

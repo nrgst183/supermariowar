@@ -9,22 +9,34 @@
 #include "ui/MI_PacksField.h"
 #include "ui/MI_SelectField.h"
 #include "ui/MI_Text.h"
+#include "ui/MI_PictureAdjust.h"
 #include "ui/SettingsPage.h"
 
 UI_GraphicsOptionsMenu::UI_GraphicsOptionsMenu()
     : UI_Menu()
 {
     //The screen and the style (the online matches' rows are in the Online Options)
-    short rows = 10;
+    short rows = 11;
 #ifdef SMW_XBOX
-    rows -= 3;    //(no Display, Window Size or Mouse Pointer)
+    rows -= 2;    //(no Display, Window Size or Mouse Pointer; a Resolution)
 #endif
     SettingsPage page(rows);
 
 #ifdef SMW_XBOX
-    //The Xbox is always full screen: no Display field
+    //The Xbox is always full screen: no Display field. Its video mode, up to what the dashboard allows (a
+    //4:3 TV: 480 lines whatever this says)
     miFullscreenField = nullptr;
+    miResolutionField = new MI_SelectField<short>(&rm->spr_selectfield, page.x(), page.rowY(), "Resolution", SettingsPage::ROW_W, SettingsPage::LABEL_W);
+    miResolutionField->add("Best", 0);
+    miResolutionField->add("1080i", 1080);
+    miResolutionField->add("720p", 720);
+    miResolutionField->add("480", 480);
+    miResolutionField->setOutputPtr(&game_values.videomode);
+    miResolutionField->setCurrentValue(game_values.videomode == 1080 ? 1 : game_values.videomode == 720 ? 2 : game_values.videomode == 480 ? 3 : 0);
+    miResolutionField->setItemChangedCode(MENU_CODE_VIDEO_MODE_CHANGED);
+    page.add(miResolutionField, "Up to what your dashboard's settings allow");
 #else
+    miResolutionField = nullptr;
     miFullscreenField = new MI_SelectField<bool>(&rm->spr_selectfield, page.x(), page.rowY(), "Display", SettingsPage::ROW_W, SettingsPage::LABEL_W);
     miFullscreenField->add("Windowed", false);
     miFullscreenField->add("Fullscreen", true);
@@ -78,10 +90,16 @@ UI_GraphicsOptionsMenu::UI_GraphicsOptionsMenu()
     miScreenSizeField->add("Full", 0);
     miScreenSizeField->add("95% (TV)", 1);
     miScreenSizeField->add("90% (TV)", 2);
+    miScreenSizeField->add("Custom", 3);
     miScreenSizeField->setOutputPtr(&game_values.screensize);
     miScreenSizeField->setCurrentValue(game_values.screensize);
     miScreenSizeField->setItemChangedCode(MENU_CODE_SCREEN_SIZE_CHANGED);
     page.add(miScreenSizeField, "Smaller if your TV cuts off the edges");
+
+    //(the picture's corners where the TV shows them: Picture Size's Custom)
+    miPictureAdjust = new MI_PictureAdjust(&rm->spr_selectfield, page.x(), page.rowY(), SettingsPage::ROW_W);
+    miPictureAdjust->SetOnChanged([this]() { miScreenSizeField->setCurrentValue(3); });
+    page.add(miPictureAdjust, "Move the picture's corners to fit your TV");
 
     //The colors of the theater's and the editors' panels
     miOverlayColorsField = new MI_SelectField<short>(&rm->spr_selectfield, page.x(), page.rowY(), "Overlay Colors", SettingsPage::ROW_W, SettingsPage::LABEL_W);

@@ -612,7 +612,8 @@ void main_game()
     }
 
     //(a TV's overscan: the picture smaller, as the Graphics options say)
-    gfx_setscreenscale(game_values.screensize == 2 ? 0.90f : game_values.screensize == 1 ? 0.95f : 1.0f);
+    platform::setVideoMode(game_values.videomode);    //(the Xbox: the Resolution option's, if it isn't the best)
+    gfx_setpicturesize(game_values.screensize, game_values.screenx, game_values.screeny, game_values.screenw, game_values.screenh);
     if (game_values.fullscreen) {
         gfx_changefullscreen(true);
         blitdest = screen;

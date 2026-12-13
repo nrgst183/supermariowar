@@ -141,6 +141,7 @@ int main(void)
         }
         if (fileArgs[k] == "--xbox-video" && k + 1 < fileArgs.size()) {
             g_sdlx_video_mode = atoi(fileArgs[k + 1].c_str());
+            g_sdlx_video_forced = true;
             k++;
             continue;
         }

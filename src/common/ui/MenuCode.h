@@ -32,6 +32,7 @@ enum MenuCodeEnum {
     MENU_CODE_BACK_TEAM_SELECT_MENU,
     MENU_CODE_SOUND_VOLUME_CHANGED,
     MENU_CODE_SCREEN_SIZE_CHANGED,   // Graphics: the picture smaller for a TV (overscan)
+    MENU_CODE_VIDEO_MODE_CHANGED,    // Graphics: the Xbox's Resolution
     MENU_CODE_MUSIC_VOLUME_CHANGED,
     MENU_CODE_TO_MODE_SETTINGS_MENU,
     MENU_CODE_BACK_TO_GAME_SETUP_MENU,

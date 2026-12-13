@@ -174,17 +174,38 @@ void GraphicsSDL::setTitle(const char* title) const
 
 SDL_FRect GraphicsSDL::pictureRect() const
 {
-    const float w = GFX_SCREEN_W * m_screenScale;
-    const float h = GFX_SCREEN_H * m_screenScale;
-    return {(GFX_SCREEN_W - w) / 2.0f, (GFX_SCREEN_H - h) / 2.0f, w, h};
+    return m_picture;
+}
+
+bool GraphicsSDL::pictureFull() const
+{
+    return m_picture.x == 0.0f && m_picture.y == 0.0f && m_picture.w == GFX_SCREEN_W && m_picture.h == GFX_SCREEN_H;
+}
+
+void GraphicsSDL::pictureChanged()
+{
+    //(smaller: smoothed, not every few pixels dropped)
+    if (sdl_screen_texture)
+        SDL_SetTextureScaleMode(sdl_screen_texture, pictureFull() ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR);
 }
 
 void GraphicsSDL::setScreenScale(float scale)
 {
-    m_screenScale = std::clamp(scale, 0.5f, 1.0f);
-    //(smaller: smoothed, not every few pixels dropped)
-    if (sdl_screen_texture)
-        SDL_SetTextureScaleMode(sdl_screen_texture, m_screenScale < 1.0f ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
+    scale = std::clamp(scale, 0.5f, 1.0f);
+    const float w = GFX_SCREEN_W * scale;
+    const float h = GFX_SCREEN_H * scale;
+    m_picture = {(GFX_SCREEN_W - w) / 2.0f, (GFX_SCREEN_H - h) / 2.0f, w, h};
+    pictureChanged();
+}
+
+void GraphicsSDL::setScreenRect(int x, int y, int w, int h)
+{
+    w = std::clamp(w, GFX_SCREEN_W / 2, GFX_SCREEN_W);
+    h = std::clamp(h, GFX_SCREEN_H / 2, GFX_SCREEN_H);
+    x = std::clamp(x, 0, GFX_SCREEN_W - w);
+    y = std::clamp(y, 0, GFX_SCREEN_H - h);
+    m_picture = {static_cast<float>(x), static_cast<float>(y), static_cast<float>(w), static_cast<float>(h)};
+    pictureChanged();
 }
 
 void GraphicsSDL::flipScreen() const
@@ -192,7 +213,7 @@ void GraphicsSDL::flipScreen() const
     SDL_UpdateTexture(sdl_screen_texture, nullptr, sdl_screen_surface->pixels, sdl_screen_surface->pitch);
     SDL_RenderClear(sdl_renderer);
     const SDL_FRect dst = pictureRect();
-    SDL_RenderTexture(sdl_renderer, sdl_screen_texture, nullptr, m_screenScale < 1.0f ? &dst : nullptr);
+    SDL_RenderTexture(sdl_renderer, sdl_screen_texture, nullptr, pictureFull() ? nullptr : &dst);
     SDL_RenderPresent(sdl_renderer);
 }
 
@@ -201,7 +222,7 @@ void GraphicsSDL::flipSurface(SDL_Surface* surface) const
     SDL_UpdateTexture(sdl_screen_texture, nullptr, surface->pixels, surface->pitch);
     SDL_RenderClear(sdl_renderer);
     const SDL_FRect dst = pictureRect();
-    SDL_RenderTexture(sdl_renderer, sdl_screen_texture, nullptr, m_screenScale < 1.0f ? &dst : nullptr);
+    SDL_RenderTexture(sdl_renderer, sdl_screen_texture, nullptr, pictureFull() ? nullptr : &dst);
     SDL_RenderPresent(sdl_renderer);
 }
 
@@ -385,21 +406,22 @@ void GraphicsSDL::eventToScreen(SDL_Event& event) const
     if (!sdl_renderer)
         return;
     SDL_ConvertEventToRenderCoordinates(sdl_renderer, &event);
-    //(a smaller picture: from the screen's place to the picture's)
-    if (m_screenScale >= 1.0f)
+    //(a smaller picture, or one moved: from the screen's place to the picture's)
+    if (pictureFull())
         return;
     const SDL_FRect r = pictureRect();
+    const float sx = r.w / GFX_SCREEN_W, sy = r.h / GFX_SCREEN_H;
     if (event.type == SDL_EVENT_MOUSE_MOTION) {
-        event.motion.x = (event.motion.x - r.x) / m_screenScale;
-        event.motion.y = (event.motion.y - r.y) / m_screenScale;
-        event.motion.xrel /= m_screenScale;
-        event.motion.yrel /= m_screenScale;
+        event.motion.x = (event.motion.x - r.x) / sx;
+        event.motion.y = (event.motion.y - r.y) / sy;
+        event.motion.xrel /= sx;
+        event.motion.yrel /= sy;
     } else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
-        event.button.x = (event.button.x - r.x) / m_screenScale;
-        event.button.y = (event.button.y - r.y) / m_screenScale;
+        event.button.x = (event.button.x - r.x) / sx;
+        event.button.y = (event.button.y - r.y) / sy;
     } else if (event.type == SDL_EVENT_MOUSE_WHEEL) {
-        event.wheel.mouse_x = (event.wheel.mouse_x - r.x) / m_screenScale;
-        event.wheel.mouse_y = (event.wheel.mouse_y - r.y) / m_screenScale;
+        event.wheel.mouse_x = (event.wheel.mouse_x - r.x) / sx;
+        event.wheel.mouse_y = (event.wheel.mouse_y - r.y) / sy;
     }
 }
 
@@ -409,7 +431,7 @@ void GraphicsSDL::windowToScreen(float& x, float& y) const
     float ry = y;
     if (sdl_renderer && SDL_RenderCoordinatesFromWindow(sdl_renderer, x, y, &rx, &ry)) {
         const SDL_FRect r = pictureRect();
-        x = (rx - r.x) / m_screenScale;
-        y = (ry - r.y) / m_screenScale;
+        x = (rx - r.x) / (r.w / GFX_SCREEN_W);
+        y = (ry - r.y) / (r.h / GFX_SCREEN_H);
     }
 }

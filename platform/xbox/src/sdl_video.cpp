@@ -54,6 +54,7 @@ bool g_sdlx_no_audio = false;
 bool g_sdlx_fresh_cache = false;
 int g_sdlx_wanted_back_buffers = 1;
 int g_sdlx_video_mode = 0;
+bool g_sdlx_video_forced = false;
 char g_sdlx_video_desc[96] = "";    // the mode chosen, and the dashboard's settings it came from (the test report)    // (1: double buffering, 2: triple; the overlay shows it)
 
 namespace {
@@ -92,6 +93,43 @@ float displayRefreshRate()
 }
 
 
+struct Mode {
+    int w, h;
+    DWORD flags;
+    const char* name;
+};
+D3DPRESENT_PARAMETERS g_pp;    // the mode the device has (a reset starts from it: SDL_XboxSetVideoMode)
+
+// The modes to try, the best first, up to `wanted` lines (0: the best there is); the last one, 480
+// lines, is always there
+int videoModes(Mode* modes, int wanted)
+{
+    //The mode: a 4:3 TV gets 480 lines, the game's 640 x 480 picture on them pixel for pixel, unscaled
+    //(progressive if the dashboard allows 480p). A widescreen one gets the highest HD mode the dashboard
+    //allows, up to --xbox-video's (1080, 720 or 480): 1080i (the picture 2.25 times, 1440 x 1080) or
+    //720p (1.5 times, 960 x 720), area scaled (drawArea), square pixels, black bars at the sides.
+    //(1080i's two 1920 x 1080 buffers are 8.3 MB of the 64, 4.6 more than 720p's: a console without
+    //the room for them gets the next mode down)
+    const DWORD videoFlags = XGetVideoFlags();
+    const bool ntsc = XGetVideoStandard() != XC_VIDEO_STANDARD_PAL_I;
+    if (wanted <= 0)
+        wanted = 1080;
+    int modeCount = 0;
+    const bool widescreenTv = (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) != 0;
+    if (ntsc && widescreenTv && wanted >= 1080 && (videoFlags & XC_VIDEO_FLAGS_HDTV_1080i))
+        modes[modeCount++] = {1920, 1080, D3DPRESENTFLAG_INTERLACED | D3DPRESENTFLAG_WIDESCREEN, "1080i"};
+    if (ntsc && widescreenTv && wanted >= 720 && (videoFlags & XC_VIDEO_FLAGS_HDTV_720p))
+        modes[modeCount++] = {1280, 720, D3DPRESENTFLAG_PROGRESSIVE | D3DPRESENTFLAG_WIDESCREEN, "720p"};
+    //(480 lines on a TV the dashboard says is widescreen, without 720p: a widescreen signal, the 4:3
+    //picture narrowed in the middle of it, which the TV stretches back to its shape)
+    const DWORD wide480 = (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) ? static_cast<DWORD>(D3DPRESENTFLAG_WIDESCREEN) : 0u;
+    modes[modeCount++] = {k_screen_w, k_screen_h, ((videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? static_cast<DWORD>(D3DPRESENTFLAG_PROGRESSIVE) : 0u) | wide480,
+        (videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? "480p" : "480i"};
+    return modeCount;
+}
+
+void modeSet(const D3DPRESENT_PARAMETERS& pp);
+
 bool createDevice(SDL_Renderer* renderer)
 {
     Direct3D* d3d = Direct3DCreate8(D3D_SDK_VERSION);
@@ -100,28 +138,8 @@ bool createDevice(SDL_Renderer* renderer)
 
     D3DPRESENT_PARAMETERS pp;
     ZeroMemory(&pp, sizeof(pp));
-    //The mode: a 4:3 TV gets 480 lines, the game's 640 x 480 picture on them pixel for pixel, unscaled
-    //(progressive if the dashboard allows 480p). A widescreen one gets 720p if the dashboard allows it
-    //and --xbox-video doesn't ask for 480: the picture 1.5 times (area scaled, drawArea), square pixels,
-    //black bars at the sides. (No 1080i: the picture would be scaled 2.25 times and interlaced)
-    const DWORD videoFlags = XGetVideoFlags();
-    const bool ntsc = XGetVideoStandard() != XC_VIDEO_STANDARD_PAL_I;
-    const int wanted = g_sdlx_video_mode > 0 ? g_sdlx_video_mode : 720;
-    struct Mode {
-        int w, h;
-        DWORD flags;
-        const char* name;
-    };
-    Mode modes[2];
-    int modeCount = 0;
-    const bool widescreenTv = (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) != 0;
-    if (ntsc && widescreenTv && wanted >= 720 && (videoFlags & XC_VIDEO_FLAGS_HDTV_720p))
-        modes[modeCount++] = {1280, 720, D3DPRESENTFLAG_PROGRESSIVE | D3DPRESENTFLAG_WIDESCREEN, "720p"};
-    //(480 lines on a TV the dashboard says is widescreen, without 720p: a widescreen signal, the 4:3
-    //picture narrowed in the middle of it, which the TV stretches back to its shape)
-    const DWORD wide480 = (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) ? static_cast<DWORD>(D3DPRESENTFLAG_WIDESCREEN) : 0u;
-    modes[modeCount++] = {k_screen_w, k_screen_h, ((videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? static_cast<DWORD>(D3DPRESENTFLAG_PROGRESSIVE) : 0u) | wide480,
-        (videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? "480p" : "480i"};
+    Mode modes[3];
+    const int modeCount = videoModes(modes, g_sdlx_video_mode);
     pp.BackBufferWidth = modes[0].w;
     pp.BackBufferHeight = modes[0].h;
     //(16 bits a pixel, as the original game's screen (SDL 1.2's libSDLx, 16-bit): the front and back
@@ -179,6 +197,15 @@ bool createDevice(SDL_Renderer* renderer)
     if (FAILED(hr))
         return SDL_SetError("Direct3D_CreateDevice failed (0x%08x)", static_cast<unsigned>(hr));
     g_device_up = true;
+    g_pp = pp;
+    modeSet(pp);
+    return true;
+}
+
+// The device in the mode `pp` (created, or reset into it): where the picture goes, the drawing's state
+void modeSet(const D3DPRESENT_PARAMETERS& pp)
+{
+    const DWORD videoFlags = XGetVideoFlags();
     //(the picture: 4:3, as tall as the display, in the middle; 480 lines widescreen: three quarters of
     //its width, which the TV stretches to 16:9)
     g_out_w = static_cast<int>(pp.BackBufferWidth);
@@ -190,11 +217,11 @@ bool createDevice(SDL_Renderer* renderer)
         g_pic_w = static_cast<float>(g_out_h) * 4.0f / 3.0f;
     g_pic_x = (static_cast<float>(g_out_w) - g_pic_w) * 0.5f;
     g_pic_y = 0.0f;
-    snprintf(g_sdlx_video_desc, sizeof(g_sdlx_video_desc), "%d x %d%s%s (dashboard: %s%s%s)", g_out_w, g_out_h,
+    snprintf(g_sdlx_video_desc, sizeof(g_sdlx_video_desc), "%d x %d%s%s (dashboard: %s%s%s%s)", g_out_w, g_out_h,
         (pp.Flags & D3DPRESENTFLAG_INTERLACED) ? " interlaced" : (pp.Flags & D3DPRESENTFLAG_PROGRESSIVE) ? " progressive" : "",
         (pp.Flags & D3DPRESENTFLAG_WIDESCREEN) ? " widescreen" : "",
         (videoFlags & XC_VIDEO_FLAGS_HDTV_480p) ? "480p " : "", (videoFlags & XC_VIDEO_FLAGS_HDTV_720p) ? "720p " : "",
-        (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) ? "widescreen" : "4:3");
+        (videoFlags & XC_VIDEO_FLAGS_HDTV_1080i) ? "1080i " : "", (videoFlags & XC_VIDEO_FLAGS_WIDESCREEN) ? "widescreen" : "4:3");
     sdlx_log("[xbox] Video: %s\n", g_sdlx_video_desc);
 
     D3DVIEWPORT8 vp;
@@ -204,9 +231,10 @@ bool createDevice(SDL_Renderer* renderer)
     vp.MaxZ = 1.0f;
     D3DDevice_SetViewport(&vp);
 
-    // Soften the flicker of an interlaced picture (480i); a progressive one is shown as drawn (the
-    // filter blends each line with its neighbors: 480p would no longer be pixel for pixel)
-    D3DDevice_SetFlickerFilter((pp.Flags & D3DPRESENTFLAG_PROGRESSIVE) ? 0 : 1);
+    // Soften the flicker of an interlaced SD picture (480i); a progressive one, and 1080i, are shown as
+    // drawn (the filter blends each line with its neighbors: 480p would no longer be pixel for pixel,
+    // and 1080i's lines are fine enough not to flicker)
+    D3DDevice_SetFlickerFilter((pp.Flags & D3DPRESENTFLAG_PROGRESSIVE) || g_out_h > k_screen_h ? 0 : 1);
     D3DDevice_SetSoftDisplayFilter(FALSE);
 
     // The frame textures (linear, not swizzled, so the CPU can write them directly; addressed in
@@ -233,7 +261,6 @@ bool createDevice(SDL_Renderer* renderer)
 
     D3DDevice_Clear(0, NULL, D3DCLEAR_TARGET, D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
     D3DDevice_Swap(0);
-    return true;
 }
 
 SDL_FRect g_dst {0, 0, 0, 0};    // the present's quad (w 0: the whole screen)
@@ -266,13 +293,16 @@ void setViewport(int w, int h)
     D3DDevice_SetViewport(&vp);
 }
 
-// 720 lines' scaling: area scaling, 1.5 times. Every 2 of the picture's pixels make 3 of the screen's:
-// each its own, and the one between them half of each. The strokes all as wide, the edges hard but for
-// that one half pixel (point sampled, a pixel was 1 or 2 wide in turn: small text came out uneven;
-// filtered, all of it was soft). In two passes, each of strips sampling a pixel's middle or the line
-// between two (a linear filter there: exactly half of each): across into this 960 x 480 texture
-// (0.9 MB), then down onto the screen.
-constexpr int k_area_w = k_screen_w * 3 / 2;
+// An HD mode's scaling: area scaling, 1.5 times at 720 lines, 2.25 at 1080. At 1.5 every 2 of the
+// picture's pixels make 3 of the screen's: each its own, and the one between them half of each. The
+// strokes all as wide, the edges hard but for that one part pixel (point sampled, a pixel was 1 or 2 wide
+// in turn: small text came out uneven; filtered, all of it was soft). In two passes, each of strips
+// sampling a pixel's middle or the line between two (a linear filter there: each by how much of the
+// screen's pixel it covers): across into a texture as wide as the picture on the screen and 480 high
+// (960: 0.9 MB, 1440: 1.4 MB), then down onto the screen.
+constexpr int k_area_max_w = 1440;                // 1080 lines' picture: 1080 * 4 / 3
+constexpr int k_strips_max = k_area_max_w;        // the strips of a pass: up to 1440 across, 1080 down
+int g_area_w = 0;                                 // the texture's width: the picture's on this screen
 D3DTexture* g_area = nullptr;
 D3DSurface* g_areaSurface = nullptr;
 bool g_areaTried = false;
@@ -281,7 +311,8 @@ bool areaTarget()
 {
     if (!g_areaTried) {
         g_areaTried = true;
-        g_area = D3DDevice_CreateTexture2(k_area_w, k_screen_h, 1, 1, D3DUSAGE_RENDERTARGET, D3DFMT_LIN_R5G6B5, D3DRTYPE_TEXTURE);
+        g_area_w = SDL_min(g_out_h * 4 / 3, k_area_max_w);
+        g_area = D3DDevice_CreateTexture2(g_area_w, k_screen_h, 1, 1, D3DUSAGE_RENDERTARGET, D3DFMT_LIN_R5G6B5, D3DRTYPE_TEXTURE);
         if (g_area)
             g_areaSurface = D3DTexture_GetSurfaceLevel2(g_area, 0);
         if (!g_areaSurface)
@@ -290,10 +321,10 @@ bool areaTarget()
     return g_areaSurface != nullptr;
 }
 
-// Where output pixel `n` of `count` (the source's `sourceCount` pixels scaled to them: 1 to 1.5
-// times) samples the source, in texels: in one source pixel, its middle; over the line between two,
-// the point between their middles that weights each by how much of the output pixel it covers (the
-// linear filter's two texels). 1.5 times: a middle, the line, the next middle
+// Where output pixel `n` of `count` (the source's `sourceCount` pixels scaled to them: 1 times or more,
+// so that an output pixel covers at most two) samples the source, in texels: in one source pixel, its
+// middle; over the line between two, the point between their middles that weights each by how much of
+// the output pixel it covers (the linear filter's two texels). 1.5 times: a middle, the line, the next middle
 float areaSample(int n, int count, int sourceCount)
 {
     const double scale = static_cast<double>(count) / sourceCount;
@@ -321,7 +352,7 @@ Strips g_columns, g_rows;
 bool makeStrips(Strips& strips, bool columns, int count, int sourceCount, float x0, float y0, float length, float texLength)
 {
     if (!strips.buffer) {
-        strips.buffer = D3DDevice_CreateVertexBuffer2(static_cast<UINT>(k_area_w * 4 * sizeof(QuadVertex)));
+        strips.buffer = D3DDevice_CreateVertexBuffer2(static_cast<UINT>(k_strips_max * 4 * sizeof(QuadVertex)));
         if (!strips.buffer)
             return false;
     } else {
@@ -329,7 +360,7 @@ bool makeStrips(Strips& strips, bool columns, int count, int sourceCount, float 
     }
     auto* quads = reinterpret_cast<QuadVertex*>(D3DVertexBuffer_Lock2(strips.buffer, 0));
     int n = 0;
-    for (int k = 0; k < count && k < k_area_w; k++) {
+    for (int k = 0; k < count && k < k_strips_max; k++) {
         const float s = areaSample(k, count, sourceCount);
         if (columns) {
             const float x = x0 + static_cast<float>(k);
@@ -375,8 +406,8 @@ bool areaStrips(int x, int y, int w, int h)
     return true;
 }
 
-// The 640 x 480 picture onto the screen's `w` x `h` pixels at (x, y) (whole pixels, up to 960 x 720:
-// 1.5 times, or less with the screen size smaller for a TV's overscan)
+// The 640 x 480 picture onto the screen's `w` x `h` pixels at (x, y) (whole pixels, up to 960 x 720 or
+// 1440 x 1080: 1.5 or 2.25 times, or less with the screen size smaller for a TV's overscan)
 void drawArea(D3DTexture* texture)
 {
     D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
@@ -384,7 +415,7 @@ void drawArea(D3DTexture* texture)
     //(across: 640 to w, into the texture, the lines as they are)
     D3DSurface* screen = D3DDevice_GetRenderTarget2();
     D3DDevice_SetRenderTarget(g_areaSurface, NULL);
-    setViewport(k_area_w, k_screen_h);
+    setViewport(g_area_w, k_screen_h);
     drawStrips(g_columns, texture);
     D3DDevice_SetRenderTarget(screen, NULL);
     if (screen)
@@ -392,6 +423,44 @@ void drawArea(D3DTexture* texture)
     setViewport(g_out_w, g_out_h);
     //(down: 480 to h, onto the screen)
     drawStrips(g_rows, g_area);
+}
+
+// The device reset into the best mode up to `wanted` lines (0: the best there is): the area scaling's
+// texture, sized for a mode, goes (made again when first drawn); no mode that can be had: the one it was
+bool resetVideo(int wanted)
+{
+    if (!g_device_up)
+        return false;
+    D3DDevice_BlockUntilIdle();
+    if (g_areaSurface)
+        D3DResource_Release(reinterpret_cast<D3DResource*>(g_areaSurface));
+    if (g_area)
+        D3DResource_Release(reinterpret_cast<D3DResource*>(g_area));
+    g_areaSurface = nullptr;
+    g_area = nullptr;
+    g_areaTried = false;
+    g_area_w = 0;
+    g_columns.w = -1;
+    g_rows.x = g_rows.y = g_rows.w = g_rows.h = -1;
+
+    Mode modes[3];
+    const int count = videoModes(modes, wanted);
+    for (int i = 0; i < count; i++) {
+        D3DPRESENT_PARAMETERS pp = g_pp;
+        pp.BackBufferWidth = static_cast<UINT>(modes[i].w);
+        pp.BackBufferHeight = static_cast<UINT>(modes[i].h);
+        pp.Flags = D3DPRESENTFLAG_LOCKABLE_BACKBUFFER | modes[i].flags;
+        const HRESULT hr = D3DDevice_Reset(&pp);
+        if (SUCCEEDED(hr)) {
+            g_pp = pp;
+            modeSet(pp);
+            return i == 0;    //(the best of them; a later one: there was no room for the better)
+        }
+        sdlx_log("[xbox] No %s (0x%08x)\n", modes[i].name, static_cast<unsigned>(hr));
+    }
+    D3DDevice_Reset(&g_pp);
+    modeSet(g_pp);
+    return false;
 }
 
 void drawQuad(D3DTexture* texture)
@@ -415,12 +484,13 @@ void drawQuad(D3DTexture* texture)
     const float u1 = static_cast<float>(k_screen_w), v1 = static_cast<float>(k_screen_h);
 
     D3DDevice_BeginScene();
-    //(720 lines: the picture area scaled (drawArea): 1.5 times, or less with a smaller screen size (a
-    //TV's overscan: 95%, 90%), even and sharp either way. With no room for its texture: point sampled)
+    //(720 or 1080 lines: the picture area scaled (drawArea): 1.5 or 2.25 times, or less with a smaller
+    //screen size (a TV's overscan: 95%, 90%), even and sharp either way. With no room for its texture:
+    //point sampled)
     const int areaX = static_cast<int>(x0 + 1.0f), areaY = static_cast<int>(y0 + 1.0f);    //(x0, y0: a pixel's edge, -0.5)
     const int areaW = static_cast<int>(x1 - x0 + 0.5f), areaH = static_cast<int>(y1 - y0 + 0.5f);
-    const bool areaFits = hd && areaW >= k_screen_w && areaW <= k_area_w && areaH >= k_screen_h && areaH <= 720;
-    if (areaFits && areaTarget() && areaStrips(areaX, areaY, areaW, areaH)) {
+    const bool areaFits = hd && areaW >= k_screen_w && areaW <= k_area_max_w && areaH >= k_screen_h && areaH <= g_out_h;
+    if (areaFits && areaTarget() && areaW <= g_area_w && areaStrips(areaX, areaY, areaW, areaH)) {
         drawArea(texture);
     } else if (hd) {
         D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_POINT);
@@ -486,6 +556,20 @@ DWORD presentTexture(const SDL_Texture* texture)
 }
 } // namespace
 
+
+bool SDL_XboxSetVideoMode(int lines)
+{
+    //(a disc's --xbox-video (a test's): it stays; the same as now: nothing to do)
+    if (g_sdlx_video_forced || lines == g_sdlx_video_mode)
+        return true;
+    g_sdlx_video_mode = lines;
+    return resetVideo(lines);
+}
+
+const char* SDL_XboxVideoDescription(void)
+{
+    return g_sdlx_video_desc;
+}
 
 void sdlx_video_quit()
 {

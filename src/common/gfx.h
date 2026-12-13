@@ -46,6 +46,9 @@ void gfx_flipscreen();
 void gfx_flipsurface(SDL_Surface* surface);
 // How much of the screen the picture fills: 1, or less for a TV that crops its edges (overscan)
 void gfx_setscreenscale(float scale);
+// The picture's size setting (the Graphics Options' Picture Size): 0 all of the screen, 1 95%, 2 90%,
+// 3 the rectangle (x, y, w, h: in the 640x480 screen's pixels, the Adjust Picture screen's)
+void gfx_setpicturesize(short size, int x, int y, int w, int h);
 // The window's size when not full screen (GraphicsSDL::setWindowSize) and the mouse pointer (setCursorStyle)
 void gfx_setwindowsize(int mode);
 void gfx_setcursorstyle(int style);

@@ -29,10 +29,11 @@ void sdlx_video_shutdown();
 [[noreturn]] void sdlx_leave_to_dashboard();
 // The back buffers wanted: 1 (double buffering), 2 (triple); the disc's --xbox-buffers N (sdl_main_xbox.cpp)
 extern int g_sdlx_wanted_back_buffers;
-// The highest video mode wanted (the disc's --xbox-video 480 / 720; 0: 720p if the dashboard allows it
-// and says the TV is widescreen). The game draws 640 x 480 either way: 480 lines show it unscaled, 720p
-// 1.5 times, 4:3 in the middle
+// The highest video mode wanted (the disc's --xbox-video 480 / 720 / 1080; 0: the highest the dashboard
+// allows, on a TV it says is widescreen). The game draws 640 x 480 either way: 480 lines show it unscaled,
+// 720p 1.5 times, 1080i 2.25 times, 4:3 in the middle
 extern int g_sdlx_video_mode;
+extern bool g_sdlx_video_forced;    // --xbox-video given: the settings' mode (SDL_XboxSetVideoMode) doesn't change it
 extern bool g_sdlx_no_audio;
 extern bool g_sdlx_fresh_cache;    // --xbox-fresh-cache: the cache drive formatted at the start (a first boot; tests)    // --xbox-no-audio: no DirectSound, no mixer thread (tests)
 
