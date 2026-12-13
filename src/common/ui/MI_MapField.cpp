@@ -2,6 +2,7 @@
 
 #include "Game.h"
 #include "input.h"
+#include <SDL3/SDL.h>
 #include "MapList.h"
 #include "ObjectContainer.h"
 #include "ResourceManager.h"
@@ -207,8 +208,26 @@ void MI_MapField::Draw()
 
     MI_MapPreview::Draw();
 
-    miModifyImageLeft->Draw();
-    miModifyImageRight->Draw();
+    //(the mouse's field: its arrows show, to be clicked, as while it's changed)
+    const bool pointed = fSelected && !fModifying && !fDisable && SDL_CursorVisible();
+    for (MI_Image* arrow : {miModifyImageLeft.get(), miModifyImageRight.get()}) {
+        if (pointed && !arrow->IsVisible()) {
+            arrow->setVisible(true);
+            arrow->Draw();
+            arrow->setVisible(false);
+        } else {
+            arrow->Draw();
+        }
+    }
+}
+
+bool MI_MapField::PointerPress(short x, short y, MenuCodeEnum& code)
+{
+    //(the name's row only: the preview below is the menu's usual click)
+    if (fDisable || y >= m_pos.y + 32 || x >= m_pos.x + iIndent + 40 || x < m_pos.x + iIndent - 30)
+        return false;
+    code = Nudge(-1);
+    return true;
 }
 
 MenuCodeEnum MI_MapField::MouseClick(short iMouseX, short iMouseY)

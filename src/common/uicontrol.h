@@ -100,6 +100,9 @@ public:
         return nullptr;
     }
     virtual void AfterInnerPointer() {}
+    /// The pointer is over the control at x, y (shown, locked or not), or has left it (-1, -1): for
+    /// what only shows while it's pointed at (a tooltip)
+    virtual void PointerOver(short /*x*/, short /*y*/) {}
     bool Contains(short x, short y) const {
         const Box b = FocusBox();
         return b.w > 0 && x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h;

@@ -120,7 +120,8 @@ void SplashScreenState::update()
     }
 
     // --autotest: skip "Press Any Key To Continue"
-    if (cmd::g_autotest.enabled && state == 8)
+    //(the Discord Activity too: the lobby straight away)
+    if ((cmd::g_autotest.enabled || platform::discordActivity) && state == 8)
         game_values.playerInput.outputControls[0].menu_select.fPressed = true;
 
     for (int iPlayer = 0; iPlayer < 4; iPlayer++) {

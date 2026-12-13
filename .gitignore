@@ -3,3 +3,5 @@ build*/
 /smw_test_report.txt
 /determinism_checksums.txt
 /determinism_result.txt
+# the activity server's packages (npm install in tools/activity-server)
+node_modules/

@@ -605,7 +605,8 @@ void GameplayState::handleInput()
 
 bool shouldUpdate()
 {
-    if (game_values.flags.pausegame || game_values.flags.exitinggame)
+    //(the Discord Activity: the match goes on behind Quit the match?, as online)
+    if (game_values.flags.pausegame || (game_values.flags.exitinggame && !platform::discordActivity))
         return false;
 
     return true;
@@ -1004,7 +1005,7 @@ void GameplayState::render(float alpha)
     //drawn and shaded once and that picture shown again, not the whole scene drawn and the screen
     //darkened pixel by pixel every frame (about 10 ms a frame on the Xbox: the pause dropped to 44 FPS)
     const bool paused = game_values.flags.pausegame || game_values.flags.exitinggame;
-    const bool frozen = paused && !rollback::NetGame::instance().inMatch() && !replay::playing();
+    const bool frozen = paused && !rollback::NetGame::instance().inMatch() && !replay::playing() && !platform::discordActivity;
     static gfxSprite s_pausedPicture;
     static bool s_pausedPictureValid = false;
     if (!frozen)

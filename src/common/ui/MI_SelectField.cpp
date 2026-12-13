@@ -1,6 +1,7 @@
 #include "MI_SelectField.h"
 
 #include "input.h"
+#include <SDL3/SDL.h>
 #include "RandomNumberGenerator.h"
 #include "ResourceManager.h"
 #include "gfx/gfxSprite.h"
@@ -123,12 +124,35 @@ void MI_SelectField<T>::Draw()
     }
 
     const bool drawLeft = m_index > 0;
-    if (m_wraps || drawLeft)
-        miModifyImageLeft->Draw();
-
     const bool drawRight = (m_index + 1) < m_items.size();
-    if (m_wraps || drawRight)
-        miModifyImageRight->Draw();
+    //(the mouse's field: its arrows show, to be clicked, as while it's changed)
+    const bool pointed = fSelected && !fModifying && CanNudge() && SDL_CursorVisible();
+    for (MI_Image* arrow : {drawLeft || m_wraps ? miModifyImageLeft.get() : nullptr, drawRight || m_wraps ? miModifyImageRight.get() : nullptr}) {
+        if (!arrow)
+            continue;
+        if (pointed && !arrow->IsVisible()) {
+            arrow->setVisible(true);
+            arrow->Draw();
+            arrow->setVisible(false);
+        } else {
+            arrow->Draw();
+        }
+    }
+}
+
+template<typename T>
+bool MI_SelectField<T>::PointerPress(short x, short, MenuCodeEnum& code)
+{
+    if (!CanNudge())
+        return false;
+    //(the left arrow, and the value's first few letters: back; the rest: the menu's click, the next)
+    const short indent = (m_indent > 0) ? m_indent : 8;
+    if (x >= m_pos.x + indent + 40)
+        return false;
+    if (m_indent > 0 && x < m_pos.x + indent - 30)
+        return false;    //(the name: the next, as before)
+    code = Nudge(-1);
+    return true;
 }
 
 

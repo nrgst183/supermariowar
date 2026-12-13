@@ -406,6 +406,10 @@ void MenuState::onEnterState()
             mGameSettingsMenu->miMapField->LoadCurrentMap();
     }
 
+    //(the Discord Activity: after a match, the lobby, where the ones who joined during it get their places)
+    if (platform::discordActivity && mCurrentMenu == mGameSettingsMenu.get())
+        mCurrentMenu = mMatchSelectionMenu.get();
+
     OnlineSeriesAfterMatch();
 }
 
@@ -454,6 +458,9 @@ void MenuState::FollowControllers()
 
 void MenuState::update()
 {
+#ifdef SMW_DISCORD
+    UpdateActivity();    //(the Activity's lobby: platform/discord)
+#endif
 #ifdef SMW_HAS_EDITORS
     //(back from playing the map: the editor opens on it again)
     if (mTestPlay.reopenEditor) {

@@ -14,6 +14,9 @@
     along with SMW.  If not, see <http://www.gnu.org/licenses/>. */
 
 #include "CmdArgs.h"
+#ifdef SMW_DISCORD
+#include "ActivityControls.h"
+#endif
 #include "DebugProfile.h"
 #include "Determinism.h"
 #include "eyecandy.h"
@@ -575,6 +578,9 @@ void main_game()
     const bool allChecks = cmd::g_autotest.everything && cmd::g_autotest.determinism > 0;
     if (!determinism::active() && !allChecks)
         game_values.ReadConfig();
+#ifdef SMW_DISCORD
+    discord::setUpControls();    //(the Activity's keys and the player's Discord name)
+#endif
     loadlog::mark("game values, modes, settings");
     //(an auto-play run: the last run's reports gone, so what's there after it is this run's own; the
     //Xbox's crash report is in the same folder, T:)

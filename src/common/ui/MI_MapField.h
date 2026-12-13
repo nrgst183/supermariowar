@@ -35,6 +35,8 @@ public:
     }
     bool CanNudge() const override { return !fDisable; }
     MenuCodeEnum Nudge(int dir) override;
+    /// The mouse: a click on the map's name's left part (its left arrow) the map before; elsewhere the next
+    bool PointerPress(short x, short y, MenuCodeEnum& code) override;
     MenuCodeEnum MouseClick(short iMouseX, short iMouseY)  override;
 
     MenuCodeEnum ChooseRandomMap();

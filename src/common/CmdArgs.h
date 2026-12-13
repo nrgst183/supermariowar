@@ -126,6 +126,13 @@ extern NetArgs g_net;
 /// startup; with --autotest, the game quits when it ends
 extern std::string g_replay;
 
+#ifdef SMW_DISCORD
+/// The Discord Activity (platform/discord): --relay URL --room ID, the relay's WebSocket (ws:// or
+/// wss://) and the room in it (the Activity's instance: the ones playing together)
+extern std::string g_relayUrl;
+extern std::string g_relayRoom;
+#endif
+
 struct Args {
     bool success = false;
     bool show_help = false;

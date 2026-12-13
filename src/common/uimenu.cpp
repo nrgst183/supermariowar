@@ -423,6 +423,14 @@ MenuCodeEnum UI_Menu::PointerInside(short x, short y, int what, int dir)
 
 MenuCodeEnum UI_Menu::PointerMove(short x, short y)
 {
+    //(the control under the pointer, and the one it left: what shows only while pointed at)
+    UI_Control* over = ControlAt(x, y);
+    if (m_pointerOver && m_pointerOver != over)
+        m_pointerOver->PointerOver(-1, -1);
+    m_pointerOver = over;
+    if (over)
+        over->PointerOver(x, y);
+
     //(a control with parts of its own: the pointer to them)
     if (PointerInside(x, y, 0) != MENU_CODE_UNSELECT_ITEM)
         return MENU_CODE_NONE;

@@ -55,6 +55,7 @@ public:
 
 private:
     MI_ImageSelectField* miModeField = nullptr;
+    UI_Control* miModeGrid = nullptr;    // the modes' icons (they change miModeField)
     MI_Button* miModeSettingsButton = nullptr;
     MI_Button* miSettingsStartButton = nullptr;
     MI_Button* miMapFiltersButton = nullptr;

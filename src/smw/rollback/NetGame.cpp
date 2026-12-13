@@ -9,6 +9,9 @@
 #include "EnetTransport.h"
 #include "LanDiscovery.h"
 #endif
+#ifdef SMW_DISCORD
+#include "WebSocketTransport.h"
+#endif
 
 #ifdef SMW_XBOX
 #include <SDL3/SDL.h>
@@ -78,14 +81,19 @@ std::string NetGame::peerName(int peer) const
 }
 
 // The network of a lobby: ENet's UDP socket on the port (0: any free one), with the simulated
-// conditions of the tests
-std::unique_ptr<IMeshTransport> NetGame::createNetwork(uint16_t port, std::string& error) const
+// conditions of the tests; on the web, the WebSockets of the Activity's relay
+std::unique_ptr<IMeshTransport> NetGame::createNetwork(bool asHost, uint16_t port, std::string& error) const
 {
-#ifdef NETWORK_DISABLED
+#ifdef SMW_DISCORD
     (void)port;
+    return WebSocketTransport::create(asHost, error);
+#elif defined(NETWORK_DISABLED)
+    (void)port;
+    (void)asHost;
     error = "this build has no network support";
     return nullptr;
 #else
+    (void)asHost;
     const cmd::NetArgs& args = cmd::g_net;
     NetConditions conditions;
     conditions.latencyMs = std::max(0, args.simLatencyMs);
@@ -128,7 +136,7 @@ bool NetGame::open(bool asHost, uint16_t port, const std::string& joinHost, uint
     const cmd::NetArgs& args = cmd::g_net;
     auto transport = std::make_unique<SwitchableTransport>();
     if (!asHost || access != LobbyAccess::Nobody) {
-        std::unique_ptr<IMeshTransport> network = createNetwork(asHost ? port : static_cast<uint16_t>(std::max(0, args.port)), error);
+        std::unique_ptr<IMeshTransport> network = createNetwork(asHost, asHost ? port : static_cast<uint16_t>(std::max(0, args.port)), error);
         if (!network)
             return false;
         transport->setInner(std::move(network));
@@ -219,7 +227,7 @@ bool NetGame::setAccess(LobbyAccess access, std::string& error)
 
     //The network comes (from Nobody), or only the router's port changes
     if (!m_transport->hasInner()) {
-        std::unique_ptr<IMeshTransport> network = createNetwork(m_hostPort, error);
+        std::unique_ptr<IMeshTransport> network = createNetwork(true, m_hostPort, error);
         if (!network)
             return false;
         m_transport->setInner(std::move(network));

@@ -2,6 +2,7 @@
 // team that controls the settings menu
 
 #include "GSMenu.h"
+#include "CmdArgs.h"
 
 #include "rollback/NetGame.h"
 
@@ -232,6 +233,8 @@ bool MenuState::HandleMenuCode(MenuCodeEnum code, bool& fGenerateMapThumbs)
         CloseOnlineSettingsView();
     } else if (MENU_CODE_ONLINE_MATCH_SETTINGS == code) {
         OpenOnlineMatchSettings();
+    } else if (MENU_CODE_ONLINE_LEAVE == code && platform::discordActivity) {
+        //(the Discord Activity: the lobby is where the game is; closing the Activity leaves it)
     } else if (MENU_CODE_ONLINE_LEAVE == code) {
         const rollback::NetLobby* lobby = rollback::NetGame::instance().lobby();
         const bool alone = rollback::NetGame::instance().access() == rollback::LobbyAccess::Nobody && !rollback::NetGame::instance().hasOthers();

@@ -97,6 +97,8 @@ public:
     void Update() override;  //! Updates animations or other events every frame
     void Draw() override;  //! Draws every frame
     std::array<MI_Image*, 2> ModifyArrows() const override;
+    /// The mouse: a click on the value's left part (its left arrow) the value before; elsewhere the next
+    bool PointerPress(short x, short y, MenuCodeEnum& code) override;
     void Refresh() override;
     MenuCodeEnum Modify(bool modify) override;  //! Called when user selects this control to change it's value
     MenuCodeEnum SendInput(CPlayerInput* playerInput) override;  //! Sends player input to control on every frame

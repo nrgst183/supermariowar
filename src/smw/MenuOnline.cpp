@@ -1,6 +1,8 @@
 // The online (rollback netplay) part of MenuState: the Online menu, the lobby and the way from the
 // lobby to the usual match menus and back. The backend is rollback/NetGame.h and NetLobby.h.
 #include "GSMenu.h"
+#include "CmdArgs.h"
+#include "Platform.h"
 
 #include "menu/ModeOptionsMenu.h"
 #include "rollback/MatchConfig.h"
@@ -322,7 +324,8 @@ bool MenuState::OpenLobby(rollback::LobbyAccess access, LobbyOrigin origin, std:
     rollback::NetLobby* lobby = rollback::NetGame::instance().lobby();
 
     //(backing out of a local game's menus: the lobby as it was; the Map Maker's too)
-    const bool local = origin == LobbyOrigin::MainMenu || (origin == LobbyOrigin::Editors && mGameSettingsMenu->MapMakerSession());
+    const bool local = origin == LobbyOrigin::MainMenu || origin == LobbyOrigin::Activity ||
+                       (origin == LobbyOrigin::Editors && mGameSettingsMenu->MapMakerSession());
     LocalSetup setup = local ? mLocalSetup : LocalSetup {};
     if (!setup.valid) {
         setup = {};
@@ -335,6 +338,9 @@ bool MenuState::OpenLobby(rollback::LobbyAccess access, LobbyOrigin origin, std:
         setup.localPlayers = std::clamp(setup.localPlayers, 0, rollback::MAX_LOCAL_PLAYERS);
         setup.cpus = std::clamp(setup.cpus, 0, 4 - setup.localPlayers);
         if (setup.localPlayers + setup.cpus == 0)
+            setup.localPlayers = 1;
+        //(the Discord Activity: one player on each computer; the others are the ones who join)
+        if (origin == LobbyOrigin::Activity)
             setup.localPlayers = 1;
     }
     lobby->setLocalPlayers(setup.localPlayers);
@@ -408,8 +414,8 @@ void MenuState::StartLocalFromLobby()
     LeaveLobbyQuietly();
     ResetOnlineMenus();
     mLocalFromLobby = true;
-    //(the Map Maker: a single game of it, straight to its map and rules)
-    if (mGameSettingsMenu->MapMakerSession()) {
+    //(the Map Maker, and the Discord Activity: a single game, straight to its map and rules)
+    if (mGameSettingsMenu->MapMakerSession() || platform::discordActivity) {
         game_values.matchtype = MatchType::SingleGame;
         EnterGameSetup();
         return;
@@ -538,8 +544,8 @@ void MenuState::OpenOnlineMatchSettings()
         return;
     }
     mOnlineSetup = true;
-    //(the Map Maker: a single game of it, straight to its map and rules)
-    if (mGameSettingsMenu->MapMakerSession()) {
+    //(the Map Maker, and the Discord Activity: a single game, straight to its map and rules)
+    if (mGameSettingsMenu->MapMakerSession() || platform::discordActivity) {
         mOnlineSeriesType = MatchType::SingleGame;
         mOnlineMinigame = false;
         OpenOnlineGameSettings();

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Mario War</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  /* The game's 640x480 picture, as big as the window allows, whole pixels' look kept; the loading
+     screen over it, the same size, until the game is in its lobby */
+  #canvas, #splash { position: absolute; inset: 0; margin: auto; display: block; image-rendering: pixelated;
+                     outline: none; background: #000; }
+  #splash.done { display: none; }
+</style>
+</head>
+<body>
+<canvas id="canvas" width="640" height="480" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+<canvas id="splash" width="640" height="480"></canvas>
+<script>
+  const canvas = document.getElementById('canvas');
+  const splash = document.getElementById('splash');
+
+  // The canvases scaled to the window, 4:3 kept
+  function fit() {
+    const s = Math.min(window.innerWidth / 640, window.innerHeight / 480);
+    for (const c of [canvas, splash]) {
+      c.style.width = Math.floor(640 * s) + 'px';
+      c.style.height = Math.floor(480 * s) + 'px';
+    }
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  // Keys go to the game once it's clicked (or straight away: the Activity's window has the focus)
+  canvas.addEventListener('pointerdown', () => canvas.focus());
+
+  // ---- The loading screen: the game's own (its splash: SplashScreenState::drawLoadingScreen, and the
+  // bar of LoadScreen.cpp), drawn here from the same pictures (loading/, beside this page) while the
+  // game's data downloads and the game starts; the game's lobby comes up in its place
+  const loadingScreen = (() => {
+    const ctx = splash.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const pictures = {};
+    let font = null;    // the small menu font: its picture (color key gone) and its letters' places
+    let done = 0;
+    let caption = 'Loading...';
+
+    function picture(name, colorKey) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          if (!colorKey) { resolve(img); return; }
+          //(magenta: see-through, as the game's color key)
+          const c = document.createElement('canvas');
+          c.width = img.width;
+          c.height = img.height;
+          const g = c.getContext('2d');
+          g.drawImage(img, 0, 0);
+          const data = g.getImageData(0, 0, c.width, c.height);
+          const p = data.data;
+          for (let i = 0; i < p.length; i += 4)
+            if (p[i] === 255 && p[i + 1] === 0 && p[i + 2] === 255) p[i + 3] = 0;
+          g.putImageData(data, 0, 0);
+          resolve(c);
+        };
+        img.onerror = () => resolve(null);
+        img.src = 'loading/' + name;
+      });
+    }
+
+    // The game's font pictures: the first row marks each letter's place (magenta between them), the
+    // pixel under its first one is the see-through color; the letters are '!' on
+    function loadFont(img) {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0);
+      const data = g.getImageData(0, 0, c.width, c.height);
+      const p = data.data;
+      const at = (x, y) => (y * c.width + x) * 4;
+      const isMagenta = (x) => p[at(x, 0)] === 255 && p[at(x, 0) + 1] === 0 && p[at(x, 0) + 2] === 255;
+      const glyphs = [];
+      let x = 0;
+      while (x < c.width && !isMagenta(x)) x++;
+      while (x < c.width) {
+        while (x < c.width && isMagenta(x)) x++;
+        if (x >= c.width) break;
+        const start = x;
+        while (x < c.width && !isMagenta(x)) x++;
+        glyphs.push({ x: start, w: x - start });
+      }
+      const key = [p[at(0, 1)], p[at(0, 1) + 1], p[at(0, 1) + 2]];
+      for (let i = 0; i < p.length; i += 4)
+        if (p[i] === key[0] && p[i + 1] === key[1] && p[i + 2] === key[2]) p[i + 3] = 0;
+      g.putImageData(data, 0, 0);
+      return { canvas: c, glyphs, height: c.height - 1 };
+    }
+
+    function textWidth(text) {
+      let w = 0;
+      for (const ch of text) {
+        const i = ch.charCodeAt(0) - 33;
+        w += i < 0 ? font.glyphs[0].w : (font.glyphs[i] ? font.glyphs[i].w : 0);
+      }
+      return w;
+    }
+
+    function drawText(x, y, text) {
+      for (const ch of text) {
+        const i = ch.charCodeAt(0) - 33;
+        if (i < 0) { x += font.glyphs[0].w; continue; }
+        const glyph = font.glyphs[i];
+        if (!glyph) continue;
+        ctx.drawImage(font.canvas, glyph.x, 1, glyph.w, font.height, x, y, glyph.w, font.height);
+        x += glyph.w;
+      }
+    }
+
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    function draw() {
+      rect(0, 0, 640, 480, '#000');
+      if (pictures.backdrop) ctx.drawImage(pictures.backdrop, 0, 0);
+      if (pictures.logo) ctx.drawImage(pictures.logo, 320 - (pictures.logo.width >> 1), 30);
+      if (pictures.version) ctx.drawImage(pictures.version, 628 - pictures.version.width, 10);
+      if (pictures.credits) ctx.drawImage(pictures.credits, 227, 200);
+      //The bar: a frame, the part done, and what's happening under it
+      const w = 400, h = 14, x = 320 - w / 2, y = 480 - 72;
+      rect(x - 3, y - 3, w + 6, h + 6, 'rgb(0,0,0)');
+      rect(x - 1, y - 1, w + 2, h + 2, 'rgb(248,248,248)');
+      rect(x, y, w, h, 'rgb(24,32,64)');
+      const full = Math.round(w * Math.min(1, Math.max(0, done)));
+      rect(x, y, full, h, 'rgb(56,176,64)');
+      rect(x, y, full, 3, 'rgb(128,224,120)');
+      if (font) drawText(320 - Math.floor(textWidth(caption) / 2), y + h + 8, caption);
+    }
+
+    const ready = Promise.all([
+      picture('menu_background.png', false).then((p) => { pictures.backdrop = p; }),
+      picture('menu_smw.png', true).then((p) => { pictures.logo = p; }),
+      picture('menu_version.png', true).then((p) => { pictures.version = p; }),
+      picture('splash_credits.png', true).then((p) => { pictures.credits = p; }),
+      picture('menu_font_small.png', false).then((p) => { if (p) font = loadFont(p); }),
+    ]).then(draw);
+    draw();
+
+    return {
+      ready,
+      show(fraction, text) {
+        if (fraction !== null) done = fraction;
+        if (text) caption = text;
+        draw();
+      },
+      // The game is up: its lobby in this screen's place
+      hide() { splash.classList.add('done'); canvas.focus(); },
+    };
+  })();
+
+  // Inside Discord (the Activity's frame: Discord adds frame_id and instance_id to the address) every
+  // request goes through Discord's proxy, under /.proxy; outside it (testing) the server is right here
+  const query = new URLSearchParams(location.search);
+  const inDiscord = query.has('frame_id');
+  const base = inDiscord ? '/.proxy' : '';
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('could not load ' + src));
+      document.body.appendChild(s);
+    });
+  }
+
+  // A name the game's font can draw: printable ASCII, 16 letters at most
+  function gameName(name) {
+    return String(name || '').replace(/[^ -~]/g, '').trim().slice(0, 16);
+  }
+
+  // Discord: the handshake (the Embedded App SDK's ready), the Activity's instance (everyone in it plays
+  // together: the relay's room) and, with the player's leave the first time, their Discord name
+  async function joinDiscord() {
+    const found = { room: query.get('instance_id') || 'default', name: '' };
+    const config = await (await fetch(base + '/api/config')).json();
+    if (!config.clientId)
+      throw new Error('the server has no DISCORD_CLIENT_ID');
+    await loadScript('discord-sdk.js');
+    const sdk = new window.DiscordSDK(config.clientId);
+    await sdk.ready();
+    found.room = sdk.instanceId || found.room;
+    try {
+      const { code } = await sdk.commands.authorize({
+        client_id: config.clientId, response_type: 'code', state: '', prompt: 'none', scope: ['identify'],
+      });
+      const token = await (await fetch(base + '/api/token', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }),
+      })).json();
+      if (token.access_token) {
+        const auth = await sdk.commands.authenticate({ access_token: token.access_token });
+        found.name = gameName(auth.user.global_name || auth.user.username);
+      }
+    } catch (err) {
+      console.warn('no Discord name:', err);
+    }
+    return found;
+  }
+
+  // The download's progress (Emscripten's "Downloading data... (done/total)") on the loading screen;
+  // then the game starts (loading its pictures and sounds holds the page: this screen stays up), and
+  // once it's running, its lobby shows
+  const mb = (bytes) => (bytes / 1048576).toFixed(0);
+  var Module = {
+    canvas,
+    arguments: [],
+    print: (...a) => console.log(...a),
+    printErr: (...a) => console.warn(...a),
+    setStatus(s) {
+      const m = s && s.match(/\((\d+(?:\.\d+)?)\/(\d+)\)/);
+      if (m && /download/i.test(s))
+        loadingScreen.show(m[1] / m[2], 'Downloading ' + mb(m[1]) + ' of ' + mb(m[2]) + ' MB');
+      else if (!s)
+        loadingScreen.show(1, 'Loading the game');
+    },
+    totalDependencies: 0,
+    monitorRunDependencies(left) {
+      this.totalDependencies = Math.max(this.totalDependencies, left);
+      if (!left) this.setStatus('');
+    },
+    onRuntimeInitialized() {
+      //(main has run its loading and handed over to the frames: the lobby is next)
+      requestAnimationFrame(() => requestAnimationFrame(() => loadingScreen.hide()));
+    },
+  };
+  window.onerror = () => loadingScreen.show(null, 'Something went wrong (see the console)');
+
+  // The game's arguments: the relay (platform/discord/server, beside this page) and the room; the
+  // player's name; any given in the address (?args=--foo,--bar), for testing. Then the game.
+  (async () => {
+    await loadingScreen.ready;
+    let room = query.get('room') || 'default';
+    let name = gameName(query.get('name'));
+    if (inDiscord) {
+      loadingScreen.show(0, 'Connecting to Discord');
+      try {
+        const found = await joinDiscord();
+        room = found.room;
+        name = found.name || name;
+      } catch (err) {
+        console.warn('Discord:', err);
+        room = query.get('instance_id') || room;
+      }
+    }
+    const relay = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + base + '/relay';
+    const extra = query.get('args');
+    Module.arguments = ['--relay', relay, '--room', room]
+      .concat(name ? ['--net-name', name] : [])
+      .concat(extra ? extra.split(',') : []);
+    loadingScreen.show(0, 'Downloading');
+    loadScript('smw.js').catch((err) => loadingScreen.show(null, err.message));
+  })();
+</script>
+</body>
+</html>

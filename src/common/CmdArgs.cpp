@@ -13,6 +13,10 @@
 namespace cmd {
 
 AutoTestArgs g_autotest;
+#ifdef SMW_DISCORD
+std::string g_relayUrl;
+std::string g_relayRoom;
+#endif
 NetArgs g_net;
 std::string g_replay;
 
@@ -142,6 +146,13 @@ Args parse_args(int argc, char* argv[])
             result.lowMemory = true;
             continue;
         }
+
+#ifdef SMW_DISCORD
+        if ((arg == "--relay" || arg == "--room") && i + 1 < argc) {
+            (arg == "--relay" ? g_relayUrl : g_relayRoom) = argv[++i];
+            continue;
+        }
+#endif
 
         if (arg == "--autotest") {
             at.enabled = true;

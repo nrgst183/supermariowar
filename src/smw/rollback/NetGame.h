@@ -305,7 +305,7 @@ private:
     NetGame() = default;
 
     bool open(bool asHost, uint16_t port, const std::string& joinHost, uint16_t joinPort, LobbyAccess access, std::string& error);
-    std::unique_ptr<IMeshTransport> createNetwork(uint16_t port, std::string& error) const;
+    std::unique_ptr<IMeshTransport> createNetwork(bool asHost, uint16_t port, std::string& error) const;
     void openRouterPort(uint16_t port);
     void handle(const LobbyGameEvent& event, uint32_t nowMs);
     void handleMessage(int peer, const uint8_t* data, size_t size, uint32_t nowMs);

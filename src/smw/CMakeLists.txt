@@ -96,6 +96,30 @@ add_subdirectory(objects)
 add_subdirectory(rollback)
 add_subdirectory(ui)
 
+# The Discord Activity's own code (platform/discord), as the Xbox's is in platform/xbox
+if(SMW_DISCORD)
+	add_subdirectory("${PROJECT_SOURCE_DIR}/platform/discord" "${PROJECT_BINARY_DIR}/platform/discord")
+	# (its smaller data: packed again when data/ changed; the game linked again when the packed copy did)
+	find_package(Python3 REQUIRED COMPONENTS Interpreter)
+	set(SMW_DISCORD_DATA_STAMP "${PROJECT_BINARY_DIR}/data_packed.stamp")
+	add_custom_target(smw_discord_data
+		COMMAND Python3::Interpreter "${PROJECT_SOURCE_DIR}/platform/discord/pack_data.py" "${PROJECT_SOURCE_DIR}/data" "${SMW_WEB_DATA_DIR}" --stamp "${SMW_DISCORD_DATA_STAMP}"
+		BYPRODUCTS "${SMW_DISCORD_DATA_STAMP}"
+		COMMENT "Packing the Activity's data"
+		VERBATIM)
+	add_dependencies(smw smw_discord_data)
+	set_property(TARGET smw APPEND PROPERTY LINK_DEPENDS "${SMW_DISCORD_DATA_STAMP}")
+	# (its page beside the game, and the pictures of the loading screen it draws while the game downloads)
+	set(SMW_DISCORD_MENU "${PROJECT_SOURCE_DIR}/data/gfx/packs/Classic/menu")
+	add_custom_command(TARGET smw POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -E copy_if_different "${PROJECT_SOURCE_DIR}/platform/discord/web/activity.html" "$<TARGET_FILE_DIR:smw>/activity.html"
+		COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:smw>/loading"
+		COMMAND ${CMAKE_COMMAND} -E copy_if_different "${SMW_DISCORD_MENU}/menu_background.png" "${SMW_DISCORD_MENU}/menu_smw.png"
+			"${SMW_DISCORD_MENU}/menu_version.png" "${SMW_DISCORD_MENU}/splash_credits.png" "${SMW_DISCORD_MENU}/menu_font_small.png"
+			"$<TARGET_FILE_DIR:smw>/loading"
+		VERBATIM)
+endif()
+
 target_compile_features(smw PUBLIC cxx_std_14)
 
 # NO_NETWORK builds (Emscripten, Android) leave out the rollback netplay's

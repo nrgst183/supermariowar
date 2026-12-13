@@ -10,6 +10,15 @@
 
 namespace platform {
 
+/// The Discord Activity build (SMW_DISCORD: platform/discord): the web version, played in a Discord
+/// voice channel. Its menus are few (straight to the lobby, the match settings laid out for the mouse),
+/// its matches always online and never paused
+#ifdef SMW_DISCORD
+inline constexpr bool discordActivity = true;
+#else
+inline constexpr bool discordActivity = false;
+#endif
+
 /// Low memory: graphics loaded when needed and freed when not (the menus' in a match, the
 /// match's in the menus, World mode's outside it, an editor's after its session, the tilesets of
 /// the previews when a match starts; a map's second pair of layers only with animated tiles). On

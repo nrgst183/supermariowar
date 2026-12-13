@@ -1,5 +1,7 @@
 #include "OnlineLobbyMenu.h"
 
+#include "Platform.h"
+#include "CmdArgs.h"
 #include "ResourceManager.h"
 #include "rollback/NetGame.h"
 #include "ui/MI_MenuPanel.h"
@@ -64,7 +66,7 @@ UI_OnlineLobbyMenu::UI_OnlineLobbyMenu()
     miWhoCanJoin->setItemChangedCode(MENU_CODE_ONLINE_LOBBY_CHANGED);
     miOptionsButton = new MI_LobbyButton(&rm->spr_selectfield, 290, 298, "Options", 140, false);
     miOptionsButton->SetCode(MENU_CODE_ONLINE_OPTIONS);
-    miContinueButton = new MI_LobbyButton(&rm->spr_selectfield, 442, 298, "Continue", 158, true);
+    miContinueButton = new MI_LobbyButton(&rm->spr_selectfield, platform::discordActivity ? 320 - 158 / 2 : 442, 298, "Continue", 158, true);
     miContinueButton->SetCode(MENU_CODE_ONLINE_MATCH_SETTINGS);
 
     // The options page: the players, and the settings that are rarely touched
@@ -117,8 +119,10 @@ UI_OnlineLobbyMenu::UI_OnlineLobbyMenu()
     // Team page: the selection, and below it the buttons (down from the selection once ready)
     AddControl(miTeam, nullptr, miContinueButton, nullptr, nullptr);
     AddControl(miWhoCanJoin, miTeam, nullptr, nullptr, miOptionsButton);
-    AddControl(miOptionsButton, miTeam, nullptr, miWhoCanJoin, miContinueButton);
-    AddControl(miContinueButton, miTeam, nullptr, miOptionsButton, nullptr);
+    //(the Discord Activity: who can join is the Activity's business, and its players are who's in it: no Online
+    //switch, no Options)
+    AddControl(miOptionsButton, miTeam, nullptr, platform::discordActivity ? nullptr : miWhoCanJoin, miContinueButton);
+    AddControl(miContinueButton, miTeam, nullptr, platform::discordActivity ? nullptr : miOptionsButton, nullptr);
     miTeam->SetLeaveDown([this]() { Focus(miContinueButton); });
 
     // Options page
@@ -201,8 +205,8 @@ void UI_OnlineLobbyMenu::ShowPage(Page page)
     const bool joining = !lobby || lobby->phase() == rollback::NetLobby::Phase::Joining;
 
     miTeam->setVisible(team && !joining);
-    miWhoCanJoin->setVisible(team && !joining);
-    miOptionsButton->setVisible(team && !joining);
+    miWhoCanJoin->setVisible(team && !joining && !platform::discordActivity);
+    miOptionsButton->setVisible(team && !joining && !platform::discordActivity);
     miContinueButton->setVisible(team && !joining);
     for (UI_Control* control : std::initializer_list<UI_Control*> {miLocalPlayers, miCpuPlayers, miInputDelay, miEveryone, miKickWho, miKickButton, miTheaterButton})
         control->setVisible(!team && !joining);
@@ -253,8 +257,8 @@ void UI_OnlineLobbyMenu::ApplyLayout(bool host, bool joining)
     miScene->SetTitle(joining ? "Online" : team ? "Team and Character Selection" : "Lobby Options");
     miScene->SetOptionsPage(!team && !joining);
     miTeam->setVisible(team && !joining);
-    miWhoCanJoin->setVisible(team && !joining);
-    miOptionsButton->setVisible(team && !joining);
+    miWhoCanJoin->setVisible(team && !joining && !platform::discordActivity);
+    miOptionsButton->setVisible(team && !joining && !platform::discordActivity);
     miContinueButton->setVisible(team && !joining);
     for (UI_Control* control : std::initializer_list<UI_Control*> {miLocalPlayers, miCpuPlayers, miInputDelay, miEveryone, miKickWho, miKickButton, miTheaterButton})
         control->setVisible(!team && !joining);

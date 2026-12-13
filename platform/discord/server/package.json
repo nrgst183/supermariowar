@@ -1,0 +1,13 @@
+{
+  "name": "smw-activity-server",
+  "private": true,
+  "description": "The Discord Activity's server and relay (server.js), and its page's Discord SDK",
+  "scripts": {
+    "build": "esbuild sdk-entry.js --bundle --format=iife --minify --outfile=../../../build/discord/discord-sdk.js",
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "@discord/embedded-app-sdk": "^2.5.0",
+    "esbuild": "^0.28.2"
+  }
+}

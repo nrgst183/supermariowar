@@ -1,5 +1,8 @@
 #include "input.h"
 
+#ifdef SMW_DISCORD
+#include "ActivityControls.h"
+#endif
 #include "GameValues.h"
 #include "GlobalConstants.h"
 
@@ -49,6 +52,9 @@ void CPlayerInput::ResetKeys()
 //iGameState == 0 for in game and 1 for menu
 void CPlayerInput::Update(SDL_Event event, short iGameState)
 {
+#ifdef SMW_DISCORD
+    discord::remapKey(event, iGameState);    //(the Activity: the arrows as WASD)
+#endif
     bool fFound = false;
     for (short iPlayer = -1; iPlayer < MAX_PLAYERS; iPlayer++) {
         CInputControl * inputControl;

@@ -1,5 +1,6 @@
 #include "GSGameplay.h"
 
+#include "Platform.h"
 #include "CmdArgs.h"
 #include "GameValues.h"
 #include "ResourceManager.h"
@@ -195,8 +196,9 @@ void drawOnlinePanel()
 
 bool IsPauseAllowed()
 {
-    //Online, the match can't wait for one player
-    return !game_values.flags.noexit && !rollback::NetGame::instance().inMatch();
+    //Online, the match can't wait for one player; nor in the Discord Activity ( friends come
+    //and go, the match goes on)
+    return !game_values.flags.noexit && !rollback::NetGame::instance().inMatch() && !platform::discordActivity;
 }
 
 bool IsExitAllowed()
@@ -249,6 +251,7 @@ bool updateExitPauseDialog(short iCountDownState) // true on exit
                 }
                 //(the host: Start pauses everyone, and again goes on; the Map Maker's host has its own pause menu)
                 if (playerKeys->game_start.fPressed && rollback::NetGame::instance().isHost() && !matchedit::allowed() &&
+                    !platform::discordActivity &&
                     !game_values.flags.exitinggame && !game_values.flags.showscoreboard) {
                     game_values.flags.pausegame = !game_values.flags.pausegame;
                     if (game_values.flags.pausegame && rm->sfx_flyingsound.isPlaying())

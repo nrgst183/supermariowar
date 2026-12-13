@@ -37,6 +37,7 @@ public:
     void FocusControl(UI_Control* control) { Focus(control); }
     // The control under the pointer the mouse may go to: one linked (by the keys' up/down/left/right,
     // either way) with the focused one; not one under a popup that has the focus (null: none)
+    UI_Control* m_pointerOver = nullptr;    // the control the pointer is over (PointerOver)
     UI_Control* PointerTarget(short x, short y) const;    // (a control with a menu inside moves its focus: the mouse wheel)
     // The focused control with parts of its own (UI_Control::PointerHoverInside...): the mouse to them
     MenuCodeEnum PointerInside(short x, short y, int what, int dir = 0);

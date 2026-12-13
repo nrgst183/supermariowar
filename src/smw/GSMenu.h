@@ -167,7 +167,7 @@ class MenuState : public GameState
         // Where the lobby was entered from (leaving it goes back there): the main menu's Start (a local
         // game), the Online menu, the System Link (LAN games) menu, or the Editors menu (a lobby that
         // edits a map or a world together)
-        enum class LobbyOrigin { MainMenu, OnlineMenu, SystemLink, Editors };
+        enum class LobbyOrigin { MainMenu, OnlineMenu, SystemLink, Editors, Activity };
         LobbyOrigin mLobbyOrigin = LobbyOrigin::OnlineMenu;
 
         // A local game set up in the lobby (who can join: nobody) is played offline: the lobby closes
@@ -183,6 +183,14 @@ class MenuState : public GameState
         bool mLocalFromLobby = false;   // the match menus (and matches) of a local game from the lobby
         short mLocalTeams = 0;
         void OpenLocalLobby(LobbyOrigin origin = LobbyOrigin::MainMenu);
+#ifdef SMW_DISCORD
+        // The Discord Activity (platform/discord/src/ActivityMenu.cpp): its lobby, on the relay (--relay):
+        // hosted by the first one in, joined by the others; a lobby of this computer's own without a relay
+        // (or if it can't be reached). Each frame: the lobby again wherever the main menu or the match
+        // types would show, the CPUs in the empty places
+        void OpenActivityLobby();
+        void UpdateActivity();
+#endif
         // The players on this machine follow the controllers plugged in (when their number changes)
         void FollowControllers();
         // Watching a replay together (NetGame's THEATER): the host picks it in the match history; a
