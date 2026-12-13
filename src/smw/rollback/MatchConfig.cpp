@@ -881,6 +881,10 @@ void startConfiguredMatch(const MatchConfig& config)
     game_values.appstate = AppState::Game;
 
     rm->prepareModeSkins(game_values.gamemode ? game_values.gamemode->gamemode : -1);    //(low memory: Shy Guy's, the chicken's: their mode's only)
+    //(low memory, not the Map Maker: the tiles the map draws gathered onto small pages one tileset at a
+    //time, so only one tileset's whole image is ever loaded; the layers below draw from the pages)
+    g_map->prepareMatchTiles(platform::lowMemory() &&
+        !(game_values.gamemode && game_values.gamemode->gamemode == game_mode_mapmaker));
     g_map->predrawbackground(rm->spr_background, rm->spr_backmap[0]);
     g_map->predrawforeground(rm->spr_frontmap[0]);
     //(the second copy, the animated tiles' other buffer: the same pixels, copied, not drawn again;

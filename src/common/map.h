@@ -304,6 +304,14 @@ class CMap
 
         void shift(int xshift, int yshift);
 
+        // Every tileset tile the map draws: its layers' and its platforms'
+        std::vector<TilesetTile> usedTilesetTiles() const;
+        // Before a match's layers are drawn: `atlas` (low memory, not the Map Maker), the tiles it
+        // draws gathered onto small pages one tileset at a time, each tileset's whole image let go
+        // after (CTilesetManager::prepareAtlas), so that only one is ever loaded at once; otherwise
+        // the tilesets are drawn from as they are
+        void prepareMatchTiles(bool atlas);
+
         void predrawbackground(gfxSprite &background, gfxSprite &mapspr);
         // The match's background layers again for another frame of an animated background (the
         // layers drawn over it, and the animated tiles' copies of what's under them)

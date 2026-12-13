@@ -988,6 +988,10 @@ MenuCodeEnum MenuState::OptionsPageCode(int dir) const
 // second copies) and its animated tiles: a match's start, and the editor in the match after an edit
 void BuildMatchMapLayers()
 {
+    //(low memory, not the Map Maker: the tiles the map draws gathered onto small pages one tileset at a
+    //time, so only one tileset's whole image is ever loaded; the layers below draw from the pages)
+    g_map->prepareMatchTiles(platform::lowMemory() &&
+        !(game_values.gamemode && game_values.gamemode->gamemode == game_mode_mapmaker));
     g_map->predrawbackground(rm->spr_background, rm->spr_backmap[0]);
     g_map->predrawforeground(rm->spr_frontmap[0]);
 

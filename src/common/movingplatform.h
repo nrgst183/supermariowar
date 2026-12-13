@@ -84,6 +84,8 @@ class MovingPlatform : public sim::ArenaAllocated
     short height() const { return iHeight; }
     short tileWidth() const { return iTileWidth; }
     short tileHeight() const { return iTileHeight; }
+    // Its tile at (col, row) (for the match's tile pages: CMap::usedTilesetTiles)
+    const TilesetTile& tileAt(short col, short row) const { return iTileData[col * iTileHeight + row]; }
     const MovingPlatformPath* path() const { return pPath; }
 
     RenderPosition renderPosition() const { return {fx, fy, ix, iy}; }

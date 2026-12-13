@@ -353,6 +353,9 @@ void GameplayState::onEnterState()
 // its replay (a replay itself leaves nothing)
 void GameplayState::onLeaveState()
 {
+    //(the match's tile pages go; the menus and the editors draw from whole tilesets)
+    CTilesetManager::setAtlasActive(false);
+    g_tilesetmanager->clearAtlases();
     if (replay::playing()) {
         replay::stopPlayback();
         //--replay with --autotest: done
@@ -967,6 +970,9 @@ void GameplayState::render(float alpha)
         ~FirstFrame() {
             if (!g_firstFrameLogged) {
                 g_firstFrameLogged = true;
+                //(drawn: any tileset image loaded again on the way (a tile not on the pages) goes again)
+                if (CTilesetManager::atlasActive())
+                    g_tilesetmanager->releaseFullImages();
                 loadlog::mark("match: first frame drawn");
                 if (g_autoTestLoadStartNs) {
                     const double ms = static_cast<double>(SDL_GetTicksNS() - g_autoTestLoadStartNs) / 1e6;

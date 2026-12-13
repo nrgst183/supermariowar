@@ -51,6 +51,41 @@ void CMap::AnimateTiles(short iFrame)
     }
 }
 
+std::vector<TilesetTile> CMap::usedTilesetTiles() const
+{
+    std::vector<TilesetTile> tiles;
+    for (int x = 0; x < MAPWIDTH; x++) {
+        for (int y = 0; y < MAPHEIGHT; y++) {
+            for (int layer = 0; layer < MAPLAYERS; layer++) {
+                if (mapdata[x][y][layer].iID >= 0)
+                    tiles.push_back(mapdata[x][y][layer]);
+            }
+        }
+    }
+    for (const MovingPlatform* platform : platforms) {
+        for (short col = 0; col < platform->tileWidth(); col++) {
+            for (short row = 0; row < platform->tileHeight(); row++) {
+                const TilesetTile& tile = platform->tileAt(col, row);
+                if (tile.iID >= 0)
+                    tiles.push_back(tile);
+            }
+        }
+    }
+    return tiles;
+}
+
+void CMap::prepareMatchTiles(bool atlas)
+{
+    g_tilesetmanager->clearAtlases();
+    CTilesetManager::setAtlasActive(atlas);
+    if (!atlas)
+        return;
+    std::vector<CTilesetManager::TileRef> refs;
+    for (const TilesetTile& tile : usedTilesetTiles())
+        refs.push_back({tile.iID, tile.iCol, tile.iRow});
+    g_tilesetmanager->prepareAtlas(std::move(refs));
+}
+
 void CMap::draw(gfxSprite& targetSurface, int layer)
 {
     int i, j;

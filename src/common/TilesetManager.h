@@ -50,7 +50,27 @@ public:
 
     const gfxSprite& sprite(DrawSize size) const;
 
+    // A match's tiles (low memory: CTilesetManager::setAtlasActive): each in-game tile drawn is
+    // copied, the first time, onto small pages, and drawn from them after. The whole image can then
+    // go (releaseFullImage) while the pages stay: a map draws a few dozen of a tileset's hundreds of
+    // tiles. A tile not on them later loads the image again.
+    void releaseFullImage();
+    void clearAtlas();
+    size_t atlasBytes() const;
+
+    // The tile's place on the pages, copied there first if it isn't (from the whole image, loaded if
+    // it isn't); -1: no such tile
+    int atlasSlot(int col, int row) const;
+
 private:
+    bool drawFromAtlas(const SDL_Rect& srcRect, SDL_Surface* dstSurface, const SDL_Rect& dstRect) const;
+
+    static constexpr int ATLAS_PAGE_TILES = 8;    // a page: 8 x 8 tiles (256 x 256 pixels)
+    mutable std::vector<gfxSprite> m_atlasPages;
+    mutable std::vector<int> m_atlasSlots;        // per tile (row * m_width + col): its place on the pages, -1: none
+    mutable int m_atlasCount = 0;
+    mutable bool m_fullReleased = false;          // the whole image went: loading it again is worth a note
+
     static inline unsigned s_savedCount = 0;
     std::string m_name;
     std::filesystem::path m_tileset_dir;
@@ -91,6 +111,22 @@ public:
     // again when drawn. A match's start on the Xbox: the menus' previews' don't stay in its 64 MB
     void unloadImages();
 
+    // A match on a low-memory console: in-game tiles are drawn from each tileset's small pages of the
+    // tiles drawn (CTileset::releaseFullImage). Off: the pages go, and tiles draw from whole images.
+    static void setAtlasActive(bool active);
+    static bool atlasActive() { return s_atlasActive; }
+    void clearAtlases();
+    // A tile of a tileset (the match's: CMap::prepareMatchTiles)
+    struct TileRef {
+        short tileset, col, row;
+    };
+    // The tiles gathered onto the pages one tileset at a time, its whole image let go after each: only
+    // one is ever loaded at once (a map's layers then draw from the pages)
+    void prepareAtlas(std::vector<TileRef> tiles);
+    // The whole in-game images let go (the match's first frame is drawn: its layers, platforms and
+    // animated tiles are on their pages); the pages stay
+    void releaseFullImages();
+
     size_t classicTilesetIndex() const {
         return m_classicTilesetIndex;
     }
@@ -102,6 +138,7 @@ public:
     static const SDL_Rect& rect(DrawSize size, size_t idx);
 
 private:
+    static inline bool s_atlasActive = false;
     std::vector<CTileset> m_tilesets;
     size_t m_classicTilesetIndex = SIZE_MAX;
 

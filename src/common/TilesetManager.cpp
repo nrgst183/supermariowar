@@ -2,6 +2,7 @@
 
 #include "FileIO.h"
 #include "path.h"
+#include "Platform.h"
 #include "util/ContainerHelpers.h"
 #include "util/DirIterator.h"
 
@@ -240,7 +241,116 @@ TileType CTileset::decrementTileType(size_t tileCol, size_t tileRow)
 
 void CTileset::draw(DrawSize drawsize, const SDL_Rect& srcRect, SDL_Surface* dstSurface, const SDL_Rect& dstRect) const
 {
+    if (drawsize == DrawSize::Ingame && CTilesetManager::atlasActive() && drawFromAtlas(srcRect, dstSurface, dstRect))
+        return;
     sprite(drawsize).draw(srcRect, dstSurface, dstRect);
+}
+
+
+int CTileset::atlasSlot(int col, int row) const
+{
+    if (col < 0 || row < 0 || col >= m_width || row >= m_height)
+        return -1;
+    const size_t tiles = static_cast<size_t>(m_width) * static_cast<size_t>(m_height);
+    if (m_atlasSlots.size() != tiles)
+        m_atlasSlots.assign(tiles, -1);
+    const size_t tile = static_cast<size_t>(row) * m_width + col;
+    if (m_atlasSlots[tile] >= 0)
+        return m_atlasSlots[tile];
+
+    //(not there yet: copied onto a page from the whole image, which loads again if it went)
+    if (m_fullReleased && !m_sprite_large)
+        platform::perfNote(std::format("tileset {}: its whole image loaded again for a tile not on its pages ({}, {})", m_name, col, row));
+    SDL_Surface* full = sprite(DrawSize::Ingame).getSurface();
+    if (!full || (col + 1) * TILESIZE > full->w || (row + 1) * TILESIZE > full->h)
+        return -1;
+    constexpr int PER_PAGE = ATLAS_PAGE_TILES * ATLAS_PAGE_TILES;
+    const int slot = m_atlasCount;
+    const size_t page = static_cast<size_t>(slot / PER_PAGE);
+    if (page == m_atlasPages.size()) {
+        SDL_Surface* surface = SDL_CreateSurface(ATLAS_PAGE_TILES * TILESIZE, ATLAS_PAGE_TILES * TILESIZE, full->format);
+        if (!surface)
+            return -1;
+        //(see-through where no tile is; the whole image's way of drawing: its blending, key, alpha)
+        if (SDL_LockSurface(surface)) {
+            memset(surface->pixels, 0, static_cast<size_t>(surface->pitch) * surface->h);
+            SDL_UnlockSurface(surface);
+        }
+        SDL_BlendMode mode;
+        if (SDL_GetSurfaceBlendMode(full, &mode))
+            SDL_SetSurfaceBlendMode(surface, mode);
+        Uint8 alpha;
+        if (SDL_GetSurfaceAlphaMod(full, &alpha))
+            SDL_SetSurfaceAlphaMod(surface, alpha);
+        Uint32 key;
+        if (SDL_SurfaceHasColorKey(full) && SDL_GetSurfaceColorKey(full, &key))
+            SDL_SetSurfaceColorKey(surface, true, key);
+        m_atlasPages.emplace_back(SdlSurfacePtr(surface), std::nullopt);
+    }
+    SDL_Surface* to = m_atlasPages[page].getSurface();
+    const int bpp = SDL_BYTESPERPIXEL(full->format);
+    const int px = (slot % PER_PAGE) % ATLAS_PAGE_TILES * TILESIZE, py = (slot % PER_PAGE) / ATLAS_PAGE_TILES * TILESIZE;
+    if (SDL_LockSurface(full) && SDL_LockSurface(to)) {
+        for (int y = 0; y < TILESIZE; y++) {
+            memcpy(static_cast<Uint8*>(to->pixels) + static_cast<size_t>(py + y) * to->pitch + static_cast<size_t>(px) * bpp,
+                static_cast<const Uint8*>(full->pixels) + static_cast<size_t>(row * TILESIZE + y) * full->pitch +
+                    static_cast<size_t>(col) * TILESIZE * bpp,
+                static_cast<size_t>(TILESIZE) * bpp);
+        }
+    }
+    SDL_UnlockSurface(to);
+    SDL_UnlockSurface(full);
+    m_atlasSlots[tile] = slot;
+    m_atlasCount++;
+    return slot;
+}
+
+
+bool CTileset::drawFromAtlas(const SDL_Rect& srcRect, SDL_Surface* dstSurface, const SDL_Rect& dstRect) const
+{
+    //(one tile, or a part of one; anything else is drawn from the whole image)
+    if (srcRect.x < 0 || srcRect.y < 0 || srcRect.w <= 0 || srcRect.h <= 0)
+        return false;
+    const int col = srcRect.x / TILESIZE, row = srcRect.y / TILESIZE;
+    const int ox = srcRect.x - col * TILESIZE, oy = srcRect.y - row * TILESIZE;
+    if (ox + srcRect.w > TILESIZE || oy + srcRect.h > TILESIZE)
+        return false;
+    const int slot = atlasSlot(col, row);
+    if (slot < 0)
+        return false;
+    constexpr int PER_PAGE = ATLAS_PAGE_TILES * ATLAS_PAGE_TILES;
+    const int px = (slot % PER_PAGE) % ATLAS_PAGE_TILES * TILESIZE, py = (slot % PER_PAGE) / ATLAS_PAGE_TILES * TILESIZE;
+    m_atlasPages[static_cast<size_t>(slot / PER_PAGE)].draw(SDL_Rect {px + ox, py + oy, srcRect.w, srcRect.h}, dstSurface, dstRect);
+    return true;
+}
+
+
+void CTileset::releaseFullImage()
+{
+    if (m_modified || !m_sprite_large)
+        return;
+    m_sprite_large = gfxSprite();
+    m_fullReleased = true;
+}
+
+
+void CTileset::clearAtlas()
+{
+    m_atlasPages.clear();
+    m_atlasSlots.clear();
+    m_atlasCount = 0;
+    m_fullReleased = false;
+}
+
+
+size_t CTileset::atlasBytes() const
+{
+    size_t bytes = 0;
+    for (const gfxSprite& page : m_atlasPages) {
+        if (const SDL_Surface* surface = page.getSurface())
+            bytes += static_cast<size_t>(surface->pitch) * surface->h;
+    }
+    return bytes;
 }
 
 
@@ -417,6 +527,55 @@ void CTilesetManager::unloadImages()
         if (!tileset.isModified())
             tileset.unload();
     }
+}
+
+void CTilesetManager::setAtlasActive(bool active)
+{
+    s_atlasActive = active;
+}
+
+void CTilesetManager::clearAtlases()
+{
+    mapPreviewWaitForLoads();
+    for (CTileset& tileset : m_tilesets)
+        tileset.clearAtlas();
+}
+
+void CTilesetManager::prepareAtlas(std::vector<TileRef> tiles)
+{
+    mapPreviewWaitForLoads();
+    const Uint64 start = SDL_GetTicksNS();
+    std::sort(tiles.begin(), tiles.end(), [](const TileRef& a, const TileRef& b) { return a.tileset < b.tileset; });
+    size_t pages = 0;
+    int used = 0;
+    for (size_t i = 0; i < tiles.size();) {
+        const short id = tiles[i].tileset;
+        CTileset* set = tileset(static_cast<size_t>(id));
+        for (; i < tiles.size() && tiles[i].tileset == id; i++) {
+            if (set)
+                set->atlasSlot(tiles[i].col, tiles[i].row);
+        }
+        if (set) {
+            set->releaseFullImage();
+            pages += set->atlasBytes();
+            used++;
+        }
+    }
+    platform::perfNote(std::format("tilesets: {} gathered onto {} KB of tile pages in {} ms, one at a time", used, pages / 1024,
+        (SDL_GetTicksNS() - start) / 1000000));
+}
+
+void CTilesetManager::releaseFullImages()
+{
+    mapPreviewWaitForLoads();
+    size_t freed = 0, pages = 0;
+    for (CTileset& tileset : m_tilesets) {
+        const size_t before = tileset.loadedBytes();
+        tileset.releaseFullImage();
+        freed += before - tileset.loadedBytes();
+        pages += tileset.atlasBytes();
+    }
+    platform::perfNote(std::format("tilesets: {} KB of whole images let go, {} KB of tile pages kept", freed / 1024, pages / 1024));
 }
 
 void CTilesetManager::beginMap()
