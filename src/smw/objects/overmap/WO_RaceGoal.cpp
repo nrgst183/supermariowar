@@ -1,5 +1,6 @@
 #include "WO_RaceGoal.h"
 
+#include "DetMath.h"
 #include "GameValues.h"
 #include "map.h"
 #include "ObjectContainer.h"
@@ -41,8 +42,8 @@ OMO_RaceGoal::OMO_RaceGoal(gfxSprite* nspr, short id)
     anglechange = static_cast<float>(RANDOM_INT(100) * 0.0002f);
     anglechangetimer = static_cast<short>(RANDOM_INT(50) + 100);
 
-    velx = sin(angle);
-    vely = cos(angle);
+    velx = detmath::sin(angle);
+    vely = detmath::cos(angle);
 
     // quantity must be set before placeRaceGoal(), which spaces the goals by it
     speed = static_cast<float>(game_values.gamemodesettings.race.speed) / 4.0f;
@@ -97,8 +98,8 @@ void OMO_RaceGoal::update()
 
     angle += anglechange;
 
-    velx = speed * sin(angle);
-    vely = speed * cos(angle);
+    velx = speed * detmath::sin(angle);
+    vely = speed * detmath::cos(angle);
 
     IO_OverMapObject::update();
 
@@ -110,13 +111,13 @@ void OMO_RaceGoal::update()
         ix = 0;
         fx = static_cast<float>(ix);
 
-        angle = atan2(velx, vely);
+        angle = detmath::atan2(velx, vely);
     } else if (ix + collisionWidth >= App::screenWidth) {
         velx = -velx;
         ix = App::screenWidth - 1 - collisionWidth;
         fx = static_cast<float>(ix);
 
-        angle = atan2(velx, vely);
+        angle = detmath::atan2(velx, vely);
     }
 
     if (iy < 0) {
@@ -124,13 +125,13 @@ void OMO_RaceGoal::update()
         iy = 0;
         fy = static_cast<float>(iy);
 
-        angle = atan2(velx, vely);
+        angle = detmath::atan2(velx, vely);
     } else if (iy + collisionHeight >= App::screenHeight) {
         vely = -vely;
         iy = App::screenHeight - 1 - collisionHeight;
         fy = static_cast<float>(iy);
 
-        angle = atan2(velx, vely);
+        angle = detmath::atan2(velx, vely);
     }
 }
 

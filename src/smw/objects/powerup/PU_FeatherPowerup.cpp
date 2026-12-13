@@ -1,5 +1,6 @@
 #include "PU_FeatherPowerup.h"
 
+#include "DetMath.h"
 #include "Game.h"
 #include "GameMode.h"
 #include "GameValues.h"
@@ -74,8 +75,8 @@ void PU_FeatherPowerup::update()
 
         dFloatCenterY += 1.0f;
 
-        setXf(64.0f * cos(dFloatAngle) + dFloatCenterX);
-        setYf(64.0f * sin(dFloatAngle) + dFloatCenterY);
+        setXf(64.0f * detmath::cos(dFloatAngle) + dFloatCenterX);
+        setYf(64.0f * detmath::sin(dFloatAngle) + dFloatCenterY);
 
         if (fy >= App::screenHeight)
             dead = true;

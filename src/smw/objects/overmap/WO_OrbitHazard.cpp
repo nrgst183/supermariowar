@@ -1,5 +1,6 @@
 #include "WO_OrbitHazard.h"
 
+#include "DetMath.h"
 #include "player.h"
 #include "ResourceManager.h"
 
@@ -47,6 +48,6 @@ bool OMO_OrbitHazard::collide(CPlayer* player)
 
 void OMO_OrbitHazard::CalculatePosition()
 {
-    setXf(dCenter.x + dRadius * cos(dAngle) - static_cast<float>(iw) / 2.0f);
-    setYf(dCenter.y + dRadius * sin(dAngle) - static_cast<float>(ih) / 2.0f);
+    setXf(dCenter.x + dRadius * detmath::cos(dAngle) - static_cast<float>(iw) / 2.0f);
+    setYf(dCenter.y + dRadius * detmath::sin(dAngle) - static_cast<float>(ih) / 2.0f);
 }

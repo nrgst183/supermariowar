@@ -1,6 +1,7 @@
 #include "AINav.h"
 
 #include "DebugProfile.h"
+#include "DetMath.h"
 #include "Game.h"
 #include "GlobalConstants.h"
 #include "IO_Block.h"
@@ -521,8 +522,8 @@ void addPlatformPoints()
                 const int m = clampInt(static_cast<int>(around / 16.0f), 8, 48);
                 for (int j = 0; j < m; j++) {
                     const float ang = ep->startAngle() + (v > 0.0f ? 1.0f : -1.0f) * TWO_PI * static_cast<float>(j) / static_cast<float>(m);
-                    pts.push_back(Point {rad.x * std::cos(ang) + c.x, rad.y * std::sin(ang) + c.y,
-                                         -rad.x * std::sin(ang) * v, rad.y * std::cos(ang) * v});
+                    pts.push_back(Point {rad.x * detmath::cos(ang) + c.x, rad.y * detmath::sin(ang) + c.y,
+                                         -rad.x * detmath::sin(ang) * v, rad.y * detmath::cos(ang) * v});
                 }
                 period = TWO_PI / std::fabs(v);
                 break;
@@ -531,8 +532,8 @@ void addPlatformPoints()
                 // Straight on, coming back in on the other side (as StraightPathContinuous::Move);
                 // only across or up/down: a slanted one isn't back where it started each time round
                 const auto* cp = static_cast<const StraightPathContinuous*>(path);
-                const float vx = v * std::cos(cp->angle());
-                const float vy = v * std::sin(cp->angle());
+                const float vx = v * detmath::cos(cp->angle());
+                const float vy = v * detmath::sin(cp->angle());
                 const bool across = std::fabs(vy) < 0.001f && std::fabs(vx) > 0.001f;
                 const bool upDown = std::fabs(vx) < 0.001f && std::fabs(vy) > 0.001f;
                 if (!across && !upDown)

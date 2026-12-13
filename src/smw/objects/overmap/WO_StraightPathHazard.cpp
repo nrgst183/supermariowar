@@ -1,5 +1,6 @@
 #include "WO_StraightPathHazard.h"
 
+#include "DetMath.h"
 #include "eyecandy.h"
 #include "Game.h"
 #include "player.h"
@@ -19,8 +20,8 @@ OMO_StraightPathHazard::OMO_StraightPathHazard(gfxSprite* nspr, Vec2s pos, float
     dVel = vel;
     dAngle = angle;
 
-    velx = vel * cos(angle);
-    vely = vel * sin(angle);
+    velx = vel * detmath::cos(angle);
+    vely = vel * detmath::sin(angle);
 }
 
 void OMO_StraightPathHazard::update()

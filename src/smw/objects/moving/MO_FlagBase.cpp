@@ -1,5 +1,6 @@
 #include "MO_FlagBase.h"
 
+#include "DetMath.h"
 #include "GameMode.h"
 #include "GameValues.h"
 #include "map.h"
@@ -34,8 +35,8 @@ MO_FlagBase::MO_FlagBase(gfxSprite* nspr, short iTeamID, short iColorID)
     anglechange = static_cast<float>(RANDOM_INT(100) * 0.0002f);
     anglechangetimer = static_cast<short>(RANDOM_INT(50) + 100);
 
-    velx = sin(angle);
-    vely = cos(angle);
+    velx = detmath::sin(angle);
+    vely = detmath::cos(angle);
 
     homeflag = nullptr;
 
@@ -75,8 +76,8 @@ void MO_FlagBase::update()
 
         angle += anglechange;
 
-        velx = speed * sin(angle);
-        vely = speed * cos(angle);
+        velx = speed * detmath::sin(angle);
+        vely = speed * detmath::cos(angle);
 
         setXf(fx + velx);
         setYf(fy + vely);
@@ -86,13 +87,13 @@ void MO_FlagBase::update()
             ix = 0;
             fx = static_cast<float>(ix);
 
-            angle = atan2(velx, vely);
+            angle = detmath::atan2(velx, vely);
         } else if (ix + collisionWidth >= App::screenWidth) {
             velx = -velx;
             ix = App::screenWidth - 1 - collisionWidth;
             fx = static_cast<float>(ix);
 
-            angle = atan2(velx, vely);
+            angle = detmath::atan2(velx, vely);
         }
 
         if (iy < 0) {
@@ -100,13 +101,13 @@ void MO_FlagBase::update()
             iy = 0;
             fy = static_cast<float>(iy);
 
-            angle = atan2(velx, vely);
+            angle = detmath::atan2(velx, vely);
         } else if (iy + collisionHeight >= App::screenHeight) {
             vely = -vely;
             iy = App::screenHeight - 1 - collisionHeight;
             fy = static_cast<float>(iy);
 
-            angle = atan2(velx, vely);
+            angle = detmath::atan2(velx, vely);
         }
     }
 

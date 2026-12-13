@@ -40,61 +40,61 @@
 1 1020 181e5a4ea11d900c Airshipz / Owned
 1 1080 d230fe4562c8fba1 Airshipz / Owned
 1 1140 9257be5b06fe0108 Airshipz / Owned
-2 0 83be34140c654d5f Elevating Explosives / Capture the Flag
-2 60 9f4d028f226f1b31 Elevating Explosives / Capture the Flag
-2 120 fdf29c614773f893 Elevating Explosives / Capture the Flag
-2 180 e1b1b1ad09f88a0f Elevating Explosives / Capture the Flag
-2 240 fd194de7654afef8 Elevating Explosives / Capture the Flag
-2 300 52a871848da95619 Elevating Explosives / Capture the Flag
-2 360 09b456e3cdffe053 Elevating Explosives / Capture the Flag
-2 420 6a8ed47059260669 Elevating Explosives / Capture the Flag
-2 480 10cda2e608c430d0 Elevating Explosives / Capture the Flag
-2 540 30fab08155e28fa4 Elevating Explosives / Capture the Flag
-2 600 fbf832308be37ce1 Elevating Explosives / Capture the Flag
-2 660 ba184f2c8648dabd Elevating Explosives / Capture the Flag
-2 720 48bf390689788c08 Elevating Explosives / Capture the Flag
-2 780 8ddb978a077fc862 Elevating Explosives / Capture the Flag
-2 840 bd89890b6398d880 Elevating Explosives / Capture the Flag
-2 900 6fde18f54d2e295e Elevating Explosives / Capture the Flag
-2 960 4126256a6e565be4 Elevating Explosives / Capture the Flag
-2 1020 3da5222bb814d9db Elevating Explosives / Capture the Flag
-2 1080 5b58e0d95c9511ff Elevating Explosives / Capture the Flag
-2 1140 501ac0dfcaf42851 Elevating Explosives / Capture the Flag
-3 0 dc7077d5e5bd8d8c Crevice Canyon / Race
-3 60 77e968a6f78b2beb Crevice Canyon / Race
-3 120 094226627c0c85b5 Crevice Canyon / Race
-3 180 15dabcee6872a674 Crevice Canyon / Race
-3 240 227886cf30a49389 Crevice Canyon / Race
-3 300 994e1e16d5fdc33a Crevice Canyon / Race
-3 360 e82996cd07ff959a Crevice Canyon / Race
-3 420 aff4fe5a34702b98 Crevice Canyon / Race
-3 480 99abad9c206434bf Crevice Canyon / Race
-3 540 031c43e4930a3414 Crevice Canyon / Race
+2 0 c277fe09293e4a5d Elevating Explosives / Capture the Flag
+2 60 a5e26f38118db5eb Elevating Explosives / Capture the Flag
+2 120 5a0873d174813119 Elevating Explosives / Capture the Flag
+2 180 499f4d541396acb9 Elevating Explosives / Capture the Flag
+2 240 267eef6a25bca4be Elevating Explosives / Capture the Flag
+2 300 c8a4cf882b9ecfe7 Elevating Explosives / Capture the Flag
+2 360 8226e92c4e32e9fd Elevating Explosives / Capture the Flag
+2 420 787d7955ded7c6f3 Elevating Explosives / Capture the Flag
+2 480 68b5b4dcd6d770d6 Elevating Explosives / Capture the Flag
+2 540 8158b3f4be086ef6 Elevating Explosives / Capture the Flag
+2 600 afad6fdd42843b77 Elevating Explosives / Capture the Flag
+2 660 97a30eda72e3d643 Elevating Explosives / Capture the Flag
+2 720 1b5fbf099ce34182 Elevating Explosives / Capture the Flag
+2 780 edc44d44cb6d47f4 Elevating Explosives / Capture the Flag
+2 840 912ec2d9aede0dda Elevating Explosives / Capture the Flag
+2 900 829e52c57933a0c4 Elevating Explosives / Capture the Flag
+2 960 03b565d73b749676 Elevating Explosives / Capture the Flag
+2 1020 3bf2ac4036280eb9 Elevating Explosives / Capture the Flag
+2 1080 f7d9c26abf107edd Elevating Explosives / Capture the Flag
+2 1140 d65afca4d0c8dbfb Elevating Explosives / Capture the Flag
+3 0 ea4d61bafb4acde7 Crevice Canyon / Race
+3 60 a6615eeb4c615066 Crevice Canyon / Race
+3 120 0cc53245a744b87d Crevice Canyon / Race
+3 180 f687895414498f61 Crevice Canyon / Race
+3 240 5bd48604fb59897e Crevice Canyon / Race
+3 300 aa576c64a0422b30 Crevice Canyon / Race
+3 360 820dc18a0899c188 Crevice Canyon / Race
+3 420 d6a2169b5fd0c7fa Crevice Canyon / Race
+3 480 a250951acbfafc20 Crevice Canyon / Race
+3 540 cd63994e3e605305 Crevice Canyon / Race
 3 600 9747a00bb4615f1a Crevice Canyon / Race
-3 660 a4e3d87befcf5013 Crevice Canyon / Race
-3 720 f2e706eb67877d20 Crevice Canyon / Race
+3 660 c43d2c9068c76700 Crevice Canyon / Race
+3 720 20dd5118de94a384 Crevice Canyon / Race
 3 780 097c087f0eb4253d Crevice Canyon / Race
-3 840 ddccf49591a397a0 Crevice Canyon / Race
-3 900 65d13279f8698ea9 Crevice Canyon / Race
-3 960 77cecafa64700f1e Crevice Canyon / Race
-3 1020 aedd3d87b7f8414f Crevice Canyon / Race
-3 1080 8ccad2f9ec4cae6b Crevice Canyon / Race
-3 1140 f5e956fd49812314 Crevice Canyon / Race
+3 840 98669b41b2af798a Crevice Canyon / Race
+3 900 21e5f54a859c61ad Crevice Canyon / Race
+3 960 de58b8bb65301808 Crevice Canyon / Race
+3 1020 ab3c8cbd889084ea Crevice Canyon / Race
+3 1080 5619e0b9b5bb94cf Crevice Canyon / Race
+3 1140 1cc66f8045f5bcad Crevice Canyon / Race
 4 0 ff334efc3137d248 Fire Fortress / Greed
 4 60 8395f1415ee0834c Fire Fortress / Greed
 4 120 d823daaebe0649ec Fire Fortress / Greed
 4 180 a9a76a712eef186e Fire Fortress / Greed
 4 240 c9e6bc582c6aa8bb Fire Fortress / Greed
-4 300 b7ea91e25c3b5395 Fire Fortress / Greed
+4 300 f053fdde69d9fb43 Fire Fortress / Greed
 4 360 4e93eaa50bafe8c7 Fire Fortress / Greed
-4 420 4b06d47c5bb410e1 Fire Fortress / Greed
-4 480 91bcd5d7b828f6b4 Fire Fortress / Greed
+4 420 2f4a5f2fc5f88699 Fire Fortress / Greed
+4 480 91b13320e163dd79 Fire Fortress / Greed
 4 540 27a9cd212ad7f3f4 Fire Fortress / Greed
 4 600 b1e586354b12ffbc Fire Fortress / Greed
 4 660 2fcae36ba48b0ab4 Fire Fortress / Greed
 4 720 50d1cd67157df49f Fire Fortress / Greed
 4 780 17418718c6404a05 Fire Fortress / Greed
-4 840 528ca73c366ad0fa Fire Fortress / Greed
+4 840 7520da598a647519 Fire Fortress / Greed
 4 900 ea80731da4882321 Fire Fortress / Greed
 4 960 6f10a880d28f5313 Fire Fortress / Greed
 4 1020 d2019f63af4c9325 Fire Fortress / Greed
@@ -106,7 +106,7 @@
 5 180 9682e7b4661af5e8 Clocks on Fire / Card Collection
 5 240 7eddfdd177712d89 Clocks on Fire / Card Collection
 5 300 b7d00eb43d02ad00 Clocks on Fire / Card Collection
-5 360 11fea2c433e114c4 Clocks on Fire / Card Collection
+5 360 c468d41f3fe72de3 Clocks on Fire / Card Collection
 5 420 b1a6be3af9d712b4 Clocks on Fire / Card Collection
 5 480 532ea32f299a6aad Clocks on Fire / Card Collection
 5 540 44f176973726e12b Clocks on Fire / Card Collection
@@ -119,7 +119,7 @@
 5 960 bd6a3e0c5e5f9fe8 Clocks on Fire / Card Collection
 5 1020 1bd58dc59145b148 Clocks on Fire / Card Collection
 5 1080 1a0b9627185d5923 Clocks on Fire / Card Collection
-5 1140 5dda6fcb4a70a899 Clocks on Fire / Card Collection
+5 1140 1d12d0edf4790ce2 Clocks on Fire / Card Collection
 6 0 a2159390a1d54e61 cliff / Frag
 6 60 8528105f46806e1e cliff / Frag
 6 120 70b91c36d1ce9a63 cliff / Frag
@@ -340,26 +340,26 @@
 16 1020 9138128798f96fbe Clean Air / Chicken
 16 1080 4bb3beb2221ecd60 Clean Air / Chicken
 16 1140 8b90872bf3737379 Clean Air / Chicken
-17 0 f2e3716ab7b8b30d Bullet Bill Air / Race
+17 0 c8d679d19467e437 Bullet Bill Air / Race
 17 60 053914ad12629b0c Bullet Bill Air / Race
-17 120 862a0d94fafb45b9 Bullet Bill Air / Race
-17 180 7c76ee87cb182961 Bullet Bill Air / Race
-17 240 d727acd8572edc63 Bullet Bill Air / Race
-17 300 9eda7a84768a0d89 Bullet Bill Air / Race
-17 360 8fc6f3c601b4441f Bullet Bill Air / Race
-17 420 11b908b35abee731 Bullet Bill Air / Race
-17 480 eb2c32a85840caef Bullet Bill Air / Race
-17 540 09a2bd630629b94b Bullet Bill Air / Race
-17 600 4a0fb70b8475d795 Bullet Bill Air / Race
-17 660 21371566c9ab068c Bullet Bill Air / Race
-17 720 d55ec66f49b30d24 Bullet Bill Air / Race
-17 780 af9c582424392a4f Bullet Bill Air / Race
-17 840 7b992c9f9099dbb1 Bullet Bill Air / Race
-17 900 0fc7b30c0c18cec4 Bullet Bill Air / Race
-17 960 336f9cc133be7872 Bullet Bill Air / Race
-17 1020 bacdbfaef01acefe Bullet Bill Air / Race
-17 1080 b09c514ac1bbbc41 Bullet Bill Air / Race
-17 1140 214491c54772880f Bullet Bill Air / Race
+17 120 06ddfb7ecbb05e60 Bullet Bill Air / Race
+17 180 4c0e6fcafebf1635 Bullet Bill Air / Race
+17 240 7ed95107e1aabd05 Bullet Bill Air / Race
+17 300 87d1588e5f5b6ddd Bullet Bill Air / Race
+17 360 5e46d81df5fe1868 Bullet Bill Air / Race
+17 420 15db9320c353be81 Bullet Bill Air / Race
+17 480 de05c95b754bde3f Bullet Bill Air / Race
+17 540 dd98ce1f822127c5 Bullet Bill Air / Race
+17 600 f464c39b6d5f73c3 Bullet Bill Air / Race
+17 660 cb5ae57f70a6f6a4 Bullet Bill Air / Race
+17 720 1be9d5b13ee00ac6 Bullet Bill Air / Race
+17 780 012311d9ce7aef70 Bullet Bill Air / Race
+17 840 72f97edc218d4166 Bullet Bill Air / Race
+17 900 2384c3d71cb23b12 Bullet Bill Air / Race
+17 960 c46e22fdd889605f Bullet Bill Air / Race
+17 1020 59064ec9239681ac Bullet Bill Air / Race
+17 1080 c0d75d105e06d7a2 Bullet Bill Air / Race
+17 1140 224a05790c00ae95 Bullet Bill Air / Race
 18 0 062181061b698d9e Shy Guy Factory / Health
 18 60 23fe88e1f380e004 Shy Guy Factory / Health
 18 120 4450f393aafc4d5c Shy Guy Factory / Health
@@ -382,21 +382,21 @@
 18 1140 da9f04831aaa3cfd Shy Guy Factory / Health
 19 0 76793bb1893c84a5 MileHigh Madness / Frag
 19 60 f7507bb41e3e4c2e MileHigh Madness / Frag
-19 120 639f7d1bad922d2a MileHigh Madness / Frag
+19 120 3086c0606bfac261 MileHigh Madness / Frag
 19 180 590e8c9c90de99ab MileHigh Madness / Frag
 19 240 c421802a92ba3469 MileHigh Madness / Frag
-19 300 2b550703a12bad26 MileHigh Madness / Frag
+19 300 90a31f9cc6d57dbb MileHigh Madness / Frag
 19 360 006e23a0e8af2629 MileHigh Madness / Frag
-19 420 3c11a2444373bf9d MileHigh Madness / Frag
-19 480 fc4060859d075731 MileHigh Madness / Frag
+19 420 a72accf155672fb4 MileHigh Madness / Frag
+19 480 eb55d91b91c5ad54 MileHigh Madness / Frag
 19 540 cc6706484c04f372 MileHigh Madness / Frag
 19 600 27a9b744ab0c5a2f MileHigh Madness / Frag
 19 660 fdd7d61b0152ecf6 MileHigh Madness / Frag
-19 720 faf394bd6aed708f MileHigh Madness / Frag
-19 780 1b8ee6cfc4872d83 MileHigh Madness / Frag
-19 840 1107eb523ce2d295 MileHigh Madness / Frag
+19 720 bf9487b4f63ca2f4 MileHigh Madness / Frag
+19 780 7701f2c311ffc67d MileHigh Madness / Frag
+19 840 691e39f76b28215e MileHigh Madness / Frag
 19 900 f001e98aeb118b39 MileHigh Madness / Frag
-19 960 4acca0d4191b77fe MileHigh Madness / Frag
+19 960 b03dcfc0f37f1e01 MileHigh Madness / Frag
 19 1020 b106a7b97af9d5ca MileHigh Madness / Frag
 19 1080 94a898ae5378b151 MileHigh Madness / Frag
 19 1140 981084265818f361 MileHigh Madness / Frag
@@ -422,7 +422,7 @@
 20 1140 ea80b707d5fc8e27 Switch 'n' Squish / Eggs
 21 0 259e7183dc96a11f Lake Blues / Domination
 21 60 f4435b81a2ba1618 Lake Blues / Domination
-21 120 17cc41502e0fbc40 Lake Blues / Domination
+21 120 0350006b9359450f Lake Blues / Domination
 21 180 a001d5dc24d354b9 Lake Blues / Domination
 21 240 885afd3dbc8a38ae Lake Blues / Domination
 21 300 27ddecf93fd8305b Lake Blues / Domination
@@ -432,8 +432,8 @@
 21 540 a5cf6acbbc1948d7 Lake Blues / Domination
 21 600 bee7379f9f18d359 Lake Blues / Domination
 21 660 e74ffebce8dc961d Lake Blues / Domination
-21 720 b832f311adc39de1 Lake Blues / Domination
-21 780 cb167ffc06009626 Lake Blues / Domination
+21 720 7f01d79f047055bc Lake Blues / Domination
+21 780 8cfd4c432c5feb74 Lake Blues / Domination
 21 840 8eda5fd719763cb8 Lake Blues / Domination
 21 900 fd85bead86adb892 Lake Blues / Domination
 21 960 0744caf621e879bb Lake Blues / Domination
@@ -576,33 +576,33 @@
 28 1020 bf9c5f823fbda694 Castle Armada / Time Limit
 28 1080 8ff1e818075376ac Castle Armada / Time Limit
 28 1140 9bb2373ebca7c123 Castle Armada / Time Limit
-29 0 2b3b50d56f30a9dc Secret Pirate Cove / Capture the Flag
-29 60 14e05e2525b04e6f Secret Pirate Cove / Capture the Flag
-29 120 737fdb9b00cee5c8 Secret Pirate Cove / Capture the Flag
-29 180 4c1d1d92b8b0cc21 Secret Pirate Cove / Capture the Flag
-29 240 e6fa6b46f20ed5c0 Secret Pirate Cove / Capture the Flag
-29 300 522ba88b4835a808 Secret Pirate Cove / Capture the Flag
-29 360 19b66f0cebaee7f2 Secret Pirate Cove / Capture the Flag
-29 420 5a273f9d74ca2c59 Secret Pirate Cove / Capture the Flag
-29 480 c0f086fba22588d9 Secret Pirate Cove / Capture the Flag
-29 540 c77549b7ed17b519 Secret Pirate Cove / Capture the Flag
-29 600 18edf1fd91ed2d26 Secret Pirate Cove / Capture the Flag
-29 660 cef6267ff4b7687c Secret Pirate Cove / Capture the Flag
-29 720 a2f514fe2169a461 Secret Pirate Cove / Capture the Flag
-29 780 c925f3915e19f99e Secret Pirate Cove / Capture the Flag
-29 840 0f12a9a602442349 Secret Pirate Cove / Capture the Flag
-29 900 b2906a06b67e5746 Secret Pirate Cove / Capture the Flag
-29 960 ee2b4bb4a77511a9 Secret Pirate Cove / Capture the Flag
-29 1020 cb8c83ca39b4729d Secret Pirate Cove / Capture the Flag
-29 1080 1093638c7ee8f176 Secret Pirate Cove / Capture the Flag
-29 1140 d00c87e0f61ccfd1 Secret Pirate Cove / Capture the Flag
+29 0 f16753c1c6d49953 Secret Pirate Cove / Capture the Flag
+29 60 c715f7977331dd40 Secret Pirate Cove / Capture the Flag
+29 120 30653d8b227fcdff Secret Pirate Cove / Capture the Flag
+29 180 f98dcd2f286a448a Secret Pirate Cove / Capture the Flag
+29 240 213a194895baba3f Secret Pirate Cove / Capture the Flag
+29 300 19a067c59b54d297 Secret Pirate Cove / Capture the Flag
+29 360 ab811bbf7f40584d Secret Pirate Cove / Capture the Flag
+29 420 22e657e9feecc1f6 Secret Pirate Cove / Capture the Flag
+29 480 0cba048e38f7e2fe Secret Pirate Cove / Capture the Flag
+29 540 178f490b29ae7e82 Secret Pirate Cove / Capture the Flag
+29 600 884ac3dc9d6866c5 Secret Pirate Cove / Capture the Flag
+29 660 ae095832a40dafef Secret Pirate Cove / Capture the Flag
+29 720 bb29e4a0f6e3dc2e Secret Pirate Cove / Capture the Flag
+29 780 668472a97b0459a5 Secret Pirate Cove / Capture the Flag
+29 840 044df25e3f6a0e8e Secret Pirate Cove / Capture the Flag
+29 900 77fc12fad86981b9 Secret Pirate Cove / Capture the Flag
+29 960 e096126a963b3002 Secret Pirate Cove / Capture the Flag
+29 1020 22e475b1e7f41632 Secret Pirate Cove / Capture the Flag
+29 1080 e8d95d031adbef09 Secret Pirate Cove / Capture the Flag
+29 1140 f41be10b3f0bb0ba Secret Pirate Cove / Capture the Flag
 30 0 f0780718fcdac7cd Azul Montana / King of the Hill
 30 60 8538e786b1cbbda6 Azul Montana / King of the Hill
 30 120 08afa375727c08f1 Azul Montana / King of the Hill
 30 180 68df7116ecf88b37 Azul Montana / King of the Hill
 30 240 152b2ebbf922008a Azul Montana / King of the Hill
 30 300 5dc4d4d85555e45d Azul Montana / King of the Hill
-30 360 97600eb7c4c4594d Azul Montana / King of the Hill
+30 360 e18d6e287c7dc645 Azul Montana / King of the Hill
 30 420 1b576cdf247da2bf Azul Montana / King of the Hill
 30 480 f48c1b631bc3c9f1 Azul Montana / King of the Hill
 30 540 cb38c9d24d4dd988 Azul Montana / King of the Hill
@@ -610,12 +610,12 @@
 30 660 930f73eeee444f53 Azul Montana / King of the Hill
 30 720 17c00ee1db1716c9 Azul Montana / King of the Hill
 30 780 81454fa8bf3e237d Azul Montana / King of the Hill
-30 840 958c9872d7b06e2b Azul Montana / King of the Hill
+30 840 ec157ea86ad6b932 Azul Montana / King of the Hill
 30 900 d0b5aa387197da2f Azul Montana / King of the Hill
 30 960 84306848a5e19298 Azul Montana / King of the Hill
 30 1020 f5aa114d10d84cdf Azul Montana / King of the Hill
 30 1080 fc6e77a9b5ee2cf4 Azul Montana / King of the Hill
-30 1140 b556c5e786ca0fa9 Azul Montana / King of the Hill
+30 1140 dac02b655dd98750 Azul Montana / King of the Hill
 31 0 312592ba3a6b2171 Ghost valley / Greed
 31 60 ed48c2a222d31f7e Ghost valley / Greed
 31 120 cedd462901511148 Ghost valley / Greed
@@ -628,13 +628,13 @@
 31 540 36d552090d6a92f2 Ghost valley / Greed
 31 600 c86086027c53f46f Ghost valley / Greed
 31 660 cd19c00929e581e5 Ghost valley / Greed
-31 720 9b10589c89f4b68f Ghost valley / Greed
+31 720 bf345a90586dee61 Ghost valley / Greed
 31 780 ba5ffa9fd57bb5a0 Ghost valley / Greed
-31 840 8e494d772cbb4c6f Ghost valley / Greed
-31 900 da1065afbf97eefd Ghost valley / Greed
-31 960 0b1fdcb08604e561 Ghost valley / Greed
-31 1020 cd0a680bbdc25357 Ghost valley / Greed
-31 1080 9f68c768fef2cb4e Ghost valley / Greed
+31 840 444790edbeb677b5 Ghost valley / Greed
+31 900 ef1cd333f0477910 Ghost valley / Greed
+31 960 6e7f32bbb725e136 Ghost valley / Greed
+31 1020 f41f8d74a8b2e096 Ghost valley / Greed
+31 1080 843367bdbc73ec37 Ghost valley / Greed
 31 1140 ea1c51ca68001017 Ghost valley / Greed
 32 0 b2513ee3dfcab732 Pipes at sea / Classic
 32 60 343d292e5a846d03 Pipes at sea / Classic
@@ -776,26 +776,26 @@
 38 1020 8add350009606421 Death Valley / Chicken
 38 1080 ff9fa2fae03bc54a Death Valley / Chicken
 38 1140 fff9e4d7823558cf Death Valley / Chicken
-39 0 97140de978583557 Angry angels / Race
-39 60 b7ac543f70147df3 Angry angels / Race
-39 120 90750332adb83d2c Angry angels / Race
-39 180 f7f47e2b23f3dcb4 Angry angels / Race
-39 240 a3e2ac54a987ca68 Angry angels / Race
-39 300 d1d0081dd83176a5 Angry angels / Race
-39 360 584b1e8b5b2348fb Angry angels / Race
-39 420 af7bf69116247d8f Angry angels / Race
-39 480 992d5d7ac7ab0f76 Angry angels / Race
-39 540 b766a701bb1e97c4 Angry angels / Race
-39 600 a0868b63cac9dd83 Angry angels / Race
-39 660 1e408ee0f05e0a5e Angry angels / Race
-39 720 16eaca8cd889fd23 Angry angels / Race
-39 780 87f9af9cb1edac57 Angry angels / Race
-39 840 f4b432329fa61b46 Angry angels / Race
-39 900 c18531bfd15c08d5 Angry angels / Race
-39 960 4900db89f127129e Angry angels / Race
-39 1020 ca1d3d3459c80dbb Angry angels / Race
-39 1080 df7b51b05394800a Angry angels / Race
-39 1140 fede052a797873d5 Angry angels / Race
+39 0 ca2f237ab9f21cc2 Angry angels / Race
+39 60 0e74f143565e369e Angry angels / Race
+39 120 80c878877e5081c2 Angry angels / Race
+39 180 2485e9a93dbffade Angry angels / Race
+39 240 c8f6774312c18343 Angry angels / Race
+39 300 d5f5a050a0a8f652 Angry angels / Race
+39 360 c8a5da9a5d1fd4e7 Angry angels / Race
+39 420 4586b6dbeb353531 Angry angels / Race
+39 480 5d5080b53bb9622c Angry angels / Race
+39 540 ca738edd3d28cf54 Angry angels / Race
+39 600 1f079f4b6bd26902 Angry angels / Race
+39 660 78e7cec1fa8d5b0c Angry angels / Race
+39 720 711a881589ac37e8 Angry angels / Race
+39 780 f741b28ab552eb6b Angry angels / Race
+39 840 926f30fdd230404f Angry angels / Race
+39 900 2293020d55923afc Angry angels / Race
+39 960 5b66b8e90bd10ee5 Angry angels / Race
+39 1020 3efb3c37b8dd4aa1 Angry angels / Race
+39 1080 eb05e56ef5e5e4fb Angry angels / Race
+39 1140 d5de0e36de331f59 Angry angels / Race
 40 0 14b5512c71f01dd0 Shipwreck / Health
 40 60 f9d8d989315473e5 Shipwreck / Health
 40 120 2a831e6879988d60 Shipwreck / Health
@@ -880,20 +880,20 @@
 44 60 c510f086bcc8b3be Mushroom valley / Survival
 44 120 7791bc5e72360e62 Mushroom valley / Survival
 44 180 e8c8d866359a3d89 Mushroom valley / Survival
-44 240 19bbd3c743bd10cf Mushroom valley / Survival
+44 240 e843814489ef1bd4 Mushroom valley / Survival
 44 300 bafe2a62ee973170 Mushroom valley / Survival
 44 360 9c4966a10aed07ed Mushroom valley / Survival
 44 420 b540c917274c4be1 Mushroom valley / Survival
 44 480 ec5a855d6873d760 Mushroom valley / Survival
 44 540 abd6898ca0a819f0 Mushroom valley / Survival
 44 600 6e2f8dd433f83f38 Mushroom valley / Survival
-44 660 f3667de36b6c6190 Mushroom valley / Survival
+44 660 c58f554255d18795 Mushroom valley / Survival
 44 720 b77414e6750aa911 Mushroom valley / Survival
 44 780 ccd82cfb6d6f5ce4 Mushroom valley / Survival
 44 840 ff894c3190dfb798 Mushroom valley / Survival
 44 900 db0d4c1b8de9011b Mushroom valley / Survival
 44 960 20f1c9f348390706 Mushroom valley / Survival
-44 1020 a5091358af966d94 Mushroom valley / Survival
+44 1020 3372ae6cfd517b73 Mushroom valley / Survival
 44 1080 5b5f63e3f26dae6a Mushroom valley / Survival
 44 1140 3aeb295f396dedde Mushroom valley / Survival
 45 0 4eacc54fc50317f1 Elevating Explosives / Shy Guy Tag
@@ -919,23 +919,23 @@
 46 0 7010e7d669310ca0 Reznor pit / Coins
 46 60 7894687c2cacc1f6 Reznor pit / Coins
 46 120 529e8e6bc58ecdbd Reznor pit / Coins
-46 180 acb1125b79c23658 Reznor pit / Coins
+46 180 6d6cad003ab2aba1 Reznor pit / Coins
 46 240 53bf6a6a58ed9dae Reznor pit / Coins
 46 300 e11a56d50e8a80b5 Reznor pit / Coins
 46 360 6fe9e4ddbff989ea Reznor pit / Coins
 46 420 9d99e8033c9a7e34 Reznor pit / Coins
 46 480 5d53955835f2e8bc Reznor pit / Coins
 46 540 95e30ba797911e71 Reznor pit / Coins
-46 600 e14586f9ad3dc5bb Reznor pit / Coins
+46 600 f14de44f6d46b18e Reznor pit / Coins
 46 660 643090f0256ec050 Reznor pit / Coins
 46 720 f2a02d90523ea7a1 Reznor pit / Coins
 46 780 99bb85a5fbe9db02 Reznor pit / Coins
 46 840 ff547c63455cca85 Reznor pit / Coins
-46 900 5cbbd9d5bba9d630 Reznor pit / Coins
+46 900 d2c52ac9bf06d716 Reznor pit / Coins
 46 960 544ffa9c6bce9d30 Reznor pit / Coins
-46 1020 62b9c3bbcadd1163 Reznor pit / Coins
+46 1020 671f298989942048 Reznor pit / Coins
 46 1080 039f4639184c69b7 Reznor pit / Coins
-46 1140 eb4c11337649cf33 Reznor pit / Coins
+46 1140 472149d120ef8a18 Reznor pit / Coins
 47 0 88168fdefe230fb8 Log Balancing / Tag
 47 60 bbf70d90ac7d7e34 Log Balancing / Tag
 47 120 75b893be93353675 Log Balancing / Tag
@@ -958,7 +958,7 @@
 47 1140 37e1f858ce36ad0f Log Balancing / Tag
 48 0 6ed290d2a11a55b8 Snow Top / Owned
 48 60 a0054ceacc35acdd Snow Top / Owned
-48 120 053e0c1eeb52c3a2 Snow Top / Owned
+48 120 6de4a3cce97038c5 Snow Top / Owned
 48 180 88f56a72fe8e9e94 Snow Top / Owned
 48 240 46497c366bd4ac05 Snow Top / Owned
 48 300 57cfb26fe2caa3ba Snow Top / Owned
@@ -1016,26 +1016,26 @@
 50 1020 b9812e24dda8f181 Tower of the Sun / Time Limit
 50 1080 9efeea07d348acf5 Tower of the Sun / Time Limit
 50 1140 146bf8673323c157 Tower of the Sun / Time Limit
-51 0 68ed0b490ab00f17 Fire Temple / Capture the Flag
-51 60 145ddedc750d7785 Fire Temple / Capture the Flag
-51 120 6ad3fe6a1f28c854 Fire Temple / Capture the Flag
-51 180 79cae6395ab6b2ad Fire Temple / Capture the Flag
-51 240 faa0f9b2040567eb Fire Temple / Capture the Flag
-51 300 cff2e1870225e8e0 Fire Temple / Capture the Flag
-51 360 746b87d36d6b781d Fire Temple / Capture the Flag
-51 420 d43c9e0e616991db Fire Temple / Capture the Flag
-51 480 148ab3ebd27b26ce Fire Temple / Capture the Flag
-51 540 d318311925f74a16 Fire Temple / Capture the Flag
-51 600 5edeb1a43960d8cf Fire Temple / Capture the Flag
-51 660 0f55431a04c5781b Fire Temple / Capture the Flag
-51 720 1220e955dc4f2213 Fire Temple / Capture the Flag
-51 780 5262edae5a0093e9 Fire Temple / Capture the Flag
-51 840 89c114e6d1252210 Fire Temple / Capture the Flag
-51 900 048af33200c2e1b7 Fire Temple / Capture the Flag
-51 960 5aed3a9ebeed4e6e Fire Temple / Capture the Flag
-51 1020 b31f89a952d74bff Fire Temple / Capture the Flag
-51 1080 6b51554d45f1c263 Fire Temple / Capture the Flag
-51 1140 2bb54a8b3d7174f3 Fire Temple / Capture the Flag
+51 0 fea96a261ca9b802 Fire Temple / Capture the Flag
+51 60 11eeab9997d36454 Fire Temple / Capture the Flag
+51 120 acac3441709284b1 Fire Temple / Capture the Flag
+51 180 d12b0d1dba4ee5b0 Fire Temple / Capture the Flag
+51 240 94a2c8e19699098a Fire Temple / Capture the Flag
+51 300 38c4cac4bd9e5869 Fire Temple / Capture the Flag
+51 360 7dae314393dfde2a Fire Temple / Capture the Flag
+51 420 df9b995108f7d254 Fire Temple / Capture the Flag
+51 480 bbd246e645b0f4c7 Fire Temple / Capture the Flag
+51 540 9c3bec2bb498827b Fire Temple / Capture the Flag
+51 600 7ceb9eb1251b4eee Fire Temple / Capture the Flag
+51 660 d1c28c9fc8fec1b6 Fire Temple / Capture the Flag
+51 720 de642dc56e20588a Fire Temple / Capture the Flag
+51 780 fcb4ffe606dfcc90 Fire Temple / Capture the Flag
+51 840 3c1c564d218a9f5d Fire Temple / Capture the Flag
+51 900 642f2316d9453fc6 Fire Temple / Capture the Flag
+51 960 33f8de4c4eebbfff Fire Temple / Capture the Flag
+51 1020 ec6f5731951b65b2 Fire Temple / Capture the Flag
+51 1080 d2cabd91d3def0de Fire Temple / Capture the Flag
+51 1140 1317c1776420c372 Fire Temple / Capture the Flag
 52 0 91f6e2c4531bf5c1 Triclyde Summit / King of the Hill
 52 60 11e04627b79b86c9 Triclyde Summit / King of the Hill
 52 120 66e67a4bd872f11a Triclyde Summit / King of the Hill
@@ -1064,14 +1064,14 @@
 53 300 e0f1bf1fdea86c62 Der Ewige Garten / Greed
 53 360 dcb02c1aeaf86b9b Der Ewige Garten / Greed
 53 420 1193bd6d9d1203d0 Der Ewige Garten / Greed
-53 480 eeaa315c1c2b6eba Der Ewige Garten / Greed
+53 480 bd7ea286a7f7dd8b Der Ewige Garten / Greed
 53 540 3dd1ab77a1dab5c9 Der Ewige Garten / Greed
-53 600 13e7b2def9087962 Der Ewige Garten / Greed
+53 600 d45c30e02c5b3cb7 Der Ewige Garten / Greed
 53 660 69d897b8df0322b4 Der Ewige Garten / Greed
-53 720 43aef1a2f0d9bd34 Der Ewige Garten / Greed
+53 720 d4355b1b4319c8ef Der Ewige Garten / Greed
 53 780 0241323764645805 Der Ewige Garten / Greed
 53 840 ded80f9a85d258d9 Der Ewige Garten / Greed
-53 900 2642a9785faa93c4 Der Ewige Garten / Greed
+53 900 7d3913e85202cd7c Der Ewige Garten / Greed
 53 960 75a1e5a7ae33f5e6 Der Ewige Garten / Greed
 53 1020 37dd71044957facc Der Ewige Garten / Greed
 53 1080 637ac438d3fee95e Der Ewige Garten / Greed
@@ -1202,7 +1202,7 @@
 60 180 5bc75aac325dc920 Clocks on Fire / Chicken
 60 240 215e0c22a6ef6c5e Clocks on Fire / Chicken
 60 300 83fcadbf005bdf15 Clocks on Fire / Chicken
-60 360 c06467121a5d2a75 Clocks on Fire / Chicken
+60 360 085ca59bfe03300c Clocks on Fire / Chicken
 60 420 e42e79306f55b31c Clocks on Fire / Chicken
 60 480 5b871b63d152072f Clocks on Fire / Chicken
 60 540 a9a88f870ddf652f Clocks on Fire / Chicken
@@ -1215,27 +1215,27 @@
 60 960 ac8a8c69dfa2a607 Clocks on Fire / Chicken
 60 1020 5771a6fcff70d836 Clocks on Fire / Chicken
 60 1080 05ebd7a963d9a22a Clocks on Fire / Chicken
-60 1140 420586f3bbb765f5 Clocks on Fire / Chicken
-61 0 b70d87e6008aca6b 0smw / Race
+60 1140 a61d58b249b87ea6 Clocks on Fire / Chicken
+61 0 a79b87df7c71eb12 0smw / Race
 61 60 5f35eb8c7d251482 0smw / Race
-61 120 9517e53d45ea57b4 0smw / Race
-61 180 75e9a4ff63871553 0smw / Race
-61 240 547b24350357e3b1 0smw / Race
-61 300 5d3bf2cf2c13fe02 0smw / Race
-61 360 0019ac075ea1c75e 0smw / Race
-61 420 bba3d3269f9a515d 0smw / Race
-61 480 2b18eefe6cd24f13 0smw / Race
-61 540 4154e421a3db8bec 0smw / Race
-61 600 f202cbf88ad43944 0smw / Race
-61 660 51030f21793584f7 0smw / Race
-61 720 fe101b24c6d804c7 0smw / Race
-61 780 6fb995bdea8eceb4 0smw / Race
-61 840 fa6a1a93adee8fad 0smw / Race
-61 900 3f5a27786d2ea000 0smw / Race
-61 960 bef18a6c24782aeb 0smw / Race
-61 1020 e47e0c5e9fdb3daa 0smw / Race
-61 1080 ad69b131d96a62c3 0smw / Race
-61 1140 bb3a75a4b14034ac 0smw / Race
+61 120 25fd7333abf28d12 0smw / Race
+61 180 defc7a044ec90d99 0smw / Race
+61 240 9c09db80dad39ad0 0smw / Race
+61 300 6b8173d0f8346350 0smw / Race
+61 360 7b61ebcd5aa23665 0smw / Race
+61 420 5cacce19357c59c9 0smw / Race
+61 480 b68430582230f2dd 0smw / Race
+61 540 281de1822d0e9922 0smw / Race
+61 600 877c6aeade698a2f 0smw / Race
+61 660 156760af8ac269e4 0smw / Race
+61 720 0349c6c8dc3d74fb 0smw / Race
+61 780 7d4e8b5077f66914 0smw / Race
+61 840 b1780c0679077de8 0smw / Race
+61 900 6ce9b0e6d9ba697b 0smw / Race
+61 960 d1656510ad9808ad 0smw / Race
+61 1020 911f37c0b0765dcd 0smw / Race
+61 1080 2ed033760bb36b37 0smw / Race
+61 1140 9b9adffc3d1c63fc 0smw / Race
 62 0 312e83d175f555e8 Volcanic Rain / Health
 62 60 f551939088689544 Volcanic Rain / Health
 62 120 b28dc24eafe49a0b Volcanic Rain / Health
@@ -1418,13 +1418,13 @@
 70 1140 3d00858356cb4455 Shy Guy Factory / Owned
 71 0 d3c8b84984da2ff9 MileHigh Madness / Card Collection
 71 60 1f44697a555d2de0 MileHigh Madness / Card Collection
-71 120 786727568048b471 MileHigh Madness / Card Collection
+71 120 07066fd80820e03e MileHigh Madness / Card Collection
 71 180 71793fc2c971bb00 MileHigh Madness / Card Collection
 71 240 c62d7ea0bd723372 MileHigh Madness / Card Collection
 71 300 24283836363ca7c8 MileHigh Madness / Card Collection
 71 360 1d7d99f8ae510b70 MileHigh Madness / Card Collection
-71 420 03bf534168e9f743 MileHigh Madness / Card Collection
-71 480 4d5889b3f1efa611 MileHigh Madness / Card Collection
+71 420 0b8b662907df3e6e MileHigh Madness / Card Collection
+71 480 60a9bd8285d858e4 MileHigh Madness / Card Collection
 71 540 08216472653ad522 MileHigh Madness / Card Collection
 71 600 4fc43b347adfbc30 MileHigh Madness / Card Collection
 71 660 8e553b217987d083 MileHigh Madness / Card Collection
@@ -1432,9 +1432,9 @@
 71 780 8d8080c10187583c MileHigh Madness / Card Collection
 71 840 41369c050d108a7e MileHigh Madness / Card Collection
 71 900 7d743b48a5df60c7 MileHigh Madness / Card Collection
-71 960 44e940c52f0c79f9 MileHigh Madness / Card Collection
+71 960 f6546217c3fdb1da MileHigh Madness / Card Collection
 71 1020 faa00bbcb7225c73 MileHigh Madness / Card Collection
-71 1080 e1839013261496bd MileHigh Madness / Card Collection
+71 1080 fa3b062d7f103ea7 MileHigh Madness / Card Collection
 71 1140 6ad815f9c063f186 MileHigh Madness / Card Collection
 72 0 28b97fd519fb21dc Switch 'n' Squish / Time Limit
 72 60 a9980af36c8013f1 Switch 'n' Squish / Time Limit
@@ -1456,26 +1456,26 @@
 72 1020 98e5f83072215c81 Switch 'n' Squish / Time Limit
 72 1080 a4984cf3c4c55152 Switch 'n' Squish / Time Limit
 72 1140 8fa3dd0673e34196 Switch 'n' Squish / Time Limit
-73 0 3d88f5e962366f5c Lake Blues / Capture the Flag
-73 60 4e6dd46402d0ce6c Lake Blues / Capture the Flag
-73 120 149e89f813576eac Lake Blues / Capture the Flag
-73 180 53acae86823cef14 Lake Blues / Capture the Flag
-73 240 99674e8bec809403 Lake Blues / Capture the Flag
-73 300 8d9f830e7f7f2446 Lake Blues / Capture the Flag
-73 360 6bfee59e002c7cda Lake Blues / Capture the Flag
-73 420 d1546ee874cbe13a Lake Blues / Capture the Flag
-73 480 debecfdb754ddd64 Lake Blues / Capture the Flag
-73 540 8e501a11366b5aa9 Lake Blues / Capture the Flag
-73 600 17e951fcbb570c61 Lake Blues / Capture the Flag
-73 660 1d9d667a641d9f11 Lake Blues / Capture the Flag
-73 720 ce7631a33219210a Lake Blues / Capture the Flag
-73 780 e2cb1a0410d9dd42 Lake Blues / Capture the Flag
-73 840 d3126de5701ec920 Lake Blues / Capture the Flag
-73 900 44e65cebc0f19fe8 Lake Blues / Capture the Flag
-73 960 5f7b89a27f93bac2 Lake Blues / Capture the Flag
-73 1020 6c3c845d359f2d52 Lake Blues / Capture the Flag
-73 1080 c277dab475ad1b69 Lake Blues / Capture the Flag
-73 1140 6bf672fc43cac0d2 Lake Blues / Capture the Flag
+73 0 9c228de64f993d7d Lake Blues / Capture the Flag
+73 60 fbf9dd75800ab605 Lake Blues / Capture the Flag
+73 120 2aff53604c220f22 Lake Blues / Capture the Flag
+73 180 a6ebb578f2c756fd Lake Blues / Capture the Flag
+73 240 ebc350cd46ecb970 Lake Blues / Capture the Flag
+73 300 4f68a0644b242bc7 Lake Blues / Capture the Flag
+73 360 12ddbd8c6e904ea5 Lake Blues / Capture the Flag
+73 420 2b9b2443cd92c353 Lake Blues / Capture the Flag
+73 480 b57afc59d46e13d9 Lake Blues / Capture the Flag
+73 540 35c3770216c62cb0 Lake Blues / Capture the Flag
+73 600 97ae03d8c5886b54 Lake Blues / Capture the Flag
+73 660 d51918e63d194ee4 Lake Blues / Capture the Flag
+73 720 3754b6d125ff22ef Lake Blues / Capture the Flag
+73 780 1bc3ab9a7b7551b3 Lake Blues / Capture the Flag
+73 840 f01f54dcc18b668d Lake Blues / Capture the Flag
+73 900 e9270537217115f1 Lake Blues / Capture the Flag
+73 960 60950ede164c4473 Lake Blues / Capture the Flag
+73 1020 978704cfbd84ad6f Lake Blues / Capture the Flag
+73 1080 46812ebce1f737f0 Lake Blues / Capture the Flag
+73 1140 726574023d54020b Lake Blues / Capture the Flag
 74 0 00636c7193658a56 The Mausoleum / King of the Hill
 74 60 14158b0c23a0cbc8 The Mausoleum / King of the Hill
 74 120 d9d0c81c5973f67f The Mausoleum / King of the Hill
@@ -1501,21 +1501,21 @@
 75 120 6d6a380f6fb3fc0a Plant Fortress / Greed
 75 180 bb092057eef6a4e6 Plant Fortress / Greed
 75 240 5cdf3664798a89af Plant Fortress / Greed
-75 300 49910bbd9309b6cf Plant Fortress / Greed
+75 300 266e42d971cbae61 Plant Fortress / Greed
 75 360 b4683574006346db Plant Fortress / Greed
-75 420 605227408225e6a7 Plant Fortress / Greed
+75 420 122fb33062dbf5bb Plant Fortress / Greed
 75 480 3b41644d8fba36a1 Plant Fortress / Greed
 75 540 5ad818b10b215617 Plant Fortress / Greed
 75 600 e386018e90086ab6 Plant Fortress / Greed
-75 660 209c5c143e50b0d1 Plant Fortress / Greed
+75 660 6700939c1b628f13 Plant Fortress / Greed
 75 720 7264660e89111b2a Plant Fortress / Greed
 75 780 a659166f602e0c80 Plant Fortress / Greed
-75 840 7bcd33e54ce497a5 Plant Fortress / Greed
+75 840 6755b1e4f8d0dda3 Plant Fortress / Greed
 75 900 3e0b9db41dfa1104 Plant Fortress / Greed
-75 960 9ef58e2d786ea299 Plant Fortress / Greed
+75 960 d4e33cbd0b68bd55 Plant Fortress / Greed
 75 1020 de5077fcf14d167f Plant Fortress / Greed
 75 1080 adf08717b51cec2e Plant Fortress / Greed
-75 1140 b25d62de244e8f7f Plant Fortress / Greed
+75 1140 adef7ff682187bc4 Plant Fortress / Greed
 76 0 e590a97c1b76f4e9 Lunar / Classic
 76 60 7fe9eb6f4827263f Lunar / Classic
 76 120 4a36118113d91db3 Lunar / Classic
@@ -1642,7 +1642,7 @@
 82 180 2b7a049d904add42 Azul Montana / Chicken
 82 240 c0c83922ac4acd8e Azul Montana / Chicken
 82 300 23bd439aa9aa5992 Azul Montana / Chicken
-82 360 9e8f1d85fa1f73b4 Azul Montana / Chicken
+82 360 287dc8f4024c719c Azul Montana / Chicken
 82 420 38c46fbc138b40fa Azul Montana / Chicken
 82 480 b5659b8e2f9f099c Azul Montana / Chicken
 82 540 8ad2e81466264c9c Azul Montana / Chicken
@@ -1650,32 +1650,32 @@
 82 660 a672fce582c9865f Azul Montana / Chicken
 82 720 0d9dd6d879273390 Azul Montana / Chicken
 82 780 3b0e57712775735d Azul Montana / Chicken
-82 840 8f9d485d5974ef46 Azul Montana / Chicken
+82 840 d7692f2798f3f3bb Azul Montana / Chicken
 82 900 c34c00bf63ed8cdc Azul Montana / Chicken
 82 960 acfa6c5422bf5717 Azul Montana / Chicken
 82 1020 c280ad2fb78a004e Azul Montana / Chicken
 82 1080 bf8232d686c38278 Azul Montana / Chicken
-82 1140 18265532fcf39545 Azul Montana / Chicken
+82 1140 a2a22f43a86bb50c Azul Montana / Chicken
 83 0 5143dd1458953831 Ghost valley / Race
-83 60 0e5c912331334670 Ghost valley / Race
-83 120 495d21c5f4823905 Ghost valley / Race
-83 180 ab35d86edc31dce8 Ghost valley / Race
+83 60 59119be61d0767c1 Ghost valley / Race
+83 120 77406e1938af0ac2 Ghost valley / Race
+83 180 076b05f4f0b25142 Ghost valley / Race
 83 240 faf650b9cd0ee60f Ghost valley / Race
-83 300 ea512507decbb812 Ghost valley / Race
-83 360 b27d4d8c1cdb9071 Ghost valley / Race
-83 420 d8c7a32352e3e51b Ghost valley / Race
-83 480 b3ad9cdc47ec8f5b Ghost valley / Race
+83 300 fff3e52f21dbbc85 Ghost valley / Race
+83 360 33610315fd762440 Ghost valley / Race
+83 420 f903717d34aeedd8 Ghost valley / Race
+83 480 58621262fdd87274 Ghost valley / Race
 83 540 7d06f462a1245ae1 Ghost valley / Race
 83 600 1e9ca276c3f75916 Ghost valley / Race
-83 660 6b5a007dd0716be7 Ghost valley / Race
-83 720 92aa4cc83475e925 Ghost valley / Race
-83 780 0ea14670b2b8d6de Ghost valley / Race
-83 840 1d8d0b61d285d261 Ghost valley / Race
-83 900 df03ef2edf63bfb2 Ghost valley / Race
+83 660 f99cb0e4b6b27783 Ghost valley / Race
+83 720 ffa7b84ca93c6b92 Ghost valley / Race
+83 780 d163716f48855d4b Ghost valley / Race
+83 840 46b4b68489413c05 Ghost valley / Race
+83 900 aceb43474d3988b8 Ghost valley / Race
 83 960 9c954ef144706f8f Ghost valley / Race
-83 1020 ced781c13231b9f6 Ghost valley / Race
+83 1020 d2f87e0c5b24f3bc Ghost valley / Race
 83 1080 0798ad854d2bc9ae Ghost valley / Race
-83 1140 9f41406427d64d9c Ghost valley / Race
+83 1140 0bd1b8fd9a2a4738 Ghost valley / Race
 84 0 fa4cc6347d85a450 Pipes at sea / Health
 84 60 e38978fbbb50a42f Pipes at sea / Health
 84 120 657ec88599ff25e1 Pipes at sea / Health
@@ -1896,31 +1896,31 @@
 94 1020 62543599215cd8c2 Blue Twilight / Time Limit
 94 1080 70984a94b8eec482 Blue Twilight / Time Limit
 94 1140 c8ddc5e7a63098c5 Blue Twilight / Time Limit
-95 0 75442448a16a78c4 Flying Fortress / Capture the Flag
-95 60 b5313226b6231066 Flying Fortress / Capture the Flag
-95 120 7b5c9b92c111f7bd Flying Fortress / Capture the Flag
-95 180 f4fc5b9fef8f4e1c Flying Fortress / Capture the Flag
-95 240 ec37845e1118ea16 Flying Fortress / Capture the Flag
-95 300 8c9527141d42e3e4 Flying Fortress / Capture the Flag
-95 360 407e3bc97fbbc86d Flying Fortress / Capture the Flag
-95 420 14f9535fb8741f1e Flying Fortress / Capture the Flag
-95 480 892fd794be9e8657 Flying Fortress / Capture the Flag
-95 540 4baf61f3cbd1afd1 Flying Fortress / Capture the Flag
-95 600 f4305676b2875933 Flying Fortress / Capture the Flag
-95 660 02c43c32b404b1ee Flying Fortress / Capture the Flag
-95 720 bcd4728a7ca90eb2 Flying Fortress / Capture the Flag
-95 780 5e310a7d3b46c001 Flying Fortress / Capture the Flag
-95 840 58c5968594175088 Flying Fortress / Capture the Flag
-95 900 9e295320c7feb46e Flying Fortress / Capture the Flag
-95 960 a952cb34cb89c43e Flying Fortress / Capture the Flag
-95 1020 3e323fa89b4ffe83 Flying Fortress / Capture the Flag
-95 1080 5008703bf8723ed8 Flying Fortress / Capture the Flag
-95 1140 a772ad7540a5f34b Flying Fortress / Capture the Flag
+95 0 b975ee947891ea8e Flying Fortress / Capture the Flag
+95 60 5057cca85b8487dc Flying Fortress / Capture the Flag
+95 120 b22a21aa1ea3634f Flying Fortress / Capture the Flag
+95 180 2427fb9d02da3b46 Flying Fortress / Capture the Flag
+95 240 a5210209401b67a0 Flying Fortress / Capture the Flag
+95 300 d1d3f511969649ea Flying Fortress / Capture the Flag
+95 360 87798a26f346372b Flying Fortress / Capture the Flag
+95 420 f9a512ac6601aa78 Flying Fortress / Capture the Flag
+95 480 16f96ffe1b2cd795 Flying Fortress / Capture the Flag
+95 540 be8e70104e1deef3 Flying Fortress / Capture the Flag
+95 600 f878a4896322f449 Flying Fortress / Capture the Flag
+95 660 9cdcf36764d05140 Flying Fortress / Capture the Flag
+95 720 730aedaffddbf0f0 Flying Fortress / Capture the Flag
+95 780 058bd29a7626ca0f Flying Fortress / Capture the Flag
+95 840 1d298c0f6187d7ee Flying Fortress / Capture the Flag
+95 900 7a23d2c445f2be2c Flying Fortress / Capture the Flag
+95 960 8c2d9dbc8c874220 Flying Fortress / Capture the Flag
+95 1020 98d0fb441f503e71 Flying Fortress / Capture the Flag
+95 1080 2e1ce2d287abf852 Flying Fortress / Capture the Flag
+95 1140 430d566ab1a21cd5 Flying Fortress / Capture the Flag
 96 0 c8677b06a93ba470 Mushroom valley / King of the Hill
 96 60 92288ee008882f9b Mushroom valley / King of the Hill
 96 120 f36cfccc63643222 Mushroom valley / King of the Hill
 96 180 03d5f8b210e42314 Mushroom valley / King of the Hill
-96 240 acefb2bbe17e6898 Mushroom valley / King of the Hill
+96 240 7f07e44619609c1f Mushroom valley / King of the Hill
 96 300 463a76daa66f51fd Mushroom valley / King of the Hill
 96 360 bd19f9e55a38e3d4 Mushroom valley / King of the Hill
 96 420 ebe94101fd001b70 Mushroom valley / King of the Hill
@@ -1933,7 +1933,7 @@
 96 840 d68932711c275709 Mushroom valley / King of the Hill
 96 900 e9cb1365cb9625af Mushroom valley / King of the Hill
 96 960 ba5ed92a7c05c56d Mushroom valley / King of the Hill
-96 1020 49676a0a707463ce Mushroom valley / King of the Hill
+96 1020 c00ed2b2b8ff5591 Mushroom valley / King of the Hill
 96 1080 c6f70932461007aa Mushroom valley / King of the Hill
 96 1140 07e046cdfff919a8 Mushroom valley / King of the Hill
 97 0 47533963234331b8 Elevating Explosives / Greed
@@ -1944,38 +1944,38 @@
 97 300 07a1f70a4970b0d4 Elevating Explosives / Greed
 97 360 4e56605de4a4c4a3 Elevating Explosives / Greed
 97 420 afafeb4a938be997 Elevating Explosives / Greed
-97 480 c1b32b9bfdf5744e Elevating Explosives / Greed
-97 540 8656ae876cfa2500 Elevating Explosives / Greed
-97 600 fc383af815845446 Elevating Explosives / Greed
+97 480 2bb32376f966a12c Elevating Explosives / Greed
+97 540 b557485748a77c17 Elevating Explosives / Greed
+97 600 d8e6dcf2246ae89d Elevating Explosives / Greed
 97 660 e11148e42ccb4a2e Elevating Explosives / Greed
 97 720 1780ae72705785ad Elevating Explosives / Greed
-97 780 ee42bffb7782a578 Elevating Explosives / Greed
+97 780 eea69c9311381c87 Elevating Explosives / Greed
 97 840 554af8f448160fc0 Elevating Explosives / Greed
-97 900 b604bee0df66c8d0 Elevating Explosives / Greed
-97 960 13a601b022fd887c Elevating Explosives / Greed
-97 1020 0984befb6b3bf69f Elevating Explosives / Greed
+97 900 e62ea115919a1115 Elevating Explosives / Greed
+97 960 4ba414fc4181a5c8 Elevating Explosives / Greed
+97 1020 880aac0446eaf8a7 Elevating Explosives / Greed
 97 1080 088f2044c3bfc4f1 Elevating Explosives / Greed
 97 1140 cf21f77d26697bf8 Elevating Explosives / Greed
 98 0 6fd69f53e5950d18 Reznor pit / Classic
 98 60 2490af2cdfbb8d91 Reznor pit / Classic
 98 120 3ef0563e4264b1c5 Reznor pit / Classic
-98 180 eee0a6abf79d1dfa Reznor pit / Classic
+98 180 8749242be955fa0f Reznor pit / Classic
 98 240 3ec75c846fbd146d Reznor pit / Classic
 98 300 495df3068df4bbd6 Reznor pit / Classic
 98 360 0a8a54c1316c894f Reznor pit / Classic
 98 420 acc4a8c33449dd5a Reznor pit / Classic
 98 480 338165fc04a8afb9 Reznor pit / Classic
 98 540 fb0f542f5bbbfecd Reznor pit / Classic
-98 600 9b2481b8201d6bd0 Reznor pit / Classic
+98 600 ff01affe060933c1 Reznor pit / Classic
 98 660 90f9ca5e127ea273 Reznor pit / Classic
 98 720 7ff1c4f4fdd6ba32 Reznor pit / Classic
 98 780 f913a5a0b80f6c16 Reznor pit / Classic
 98 840 fc745197835cd3c3 Reznor pit / Classic
-98 900 3d904349efea3138 Reznor pit / Classic
+98 900 aac9422cc91c22ae Reznor pit / Classic
 98 960 733951ee931dbd54 Reznor pit / Classic
-98 1020 d01b89b9e48f25ee Reznor pit / Classic
+98 1020 1ebccf8cdb522b85 Reznor pit / Classic
 98 1080 df62826c1b5bec79 Reznor pit / Classic
-98 1140 ef10b07e1f584186 Reznor pit / Classic
+98 1140 070133cc4f97e395 Reznor pit / Classic
 99 0 7413ae6094ac0206 Log Balancing / Stomp
 99 60 463e3499da3ceb49 Log Balancing / Stomp
 99 120 f34aa12f928efd4f Log Balancing / Stomp
@@ -59086,7 +59086,7 @@ F	2	0	0	0	score 2
 F	2	0	0	0	score 3
 F	2	0	0	0	score 4
 F	2	0	0	19733287	effects (4)
-F	2	0	0	55a0c81f	objects 0 (4)
+F	2	0	0	46744e19	objects 0 (4)
 F	2	0	0	75313b07	objects 1 (4)
 F	2	0	0	9dce13f5	objects 2 (0)
 F	2	0	0	5fc6a0cc	platforms
@@ -59181,7 +59181,7 @@ F	2	10	0	0	score 2
 F	2	10	0	0	score 3
 F	2	10	0	0	score 4
 F	2	10	0	19733287	effects (4)
-F	2	10	0	55a0c81f	objects 0 (4)
+F	2	10	0	46744e19	objects 0 (4)
 F	2	10	0	75313b07	objects 1 (4)
 F	2	10	0	9dce13f5	objects 2 (0)
 F	2	10	0	5fc6a0cc	platforms
@@ -59276,7 +59276,7 @@ F	2	20	0	0	score 2
 F	2	20	0	0	score 3
 F	2	20	0	0	score 4
 F	2	20	0	19733287	effects (4)
-F	2	20	0	55a0c81f	objects 0 (4)
+F	2	20	0	46744e19	objects 0 (4)
 F	2	20	0	75313b07	objects 1 (4)
 F	2	20	0	9dce13f5	objects 2 (0)
 F	2	20	0	5fc6a0cc	platforms
@@ -59371,7 +59371,7 @@ F	2	30	0	0	score 2
 F	2	30	0	0	score 3
 F	2	30	0	0	score 4
 F	2	30	0	19733287	effects (4)
-F	2	30	0	55a0c81f	objects 0 (4)
+F	2	30	0	46744e19	objects 0 (4)
 F	2	30	0	75313b07	objects 1 (4)
 F	2	30	0	9dce13f5	objects 2 (0)
 F	2	30	0	5fc6a0cc	platforms
@@ -59466,7 +59466,7 @@ F	2	40	0	0	score 2
 F	2	40	0	0	score 3
 F	2	40	0	0	score 4
 F	2	40	0	19733287	effects (4)
-F	2	40	0	55a0c81f	objects 0 (4)
+F	2	40	0	46744e19	objects 0 (4)
 F	2	40	0	75313b07	objects 1 (4)
 F	2	40	0	9dce13f5	objects 2 (0)
 F	2	40	0	deea5a98	platforms
@@ -59561,7 +59561,7 @@ F	2	50	0	0	score 2
 F	2	50	0	0	score 3
 F	2	50	0	0	score 4
 F	2	50	0	19733287	effects (4)
-F	2	50	0	55a0c81f	objects 0 (4)
+F	2	50	0	46744e19	objects 0 (4)
 F	2	50	0	75313b07	objects 1 (4)
 F	2	50	0	9dce13f5	objects 2 (0)
 F	2	50	0	c1da48f4	platforms
@@ -59656,7 +59656,7 @@ F	2	60	0	0	score 2
 F	2	60	0	0	score 3
 F	2	60	0	0	score 4
 F	2	60	0	19733287	effects (4)
-F	2	60	0	55a0c81f	objects 0 (4)
+F	2	60	0	46744e19	objects 0 (4)
 F	2	60	0	75313b07	objects 1 (4)
 F	2	60	0	9dce13f5	objects 2 (0)
 F	2	60	0	4d5c81b2	platforms
@@ -59751,7 +59751,7 @@ F	2	70	0	0	score 2
 F	2	70	0	0	score 3
 F	2	70	0	0	score 4
 F	2	70	0	19733287	effects (4)
-F	2	70	0	55a0c81f	objects 0 (4)
+F	2	70	0	46744e19	objects 0 (4)
 F	2	70	0	75313b07	objects 1 (4)
 F	2	70	0	9dce13f5	objects 2 (0)
 F	2	70	0	a45e2470	platforms
@@ -59846,7 +59846,7 @@ F	2	80	0	0	score 2
 F	2	80	0	0	score 3
 F	2	80	0	0	score 4
 F	2	80	0	19733287	effects (4)
-F	2	80	0	55a0c81f	objects 0 (4)
+F	2	80	0	46744e19	objects 0 (4)
 F	2	80	0	75313b07	objects 1 (4)
 F	2	80	0	9dce13f5	objects 2 (0)
 F	2	80	0	5327afbb	platforms
@@ -59941,7 +59941,7 @@ F	2	90	0	0	score 2
 F	2	90	0	0	score 3
 F	2	90	0	0	score 4
 F	2	90	0	19733287	effects (4)
-F	2	90	0	55a0c81f	objects 0 (4)
+F	2	90	0	46744e19	objects 0 (4)
 F	2	90	0	75313b07	objects 1 (4)
 F	2	90	0	9dce13f5	objects 2 (0)
 F	2	90	0	80c5dca5	platforms
@@ -60036,7 +60036,7 @@ F	2	100	0	0	score 2
 F	2	100	0	0	score 3
 F	2	100	0	0	score 4
 F	2	100	0	19733287	effects (4)
-F	2	100	0	55a0c81f	objects 0 (4)
+F	2	100	0	46744e19	objects 0 (4)
 F	2	100	0	75313b07	objects 1 (4)
 F	2	100	0	9dce13f5	objects 2 (0)
 F	2	100	0	9dcb3560	platforms
@@ -60131,7 +60131,7 @@ F	2	110	0	0	score 2
 F	2	110	0	0	score 3
 F	2	110	0	0	score 4
 F	2	110	0	19733287	effects (4)
-F	2	110	0	55a0c81f	objects 0 (4)
+F	2	110	0	46744e19	objects 0 (4)
 F	2	110	0	75313b07	objects 1 (4)
 F	2	110	0	9dce13f5	objects 2 (0)
 F	2	110	0	181625c5	platforms
@@ -60226,7 +60226,7 @@ F	2	120	0	0	score 2
 F	2	120	0	0	score 3
 F	2	120	0	0	score 4
 F	2	120	0	19733287	effects (4)
-F	2	120	0	55a0c81f	objects 0 (4)
+F	2	120	0	46744e19	objects 0 (4)
 F	2	120	0	75313b07	objects 1 (4)
 F	2	120	0	9dce13f5	objects 2 (0)
 F	2	120	0	ab93bd47	platforms
@@ -60321,7 +60321,7 @@ F	2	130	0	0	score 2
 F	2	130	0	0	score 3
 F	2	130	0	0	score 4
 F	2	130	0	19733287	effects (4)
-F	2	130	0	55a0c81f	objects 0 (4)
+F	2	130	0	46744e19	objects 0 (4)
 F	2	130	0	75313b07	objects 1 (4)
 F	2	130	0	9dce13f5	objects 2 (0)
 F	2	130	0	72241da6	platforms
@@ -60416,7 +60416,7 @@ F	2	140	0	0	score 2
 F	2	140	0	0	score 3
 F	2	140	0	0	score 4
 F	2	140	0	19733287	effects (4)
-F	2	140	0	55a0c81f	objects 0 (4)
+F	2	140	0	46744e19	objects 0 (4)
 F	2	140	0	75313b07	objects 1 (4)
 F	2	140	0	9dce13f5	objects 2 (0)
 F	2	140	0	f78539ef	platforms
@@ -60511,7 +60511,7 @@ F	2	150	0	0	score 2
 F	2	150	0	0	score 3
 F	2	150	0	0	score 4
 F	2	150	0	19733287	effects (4)
-F	2	150	0	55a0c81f	objects 0 (4)
+F	2	150	0	46744e19	objects 0 (4)
 F	2	150	0	75313b07	objects 1 (4)
 F	2	150	0	9dce13f5	objects 2 (0)
 F	2	150	0	2fba2cc4	platforms
@@ -60606,7 +60606,7 @@ F	2	160	0	0	score 2
 F	2	160	0	0	score 3
 F	2	160	0	0	score 4
 F	2	160	0	19733287	effects (4)
-F	2	160	0	55a0c81f	objects 0 (4)
+F	2	160	0	46744e19	objects 0 (4)
 F	2	160	0	75313b07	objects 1 (4)
 F	2	160	0	9dce13f5	objects 2 (0)
 F	2	160	0	7e80dfd1	platforms
@@ -60701,7 +60701,7 @@ F	2	170	0	0	score 2
 F	2	170	0	0	score 3
 F	2	170	0	0	score 4
 F	2	170	0	19733287	effects (4)
-F	2	170	0	55a0c81f	objects 0 (4)
+F	2	170	0	46744e19	objects 0 (4)
 F	2	170	0	75313b07	objects 1 (4)
 F	2	170	0	9dce13f5	objects 2 (0)
 F	2	170	0	7e08c87c	platforms
@@ -60796,7 +60796,7 @@ F	2	180	0	0	score 2
 F	2	180	0	0	score 3
 F	2	180	0	0	score 4
 F	2	180	0	19733287	effects (4)
-F	2	180	0	55a0c81f	objects 0 (4)
+F	2	180	0	46744e19	objects 0 (4)
 F	2	180	0	75313b07	objects 1 (4)
 F	2	180	0	9dce13f5	objects 2 (0)
 F	2	180	0	e91b875f	platforms
@@ -60891,7 +60891,7 @@ F	2	190	0	0	score 2
 F	2	190	0	0	score 3
 F	2	190	0	0	score 4
 F	2	190	0	19733287	effects (4)
-F	2	190	0	55a0c81f	objects 0 (4)
+F	2	190	0	46744e19	objects 0 (4)
 F	2	190	0	75313b07	objects 1 (4)
 F	2	190	0	9dce13f5	objects 2 (0)
 F	2	190	0	f54d3144	platforms
@@ -60986,7 +60986,7 @@ F	2	200	0	0	score 2
 F	2	200	0	0	score 3
 F	2	200	0	0	score 4
 F	2	200	0	19733287	effects (4)
-F	2	200	0	55a0c81f	objects 0 (4)
+F	2	200	0	46744e19	objects 0 (4)
 F	2	200	0	75313b07	objects 1 (4)
 F	2	200	0	9dce13f5	objects 2 (0)
 F	2	200	0	1c97e794	platforms
@@ -61081,7 +61081,7 @@ F	2	210	0	0	score 2
 F	2	210	0	0	score 3
 F	2	210	0	0	score 4
 F	2	210	0	19733287	effects (4)
-F	2	210	0	55a0c81f	objects 0 (4)
+F	2	210	0	46744e19	objects 0 (4)
 F	2	210	0	75313b07	objects 1 (4)
 F	2	210	0	9dce13f5	objects 2 (0)
 F	2	210	0	8a4ea71f	platforms
@@ -61176,7 +61176,7 @@ F	2	220	0	0	score 2
 F	2	220	0	0	score 3
 F	2	220	0	0	score 4
 F	2	220	0	19733287	effects (4)
-F	2	220	0	55a0c81f	objects 0 (4)
+F	2	220	0	46744e19	objects 0 (4)
 F	2	220	0	75313b07	objects 1 (4)
 F	2	220	0	9dce13f5	objects 2 (0)
 F	2	220	0	f8d1c811	platforms
@@ -61271,7 +61271,7 @@ F	2	230	0	0	score 2
 F	2	230	0	0	score 3
 F	2	230	0	0	score 4
 F	2	230	0	19733287	effects (4)
-F	2	230	0	55a0c81f	objects 0 (4)
+F	2	230	0	46744e19	objects 0 (4)
 F	2	230	0	75313b07	objects 1 (4)
 F	2	230	0	9dce13f5	objects 2 (0)
 F	2	230	0	89d014ab	platforms
@@ -61366,7 +61366,7 @@ F	2	240	0	0	score 2
 F	2	240	0	0	score 3
 F	2	240	0	0	score 4
 F	2	240	0	19733287	effects (4)
-F	2	240	0	55a0c81f	objects 0 (4)
+F	2	240	0	46744e19	objects 0 (4)
 F	2	240	0	75313b07	objects 1 (4)
 F	2	240	0	9dce13f5	objects 2 (0)
 F	2	240	0	7cfacd9c	platforms
@@ -61461,7 +61461,7 @@ F	2	250	0	0	score 2
 F	2	250	0	0	score 3
 F	2	250	0	0	score 4
 F	2	250	0	66decea5	effects (4)
-F	2	250	0	55a0c81f	objects 0 (4)
+F	2	250	0	46744e19	objects 0 (4)
 F	2	250	0	75313b07	objects 1 (4)
 F	2	250	0	9dce13f5	objects 2 (0)
 F	2	250	0	eed0f8cf	platforms
@@ -61556,7 +61556,7 @@ F	2	260	0	0	score 2
 F	2	260	0	0	score 3
 F	2	260	0	0	score 4
 F	2	260	0	19733287	effects (4)
-F	2	260	0	55a0c81f	objects 0 (4)
+F	2	260	0	46744e19	objects 0 (4)
 F	2	260	0	75313b07	objects 1 (4)
 F	2	260	0	9dce13f5	objects 2 (0)
 F	2	260	0	e15c37d3	platforms
@@ -61651,7 +61651,7 @@ F	2	270	0	0	score 2
 F	2	270	0	0	score 3
 F	2	270	0	0	score 4
 F	2	270	0	19733287	effects (4)
-F	2	270	0	55a0c81f	objects 0 (4)
+F	2	270	0	46744e19	objects 0 (4)
 F	2	270	0	a2b43bad	objects 1 (4)
 F	2	270	0	9dce13f5	objects 2 (0)
 F	2	270	0	5af37d1d	platforms
@@ -61746,7 +61746,7 @@ F	2	280	0	0	score 2
 F	2	280	0	0	score 3
 F	2	280	0	0	score 4
 F	2	280	0	19733287	effects (4)
-F	2	280	0	55a0c81f	objects 0 (4)
+F	2	280	0	46744e19	objects 0 (4)
 F	2	280	0	4eb77126	objects 1 (4)
 F	2	280	0	9dce13f5	objects 2 (0)
 F	2	280	0	fc1e76ed	platforms
@@ -61841,7 +61841,7 @@ F	2	290	0	0	score 2
 F	2	290	0	0	score 3
 F	2	290	0	0	score 4
 F	2	290	0	19733287	effects (4)
-F	2	290	0	55a0c81f	objects 0 (4)
+F	2	290	0	46744e19	objects 0 (4)
 F	2	290	0	a952d69f	objects 1 (4)
 F	2	290	0	9dce13f5	objects 2 (0)
 F	2	290	0	efa29afd	platforms
@@ -61936,7 +61936,7 @@ F	2	300	0	0	score 2
 F	2	300	0	0	score 3
 F	2	300	0	0	score 4
 F	2	300	0	19733287	effects (4)
-F	2	300	0	55a0c81f	objects 0 (4)
+F	2	300	0	46744e19	objects 0 (4)
 F	2	300	0	527cb5dd	objects 1 (4)
 F	2	300	0	9dce13f5	objects 2 (0)
 F	2	300	0	40557b7d	platforms
@@ -62031,7 +62031,7 @@ F	2	310	0	0	score 2
 F	2	310	0	0	score 3
 F	2	310	0	0	score 4
 F	2	310	0	19733287	effects (4)
-F	2	310	0	55a0c81f	objects 0 (4)
+F	2	310	0	46744e19	objects 0 (4)
 F	2	310	0	aa229701	objects 1 (4)
 F	2	310	0	9dce13f5	objects 2 (0)
 F	2	310	0	d733e14b	platforms
@@ -62126,7 +62126,7 @@ F	2	320	0	0	score 2
 F	2	320	0	0	score 3
 F	2	320	0	0	score 4
 F	2	320	0	19733287	effects (4)
-F	2	320	0	55a0c81f	objects 0 (4)
+F	2	320	0	46744e19	objects 0 (4)
 F	2	320	0	1188c9d5	objects 1 (4)
 F	2	320	0	9dce13f5	objects 2 (0)
 F	2	320	0	416675de	platforms
@@ -62221,7 +62221,7 @@ F	2	330	0	0	score 2
 F	2	330	0	0	score 3
 F	2	330	0	0	score 4
 F	2	330	0	19733287	effects (4)
-F	2	330	0	55a0c81f	objects 0 (4)
+F	2	330	0	46744e19	objects 0 (4)
 F	2	330	0	d4dff8be	objects 1 (4)
 F	2	330	0	9dce13f5	objects 2 (0)
 F	2	330	0	456903	platforms
@@ -62316,7 +62316,7 @@ F	2	340	0	0	score 2
 F	2	340	0	0	score 3
 F	2	340	0	0	score 4
 F	2	340	0	19733287	effects (4)
-F	2	340	0	55a0c81f	objects 0 (4)
+F	2	340	0	46744e19	objects 0 (4)
 F	2	340	0	85d9fc8d	objects 1 (4)
 F	2	340	0	9dce13f5	objects 2 (0)
 F	2	340	0	abeb0dc0	platforms
@@ -62411,7 +62411,7 @@ F	2	350	0	0	score 2
 F	2	350	0	0	score 3
 F	2	350	0	0	score 4
 F	2	350	0	19733287	effects (4)
-F	2	350	0	55a0c81f	objects 0 (4)
+F	2	350	0	46744e19	objects 0 (4)
 F	2	350	0	d74d6b2d	objects 1 (4)
 F	2	350	0	9dce13f5	objects 2 (0)
 F	2	350	0	7ef2ffbc	platforms
@@ -62506,7 +62506,7 @@ F	2	360	0	0	score 2
 F	2	360	0	0	score 3
 F	2	360	0	0	score 4
 F	2	360	0	19733287	effects (4)
-F	2	360	0	55a0c81f	objects 0 (4)
+F	2	360	0	46744e19	objects 0 (4)
 F	2	360	0	5a3b5422	objects 1 (4)
 F	2	360	0	9dce13f5	objects 2 (0)
 F	2	360	0	15858635	platforms
@@ -62601,7 +62601,7 @@ F	2	370	0	0	score 2
 F	2	370	0	0	score 3
 F	2	370	0	0	score 4
 F	2	370	0	19733287	effects (4)
-F	2	370	0	55a0c81f	objects 0 (4)
+F	2	370	0	46744e19	objects 0 (4)
 F	2	370	0	ba2e22df	objects 1 (4)
 F	2	370	0	9dce13f5	objects 2 (0)
 F	2	370	0	1416be41	platforms
@@ -62696,7 +62696,7 @@ F	2	380	0	1	score 2
 F	2	380	0	0	score 3
 F	2	380	0	0	score 4
 F	2	380	0	19733287	effects (4)
-F	2	380	0	a3ecb579	objects 0 (4)
+F	2	380	0	e25ea2f3	objects 0 (4)
 F	2	380	0	6efd5f83	objects 1 (4)
 F	2	380	0	9dce13f5	objects 2 (0)
 F	2	380	0	aef5a73	platforms
@@ -62791,7 +62791,7 @@ F	2	390	0	1	score 2
 F	2	390	0	0	score 3
 F	2	390	0	0	score 4
 F	2	390	0	19733287	effects (4)
-F	2	390	0	a3ecb579	objects 0 (4)
+F	2	390	0	e25ea2f3	objects 0 (4)
 F	2	390	0	f7b15a1a	objects 1 (4)
 F	2	390	0	9dce13f5	objects 2 (0)
 F	2	390	0	9e4d85e1	platforms
@@ -62886,7 +62886,7 @@ F	2	400	0	1	score 2
 F	2	400	0	0	score 3
 F	2	400	0	0	score 4
 F	2	400	0	19733287	effects (4)
-F	2	400	0	a3ecb579	objects 0 (4)
+F	2	400	0	e25ea2f3	objects 0 (4)
 F	2	400	0	e27e9499	objects 1 (4)
 F	2	400	0	9dce13f5	objects 2 (0)
 F	2	400	0	bca1cd09	platforms
@@ -62981,7 +62981,7 @@ F	2	410	0	1	score 2
 F	2	410	0	0	score 3
 F	2	410	0	0	score 4
 F	2	410	0	2172e4c5	effects (4)
-F	2	410	0	a3ecb579	objects 0 (4)
+F	2	410	0	e25ea2f3	objects 0 (4)
 F	2	410	0	9cfffb8e	objects 1 (4)
 F	2	410	0	9dce13f5	objects 2 (0)
 F	2	410	0	d2cb8b8b	platforms
@@ -63076,7 +63076,7 @@ F	2	420	0	1	score 2
 F	2	420	0	0	score 3
 F	2	420	0	0	score 4
 F	2	420	0	7beafbd0	effects (4)
-F	2	420	0	81c88e12	objects 0 (5)
+F	2	420	0	f8047b7c	objects 0 (5)
 F	2	420	0	e8df7870	objects 1 (4)
 F	2	420	0	9dce13f5	objects 2 (0)
 F	2	420	0	6fbe179b	platforms
@@ -63171,7 +63171,7 @@ F	2	430	0	1	score 2
 F	2	430	0	0	score 3
 F	2	430	0	0	score 4
 F	2	430	0	7beafbd0	effects (4)
-F	2	430	0	ca05dd74	objects 0 (5)
+F	2	430	0	30836a1a	objects 0 (5)
 F	2	430	0	eb11b332	objects 1 (4)
 F	2	430	0	9dce13f5	objects 2 (0)
 F	2	430	0	419a4636	platforms
@@ -63266,7 +63266,7 @@ F	2	440	0	1	score 2
 F	2	440	0	0	score 3
 F	2	440	0	0	score 4
 F	2	440	0	7beafbd0	effects (4)
-F	2	440	0	ca05dd74	objects 0 (5)
+F	2	440	0	30836a1a	objects 0 (5)
 F	2	440	0	24d8e15	objects 1 (4)
 F	2	440	0	9dce13f5	objects 2 (0)
 F	2	440	0	7137ee85	platforms
@@ -63361,7 +63361,7 @@ F	2	450	0	1	score 2
 F	2	450	0	0	score 3
 F	2	450	0	0	score 4
 F	2	450	0	7beafbd0	effects (4)
-F	2	450	0	ca05dd74	objects 0 (5)
+F	2	450	0	30836a1a	objects 0 (5)
 F	2	450	0	fd580dd9	objects 1 (4)
 F	2	450	0	9dce13f5	objects 2 (0)
 F	2	450	0	47502f15	platforms
@@ -63456,7 +63456,7 @@ F	2	460	0	1	score 2
 F	2	460	0	0	score 3
 F	2	460	0	0	score 4
 F	2	460	0	7beafbd0	effects (4)
-F	2	460	0	ca05dd74	objects 0 (5)
+F	2	460	0	30836a1a	objects 0 (5)
 F	2	460	0	f48083c7	objects 1 (4)
 F	2	460	0	9dce13f5	objects 2 (0)
 F	2	460	0	e1008ae4	platforms
@@ -63551,7 +63551,7 @@ F	2	470	0	1	score 2
 F	2	470	0	0	score 3
 F	2	470	0	0	score 4
 F	2	470	0	7beafbd0	effects (4)
-F	2	470	0	a3ecb579	objects 0 (4)
+F	2	470	0	e25ea2f3	objects 0 (4)
 F	2	470	0	d1f6a810	objects 1 (4)
 F	2	470	0	9dce13f5	objects 2 (0)
 F	2	470	0	68f562ed	platforms
@@ -63646,7 +63646,7 @@ F	2	480	0	1	score 2
 F	2	480	0	0	score 3
 F	2	480	0	0	score 4
 F	2	480	0	7beafbd0	effects (4)
-F	2	480	0	a3ecb579	objects 0 (4)
+F	2	480	0	e25ea2f3	objects 0 (4)
 F	2	480	0	e15f6a1b	objects 1 (4)
 F	2	480	0	9dce13f5	objects 2 (0)
 F	2	480	0	f51911e6	platforms
@@ -63741,7 +63741,7 @@ F	2	490	0	1	score 2
 F	2	490	0	0	score 3
 F	2	490	0	0	score 4
 F	2	490	0	7beafbd0	effects (4)
-F	2	490	0	a3ecb579	objects 0 (4)
+F	2	490	0	e25ea2f3	objects 0 (4)
 F	2	490	0	7f2a37e9	objects 1 (4)
 F	2	490	0	9dce13f5	objects 2 (0)
 F	2	490	0	e7badbea	platforms
@@ -63836,7 +63836,7 @@ F	2	500	0	1	score 2
 F	2	500	0	0	score 3
 F	2	500	0	0	score 4
 F	2	500	0	7beafbd0	effects (4)
-F	2	500	0	a3ecb579	objects 0 (4)
+F	2	500	0	e25ea2f3	objects 0 (4)
 F	2	500	0	4e0744a9	objects 1 (4)
 F	2	500	0	9dce13f5	objects 2 (0)
 F	2	500	0	5d90f0ba	platforms
@@ -63931,7 +63931,7 @@ F	2	510	0	1	score 2
 F	2	510	0	0	score 3
 F	2	510	0	0	score 4
 F	2	510	0	7beafbd0	effects (4)
-F	2	510	0	a3ecb579	objects 0 (4)
+F	2	510	0	e25ea2f3	objects 0 (4)
 F	2	510	0	1e2c68f7	objects 1 (4)
 F	2	510	0	9dce13f5	objects 2 (0)
 F	2	510	0	309b3b7d	platforms
@@ -64026,7 +64026,7 @@ F	2	520	0	1	score 2
 F	2	520	0	0	score 3
 F	2	520	0	0	score 4
 F	2	520	0	7beafbd0	effects (4)
-F	2	520	0	a3ecb579	objects 0 (4)
+F	2	520	0	e25ea2f3	objects 0 (4)
 F	2	520	0	edba4a95	objects 1 (4)
 F	2	520	0	9dce13f5	objects 2 (0)
 F	2	520	0	dd80f99c	platforms
@@ -64121,7 +64121,7 @@ F	2	530	0	1	score 2
 F	2	530	0	0	score 3
 F	2	530	0	0	score 4
 F	2	530	0	7beafbd0	effects (4)
-F	2	530	0	a3ecb579	objects 0 (4)
+F	2	530	0	e25ea2f3	objects 0 (4)
 F	2	530	0	7f60f821	objects 1 (4)
 F	2	530	0	9dce13f5	objects 2 (0)
 F	2	530	0	e3b1530b	platforms
@@ -64216,7 +64216,7 @@ F	2	540	0	1	score 2
 F	2	540	0	0	score 3
 F	2	540	0	0	score 4
 F	2	540	0	7beafbd0	effects (4)
-F	2	540	0	a3ecb579	objects 0 (4)
+F	2	540	0	e25ea2f3	objects 0 (4)
 F	2	540	0	2fbdfd5	objects 1 (4)
 F	2	540	0	9dce13f5	objects 2 (0)
 F	2	540	0	9f27aa91	platforms
@@ -64311,7 +64311,7 @@ F	2	550	0	1	score 2
 F	2	550	0	0	score 3
 F	2	550	0	0	score 4
 F	2	550	0	7beafbd0	effects (4)
-F	2	550	0	a3ecb579	objects 0 (4)
+F	2	550	0	e25ea2f3	objects 0 (4)
 F	2	550	0	5205e887	objects 1 (4)
 F	2	550	0	9dce13f5	objects 2 (0)
 F	2	550	0	a1c72879	platforms
@@ -64406,7 +64406,7 @@ F	2	560	0	1	score 2
 F	2	560	0	0	score 3
 F	2	560	0	0	score 4
 F	2	560	0	7beafbd0	effects (4)
-F	2	560	0	a3ecb579	objects 0 (4)
+F	2	560	0	e25ea2f3	objects 0 (4)
 F	2	560	0	983b0c57	objects 1 (4)
 F	2	560	0	9dce13f5	objects 2 (0)
 F	2	560	0	311f032b	platforms
@@ -64501,7 +64501,7 @@ F	2	570	0	1	score 2
 F	2	570	0	0	score 3
 F	2	570	0	0	score 4
 F	2	570	0	7beafbd0	effects (4)
-F	2	570	0	a3ecb579	objects 0 (4)
+F	2	570	0	e25ea2f3	objects 0 (4)
 F	2	570	0	67e331a9	objects 1 (4)
 F	2	570	0	9dce13f5	objects 2 (0)
 F	2	570	0	1f06d2d5	platforms
@@ -64596,7 +64596,7 @@ F	2	580	0	1	score 2
 F	2	580	0	0	score 3
 F	2	580	0	0	score 4
 F	2	580	0	7beafbd0	effects (4)
-F	2	580	0	a3ecb579	objects 0 (4)
+F	2	580	0	e25ea2f3	objects 0 (4)
 F	2	580	0	17e30a73	objects 1 (4)
 F	2	580	0	9dce13f5	objects 2 (0)
 F	2	580	0	72ed04a3	platforms
@@ -64691,7 +64691,7 @@ F	2	590	0	1	score 2
 F	2	590	0	0	score 3
 F	2	590	0	0	score 4
 F	2	590	0	7c3771c0	effects (4)
-F	2	590	0	a3ecb579	objects 0 (4)
+F	2	590	0	e25ea2f3	objects 0 (4)
 F	2	590	0	ad0ae4e3	objects 1 (4)
 F	2	590	0	9dce13f5	objects 2 (0)
 F	2	590	0	1f02bdb3	platforms
@@ -64786,7 +64786,7 @@ F	2	600	0	1	score 2
 F	2	600	0	0	score 3
 F	2	600	0	0	score 4
 F	2	600	0	7beafbd0	effects (4)
-F	2	600	0	a3ecb579	objects 0 (4)
+F	2	600	0	e25ea2f3	objects 0 (4)
 F	2	600	0	6983b688	objects 1 (4)
 F	2	600	0	9dce13f5	objects 2 (0)
 F	2	600	0	298ebe5e	platforms
@@ -64881,7 +64881,7 @@ F	2	610	0	1	score 2
 F	2	610	0	0	score 3
 F	2	610	0	0	score 4
 F	2	610	0	7beafbd0	effects (4)
-F	2	610	0	a3ecb579	objects 0 (4)
+F	2	610	0	e25ea2f3	objects 0 (4)
 F	2	610	0	8adfdd08	objects 1 (4)
 F	2	610	0	9dce13f5	objects 2 (0)
 F	2	610	0	584a56b2	platforms
@@ -64976,7 +64976,7 @@ F	2	620	0	1	score 2
 F	2	620	0	0	score 3
 F	2	620	0	0	score 4
 F	2	620	0	7beafbd0	effects (4)
-F	2	620	0	a3ecb579	objects 0 (4)
+F	2	620	0	e25ea2f3	objects 0 (4)
 F	2	620	0	f366f37a	objects 1 (4)
 F	2	620	0	9dce13f5	objects 2 (0)
 F	2	620	0	e54d7648	platforms
@@ -65071,7 +65071,7 @@ F	2	630	0	1	score 2
 F	2	630	0	1	score 3
 F	2	630	0	0	score 4
 F	2	630	0	7beafbd0	effects (4)
-F	2	630	0	b1d642d8	objects 0 (4)
+F	2	630	0	1b8d6d62	objects 0 (4)
 F	2	630	0	a0586c18	objects 1 (4)
 F	2	630	0	9dce13f5	objects 2 (0)
 F	2	630	0	2fe5a14e	platforms
@@ -65166,7 +65166,7 @@ F	2	640	0	1	score 2
 F	2	640	0	1	score 3
 F	2	640	0	0	score 4
 F	2	640	0	7beafbd0	effects (4)
-F	2	640	0	b1d642d8	objects 0 (4)
+F	2	640	0	1b8d6d62	objects 0 (4)
 F	2	640	0	a0df3563	objects 1 (4)
 F	2	640	0	9dce13f5	objects 2 (0)
 F	2	640	0	c216421d	platforms
@@ -65261,7 +65261,7 @@ F	2	650	0	1	score 2
 F	2	650	0	1	score 3
 F	2	650	0	0	score 4
 F	2	650	0	7beafbd0	effects (4)
-F	2	650	0	b1d642d8	objects 0 (4)
+F	2	650	0	1b8d6d62	objects 0 (4)
 F	2	650	0	ee1de9b4	objects 1 (4)
 F	2	650	0	9dce13f5	objects 2 (0)
 F	2	650	0	c1decbf1	platforms
@@ -65356,7 +65356,7 @@ F	2	660	0	1	score 2
 F	2	660	0	1	score 3
 F	2	660	0	0	score 4
 F	2	660	0	7beafbd0	effects (4)
-F	2	660	0	b1d642d8	objects 0 (4)
+F	2	660	0	1b8d6d62	objects 0 (4)
 F	2	660	0	c890069	objects 1 (4)
 F	2	660	0	9dce13f5	objects 2 (0)
 F	2	660	0	c83f6cb0	platforms
@@ -65451,7 +65451,7 @@ F	2	670	0	1	score 2
 F	2	670	0	1	score 3
 F	2	670	0	0	score 4
 F	2	670	0	7beafbd0	effects (4)
-F	2	670	0	b1d642d8	objects 0 (4)
+F	2	670	0	1b8d6d62	objects 0 (4)
 F	2	670	0	3261cdf0	objects 1 (4)
 F	2	670	0	9dce13f5	objects 2 (0)
 F	2	670	0	9002018d	platforms
@@ -65546,7 +65546,7 @@ F	2	680	0	1	score 2
 F	2	680	0	1	score 3
 F	2	680	0	0	score 4
 F	2	680	0	7beafbd0	effects (4)
-F	2	680	0	b1d642d8	objects 0 (4)
+F	2	680	0	1b8d6d62	objects 0 (4)
 F	2	680	0	6af6e3e0	objects 1 (4)
 F	2	680	0	9dce13f5	objects 2 (0)
 F	2	680	0	8a49447d	platforms
@@ -65641,7 +65641,7 @@ F	2	690	0	1	score 2
 F	2	690	0	1	score 3
 F	2	690	0	0	score 4
 F	2	690	0	7beafbd0	effects (4)
-F	2	690	0	b1d642d8	objects 0 (4)
+F	2	690	0	1b8d6d62	objects 0 (4)
 F	2	690	0	b62db509	objects 1 (4)
 F	2	690	0	9dce13f5	objects 2 (0)
 F	2	690	0	cbadca4e	platforms
@@ -65736,7 +65736,7 @@ F	2	700	0	1	score 2
 F	2	700	0	1	score 3
 F	2	700	0	0	score 4
 F	2	700	0	7beafbd0	effects (4)
-F	2	700	0	b1d642d8	objects 0 (4)
+F	2	700	0	1b8d6d62	objects 0 (4)
 F	2	700	0	5f3b2584	objects 1 (4)
 F	2	700	0	9dce13f5	objects 2 (0)
 F	2	700	0	b448456f	platforms
@@ -65831,7 +65831,7 @@ F	2	710	0	1	score 2
 F	2	710	0	1	score 3
 F	2	710	0	0	score 4
 F	2	710	0	7beafbd0	effects (4)
-F	2	710	0	b1d642d8	objects 0 (4)
+F	2	710	0	1b8d6d62	objects 0 (4)
 F	2	710	0	1156deef	objects 1 (4)
 F	2	710	0	9dce13f5	objects 2 (0)
 F	2	710	0	16e7fefb	platforms
@@ -65926,7 +65926,7 @@ F	2	720	0	1	score 2
 F	2	720	0	1	score 3
 F	2	720	0	0	score 4
 F	2	720	0	7beafbd0	effects (4)
-F	2	720	0	b1d642d8	objects 0 (4)
+F	2	720	0	1b8d6d62	objects 0 (4)
 F	2	720	0	9224ba46	objects 1 (4)
 F	2	720	0	9dce13f5	objects 2 (0)
 F	2	720	0	d270ef91	platforms
@@ -66021,7 +66021,7 @@ F	2	730	0	1	score 2
 F	2	730	0	1	score 3
 F	2	730	0	0	score 4
 F	2	730	0	7beafbd0	effects (4)
-F	2	730	0	b1d642d8	objects 0 (4)
+F	2	730	0	1b8d6d62	objects 0 (4)
 F	2	730	0	b607b43d	objects 1 (4)
 F	2	730	0	9dce13f5	objects 2 (0)
 F	2	730	0	b6346e4e	platforms
@@ -66116,7 +66116,7 @@ F	2	740	0	1	score 2
 F	2	740	0	1	score 3
 F	2	740	0	0	score 4
 F	2	740	0	7beafbd0	effects (4)
-F	2	740	0	b1d642d8	objects 0 (4)
+F	2	740	0	1b8d6d62	objects 0 (4)
 F	2	740	0	3d1e5c38	objects 1 (4)
 F	2	740	0	9dce13f5	objects 2 (0)
 F	2	740	0	5681c553	platforms
@@ -66211,7 +66211,7 @@ F	2	750	0	1	score 2
 F	2	750	0	1	score 3
 F	2	750	0	0	score 4
 F	2	750	0	7beafbd0	effects (4)
-F	2	750	0	b1d642d8	objects 0 (4)
+F	2	750	0	1b8d6d62	objects 0 (4)
 F	2	750	0	1de178a3	objects 1 (4)
 F	2	750	0	9dce13f5	objects 2 (0)
 F	2	750	0	4c3a1837	platforms
@@ -66306,7 +66306,7 @@ F	2	760	0	1	score 2
 F	2	760	0	1	score 3
 F	2	760	0	0	score 4
 F	2	760	0	7beafbd0	effects (4)
-F	2	760	0	b1d642d8	objects 0 (4)
+F	2	760	0	1b8d6d62	objects 0 (4)
 F	2	760	0	2a2f325a	objects 1 (4)
 F	2	760	0	9dce13f5	objects 2 (0)
 F	2	760	0	b85a197a	platforms
@@ -66401,7 +66401,7 @@ F	2	770	0	1	score 2
 F	2	770	0	1	score 3
 F	2	770	0	0	score 4
 F	2	770	0	7beafbd0	effects (4)
-F	2	770	0	b1d642d8	objects 0 (4)
+F	2	770	0	1b8d6d62	objects 0 (4)
 F	2	770	0	ed679f44	objects 1 (4)
 F	2	770	0	9dce13f5	objects 2 (0)
 F	2	770	0	a77cd338	platforms
@@ -66496,7 +66496,7 @@ F	2	780	0	1	score 2
 F	2	780	0	1	score 3
 F	2	780	0	0	score 4
 F	2	780	0	7beafbd0	effects (4)
-F	2	780	0	b1d642d8	objects 0 (4)
+F	2	780	0	1b8d6d62	objects 0 (4)
 F	2	780	0	8845496d	objects 1 (4)
 F	2	780	0	9dce13f5	objects 2 (0)
 F	2	780	0	7de6eee3	platforms
@@ -66591,7 +66591,7 @@ F	2	790	0	1	score 2
 F	2	790	0	1	score 3
 F	2	790	0	0	score 4
 F	2	790	0	7beafbd0	effects (4)
-F	2	790	0	b1d642d8	objects 0 (4)
+F	2	790	0	1b8d6d62	objects 0 (4)
 F	2	790	0	fccee189	objects 1 (4)
 F	2	790	0	9dce13f5	objects 2 (0)
 F	2	790	0	9e37c410	platforms
@@ -66686,7 +66686,7 @@ F	2	800	0	1	score 2
 F	2	800	0	1	score 3
 F	2	800	0	0	score 4
 F	2	800	0	7beafbd0	effects (4)
-F	2	800	0	b1d642d8	objects 0 (4)
+F	2	800	0	1b8d6d62	objects 0 (4)
 F	2	800	0	e98ce44b	objects 1 (4)
 F	2	800	0	9dce13f5	objects 2 (0)
 F	2	800	0	346db40c	platforms
@@ -66781,7 +66781,7 @@ F	2	810	0	1	score 2
 F	2	810	0	1	score 3
 F	2	810	0	0	score 4
 F	2	810	0	7beafbd0	effects (4)
-F	2	810	0	b1d642d8	objects 0 (4)
+F	2	810	0	1b8d6d62	objects 0 (4)
 F	2	810	0	4918c5d7	objects 1 (4)
 F	2	810	0	9dce13f5	objects 2 (0)
 F	2	810	0	a3348a21	platforms
@@ -66876,7 +66876,7 @@ F	2	820	0	1	score 2
 F	2	820	0	1	score 3
 F	2	820	0	0	score 4
 F	2	820	0	7beafbd0	effects (4)
-F	2	820	0	b1d642d8	objects 0 (4)
+F	2	820	0	1b8d6d62	objects 0 (4)
 F	2	820	0	c3814174	objects 1 (4)
 F	2	820	0	9dce13f5	objects 2 (0)
 F	2	820	0	9ec6ef24	platforms
@@ -66971,7 +66971,7 @@ F	2	830	0	1	score 2
 F	2	830	0	1	score 3
 F	2	830	0	0	score 4
 F	2	830	0	3756988b	effects (4)
-F	2	830	0	b1d642d8	objects 0 (4)
+F	2	830	0	1b8d6d62	objects 0 (4)
 F	2	830	0	d7b48e76	objects 1 (4)
 F	2	830	0	9dce13f5	objects 2 (0)
 F	2	830	0	10b14c8e	platforms
@@ -67066,7 +67066,7 @@ F	2	840	0	1	score 2
 F	2	840	0	1	score 3
 F	2	840	0	0	score 4
 F	2	840	0	7beafbd0	effects (4)
-F	2	840	0	b1d642d8	objects 0 (4)
+F	2	840	0	1b8d6d62	objects 0 (4)
 F	2	840	0	1ee7c8cf	objects 1 (4)
 F	2	840	0	9dce13f5	objects 2 (0)
 F	2	840	0	99cdca25	platforms
@@ -67161,7 +67161,7 @@ F	2	850	0	1	score 2
 F	2	850	0	1	score 3
 F	2	850	0	1	score 4
 F	2	850	0	7beafbd0	effects (4)
-F	2	850	0	7532ab39	objects 0 (4)
+F	2	850	0	ce146727	objects 0 (4)
 F	2	850	0	c680cdf1	objects 1 (4)
 F	2	850	0	9dce13f5	objects 2 (0)
 F	2	850	0	c1b337d	platforms
@@ -67256,7 +67256,7 @@ F	2	860	0	1	score 2
 F	2	860	0	1	score 3
 F	2	860	0	1	score 4
 F	2	860	0	7c3771c0	effects (4)
-F	2	860	0	7532ab39	objects 0 (4)
+F	2	860	0	ce146727	objects 0 (4)
 F	2	860	0	3f21df0c	objects 1 (4)
 F	2	860	0	9dce13f5	objects 2 (0)
 F	2	860	0	80091d76	platforms
@@ -67351,7 +67351,7 @@ F	2	870	0	1	score 2
 F	2	870	0	1	score 3
 F	2	870	0	1	score 4
 F	2	870	0	7beafbd0	effects (4)
-F	2	870	0	7532ab39	objects 0 (4)
+F	2	870	0	ce146727	objects 0 (4)
 F	2	870	0	10dd1f73	objects 1 (4)
 F	2	870	0	9dce13f5	objects 2 (0)
 F	2	870	0	def78dd4	platforms
@@ -67446,7 +67446,7 @@ F	2	880	0	1	score 2
 F	2	880	0	1	score 3
 F	2	880	0	2	score 4
 F	2	880	0	7beafbd0	effects (4)
-F	2	880	0	df19de58	objects 0 (4)
+F	2	880	0	6deeb2de	objects 0 (4)
 F	2	880	0	3f370eec	objects 1 (4)
 F	2	880	0	9dce13f5	objects 2 (0)
 F	2	880	0	2da6ff65	platforms
@@ -67541,7 +67541,7 @@ F	2	890	0	1	score 2
 F	2	890	0	2	score 3
 F	2	890	0	2	score 4
 F	2	890	0	7beafbd0	effects (4)
-F	2	890	0	b1a70736	objects 0 (4)
+F	2	890	0	e3fa1398	objects 0 (4)
 F	2	890	0	93f8ea58	objects 1 (4)
 F	2	890	0	9dce13f5	objects 2 (0)
 F	2	890	0	72d3425f	platforms
@@ -67636,7 +67636,7 @@ F	2	900	0	1	score 2
 F	2	900	0	2	score 3
 F	2	900	0	2	score 4
 F	2	900	0	7beafbd0	effects (4)
-F	2	900	0	b1a70736	objects 0 (4)
+F	2	900	0	e3fa1398	objects 0 (4)
 F	2	900	0	193f9d3	objects 1 (4)
 F	2	900	0	9dce13f5	objects 2 (0)
 F	2	900	0	8ebf6739	platforms
@@ -67731,7 +67731,7 @@ F	2	910	0	1	score 2
 F	2	910	0	2	score 3
 F	2	910	0	2	score 4
 F	2	910	0	7beafbd0	effects (4)
-F	2	910	0	b1a70736	objects 0 (4)
+F	2	910	0	e3fa1398	objects 0 (4)
 F	2	910	0	72b394c0	objects 1 (5)
 F	2	910	0	9dce13f5	objects 2 (0)
 F	2	910	0	8efaa38b	platforms
@@ -67826,7 +67826,7 @@ F	2	920	0	1	score 2
 F	2	920	0	2	score 3
 F	2	920	0	2	score 4
 F	2	920	0	7beafbd0	effects (4)
-F	2	920	0	b1a70736	objects 0 (4)
+F	2	920	0	e3fa1398	objects 0 (4)
 F	2	920	0	cb1fe759	objects 1 (5)
 F	2	920	0	9dce13f5	objects 2 (0)
 F	2	920	0	a0a904fa	platforms
@@ -67921,7 +67921,7 @@ F	2	930	0	1	score 2
 F	2	930	0	2	score 3
 F	2	930	0	2	score 4
 F	2	930	0	7beafbd0	effects (4)
-F	2	930	0	b1a70736	objects 0 (4)
+F	2	930	0	e3fa1398	objects 0 (4)
 F	2	930	0	adc7e761	objects 1 (5)
 F	2	930	0	9dce13f5	objects 2 (0)
 F	2	930	0	34815a04	platforms
@@ -68016,7 +68016,7 @@ F	2	940	0	1	score 2
 F	2	940	0	2	score 3
 F	2	940	0	2	score 4
 F	2	940	0	7beafbd0	effects (4)
-F	2	940	0	b1a70736	objects 0 (4)
+F	2	940	0	e3fa1398	objects 0 (4)
 F	2	940	0	812fb770	objects 1 (5)
 F	2	940	0	9dce13f5	objects 2 (0)
 F	2	940	0	4294e7ef	platforms
@@ -68111,7 +68111,7 @@ F	2	950	0	1	score 2
 F	2	950	0	2	score 3
 F	2	950	0	2	score 4
 F	2	950	0	7beafbd0	effects (4)
-F	2	950	0	b1a70736	objects 0 (4)
+F	2	950	0	e3fa1398	objects 0 (4)
 F	2	950	0	8d0e4e07	objects 1 (5)
 F	2	950	0	9dce13f5	objects 2 (0)
 F	2	950	0	163b5f60	platforms
@@ -68206,7 +68206,7 @@ F	2	960	0	1	score 2
 F	2	960	0	2	score 3
 F	2	960	0	2	score 4
 F	2	960	0	7beafbd0	effects (4)
-F	2	960	0	b1a70736	objects 0 (4)
+F	2	960	0	e3fa1398	objects 0 (4)
 F	2	960	0	bc3b1561	objects 1 (5)
 F	2	960	0	9dce13f5	objects 2 (0)
 F	2	960	0	9f98409	platforms
@@ -68301,7 +68301,7 @@ F	2	970	0	1	score 2
 F	2	970	0	2	score 3
 F	2	970	0	2	score 4
 F	2	970	0	7beafbd0	effects (4)
-F	2	970	0	b1a70736	objects 0 (4)
+F	2	970	0	e3fa1398	objects 0 (4)
 F	2	970	0	5da23aba	objects 1 (5)
 F	2	970	0	9dce13f5	objects 2 (0)
 F	2	970	0	b8b86d38	platforms
@@ -68396,7 +68396,7 @@ F	2	980	0	1	score 2
 F	2	980	0	2	score 3
 F	2	980	0	2	score 4
 F	2	980	0	7beafbd0	effects (4)
-F	2	980	0	b1a70736	objects 0 (4)
+F	2	980	0	e3fa1398	objects 0 (4)
 F	2	980	0	c6968fae	objects 1 (5)
 F	2	980	0	9dce13f5	objects 2 (0)
 F	2	980	0	e9dc840b	platforms
@@ -68491,7 +68491,7 @@ F	2	990	0	1	score 2
 F	2	990	0	2	score 3
 F	2	990	0	2	score 4
 F	2	990	0	7beafbd0	effects (4)
-F	2	990	0	b1a70736	objects 0 (4)
+F	2	990	0	e3fa1398	objects 0 (4)
 F	2	990	0	b60b785d	objects 1 (5)
 F	2	990	0	9dce13f5	objects 2 (0)
 F	2	990	0	a81999e4	platforms
@@ -68586,7 +68586,7 @@ F	2	1000	0	1	score 2
 F	2	1000	0	2	score 3
 F	2	1000	0	2	score 4
 F	2	1000	0	7beafbd0	effects (4)
-F	2	1000	0	b1a70736	objects 0 (4)
+F	2	1000	0	e3fa1398	objects 0 (4)
 F	2	1000	0	4644c420	objects 1 (5)
 F	2	1000	0	9dce13f5	objects 2 (0)
 F	2	1000	0	cc9986f0	platforms
@@ -68681,7 +68681,7 @@ F	2	1010	0	2	score 2
 F	2	1010	0	2	score 3
 F	2	1010	0	2	score 4
 F	2	1010	0	7beafbd0	effects (4)
-F	2	1010	0	5033c544	objects 0 (4)
+F	2	1010	0	33fa1352	objects 0 (4)
 F	2	1010	0	1389812f	objects 1 (5)
 F	2	1010	0	9dce13f5	objects 2 (0)
 F	2	1010	0	58457e85	platforms
@@ -68776,7 +68776,7 @@ F	2	1020	0	2	score 2
 F	2	1020	0	2	score 3
 F	2	1020	0	2	score 4
 F	2	1020	0	7beafbd0	effects (4)
-F	2	1020	0	5033c544	objects 0 (4)
+F	2	1020	0	33fa1352	objects 0 (4)
 F	2	1020	0	3b482953	objects 1 (5)
 F	2	1020	0	9dce13f5	objects 2 (0)
 F	2	1020	0	fb274c60	platforms
@@ -68871,7 +68871,7 @@ F	2	1030	0	2	score 2
 F	2	1030	0	2	score 3
 F	2	1030	0	2	score 4
 F	2	1030	0	7beafbd0	effects (4)
-F	2	1030	0	5033c544	objects 0 (4)
+F	2	1030	0	33fa1352	objects 0 (4)
 F	2	1030	0	41e63851	objects 1 (5)
 F	2	1030	0	9dce13f5	objects 2 (0)
 F	2	1030	0	228def6e	platforms
@@ -68966,7 +68966,7 @@ F	2	1040	0	2	score 2
 F	2	1040	0	2	score 3
 F	2	1040	0	2	score 4
 F	2	1040	0	7beafbd0	effects (4)
-F	2	1040	0	5033c544	objects 0 (4)
+F	2	1040	0	33fa1352	objects 0 (4)
 F	2	1040	0	16299d02	objects 1 (5)
 F	2	1040	0	9dce13f5	objects 2 (0)
 F	2	1040	0	34f024e4	platforms
@@ -69061,7 +69061,7 @@ F	2	1050	0	2	score 2
 F	2	1050	0	2	score 3
 F	2	1050	0	2	score 4
 F	2	1050	0	7beafbd0	effects (4)
-F	2	1050	0	5033c544	objects 0 (4)
+F	2	1050	0	33fa1352	objects 0 (4)
 F	2	1050	0	69f8a756	objects 1 (5)
 F	2	1050	0	9dce13f5	objects 2 (0)
 F	2	1050	0	88e77804	platforms
@@ -69156,7 +69156,7 @@ F	2	1060	0	2	score 2
 F	2	1060	0	2	score 3
 F	2	1060	0	2	score 4
 F	2	1060	0	7beafbd0	effects (4)
-F	2	1060	0	5033c544	objects 0 (4)
+F	2	1060	0	33fa1352	objects 0 (4)
 F	2	1060	0	a9c8a2f8	objects 1 (4)
 F	2	1060	0	b966d6bf	objects 2 (1)
 F	2	1060	0	c7dc0426	platforms
@@ -69251,7 +69251,7 @@ F	2	1070	0	2	score 2
 F	2	1070	0	2	score 3
 F	2	1070	0	2	score 4
 F	2	1070	0	7beafbd0	effects (4)
-F	2	1070	0	5033c544	objects 0 (4)
+F	2	1070	0	33fa1352	objects 0 (4)
 F	2	1070	0	95cdf4a7	objects 1 (4)
 F	2	1070	0	b966d6bf	objects 2 (1)
 F	2	1070	0	9c3f6833	platforms
@@ -69346,7 +69346,7 @@ F	2	1080	0	2	score 2
 F	2	1080	0	2	score 3
 F	2	1080	0	2	score 4
 F	2	1080	0	7beafbd0	effects (4)
-F	2	1080	0	5033c544	objects 0 (4)
+F	2	1080	0	33fa1352	objects 0 (4)
 F	2	1080	0	95cdf4a7	objects 1 (4)
 F	2	1080	0	b966d6bf	objects 2 (1)
 F	2	1080	0	c586c794	platforms
@@ -69441,7 +69441,7 @@ F	2	1090	0	2	score 2
 F	2	1090	0	2	score 3
 F	2	1090	0	2	score 4
 F	2	1090	0	7beafbd0	effects (4)
-F	2	1090	0	5033c544	objects 0 (4)
+F	2	1090	0	33fa1352	objects 0 (4)
 F	2	1090	0	95cdf4a7	objects 1 (4)
 F	2	1090	0	b966d6bf	objects 2 (1)
 F	2	1090	0	c90f9a7e	platforms
@@ -69536,7 +69536,7 @@ F	2	1100	0	2	score 2
 F	2	1100	0	2	score 3
 F	2	1100	0	2	score 4
 F	2	1100	0	7beafbd0	effects (4)
-F	2	1100	0	5033c544	objects 0 (4)
+F	2	1100	0	33fa1352	objects 0 (4)
 F	2	1100	0	95cdf4a7	objects 1 (4)
 F	2	1100	0	b966d6bf	objects 2 (1)
 F	2	1100	0	66cfb6b9	platforms
@@ -69631,7 +69631,7 @@ F	2	1110	0	2	score 2
 F	2	1110	0	2	score 3
 F	2	1110	0	2	score 4
 F	2	1110	0	7beafbd0	effects (4)
-F	2	1110	0	5033c544	objects 0 (4)
+F	2	1110	0	33fa1352	objects 0 (4)
 F	2	1110	0	95cdf4a7	objects 1 (4)
 F	2	1110	0	9dce13f5	objects 2 (0)
 F	2	1110	0	2baa0371	platforms
@@ -69726,7 +69726,7 @@ F	2	1120	0	2	score 2
 F	2	1120	0	2	score 3
 F	2	1120	0	2	score 4
 F	2	1120	0	7beafbd0	effects (4)
-F	2	1120	0	5033c544	objects 0 (4)
+F	2	1120	0	33fa1352	objects 0 (4)
 F	2	1120	0	95cdf4a7	objects 1 (4)
 F	2	1120	0	9dce13f5	objects 2 (0)
 F	2	1120	0	c80528d8	platforms
@@ -69821,7 +69821,7 @@ F	2	1130	0	2	score 2
 F	2	1130	0	2	score 3
 F	2	1130	0	2	score 4
 F	2	1130	0	7beafbd0	effects (4)
-F	2	1130	0	5033c544	objects 0 (4)
+F	2	1130	0	33fa1352	objects 0 (4)
 F	2	1130	0	95cdf4a7	objects 1 (4)
 F	2	1130	0	9dce13f5	objects 2 (0)
 F	2	1130	0	197f443b	platforms
@@ -69916,7 +69916,7 @@ F	2	1140	0	2	score 2
 F	2	1140	0	2	score 3
 F	2	1140	0	2	score 4
 F	2	1140	0	7beafbd0	effects (4)
-F	2	1140	0	5033c544	objects 0 (4)
+F	2	1140	0	33fa1352	objects 0 (4)
 F	2	1140	0	95cdf4a7	objects 1 (4)
 F	2	1140	0	9dce13f5	objects 2 (0)
 F	2	1140	0	66744248	platforms
@@ -70011,7 +70011,7 @@ F	2	1150	0	2	score 2
 F	2	1150	0	2	score 3
 F	2	1150	0	2	score 4
 F	2	1150	0	7beafbd0	effects (4)
-F	2	1150	0	5033c544	objects 0 (4)
+F	2	1150	0	33fa1352	objects 0 (4)
 F	2	1150	0	95cdf4a7	objects 1 (4)
 F	2	1150	0	9dce13f5	objects 2 (0)
 F	2	1150	0	e902d054	platforms
@@ -70106,7 +70106,7 @@ F	2	1160	0	2	score 2
 F	2	1160	0	2	score 3
 F	2	1160	0	2	score 4
 F	2	1160	0	7beafbd0	effects (4)
-F	2	1160	0	5033c544	objects 0 (4)
+F	2	1160	0	33fa1352	objects 0 (4)
 F	2	1160	0	d42e3fa8	objects 1 (4)
 F	2	1160	0	9dce13f5	objects 2 (0)
 F	2	1160	0	d2417b9d	platforms
@@ -70201,7 +70201,7 @@ F	2	1170	0	2	score 2
 F	2	1170	0	2	score 3
 F	2	1170	0	2	score 4
 F	2	1170	0	7beafbd0	effects (4)
-F	2	1170	0	5033c544	objects 0 (4)
+F	2	1170	0	33fa1352	objects 0 (4)
 F	2	1170	0	4b170102	objects 1 (4)
 F	2	1170	0	9dce13f5	objects 2 (0)
 F	2	1170	0	135dbd2c	platforms
@@ -70296,7 +70296,7 @@ F	2	1180	0	2	score 2
 F	2	1180	0	2	score 3
 F	2	1180	0	2	score 4
 F	2	1180	0	7beafbd0	effects (4)
-F	2	1180	0	5033c544	objects 0 (4)
+F	2	1180	0	33fa1352	objects 0 (4)
 F	2	1180	0	2ac8fe2	objects 1 (4)
 F	2	1180	0	9dce13f5	objects 2 (0)
 F	2	1180	0	817287f	platforms
@@ -70391,7 +70391,7 @@ F	2	1190	0	2	score 2
 F	2	1190	0	2	score 3
 F	2	1190	0	2	score 4
 F	2	1190	0	7beafbd0	effects (4)
-F	2	1190	0	5033c544	objects 0 (4)
+F	2	1190	0	33fa1352	objects 0 (4)
 F	2	1190	0	ab525853	objects 1 (4)
 F	2	1190	0	9dce13f5	objects 2 (0)
 F	2	1190	0	314d99c1	platforms
@@ -70488,7 +70488,7 @@ F	3	0	0	0	score 4
 F	3	0	0	88efa279	effects (9)
 F	3	0	0	9dce13f5	objects 0 (0)
 F	3	0	0	9dce13f5	objects 1 (0)
-F	3	0	0	2225f078	objects 2 (4)
+F	3	0	0	d366e06b	objects 2 (4)
 F	3	0	0	d21880e5	platforms
 F	3	0	0	1bd34341	blocks
 F	3	10	0	83d149d4	random numbers
@@ -70583,7 +70583,7 @@ F	3	10	0	0	score 4
 F	3	10	0	88efa279	effects (9)
 F	3	10	0	9dce13f5	objects 0 (0)
 F	3	10	0	9dce13f5	objects 1 (0)
-F	3	10	0	2225f078	objects 2 (4)
+F	3	10	0	d366e06b	objects 2 (4)
 F	3	10	0	d21880e5	platforms
 F	3	10	0	1bd34341	blocks
 F	3	20	0	83d149d4	random numbers
@@ -70678,7 +70678,7 @@ F	3	20	0	0	score 4
 F	3	20	0	88efa279	effects (9)
 F	3	20	0	9dce13f5	objects 0 (0)
 F	3	20	0	9dce13f5	objects 1 (0)
-F	3	20	0	2225f078	objects 2 (4)
+F	3	20	0	d366e06b	objects 2 (4)
 F	3	20	0	d21880e5	platforms
 F	3	20	0	1bd34341	blocks
 F	3	30	0	83d149d4	random numbers
@@ -70773,7 +70773,7 @@ F	3	30	0	0	score 4
 F	3	30	0	88efa279	effects (9)
 F	3	30	0	9dce13f5	objects 0 (0)
 F	3	30	0	9dce13f5	objects 1 (0)
-F	3	30	0	2225f078	objects 2 (4)
+F	3	30	0	d366e06b	objects 2 (4)
 F	3	30	0	d21880e5	platforms
 F	3	30	0	1bd34341	blocks
 F	3	40	0	83d149d4	random numbers
@@ -70868,7 +70868,7 @@ F	3	40	0	0	score 4
 F	3	40	0	88efa279	effects (9)
 F	3	40	0	9dce13f5	objects 0 (0)
 F	3	40	0	9dce13f5	objects 1 (0)
-F	3	40	0	716457d2	objects 2 (4)
+F	3	40	0	f276aec1	objects 2 (4)
 F	3	40	0	6f68e92e	platforms
 F	3	40	0	1bd34341	blocks
 F	3	50	0	83d149d4	random numbers
@@ -71058,7 +71058,7 @@ F	3	60	0	0	score 4
 F	3	60	0	88efa279	effects (9)
 F	3	60	0	9dce13f5	objects 0 (0)
 F	3	60	0	9dce13f5	objects 1 (0)
-F	3	60	0	1ca187b6	objects 2 (4)
+F	3	60	0	13ed5d2f	objects 2 (4)
 F	3	60	0	5e62e488	platforms
 F	3	60	0	1bd34341	blocks
 F	3	70	0	83d149d4	random numbers
@@ -71153,7 +71153,7 @@ F	3	70	0	0	score 4
 F	3	70	0	88efa279	effects (9)
 F	3	70	0	9dce13f5	objects 0 (0)
 F	3	70	0	9dce13f5	objects 1 (0)
-F	3	70	0	14fb4804	objects 2 (4)
+F	3	70	0	77e823df	objects 2 (4)
 F	3	70	0	75a4a374	platforms
 F	3	70	0	1bd34341	blocks
 F	3	80	0	83d149d4	random numbers
@@ -71248,7 +71248,7 @@ F	3	80	0	0	score 4
 F	3	80	0	88efa279	effects (9)
 F	3	80	0	9dce13f5	objects 0 (0)
 F	3	80	0	9dce13f5	objects 1 (0)
-F	3	80	0	81b04919	objects 2 (4)
+F	3	80	0	4d33e96e	objects 2 (4)
 F	3	80	0	15fd7dad	platforms
 F	3	80	0	1bd34341	blocks
 F	3	90	0	83d149d4	random numbers
@@ -71343,7 +71343,7 @@ F	3	90	0	0	score 4
 F	3	90	0	88efa279	effects (9)
 F	3	90	0	9dce13f5	objects 0 (0)
 F	3	90	0	9dce13f5	objects 1 (0)
-F	3	90	0	3251ed28	objects 2 (4)
+F	3	90	0	3d5dd772	objects 2 (4)
 F	3	90	0	b5054cf5	platforms
 F	3	90	0	1bd34341	blocks
 F	3	100	0	83d149d4	random numbers
@@ -71533,7 +71533,7 @@ F	3	110	0	0	score 4
 F	3	110	0	88efa279	effects (9)
 F	3	110	0	9dce13f5	objects 0 (0)
 F	3	110	0	9dce13f5	objects 1 (0)
-F	3	110	0	e99670a2	objects 2 (4)
+F	3	110	0	14f2a81	objects 2 (4)
 F	3	110	0	4e3d935e	platforms
 F	3	110	0	1bd34341	blocks
 F	3	120	0	83d149d4	random numbers
@@ -71628,7 +71628,7 @@ F	3	120	0	0	score 4
 F	3	120	0	88efa279	effects (9)
 F	3	120	0	9dce13f5	objects 0 (0)
 F	3	120	0	9dce13f5	objects 1 (0)
-F	3	120	0	d7e4ddcd	objects 2 (4)
+F	3	120	0	b2434f0d	objects 2 (4)
 F	3	120	0	761b7086	platforms
 F	3	120	0	1bd34341	blocks
 F	3	130	0	83d149d4	random numbers
@@ -71723,7 +71723,7 @@ F	3	130	0	0	score 4
 F	3	130	0	88efa279	effects (9)
 F	3	130	0	9dce13f5	objects 0 (0)
 F	3	130	0	9dce13f5	objects 1 (0)
-F	3	130	0	51bda70e	objects 2 (4)
+F	3	130	0	dc1105a6	objects 2 (4)
 F	3	130	0	a1fb1d17	platforms
 F	3	130	0	1bd34341	blocks
 F	3	140	0	f45be2f9	random numbers
@@ -71818,7 +71818,7 @@ F	3	140	0	0	score 4
 F	3	140	0	88efa279	effects (9)
 F	3	140	0	9dce13f5	objects 0 (0)
 F	3	140	0	9dce13f5	objects 1 (0)
-F	3	140	0	f8647c99	objects 2 (4)
+F	3	140	0	7215a410	objects 2 (4)
 F	3	140	0	b1de87d3	platforms
 F	3	140	0	1bd34341	blocks
 F	3	150	0	e7ee170b	random numbers
@@ -71913,7 +71913,7 @@ F	3	150	0	0	score 4
 F	3	150	0	88efa279	effects (9)
 F	3	150	0	9dce13f5	objects 0 (0)
 F	3	150	0	9dce13f5	objects 1 (0)
-F	3	150	0	4980e633	objects 2 (4)
+F	3	150	0	2a0e0e6	objects 2 (4)
 F	3	150	0	30ea40c8	platforms
 F	3	150	0	1bd34341	blocks
 F	3	160	0	72dd463b	random numbers
@@ -72008,7 +72008,7 @@ F	3	160	0	0	score 4
 F	3	160	0	88efa279	effects (9)
 F	3	160	0	9dce13f5	objects 0 (0)
 F	3	160	0	9dce13f5	objects 1 (0)
-F	3	160	0	d2c011c1	objects 2 (4)
+F	3	160	0	ef4f7fb3	objects 2 (4)
 F	3	160	0	a3715da7	platforms
 F	3	160	0	1bd34341	blocks
 F	3	170	0	366d670	random numbers
@@ -72103,7 +72103,7 @@ F	3	170	0	0	score 4
 F	3	170	0	88efa279	effects (9)
 F	3	170	0	9dce13f5	objects 0 (0)
 F	3	170	0	9dce13f5	objects 1 (0)
-F	3	170	0	890d567c	objects 2 (4)
+F	3	170	0	1e4c135e	objects 2 (4)
 F	3	170	0	c326371b	platforms
 F	3	170	0	1bd34341	blocks
 F	3	180	0	366d670	random numbers
@@ -72198,7 +72198,7 @@ F	3	180	0	0	score 4
 F	3	180	0	88efa279	effects (9)
 F	3	180	0	9dce13f5	objects 0 (0)
 F	3	180	0	9dce13f5	objects 1 (0)
-F	3	180	0	deeaad17	objects 2 (4)
+F	3	180	0	e41e292a	objects 2 (4)
 F	3	180	0	2d8cca5a	platforms
 F	3	180	0	1bd34341	blocks
 F	3	190	0	366d670	random numbers
@@ -72293,7 +72293,7 @@ F	3	190	0	0	score 4
 F	3	190	0	88efa279	effects (9)
 F	3	190	0	9dce13f5	objects 0 (0)
 F	3	190	0	9dce13f5	objects 1 (0)
-F	3	190	0	2e7e18c3	objects 2 (4)
+F	3	190	0	6be686be	objects 2 (4)
 F	3	190	0	5c52b462	platforms
 F	3	190	0	1bd34341	blocks
 F	3	200	0	366d670	random numbers
@@ -72388,7 +72388,7 @@ F	3	200	0	0	score 4
 F	3	200	0	88efa279	effects (9)
 F	3	200	0	9dce13f5	objects 0 (0)
 F	3	200	0	9dce13f5	objects 1 (0)
-F	3	200	0	ad65223d	objects 2 (4)
+F	3	200	0	87dac874	objects 2 (4)
 F	3	200	0	132b23a1	platforms
 F	3	200	0	1bd34341	blocks
 F	3	210	0	366d670	random numbers
@@ -72483,7 +72483,7 @@ F	3	210	0	0	score 4
 F	3	210	0	88efa279	effects (9)
 F	3	210	0	9dce13f5	objects 0 (0)
 F	3	210	0	9dce13f5	objects 1 (0)
-F	3	210	0	f8520d13	objects 2 (4)
+F	3	210	0	9475e432	objects 2 (4)
 F	3	210	0	4ed6dcd1	platforms
 F	3	210	0	1bd34341	blocks
 F	3	220	0	119a2ddb	random numbers
@@ -72673,7 +72673,7 @@ F	3	230	0	0	score 4
 F	3	230	0	8407a3ce	effects (9)
 F	3	230	0	9dce13f5	objects 0 (0)
 F	3	230	0	9dce13f5	objects 1 (0)
-F	3	230	0	3230a3d8	objects 2 (4)
+F	3	230	0	74ff7199	objects 2 (4)
 F	3	230	0	ea0ca638	platforms
 F	3	230	0	1bd34341	blocks
 F	3	240	0	119a2ddb	random numbers
@@ -72768,7 +72768,7 @@ F	3	240	0	0	score 4
 F	3	240	0	8407a3ce	effects (9)
 F	3	240	0	9dce13f5	objects 0 (0)
 F	3	240	0	9dce13f5	objects 1 (0)
-F	3	240	0	dc88c138	objects 2 (4)
+F	3	240	0	e83e29ff	objects 2 (4)
 F	3	240	0	4c0bb804	platforms
 F	3	240	0	1bd34341	blocks
 F	3	250	0	1dd8da1f	random numbers
@@ -72958,7 +72958,7 @@ F	3	260	0	0	score 4
 F	3	260	0	8407a3ce	effects (9)
 F	3	260	0	9dce13f5	objects 0 (0)
 F	3	260	0	9dce13f5	objects 1 (0)
-F	3	260	0	803f7b18	objects 2 (4)
+F	3	260	0	6a308697	objects 2 (4)
 F	3	260	0	a54c93b2	platforms
 F	3	260	0	1bd34341	blocks
 F	3	270	0	75a7a286	random numbers
@@ -73053,7 +73053,7 @@ F	3	270	0	0	score 4
 F	3	270	0	8407a3ce	effects (9)
 F	3	270	0	9dce13f5	objects 0 (0)
 F	3	270	0	9dce13f5	objects 1 (0)
-F	3	270	0	48fd628b	objects 2 (4)
+F	3	270	0	4abcae0d	objects 2 (4)
 F	3	270	0	ef5b558e	platforms
 F	3	270	0	1bd34341	blocks
 F	3	280	0	ae27260a	random numbers
@@ -73148,7 +73148,7 @@ F	3	280	0	0	score 4
 F	3	280	0	1403e938	effects (9)
 F	3	280	0	9dce13f5	objects 0 (0)
 F	3	280	0	9dce13f5	objects 1 (0)
-F	3	280	0	690b9bdd	objects 2 (4)
+F	3	280	0	c437bdac	objects 2 (4)
 F	3	280	0	c94e6f4e	platforms
 F	3	280	0	1bd34341	blocks
 F	3	290	0	c02ba583	random numbers
@@ -73243,7 +73243,7 @@ F	3	290	0	0	score 4
 F	3	290	0	cac8f857	effects (9)
 F	3	290	0	88fe62b3	objects 0 (1)
 F	3	290	0	9dce13f5	objects 1 (0)
-F	3	290	0	606f3a14	objects 2 (4)
+F	3	290	0	d445ea69	objects 2 (4)
 F	3	290	0	fd2c8e2d	platforms
 F	3	290	0	1bd34341	blocks
 F	3	300	0	c02ba583	random numbers
@@ -73338,7 +73338,7 @@ F	3	300	0	0	score 4
 F	3	300	0	cac8f857	effects (9)
 F	3	300	0	3e549d57	objects 0 (1)
 F	3	300	0	9dce13f5	objects 1 (0)
-F	3	300	0	d4f86538	objects 2 (4)
+F	3	300	0	8674d0ba	objects 2 (4)
 F	3	300	0	85673f98	platforms
 F	3	300	0	1bd34341	blocks
 F	3	310	0	c02ba583	random numbers
@@ -73433,7 +73433,7 @@ F	3	310	0	0	score 4
 F	3	310	0	cac8f857	effects (9)
 F	3	310	0	3e549d57	objects 0 (1)
 F	3	310	0	9dce13f5	objects 1 (0)
-F	3	310	0	1283ea15	objects 2 (4)
+F	3	310	0	a0c9d6c	objects 2 (4)
 F	3	310	0	3330d239	platforms
 F	3	310	0	1bd34341	blocks
 F	3	320	0	c02ba583	random numbers
@@ -73528,7 +73528,7 @@ F	3	320	0	0	score 4
 F	3	320	0	cac8f857	effects (9)
 F	3	320	0	3e549d57	objects 0 (1)
 F	3	320	0	9dce13f5	objects 1 (0)
-F	3	320	0	164e8bc1	objects 2 (4)
+F	3	320	0	6ba2fa45	objects 2 (4)
 F	3	320	0	c8187465	platforms
 F	3	320	0	1bd34341	blocks
 F	3	330	0	3c93b40	random numbers
@@ -73623,7 +73623,7 @@ F	3	330	0	0	score 4
 F	3	330	0	cac8f857	effects (9)
 F	3	330	0	3e549d57	objects 0 (1)
 F	3	330	0	9dce13f5	objects 1 (0)
-F	3	330	0	c4e5505f	objects 2 (4)
+F	3	330	0	95370934	objects 2 (4)
 F	3	330	0	86a67af2	platforms
 F	3	330	0	1bd34341	blocks
 F	3	340	0	3c93b40	random numbers
@@ -73813,7 +73813,7 @@ F	3	350	0	0	score 4
 F	3	350	0	cac8f857	effects (9)
 F	3	350	0	9dce13f5	objects 0 (0)
 F	3	350	0	9dce13f5	objects 1 (0)
-F	3	350	0	f9f399de	objects 2 (4)
+F	3	350	0	ccc7b5a8	objects 2 (4)
 F	3	350	0	37a0aeb8	platforms
 F	3	350	0	1bd34341	blocks
 F	3	360	0	2480db64	random numbers
@@ -73908,7 +73908,7 @@ F	3	360	0	0	score 4
 F	3	360	0	cac8f857	effects (9)
 F	3	360	0	9dce13f5	objects 0 (0)
 F	3	360	0	9dce13f5	objects 1 (0)
-F	3	360	0	9864309b	objects 2 (4)
+F	3	360	0	344b5f9	objects 2 (4)
 F	3	360	0	6c24b533	platforms
 F	3	360	0	1bd34341	blocks
 F	3	370	0	2480db64	random numbers
@@ -74003,7 +74003,7 @@ F	3	370	0	0	score 4
 F	3	370	0	cac8f857	effects (9)
 F	3	370	0	9dce13f5	objects 0 (0)
 F	3	370	0	9dce13f5	objects 1 (0)
-F	3	370	0	eaa1365a	objects 2 (4)
+F	3	370	0	4ec109eb	objects 2 (4)
 F	3	370	0	ba2de5d1	platforms
 F	3	370	0	1bd34341	blocks
 F	3	380	0	ea2abc04	random numbers
@@ -74098,7 +74098,7 @@ F	3	380	0	0	score 4
 F	3	380	0	cac8f857	effects (9)
 F	3	380	0	9dce13f5	objects 0 (0)
 F	3	380	0	9dce13f5	objects 1 (0)
-F	3	380	0	52c67e2d	objects 2 (4)
+F	3	380	0	b3438a6a	objects 2 (4)
 F	3	380	0	f673a7e8	platforms
 F	3	380	0	1bd34341	blocks
 F	3	390	0	ea2abc04	random numbers
@@ -74193,7 +74193,7 @@ F	3	390	0	0	score 4
 F	3	390	0	cac8f857	effects (9)
 F	3	390	0	9dce13f5	objects 0 (0)
 F	3	390	0	9dce13f5	objects 1 (0)
-F	3	390	0	6b7c55ee	objects 2 (4)
+F	3	390	0	14a68fdd	objects 2 (4)
 F	3	390	0	373b95e8	platforms
 F	3	390	0	1bd34341	blocks
 F	3	400	0	ea2abc04	random numbers
@@ -74288,7 +74288,7 @@ F	3	400	0	0	score 4
 F	3	400	0	69ee3e1d	effects (8)
 F	3	400	0	9dce13f5	objects 0 (0)
 F	3	400	0	e2432bc3	objects 1 (1)
-F	3	400	0	e563e3c5	objects 2 (4)
+F	3	400	0	621759e6	objects 2 (4)
 F	3	400	0	8658a03	platforms
 F	3	400	0	def0c838	blocks
 F	3	410	0	419fc79b	random numbers
@@ -74383,7 +74383,7 @@ F	3	410	0	0	score 4
 F	3	410	0	69ee3e1d	effects (8)
 F	3	410	0	9dce13f5	objects 0 (0)
 F	3	410	0	2f22c99	objects 1 (1)
-F	3	410	0	17fb455c	objects 2 (4)
+F	3	410	0	84a1d085	objects 2 (4)
 F	3	410	0	3a4023eb	platforms
 F	3	410	0	def0c838	blocks
 F	3	420	0	419fc79b	random numbers
@@ -74478,7 +74478,7 @@ F	3	420	0	0	score 4
 F	3	420	0	69ee3e1d	effects (8)
 F	3	420	0	9dce13f5	objects 0 (0)
 F	3	420	0	703ed807	objects 1 (1)
-F	3	420	0	50f0197c	objects 2 (4)
+F	3	420	0	f72241ce	objects 2 (4)
 F	3	420	0	aedcd64a	platforms
 F	3	420	0	def0c838	blocks
 F	3	430	0	419fc79b	random numbers
@@ -74573,7 +74573,7 @@ F	3	430	0	0	score 4
 F	3	430	0	69ee3e1d	effects (8)
 F	3	430	0	9dce13f5	objects 0 (0)
 F	3	430	0	6b9b3f54	objects 1 (1)
-F	3	430	0	37f255e9	objects 2 (4)
+F	3	430	0	8ee40a30	objects 2 (4)
 F	3	430	0	552362b	platforms
 F	3	430	0	def0c838	blocks
 F	3	440	0	419fc79b	random numbers
@@ -74668,7 +74668,7 @@ F	3	440	0	0	score 4
 F	3	440	0	17655d33	effects (8)
 F	3	440	0	9dce13f5	objects 0 (0)
 F	3	440	0	9dce13f5	objects 1 (0)
-F	3	440	0	d64a9be4	objects 2 (4)
+F	3	440	0	e7cbd566	objects 2 (4)
 F	3	440	0	32b07a67	platforms
 F	3	440	0	def0c838	blocks
 F	3	450	0	ff5db3f3	random numbers
@@ -74763,7 +74763,7 @@ F	3	450	0	0	score 4
 F	3	450	0	129de896	effects (8)
 F	3	450	0	513a19a6	objects 0 (1)
 F	3	450	0	9dce13f5	objects 1 (0)
-F	3	450	0	64fffa68	objects 2 (4)
+F	3	450	0	53607419	objects 2 (4)
 F	3	450	0	45a7c0e4	platforms
 F	3	450	0	def0c838	blocks
 F	3	460	0	ff5db3f3	random numbers
@@ -75048,7 +75048,7 @@ F	3	480	0	0	score 4
 F	3	480	0	c01b8a8b	effects (7)
 F	3	480	0	2b398cdf	objects 0 (1)
 F	3	480	0	ca8a00c0	objects 1 (1)
-F	3	480	0	cb3995b1	objects 2 (4)
+F	3	480	0	fd34ef8a	objects 2 (4)
 F	3	480	0	59b5ec0d	platforms
 F	3	480	0	bd45dacf	blocks
 F	3	490	0	745922a1	random numbers
@@ -75143,7 +75143,7 @@ F	3	490	0	0	score 4
 F	3	490	0	c01b8a8b	effects (7)
 F	3	490	0	8338cdfc	objects 0 (1)
 F	3	490	0	9dce13f5	objects 1 (0)
-F	3	490	0	7e1ffec9	objects 2 (4)
+F	3	490	0	6621b6ce	objects 2 (4)
 F	3	490	0	60fd27f5	platforms
 F	3	490	0	bd45dacf	blocks
 F	3	500	0	51f79fc4	random numbers
@@ -75333,7 +75333,7 @@ F	3	510	0	1	score 4
 F	3	510	0	c01b8a8b	effects (7)
 F	3	510	0	9dce13f5	objects 0 (0)
 F	3	510	0	9dce13f5	objects 1 (0)
-F	3	510	0	5974ea5a	objects 2 (4)
+F	3	510	0	3a22c24	objects 2 (4)
 F	3	510	0	9587846e	platforms
 F	3	510	0	bd45dacf	blocks
 F	3	520	0	dcde5cdb	random numbers
@@ -75428,7 +75428,7 @@ F	3	520	0	1	score 4
 F	3	520	0	c01b8a8b	effects (7)
 F	3	520	0	9dce13f5	objects 0 (0)
 F	3	520	0	9dce13f5	objects 1 (0)
-F	3	520	0	81a0b7d4	objects 2 (4)
+F	3	520	0	b3b92725	objects 2 (4)
 F	3	520	0	cc544fcd	platforms
 F	3	520	0	bd45dacf	blocks
 F	3	530	0	dcde5cdb	random numbers
@@ -75523,7 +75523,7 @@ F	3	530	0	1	score 4
 F	3	530	0	c01b8a8b	effects (7)
 F	3	530	0	9dce13f5	objects 0 (0)
 F	3	530	0	9dce13f5	objects 1 (0)
-F	3	530	0	902c7058	objects 2 (4)
+F	3	530	0	5d0b3452	objects 2 (4)
 F	3	530	0	bc2dcf64	platforms
 F	3	530	0	bd45dacf	blocks
 F	3	540	0	dcde5cdb	random numbers
@@ -75618,7 +75618,7 @@ F	3	540	0	1	score 4
 F	3	540	0	c01b8a8b	effects (7)
 F	3	540	0	9dce13f5	objects 0 (0)
 F	3	540	0	9dce13f5	objects 1 (0)
-F	3	540	0	99494789	objects 2 (4)
+F	3	540	0	f411e180	objects 2 (4)
 F	3	540	0	175ed6a8	platforms
 F	3	540	0	bd45dacf	blocks
 F	3	550	0	88dfc393	random numbers
@@ -75713,7 +75713,7 @@ F	3	550	0	1	score 4
 F	3	550	0	c01b8a8b	effects (7)
 F	3	550	0	9dce13f5	objects 0 (0)
 F	3	550	0	9dce13f5	objects 1 (0)
-F	3	550	0	58da245b	objects 2 (4)
+F	3	550	0	8b0a72b4	objects 2 (4)
 F	3	550	0	3a5bfbab	platforms
 F	3	550	0	bd45dacf	blocks
 F	3	560	0	babeede1	random numbers
@@ -75808,7 +75808,7 @@ F	3	560	0	1	score 4
 F	3	560	0	c01b8a8b	effects (7)
 F	3	560	0	9dce13f5	objects 0 (0)
 F	3	560	0	9dce13f5	objects 1 (0)
-F	3	560	0	81351ef4	objects 2 (4)
+F	3	560	0	9181236c	objects 2 (4)
 F	3	560	0	5ebf4ad7	platforms
 F	3	560	0	bd45dacf	blocks
 F	3	570	0	babeede1	random numbers
@@ -75998,7 +75998,7 @@ F	3	580	0	1	score 4
 F	3	580	0	c01b8a8b	effects (7)
 F	3	580	0	9dce13f5	objects 0 (0)
 F	3	580	0	9dce13f5	objects 1 (0)
-F	3	580	0	edae49f7	objects 2 (4)
+F	3	580	0	b3bc12b2	objects 2 (4)
 F	3	580	0	2f9e8e2	platforms
 F	3	580	0	bd45dacf	blocks
 F	3	590	0	babeede1	random numbers
@@ -76093,7 +76093,7 @@ F	3	590	0	1	score 4
 F	3	590	0	c01b8a8b	effects (7)
 F	3	590	0	9dce13f5	objects 0 (0)
 F	3	590	0	9dce13f5	objects 1 (0)
-F	3	590	0	c2326d51	objects 2 (4)
+F	3	590	0	1a4bbf20	objects 2 (4)
 F	3	590	0	63b10442	platforms
 F	3	590	0	bd45dacf	blocks
 F	3	600	0	babeede1	random numbers
@@ -76283,7 +76283,7 @@ F	3	610	0	1	score 4
 F	3	610	0	afb7589b	effects (5)
 F	3	610	0	9dce13f5	objects 0 (0)
 F	3	610	0	9fc95d79	objects 1 (2)
-F	3	610	0	35ff17b7	objects 2 (4)
+F	3	610	0	bec11d42	objects 2 (4)
 F	3	610	0	86fd4b48	platforms
 F	3	610	0	6c47f1b5	blocks
 F	3	620	0	babeede1	random numbers
@@ -76378,7 +76378,7 @@ F	3	620	0	1	score 4
 F	3	620	0	afb7589b	effects (5)
 F	3	620	0	9dce13f5	objects 0 (0)
 F	3	620	0	755b4379	objects 1 (2)
-F	3	620	0	c2226a7a	objects 2 (4)
+F	3	620	0	e20c8167	objects 2 (4)
 F	3	620	0	45bab9ed	platforms
 F	3	620	0	6c47f1b5	blocks
 F	3	630	0	babeede1	random numbers
@@ -76473,7 +76473,7 @@ F	3	630	0	1	score 4
 F	3	630	0	afb7589b	effects (5)
 F	3	630	0	9dce13f5	objects 0 (0)
 F	3	630	0	2ff9e4a6	objects 1 (2)
-F	3	630	0	8fe27dc0	objects 2 (4)
+F	3	630	0	1d4ca28f	objects 2 (4)
 F	3	630	0	c119a679	platforms
 F	3	630	0	6c47f1b5	blocks
 F	3	640	0	f2c02faf	random numbers
@@ -76568,7 +76568,7 @@ F	3	640	0	1	score 4
 F	3	640	0	afb7589b	effects (5)
 F	3	640	0	9dce13f5	objects 0 (0)
 F	3	640	0	cbcbb59d	objects 1 (2)
-F	3	640	0	ac86261d	objects 2 (4)
+F	3	640	0	327b9576	objects 2 (4)
 F	3	640	0	c9650a55	platforms
 F	3	640	0	6c47f1b5	blocks
 F	3	650	0	a3f12dde	random numbers
@@ -76663,7 +76663,7 @@ F	3	650	0	1	score 4
 F	3	650	0	afb7589b	effects (5)
 F	3	650	0	9dce13f5	objects 0 (0)
 F	3	650	0	d43f247b	objects 1 (2)
-F	3	650	0	574bbe90	objects 2 (4)
+F	3	650	0	b101abb	objects 2 (4)
 F	3	650	0	c157416	platforms
 F	3	650	0	6c47f1b5	blocks
 F	3	660	0	bdec057f	random numbers
@@ -76758,7 +76758,7 @@ F	3	660	0	1	score 4
 F	3	660	0	afb7589b	effects (5)
 F	3	660	0	9dce13f5	objects 0 (0)
 F	3	660	0	f94b6ca0	objects 1 (2)
-F	3	660	0	c4a83e3f	objects 2 (4)
+F	3	660	0	2e0b3d0	objects 2 (4)
 F	3	660	0	4f4ba4da	platforms
 F	3	660	0	6c47f1b5	blocks
 F	3	670	0	bdec057f	random numbers
@@ -76853,7 +76853,7 @@ F	3	670	0	1	score 4
 F	3	670	0	afb7589b	effects (5)
 F	3	670	0	9dce13f5	objects 0 (0)
 F	3	670	0	59f3d1c8	objects 1 (2)
-F	3	670	0	c621fea3	objects 2 (4)
+F	3	670	0	bfb71fdc	objects 2 (4)
 F	3	670	0	97f0868f	platforms
 F	3	670	0	6c47f1b5	blocks
 F	3	680	0	bdec057f	random numbers
@@ -77043,7 +77043,7 @@ F	3	690	0	1	score 4
 F	3	690	0	afb7589b	effects (5)
 F	3	690	0	9dce13f5	objects 0 (0)
 F	3	690	0	59f3d1c8	objects 1 (2)
-F	3	690	0	708f3379	objects 2 (4)
+F	3	690	0	92afb15a	objects 2 (4)
 F	3	690	0	9786a560	platforms
 F	3	690	0	6c47f1b5	blocks
 F	3	700	0	bdec057f	random numbers
@@ -77138,7 +77138,7 @@ F	3	700	0	1	score 4
 F	3	700	0	afb7589b	effects (5)
 F	3	700	0	9dce13f5	objects 0 (0)
 F	3	700	0	59f3d1c8	objects 1 (2)
-F	3	700	0	2794cb62	objects 2 (4)
+F	3	700	0	3c562e9d	objects 2 (4)
 F	3	700	0	ef59474b	platforms
 F	3	700	0	6c47f1b5	blocks
 F	3	710	0	b85c2208	random numbers
@@ -77328,7 +77328,7 @@ F	3	720	0	1	score 4
 F	3	720	0	afb7589b	effects (5)
 F	3	720	0	9dce13f5	objects 0 (0)
 F	3	720	0	59f3d1c8	objects 1 (2)
-F	3	720	0	7f50e707	objects 2 (4)
+F	3	720	0	12ed5963	objects 2 (4)
 F	3	720	0	ce48d8be	platforms
 F	3	720	0	6c47f1b5	blocks
 F	3	730	0	b85c2208	random numbers
@@ -77423,7 +77423,7 @@ F	3	730	0	1	score 4
 F	3	730	0	afb7589b	effects (5)
 F	3	730	0	9dce13f5	objects 0 (0)
 F	3	730	0	59f3d1c8	objects 1 (2)
-F	3	730	0	73450d42	objects 2 (4)
+F	3	730	0	2251c9c9	objects 2 (4)
 F	3	730	0	f30f422	platforms
 F	3	730	0	6c47f1b5	blocks
 F	3	740	0	b85c2208	random numbers
@@ -77518,7 +77518,7 @@ F	3	740	0	1	score 4
 F	3	740	0	afb7589b	effects (5)
 F	3	740	0	9dce13f5	objects 0 (0)
 F	3	740	0	205bc218	objects 1 (2)
-F	3	740	0	156edc73	objects 2 (4)
+F	3	740	0	dd899b0	objects 2 (4)
 F	3	740	0	c3e771be	platforms
 F	3	740	0	6c47f1b5	blocks
 F	3	750	0	ddc5dd2b	random numbers
@@ -77708,7 +77708,7 @@ F	3	760	0	1	score 4
 F	3	760	0	afb7589b	effects (5)
 F	3	760	0	9dce13f5	objects 0 (0)
 F	3	760	0	4f09eada	objects 1 (1)
-F	3	760	0	e3eb0997	objects 2 (4)
+F	3	760	0	b82ab512	objects 2 (4)
 F	3	760	0	b44f4841	platforms
 F	3	760	0	6c47f1b5	blocks
 F	3	770	0	e509c32d	random numbers
@@ -77803,7 +77803,7 @@ F	3	770	0	1	score 4
 F	3	770	0	afb7589b	effects (5)
 F	3	770	0	9dce13f5	objects 0 (0)
 F	3	770	0	f173bb62	objects 1 (1)
-F	3	770	0	a18ed8ba	objects 2 (4)
+F	3	770	0	c828b4dc	objects 2 (4)
 F	3	770	0	4c88000c	platforms
 F	3	770	0	6c47f1b5	blocks
 F	3	780	0	6657fc0d	random numbers
@@ -78183,7 +78183,7 @@ F	3	810	0	1	score 4
 F	3	810	0	afb7589b	effects (5)
 F	3	810	0	9dce13f5	objects 0 (0)
 F	3	810	0	9dce13f5	objects 1 (0)
-F	3	810	0	f581ada0	objects 2 (4)
+F	3	810	0	e1320a6d	objects 2 (4)
 F	3	810	0	88a9304e	platforms
 F	3	810	0	6c47f1b5	blocks
 F	3	820	0	d1153936	random numbers
@@ -78278,7 +78278,7 @@ F	3	820	0	1	score 4
 F	3	820	0	afb7589b	effects (5)
 F	3	820	0	9dce13f5	objects 0 (0)
 F	3	820	0	9dce13f5	objects 1 (0)
-F	3	820	0	6fa22b90	objects 2 (4)
+F	3	820	0	103c42c5	objects 2 (4)
 F	3	820	0	99280663	platforms
 F	3	820	0	6c47f1b5	blocks
 F	3	830	0	d1153936	random numbers
@@ -78468,7 +78468,7 @@ F	3	840	0	1	score 4
 F	3	840	0	afb7589b	effects (5)
 F	3	840	0	9dce13f5	objects 0 (0)
 F	3	840	0	9dce13f5	objects 1 (0)
-F	3	840	0	e5f34249	objects 2 (4)
+F	3	840	0	fcec12b7	objects 2 (4)
 F	3	840	0	cc3724db	platforms
 F	3	840	0	6c47f1b5	blocks
 F	3	850	0	d1153936	random numbers
@@ -78563,7 +78563,7 @@ F	3	850	0	1	score 4
 F	3	850	0	afb7589b	effects (5)
 F	3	850	0	9dce13f5	objects 0 (0)
 F	3	850	0	9dce13f5	objects 1 (0)
-F	3	850	0	cd07fe5c	objects 2 (4)
+F	3	850	0	8d3a224a	objects 2 (4)
 F	3	850	0	75f1fd60	platforms
 F	3	850	0	6c47f1b5	blocks
 F	3	860	0	d1153936	random numbers
@@ -78658,7 +78658,7 @@ F	3	860	0	1	score 4
 F	3	860	0	afb7589b	effects (5)
 F	3	860	0	9dce13f5	objects 0 (0)
 F	3	860	0	9dce13f5	objects 1 (0)
-F	3	860	0	dd9591d4	objects 2 (4)
+F	3	860	0	e9be43bd	objects 2 (4)
 F	3	860	0	9f93a21e	platforms
 F	3	860	0	6c47f1b5	blocks
 F	3	870	0	c47950ec	random numbers
@@ -78753,7 +78753,7 @@ F	3	870	0	1	score 4
 F	3	870	0	afb7589b	effects (5)
 F	3	870	0	9dce13f5	objects 0 (0)
 F	3	870	0	9dce13f5	objects 1 (0)
-F	3	870	0	1abc12e9	objects 2 (4)
+F	3	870	0	d6c425f4	objects 2 (4)
 F	3	870	0	6f6bc93	platforms
 F	3	870	0	6c47f1b5	blocks
 F	3	880	0	49ac39bf	random numbers
@@ -78848,7 +78848,7 @@ F	3	880	0	1	score 4
 F	3	880	0	afb7589b	effects (5)
 F	3	880	0	9dce13f5	objects 0 (0)
 F	3	880	0	9dce13f5	objects 1 (0)
-F	3	880	0	6896645	objects 2 (4)
+F	3	880	0	26890448	objects 2 (4)
 F	3	880	0	2c8f225b	platforms
 F	3	880	0	6c47f1b5	blocks
 F	3	890	0	62b3394a	random numbers
@@ -79038,7 +79038,7 @@ F	3	900	0	1	score 4
 F	3	900	0	afb7589b	effects (5)
 F	3	900	0	9dce13f5	objects 0 (0)
 F	3	900	0	9dce13f5	objects 1 (0)
-F	3	900	0	b883211b	objects 2 (4)
+F	3	900	0	4e667137	objects 2 (4)
 F	3	900	0	caf647b8	platforms
 F	3	900	0	6c47f1b5	blocks
 F	3	910	0	19636b87	random numbers
@@ -79133,7 +79133,7 @@ F	3	910	0	1	score 4
 F	3	910	0	afb7589b	effects (5)
 F	3	910	0	9dce13f5	objects 0 (0)
 F	3	910	0	9dce13f5	objects 1 (0)
-F	3	910	0	bd7ac6a	objects 2 (4)
+F	3	910	0	4c0606aa	objects 2 (4)
 F	3	910	0	34127892	platforms
 F	3	910	0	6c47f1b5	blocks
 F	3	920	0	2676cbe8	random numbers
@@ -79228,7 +79228,7 @@ F	3	920	0	1	score 4
 F	3	920	0	afb7589b	effects (5)
 F	3	920	0	9dce13f5	objects 0 (0)
 F	3	920	0	9dce13f5	objects 1 (0)
-F	3	920	0	4492fa83	objects 2 (4)
+F	3	920	0	f2b532ee	objects 2 (4)
 F	3	920	0	fc9b7fef	platforms
 F	3	920	0	6c47f1b5	blocks
 F	3	930	0	2676cbe8	random numbers
@@ -79323,7 +79323,7 @@ F	3	930	0	1	score 4
 F	3	930	0	aacf59f0	effects (5)
 F	3	930	0	9dce13f5	objects 0 (0)
 F	3	930	0	9dce13f5	objects 1 (0)
-F	3	930	0	7fef86c8	objects 2 (4)
+F	3	930	0	55991dc	objects 2 (4)
 F	3	930	0	c8181580	platforms
 F	3	930	0	6c47f1b5	blocks
 F	3	940	0	99cf48b7	random numbers
@@ -79418,7 +79418,7 @@ F	3	940	0	1	score 4
 F	3	940	0	aacf59f0	effects (5)
 F	3	940	0	9dce13f5	objects 0 (0)
 F	3	940	0	9dce13f5	objects 1 (0)
-F	3	940	0	f72b708d	objects 2 (4)
+F	3	940	0	1592e530	objects 2 (4)
 F	3	940	0	b7fb9a90	platforms
 F	3	940	0	6c47f1b5	blocks
 F	3	950	0	99cf48b7	random numbers
@@ -79513,7 +79513,7 @@ F	3	950	0	1	score 4
 F	3	950	0	aacf59f0	effects (5)
 F	3	950	0	9dce13f5	objects 0 (0)
 F	3	950	0	9dce13f5	objects 1 (0)
-F	3	950	0	908433bf	objects 2 (4)
+F	3	950	0	1070eb18	objects 2 (4)
 F	3	950	0	e0e001cb	platforms
 F	3	950	0	6c47f1b5	blocks
 F	3	960	0	99cf48b7	random numbers
@@ -79608,7 +79608,7 @@ F	3	960	0	1	score 4
 F	3	960	0	aacf59f0	effects (5)
 F	3	960	0	9dce13f5	objects 0 (0)
 F	3	960	0	9dce13f5	objects 1 (0)
-F	3	960	0	66015c3a	objects 2 (4)
+F	3	960	0	d9337d04	objects 2 (4)
 F	3	960	0	6ea75e6	platforms
 F	3	960	0	6c47f1b5	blocks
 F	3	970	0	99cf48b7	random numbers
@@ -79703,7 +79703,7 @@ F	3	970	0	1	score 4
 F	3	970	0	aacf59f0	effects (5)
 F	3	970	0	9dce13f5	objects 0 (0)
 F	3	970	0	9dce13f5	objects 1 (0)
-F	3	970	0	f41d684	objects 2 (4)
+F	3	970	0	923d7243	objects 2 (4)
 F	3	970	0	61923fbb	platforms
 F	3	970	0	6c47f1b5	blocks
 F	3	980	0	99cf48b7	random numbers
@@ -79798,7 +79798,7 @@ F	3	980	0	1	score 4
 F	3	980	0	aacf59f0	effects (5)
 F	3	980	0	9dce13f5	objects 0 (0)
 F	3	980	0	9dce13f5	objects 1 (0)
-F	3	980	0	91e90cc0	objects 2 (4)
+F	3	980	0	65936483	objects 2 (4)
 F	3	980	0	3fb66da3	platforms
 F	3	980	0	6c47f1b5	blocks
 F	3	990	0	7c83b033	random numbers
@@ -79988,7 +79988,7 @@ F	3	1000	0	1	score 4
 F	3	1000	0	aacf59f0	effects (5)
 F	3	1000	0	9dce13f5	objects 0 (0)
 F	3	1000	0	9dce13f5	objects 1 (0)
-F	3	1000	0	666fc205	objects 2 (4)
+F	3	1000	0	24f333b3	objects 2 (4)
 F	3	1000	0	f2c5c3a0	platforms
 F	3	1000	0	6c47f1b5	blocks
 F	3	1010	0	7c83b033	random numbers
@@ -80083,7 +80083,7 @@ F	3	1010	0	1	score 4
 F	3	1010	0	aacf59f0	effects (5)
 F	3	1010	0	9dce13f5	objects 0 (0)
 F	3	1010	0	9dce13f5	objects 1 (0)
-F	3	1010	0	f1269869	objects 2 (4)
+F	3	1010	0	c6e4cb2e	objects 2 (4)
 F	3	1010	0	6366f660	platforms
 F	3	1010	0	6c47f1b5	blocks
 F	3	1020	0	7c83b033	random numbers
@@ -80178,7 +80178,7 @@ F	3	1020	0	1	score 4
 F	3	1020	0	aacf59f0	effects (5)
 F	3	1020	0	9dce13f5	objects 0 (0)
 F	3	1020	0	9dce13f5	objects 1 (0)
-F	3	1020	0	6d242817	objects 2 (4)
+F	3	1020	0	f60f117e	objects 2 (4)
 F	3	1020	0	5e3aeab5	platforms
 F	3	1020	0	6c47f1b5	blocks
 F	3	1030	0	ee5bd7c6	random numbers
@@ -80273,7 +80273,7 @@ F	3	1030	0	1	score 4
 F	3	1030	0	aacf59f0	effects (5)
 F	3	1030	0	9dce13f5	objects 0 (0)
 F	3	1030	0	9dce13f5	objects 1 (0)
-F	3	1030	0	b33c3560	objects 2 (4)
+F	3	1030	0	bc5f41c0	objects 2 (4)
 F	3	1030	0	2bf8301	platforms
 F	3	1030	0	6c47f1b5	blocks
 F	3	1040	0	eee9cb74	random numbers
@@ -80368,7 +80368,7 @@ F	3	1040	0	1	score 4
 F	3	1040	0	aacf59f0	effects (5)
 F	3	1040	0	9dce13f5	objects 0 (0)
 F	3	1040	0	9dce13f5	objects 1 (0)
-F	3	1040	0	32257834	objects 2 (4)
+F	3	1040	0	92bd594	objects 2 (4)
 F	3	1040	0	68655565	platforms
 F	3	1040	0	6c47f1b5	blocks
 F	3	1050	0	eee9cb74	random numbers
@@ -80463,7 +80463,7 @@ F	3	1050	0	1	score 4
 F	3	1050	0	aacf59f0	effects (5)
 F	3	1050	0	9dce13f5	objects 0 (0)
 F	3	1050	0	9dce13f5	objects 1 (0)
-F	3	1050	0	4bd8914d	objects 2 (4)
+F	3	1050	0	cf9b292a	objects 2 (4)
 F	3	1050	0	3a871cae	platforms
 F	3	1050	0	6c47f1b5	blocks
 F	3	1060	0	eee9cb74	random numbers
@@ -80653,7 +80653,7 @@ F	3	1070	0	1	score 4
 F	3	1070	0	aacf59f0	effects (5)
 F	3	1070	0	9dce13f5	objects 0 (0)
 F	3	1070	0	9dce13f5	objects 1 (0)
-F	3	1070	0	3b99bd9d	objects 2 (4)
+F	3	1070	0	6279a69b	objects 2 (4)
 F	3	1070	0	cc4a7228	platforms
 F	3	1070	0	6c47f1b5	blocks
 F	3	1080	0	eee9cb74	random numbers
@@ -80748,7 +80748,7 @@ F	3	1080	0	1	score 4
 F	3	1080	0	aacf59f0	effects (5)
 F	3	1080	0	9dce13f5	objects 0 (0)
 F	3	1080	0	9dce13f5	objects 1 (0)
-F	3	1080	0	ef18a412	objects 2 (4)
+F	3	1080	0	73fb6326	objects 2 (4)
 F	3	1080	0	d31cc058	platforms
 F	3	1080	0	6c47f1b5	blocks
 F	3	1090	0	eee9cb74	random numbers
@@ -80843,7 +80843,7 @@ F	3	1090	0	1	score 4
 F	3	1090	0	aacf59f0	effects (5)
 F	3	1090	0	9dce13f5	objects 0 (0)
 F	3	1090	0	9dce13f5	objects 1 (0)
-F	3	1090	0	4942abda	objects 2 (4)
+F	3	1090	0	e70e6736	objects 2 (4)
 F	3	1090	0	996ef240	platforms
 F	3	1090	0	6c47f1b5	blocks
 F	3	1100	0	72d9149	random numbers
@@ -80938,7 +80938,7 @@ F	3	1100	0	1	score 4
 F	3	1100	0	aacf59f0	effects (5)
 F	3	1100	0	9dce13f5	objects 0 (0)
 F	3	1100	0	9dce13f5	objects 1 (0)
-F	3	1100	0	8d0fe6d3	objects 2 (4)
+F	3	1100	0	acfd517e	objects 2 (4)
 F	3	1100	0	aa4a66c3	platforms
 F	3	1100	0	6c47f1b5	blocks
 F	3	1110	0	efe817b3	random numbers
@@ -81033,7 +81033,7 @@ F	3	1110	0	1	score 4
 F	3	1110	0	aacf59f0	effects (5)
 F	3	1110	0	9dce13f5	objects 0 (0)
 F	3	1110	0	9dce13f5	objects 1 (0)
-F	3	1110	0	d168e1e6	objects 2 (4)
+F	3	1110	0	f449bb2f	objects 2 (4)
 F	3	1110	0	94d45b53	platforms
 F	3	1110	0	6c47f1b5	blocks
 F	3	1120	0	efe817b3	random numbers
@@ -81223,7 +81223,7 @@ F	3	1130	0	1	score 4
 F	3	1130	0	aacf59f0	effects (5)
 F	3	1130	0	9dce13f5	objects 0 (0)
 F	3	1130	0	9dce13f5	objects 1 (0)
-F	3	1130	0	9442c90d	objects 2 (4)
+F	3	1130	0	9a33bb46	objects 2 (4)
 F	3	1130	0	d07b80da	platforms
 F	3	1130	0	6c47f1b5	blocks
 F	3	1140	0	2d4d6c59	random numbers
@@ -81318,7 +81318,7 @@ F	3	1140	0	1	score 4
 F	3	1140	0	aacf59f0	effects (5)
 F	3	1140	0	9dce13f5	objects 0 (0)
 F	3	1140	0	9dce13f5	objects 1 (0)
-F	3	1140	0	26038191	objects 2 (4)
+F	3	1140	0	b83aa380	objects 2 (4)
 F	3	1140	0	c63071c6	platforms
 F	3	1140	0	6c47f1b5	blocks
 F	3	1150	0	2d4d6c59	random numbers
@@ -81413,7 +81413,7 @@ F	3	1150	0	1	score 4
 F	3	1150	0	aacf59f0	effects (5)
 F	3	1150	0	9dce13f5	objects 0 (0)
 F	3	1150	0	9dce13f5	objects 1 (0)
-F	3	1150	0	e9dfef3f	objects 2 (4)
+F	3	1150	0	e4573d14	objects 2 (4)
 F	3	1150	0	93cb7995	platforms
 F	3	1150	0	6c47f1b5	blocks
 F	3	1160	0	ca7c273e	random numbers
@@ -81603,7 +81603,7 @@ F	3	1170	0	1	score 4
 F	3	1170	0	afb7589b	effects (5)
 F	3	1170	0	9dce13f5	objects 0 (0)
 F	3	1170	0	9dce13f5	objects 1 (0)
-F	3	1170	0	38297dc4	objects 2 (4)
+F	3	1170	0	dff936a6	objects 2 (4)
 F	3	1170	0	b0d49055	platforms
 F	3	1170	0	6c47f1b5	blocks
 F	3	1180	0	d5c03ff0	random numbers
@@ -81698,7 +81698,7 @@ F	3	1180	0	1	score 4
 F	3	1180	0	afb7589b	effects (5)
 F	3	1180	0	9dce13f5	objects 0 (0)
 F	3	1180	0	9dce13f5	objects 1 (0)
-F	3	1180	0	116ab204	objects 2 (4)
+F	3	1180	0	683a0c73	objects 2 (4)
 F	3	1180	0	3fb54575	platforms
 F	3	1180	0	6c47f1b5	blocks
 F	3	1190	0	e4aae327	random numbers
@@ -84737,7 +84737,7 @@ F	4	300	0	14	score 3
 F	4	300	0	14	score 4
 F	4	300	0	eb74eb7b	effects (7)
 F	4	300	0	9dce13f5	objects 0 (0)
-F	4	300	0	16e45f46	objects 1 (10)
+F	4	300	0	406327d8	objects 1 (10)
 F	4	300	0	9dce13f5	objects 2 (0)
 F	4	300	0	6e1a512c	platforms
 F	4	300	0	9aa410dd	blocks
@@ -84832,7 +84832,7 @@ F	4	310	0	14	score 3
 F	4	310	0	14	score 4
 F	4	310	0	f05cea26	effects (7)
 F	4	310	0	4a7c6fa9	objects 0 (1)
-F	4	310	0	74a5ec9	objects 1 (15)
+F	4	310	0	a43e61eb	objects 1 (15)
 F	4	310	0	9dce13f5	objects 2 (0)
 F	4	310	0	564802ab	platforms
 F	4	310	0	9aa410dd	blocks
@@ -84927,7 +84927,7 @@ F	4	320	0	14	score 3
 F	4	320	0	14	score 4
 F	4	320	0	f05cea26	effects (7)
 F	4	320	0	8ba27ebd	objects 0 (1)
-F	4	320	0	1b38fa63	objects 1 (15)
+F	4	320	0	49cef9ba	objects 1 (15)
 F	4	320	0	9dce13f5	objects 2 (0)
 F	4	320	0	93a257	platforms
 F	4	320	0	9aa410dd	blocks
@@ -85022,7 +85022,7 @@ F	4	330	0	16	score 3
 F	4	330	0	14	score 4
 F	4	330	0	f05cea26	effects (7)
 F	4	330	0	975eb039	objects 0 (1)
-F	4	330	0	48fdde3	objects 1 (13)
+F	4	330	0	a1c0f7db	objects 1 (13)
 F	4	330	0	9dce13f5	objects 2 (0)
 F	4	330	0	1315d9d2	platforms
 F	4	330	0	9aa410dd	blocks
@@ -85117,7 +85117,7 @@ F	4	340	0	19	score 3
 F	4	340	0	14	score 4
 F	4	340	0	f05cea26	effects (7)
 F	4	340	0	975eb039	objects 0 (1)
-F	4	340	0	1587ce48	objects 1 (8)
+F	4	340	0	7c4734a8	objects 1 (8)
 F	4	340	0	9dce13f5	objects 2 (0)
 F	4	340	0	bd954023	platforms
 F	4	340	0	9aa410dd	blocks
@@ -85687,7 +85687,7 @@ F	4	400	0	14	score 3
 F	4	400	0	14	score 4
 F	4	400	0	f05cea26	effects (7)
 F	4	400	0	975eb039	objects 0 (1)
-F	4	400	0	9de0d0f5	objects 1 (23)
+F	4	400	0	3638662c	objects 1 (23)
 F	4	400	0	9dce13f5	objects 2 (0)
 F	4	400	0	38c582ee	platforms
 F	4	400	0	9aa410dd	blocks
@@ -85782,7 +85782,7 @@ F	4	410	0	14	score 3
 F	4	410	0	15	score 4
 F	4	410	0	f05cea26	effects (7)
 F	4	410	0	975eb039	objects 0 (1)
-F	4	410	0	6d2c1de6	objects 1 (21)
+F	4	410	0	fe7b4ce1	objects 1 (21)
 F	4	410	0	9dce13f5	objects 2 (0)
 F	4	410	0	ba258dca	platforms
 F	4	410	0	9aa410dd	blocks
@@ -85877,7 +85877,7 @@ F	4	420	0	15	score 3
 F	4	420	0	16	score 4
 F	4	420	0	f05cea26	effects (7)
 F	4	420	0	975eb039	objects 0 (1)
-F	4	420	0	e4ca64d8	objects 1 (15)
+F	4	420	0	93c14ca0	objects 1 (15)
 F	4	420	0	9dce13f5	objects 2 (0)
 F	4	420	0	d55bceba	platforms
 F	4	420	0	9aa410dd	blocks
@@ -86447,7 +86447,7 @@ F	4	480	0	11	score 3
 F	4	480	0	18	score 4
 F	4	480	0	f05cea26	effects (7)
 F	4	480	0	975eb039	objects 0 (1)
-F	4	480	0	de859b05	objects 1 (18)
+F	4	480	0	5debb1b4	objects 1 (18)
 F	4	480	0	9dce13f5	objects 2 (0)
 F	4	480	0	4d4725a3	platforms
 F	4	480	0	9aa410dd	blocks
@@ -86542,7 +86542,7 @@ F	4	490	0	11	score 3
 F	4	490	0	18	score 4
 F	4	490	0	f05cea26	effects (7)
 F	4	490	0	975eb039	objects 0 (1)
-F	4	490	0	82fc0b76	objects 1 (18)
+F	4	490	0	7ba62daa	objects 1 (18)
 F	4	490	0	9dce13f5	objects 2 (0)
 F	4	490	0	c821d3e3	platforms
 F	4	490	0	9aa410dd	blocks
@@ -86637,7 +86637,7 @@ F	4	500	0	11	score 3
 F	4	500	0	1d	score 4
 F	4	500	0	f05cea26	effects (7)
 F	4	500	0	9dce13f5	objects 0 (0)
-F	4	500	0	40a5f857	objects 1 (18)
+F	4	500	0	d73143dc	objects 1 (18)
 F	4	500	0	9dce13f5	objects 2 (0)
 F	4	500	0	5b1be76f	platforms
 F	4	500	0	9aa410dd	blocks
@@ -86732,7 +86732,7 @@ F	4	510	0	11	score 3
 F	4	510	0	1e	score 4
 F	4	510	0	f05cea26	effects (7)
 F	4	510	0	9dce13f5	objects 0 (0)
-F	4	510	0	e5fe94a7	objects 1 (16)
+F	4	510	0	319ac81	objects 1 (16)
 F	4	510	0	9dce13f5	objects 2 (0)
 F	4	510	0	9aade0cf	platforms
 F	4	510	0	9aa410dd	blocks
@@ -87777,7 +87777,7 @@ F	4	620	0	11	score 3
 F	4	620	0	1f	score 4
 F	4	620	0	f05cea26	effects (7)
 F	4	620	0	9dce13f5	objects 0 (0)
-F	4	620	0	603311b5	objects 1 (10)
+F	4	620	0	e7fc85eb	objects 1 (10)
 F	4	620	0	9dce13f5	objects 2 (0)
 F	4	620	0	bca8cced	platforms
 F	4	620	0	9aa410dd	blocks
@@ -87872,7 +87872,7 @@ F	4	630	0	11	score 3
 F	4	630	0	1f	score 4
 F	4	630	0	f05cea26	effects (7)
 F	4	630	0	9dce13f5	objects 0 (0)
-F	4	630	0	e1083667	objects 1 (10)
+F	4	630	0	533a1a2f	objects 1 (10)
 F	4	630	0	9dce13f5	objects 2 (0)
 F	4	630	0	7f2317b7	platforms
 F	4	630	0	9aa410dd	blocks
@@ -87967,7 +87967,7 @@ F	4	640	0	11	score 3
 F	4	640	0	1f	score 4
 F	4	640	0	f05cea26	effects (7)
 F	4	640	0	9dce13f5	objects 0 (0)
-F	4	640	0	23693dc	objects 1 (10)
+F	4	640	0	db0a7e86	objects 1 (10)
 F	4	640	0	9dce13f5	objects 2 (0)
 F	4	640	0	fbf46439	platforms
 F	4	640	0	9aa410dd	blocks
@@ -88917,7 +88917,7 @@ F	4	740	0	f	score 3
 F	4	740	0	1f	score 4
 F	4	740	0	f05cea26	effects (7)
 F	4	740	0	9dce13f5	objects 0 (0)
-F	4	740	0	6cb734fd	objects 1 (14)
+F	4	740	0	38c417b	objects 1 (14)
 F	4	740	0	9dce13f5	objects 2 (0)
 F	4	740	0	1ddc6df3	platforms
 F	4	740	0	9aa410dd	blocks
@@ -89012,7 +89012,7 @@ F	4	750	0	f	score 3
 F	4	750	0	1f	score 4
 F	4	750	0	f05cea26	effects (7)
 F	4	750	0	9dce13f5	objects 0 (0)
-F	4	750	0	4accc9a0	objects 1 (14)
+F	4	750	0	dc779fe8	objects 1 (14)
 F	4	750	0	9dce13f5	objects 2 (0)
 F	4	750	0	8c1c5bfd	platforms
 F	4	750	0	9aa410dd	blocks
@@ -89867,7 +89867,7 @@ F	4	840	0	b	score 3
 F	4	840	0	20	score 4
 F	4	840	0	f05cea26	effects (7)
 F	4	840	0	9dce13f5	objects 0 (0)
-F	4	840	0	d2986c7	objects 1 (10)
+F	4	840	0	7bfd3d20	objects 1 (10)
 F	4	840	0	9dce13f5	objects 2 (0)
 F	4	840	0	397513c8	platforms
 F	4	840	0	9aa410dd	blocks
@@ -89962,7 +89962,7 @@ F	4	850	0	b	score 3
 F	4	850	0	20	score 4
 F	4	850	0	f05cea26	effects (7)
 F	4	850	0	9dce13f5	objects 0 (0)
-F	4	850	0	3404094f	objects 1 (10)
+F	4	850	0	22d82ea	objects 1 (10)
 F	4	850	0	9dce13f5	objects 2 (0)
 F	4	850	0	adba1d88	platforms
 F	4	850	0	9aa410dd	blocks
@@ -90057,7 +90057,7 @@ F	4	860	0	b	score 3
 F	4	860	0	20	score 4
 F	4	860	0	f05cea26	effects (7)
 F	4	860	0	9dce13f5	objects 0 (0)
-F	4	860	0	6ffc1a26	objects 1 (10)
+F	4	860	0	9e701497	objects 1 (10)
 F	4	860	0	9dce13f5	objects 2 (0)
 F	4	860	0	4e334c3a	platforms
 F	4	860	0	9aa410dd	blocks
@@ -90152,7 +90152,7 @@ F	4	870	0	d	score 3
 F	4	870	0	20	score 4
 F	4	870	0	f05cea26	effects (7)
 F	4	870	0	9dce13f5	objects 0 (0)
-F	4	870	0	d1056e69	objects 1 (7)
+F	4	870	0	b4df32af	objects 1 (7)
 F	4	870	0	9dce13f5	objects 2 (0)
 F	4	870	0	73ddfddd	platforms
 F	4	870	0	9aa410dd	blocks
@@ -90627,7 +90627,7 @@ F	4	920	0	f	score 3
 F	4	920	0	1d	score 4
 F	4	920	0	f05cea26	effects (7)
 F	4	920	0	9dce13f5	objects 0 (0)
-F	4	920	0	3ed86e8e	objects 1 (12)
+F	4	920	0	15f9ff49	objects 1 (12)
 F	4	920	0	9dce13f5	objects 2 (0)
 F	4	920	0	be037f08	platforms
 F	4	920	0	9aa410dd	blocks
@@ -90722,7 +90722,7 @@ F	4	930	0	f	score 3
 F	4	930	0	1d	score 4
 F	4	930	0	f05cea26	effects (7)
 F	4	930	0	9dce13f5	objects 0 (0)
-F	4	930	0	27f45e0	objects 1 (17)
+F	4	930	0	73e8ec13	objects 1 (17)
 F	4	930	0	9dce13f5	objects 2 (0)
 F	4	930	0	65b7ef	platforms
 F	4	930	0	9aa410dd	blocks
@@ -90817,7 +90817,7 @@ F	4	940	0	f	score 3
 F	4	940	0	1d	score 4
 F	4	940	0	f05cea26	effects (7)
 F	4	940	0	9dce13f5	objects 0 (0)
-F	4	940	0	72e317c0	objects 1 (17)
+F	4	940	0	e133bccc	objects 1 (17)
 F	4	940	0	9dce13f5	objects 2 (0)
 F	4	940	0	28593d91	platforms
 F	4	940	0	9aa410dd	blocks
@@ -90912,7 +90912,7 @@ F	4	950	0	f	score 3
 F	4	950	0	1f	score 4
 F	4	950	0	f05cea26	effects (7)
 F	4	950	0	9dce13f5	objects 0 (0)
-F	4	950	0	11c88466	objects 1 (13)
+F	4	950	0	b60ecfd1	objects 1 (13)
 F	4	950	0	9dce13f5	objects 2 (0)
 F	4	950	0	aaa11d43	platforms
 F	4	950	0	9aa410dd	blocks
@@ -92622,7 +92622,7 @@ F	4	1130	0	14	score 3
 F	4	1130	0	20	score 4
 F	4	1130	0	f05cea26	effects (7)
 F	4	1130	0	9dce13f5	objects 0 (0)
-F	4	1130	0	19180e3f	objects 1 (12)
+F	4	1130	0	2a73794f	objects 1 (12)
 F	4	1130	0	9dce13f5	objects 2 (0)
 F	4	1130	0	914adf9	platforms
 F	4	1130	0	9aa410dd	blocks
@@ -93002,7 +93002,7 @@ F	4	1170	0	14	score 3
 F	4	1170	0	1e	score 4
 F	4	1170	0	f05cea26	effects (7)
 F	4	1170	0	9dce13f5	objects 0 (0)
-F	4	1170	0	9c4ef62d	objects 1 (13)
+F	4	1170	0	237db1de	objects 1 (13)
 F	4	1170	0	9dce13f5	objects 2 (0)
 F	4	1170	0	21a0ae4a	platforms
 F	4	1170	0	9aa410dd	blocks
@@ -93097,7 +93097,7 @@ F	4	1180	0	14	score 3
 F	4	1180	0	1e	score 4
 F	4	1180	0	f05cea26	effects (7)
 F	4	1180	0	9dce13f5	objects 0 (0)
-F	4	1180	0	773cbd17	objects 1 (12)
+F	4	1180	0	cc129485	objects 1 (12)
 F	4	1180	0	9dce13f5	objects 2 (0)
 F	4	1180	0	decfefa9	platforms
 F	4	1180	0	9aa410dd	blocks
@@ -93192,7 +93192,7 @@ F	4	1190	0	14	score 3
 F	4	1190	0	1e	score 4
 F	4	1190	0	f05cea26	effects (7)
 F	4	1190	0	9dce13f5	objects 0 (0)
-F	4	1190	0	a56d2c2a	objects 1 (12)
+F	4	1190	0	f4f5b43f	objects 1 (12)
 F	4	1190	0	9dce13f5	objects 2 (0)
 F	4	1190	0	bb0bdb01	platforms
 F	4	1190	0	9aa410dd	blocks
@@ -96567,13 +96567,13 @@ F	5	350	0	0	player 2 frozen
 F	5	350	0	2	player 2 timers
 F	5	350	0	d85ff95a	player 2 (all)
 F	5	350	1	437a2f19	player 3 x
-F	5	350	1	4285db0a	player 3 y
+F	5	350	1	4285db0c	player 3 y
 F	5	350	1	4048f5c2	player 3 vx
 F	5	350	1	c03ffffe	player 3 vy
 F	5	350	0	3	player 3 state
 F	5	350	0	1	player 3 inair
 F	5	350	0	ffffffff	player 3 powerup
-F	5	350	1	4285db0a	player 3 next y
+F	5	350	1	4285db0c	player 3 next y
 F	5	350	1	0	player 3 old vx
 F	5	350	0	0	player 3 onice
 F	5	350	0	0	player 3 lockjump
@@ -96585,7 +96585,7 @@ F	5	350	0	0	player 3 extrajumps
 F	5	350	0	0	player 3 flying
 F	5	350	0	0	player 3 frozen
 F	5	350	0	c80	player 3 timers
-F	5	350	0	60f4f1d0	player 3 (all)
+F	5	350	0	39b7df9e	player 3 (all)
 F	5	350	1	43cf199f	player 4 x
 F	5	350	1	4346cccd	player 4 y
 F	5	350	1	c0a99998	player 4 vx
@@ -96709,7 +96709,7 @@ F	5	360	0	e71f3b9c	effects (2)
 F	5	360	0	9dce13f5	objects 0 (0)
 F	5	360	0	cb42036d	objects 1 (14)
 F	5	360	0	9dce13f5	objects 2 (0)
-F	5	360	0	188fca08	platforms
+F	5	360	0	d165d9c7	platforms
 F	5	360	0	e386159e	blocks
 F	5	370	0	aa70780c	random numbers
 F	5	370	0	16	input 1
@@ -96804,7 +96804,7 @@ F	5	370	0	e71f3b9c	effects (2)
 F	5	370	0	9dce13f5	objects 0 (0)
 F	5	370	0	e31eb39f	objects 1 (14)
 F	5	370	0	9dce13f5	objects 2 (0)
-F	5	370	0	e8ddda57	platforms
+F	5	370	0	ccfe9a27	platforms
 F	5	370	0	e386159e	blocks
 F	5	380	0	de9e9573	random numbers
 F	5	380	0	16	input 1
@@ -97659,7 +97659,7 @@ F	5	460	0	e71f3b9c	effects (2)
 F	5	460	0	9dce13f5	objects 0 (0)
 F	5	460	0	36ff81d	objects 1 (14)
 F	5	460	0	9dce13f5	objects 2 (0)
-F	5	460	0	1930ec17	platforms
+F	5	460	0	e18f0cec	platforms
 F	5	460	0	e386159e	blocks
 F	5	470	0	a5df6a3f	random numbers
 F	5	470	0	10	input 1
@@ -97754,7 +97754,7 @@ F	5	470	0	e71f3b9c	effects (2)
 F	5	470	0	9dce13f5	objects 0 (0)
 F	5	470	0	57198a5b	objects 1 (14)
 F	5	470	0	9dce13f5	objects 2 (0)
-F	5	470	0	676c357f	platforms
+F	5	470	0	1d3f38e8	platforms
 F	5	470	0	e386159e	blocks
 F	5	480	0	a5df6a3f	random numbers
 F	5	480	0	11	input 1
@@ -98514,7 +98514,7 @@ F	5	550	0	e71f3b9c	effects (2)
 F	5	550	0	9dce13f5	objects 0 (0)
 F	5	550	0	9886443f	objects 1 (15)
 F	5	550	0	9dce13f5	objects 2 (0)
-F	5	550	0	5f0204bd	platforms
+F	5	550	0	c497d506	platforms
 F	5	550	0	e386159e	blocks
 F	5	560	0	9cc2c116	random numbers
 F	5	560	0	10	input 1
@@ -99747,7 +99747,7 @@ F	5	680	0	0	score 3
 F	5	680	0	0	score 4
 F	5	680	0	42545953	effects (2)
 F	5	680	0	9d97ee5e	objects 0 (1)
-F	5	680	0	6dd9f773	objects 1 (16)
+F	5	680	0	4d12fa92	objects 1 (16)
 F	5	680	0	9dce13f5	objects 2 (0)
 F	5	680	0	95548bf0	platforms
 F	5	680	0	e386159e	blocks
@@ -100034,7 +100034,7 @@ F	5	710	0	42545953	effects (2)
 F	5	710	0	9d97ee5e	objects 0 (1)
 F	5	710	0	43764c8d	objects 1 (15)
 F	5	710	0	9dce13f5	objects 2 (0)
-F	5	710	0	68d6f32f	platforms
+F	5	710	0	e266ea64	platforms
 F	5	710	0	e386159e	blocks
 F	5	720	0	e8b9c265	random numbers
 F	5	720	0	16	input 1
@@ -101364,7 +101364,7 @@ F	5	850	0	42545953	effects (2)
 F	5	850	0	9dce13f5	objects 0 (0)
 F	5	850	0	58461361	objects 1 (14)
 F	5	850	0	9dce13f5	objects 2 (0)
-F	5	850	0	6fe02746	platforms
+F	5	850	0	6e2a52ef	platforms
 F	5	850	0	e386159e	blocks
 F	5	860	0	2a608377	random numbers
 F	5	860	0	99	input 1
@@ -101554,7 +101554,7 @@ F	5	870	0	42545953	effects (2)
 F	5	870	0	9dce13f5	objects 0 (0)
 F	5	870	0	700b0952	objects 1 (14)
 F	5	870	0	9dce13f5	objects 2 (0)
-F	5	870	0	b9cccad0	platforms
+F	5	870	0	dea63ef	platforms
 F	5	870	0	e386159e	blocks
 F	5	880	0	2a608377	random numbers
 F	5	880	0	11	input 1
@@ -102884,7 +102884,7 @@ F	5	1010	0	42545953	effects (2)
 F	5	1010	0	9dce13f5	objects 0 (0)
 F	5	1010	0	cc903354	objects 1 (15)
 F	5	1010	0	9dce13f5	objects 2 (0)
-F	5	1010	0	5c2e597a	platforms
+F	5	1010	0	101cd75b	platforms
 F	5	1010	0	e386159e	blocks
 F	5	1020	0	4597ae39	random numbers
 F	5	1020	0	10	input 1
@@ -104119,7 +104119,7 @@ F	5	1140	0	42545953	effects (2)
 F	5	1140	0	9dce13f5	objects 0 (0)
 F	5	1140	0	543fe7a	objects 1 (14)
 F	5	1140	0	9dce13f5	objects 2 (0)
-F	5	1140	0	915f918	platforms
+F	5	1140	0	3d57056b	platforms
 F	5	1140	0	e386159e	blocks
 F	5	1150	0	750b7d88	random numbers
 F	5	1150	0	16	input 1
@@ -104404,7 +104404,7 @@ F	5	1170	0	42545953	effects (2)
 F	5	1170	0	9dce13f5	objects 0 (0)
 F	5	1170	0	cbde5ba3	objects 1 (14)
 F	5	1170	0	9dce13f5	objects 2 (0)
-F	5	1170	0	6b9fc9a9	platforms
+F	5	1170	0	c1b030a4	platforms
 F	5	1170	0	e386159e	blocks
 F	5	1180	0	70496f33	random numbers
 F	5	1180	0	16	input 1

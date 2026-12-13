@@ -4,6 +4,8 @@ add_library(CommonFiles STATIC
     eyecandy.cpp
     DebugProfile.cpp
     DebugProfile.h
+    DetMath.cpp
+    DetMath.h
     LoadLog.cpp
     Platform.cpp
     LoadLog.h

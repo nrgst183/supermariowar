@@ -1,5 +1,6 @@
 #include "MovingPlatformPaths.h"
 
+#include "DetMath.h"
 #include "Game.h"
 #include "GameValues.h"
 #include "movingplatform.h"
@@ -13,8 +14,8 @@ namespace {
 Vec2f calcVelocity(float speed, float angle)
 {
     Vec2f vel {
-        static_cast<float>(speed * cos(angle)),
-        static_cast<float>(speed * sin(angle)),
+        static_cast<float>(speed * detmath::cos(angle)),
+        static_cast<float>(speed * detmath::sin(angle)),
     };
 
     // Fix rounding errors
@@ -75,7 +76,7 @@ StraightPath::StraightPath(float speed, Vec2f startPos, Vec2f endPos, bool previ
         m_angle = (width > 0) ? 0.f : PI;
         length = ::fabs(width);
     } else {
-        m_angle = atan2(height, width);
+        m_angle = detmath::atan2(height, width);
         length = ::sqrt(height * height + width * width);
     }
 
@@ -143,7 +144,7 @@ StraightPathContinuous::StraightPathContinuous(float speed, Vec2f startPos, floa
         m_angle = (width > 0) ? 0.f : PI;
         length = ::fabs(width);
     } else {
-        m_angle = atan2(height, width);
+        m_angle = detmath::atan2(height, width);
         length = ::sqrt(height * height + width * width);
     }
 
@@ -246,8 +247,8 @@ bool EllipsePath::Move(short type)
 
 void EllipsePath::SetPosition(short type)
 {
-    m_currentPos[type].x = m_radius.x * cos(m_angle[type]) + m_startPos.x;
-    m_currentPos[type].y = m_radius.y * sin(m_angle[type]) + m_startPos.y;
+    m_currentPos[type].x = m_radius.x * detmath::cos(m_angle[type]) + m_startPos.x;
+    m_currentPos[type].y = m_radius.y * detmath::sin(m_angle[type]) + m_startPos.y;
 }
 
 void EllipsePath::Reset()

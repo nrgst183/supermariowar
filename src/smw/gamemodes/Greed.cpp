@@ -1,5 +1,6 @@
 #include "Greed.h"
 
+#include "DetMath.h"
 #include "GameValues.h"
 #include "ObjectContainer.h"
 #include "player.h"
@@ -112,7 +113,7 @@ PlayerKillType CGM_Greed::ReleaseCoins(CPlayer &player, KillStyle style)
     for (short k = 0; k < iDamage; k++) {
         float speed = 7.0f + (static_cast<float>(RANDOM_INT(9))) / 2.0f;
         float angle = -(static_cast<float>(RANDOM_INT(314))) / 100.0f;
-        Vec2f vel(speed * cos(angle), speed * sin(angle));
+        Vec2f vel(speed * detmath::cos(angle), speed * detmath::sin(angle));
 
         g_sim.objectcontainer[1].add(new MO_Coin(&rm->spr_coin, vel, pos, player.getColorID(), player.getTeamID(), MO_Coin::Dropped, 30, false));
     }

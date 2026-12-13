@@ -1,5 +1,6 @@
 #include "MO_PirhanaPlant.h"
 
+#include "DetMath.h"
 #include "eyecandy.h"
 #include "GameValues.h"
 #include "map.h"
@@ -144,7 +145,7 @@ void MO_PirhanaPlant::update()
                 }
             }
 
-            float dAngle = static_cast<float>(atan2(static_cast<double>(iDiffX), static_cast<double>(iDiffY)));
+            float dAngle = detmath::atan2(static_cast<float>(iDiffX), static_cast<float>(iDiffY));
 
             if (dAngle >= 0.0f && dAngle < HALF_PI)
                 iFrame = 0;

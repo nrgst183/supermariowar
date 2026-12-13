@@ -1,5 +1,6 @@
 #include "CardCollection.h"
 
+#include "DetMath.h"
 #include "GameValues.h"
 #include "ObjectContainer.h"
 #include "player.h"
@@ -113,7 +114,7 @@ void CGM_Collection::ReleaseCard(CPlayer &player)
 
         float speed = 7.0f + static_cast<float>(RANDOM_INT(9)) / 2.0f;
         float angle = -static_cast<float>(RANDOM_INT(314)) / 100.0f;
-        Vec2f vel(speed * cos(angle), speed * sin(angle));
+        Vec2f vel(speed * detmath::cos(angle), speed * detmath::sin(angle));
 
         player.Score().subscore[0]--;
 

@@ -1,5 +1,6 @@
 #include "MO_SledgeHammer.h"
 
+#include "DetMath.h"
 #include "eyecandy.h"
 #include "GameValues.h"
 #include "ObjectContainer.h"
@@ -95,8 +96,8 @@ void MO_SledgeHammer::explode()
         for (short iHammer = 0; iHammer < 3; iHammer++) {
             float dAngle = static_cast<float>(RANDOM_INT(628)) / 100.0f;
             float dVel = static_cast<float>(RANDOM_INT(5)) / 2.0f + 3.0f;
-            float dVelX = dVel * cos(dAngle);
-            float dVelY = dVel * sin(dAngle);
+            float dVelX = dVel * detmath::cos(dAngle);
+            float dVelY = dVel * detmath::sin(dAngle);
             g_sim.objectcontainer[2].add(new MO_Hammer(&rm->spr_hammer, {iCenterX, iCenterY}, 6, {dVelX, dVelY}, 5, playerID, teamID, iColorID, true));
         }
 
