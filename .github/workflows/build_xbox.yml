@@ -64,9 +64,9 @@ jobs:
           echo "::endgroup::"
 
           echo "::group::SDK (headers and Xbox libraries)"
-          # Pinned: v1.3.16 broke linking (libxapi.lib defines the Interlocked functions in several of its
-          # objects). v1.3.13 is the release the port is built and tested with; move the pin on purpose.
-          sdk_commit=1dc30011768cf75366428f23380e099afa4dce0d   # Release v1.3.13
+          # Pinned: v1.3.16 broke linking (libxapi.lib defined the Interlocked functions in several of its
+          # objects); v1.3.17 fixed it. A new release can break the build the same way: move the pin on purpose.
+          sdk_commit=bd6b7edec9a82d05f0a82fa6133557391db83fc9   # Release v1.3.17
           git init -q sdk
           git -C sdk fetch -q --depth 1 https://github.com/Team-Resurgent/RXDK-SDK "$sdk_commit"
           git -C sdk checkout -q FETCH_HEAD
