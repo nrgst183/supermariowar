@@ -55,6 +55,13 @@ bool onlinePanelOpen();
 void closeOnlinePanel();
 void drawOnlinePanel();
 
+// Defined in GameplayPads.cpp: controllers unplugged during a match
+void resetPadWatch();                 // a match starts
+bool updatePadWait();                 // offline: true while the match waits for a controller to come back
+bool padWaiting();
+void drawPadWaitDialog();
+void drawPadMissing(short slot, int x, int y);    // over a score panel's portrait: fades to an unplugged controller
+
 // Defined in GameplayAutoTest.cpp (--autotest)
 struct InputFrame;
 void resetAutoTestFrames();               // a match starts

@@ -625,6 +625,7 @@ bool NetLobby::handleMessage(int peer, Channel channel, const uint8_t* data, siz
         case MsgType::Input:
         case MsgType::Checksum:
         case MsgType::PeerDrop:
+        case MsgType::PadState:
             event = LobbyGameEvent();
             event.type = LobbyGameEvent::Type::Message;
             event.peer = peer;
@@ -728,7 +729,8 @@ bool NetLobby::pollClosed(const NetMesh::Event& me, LobbyGameEvent& event)
         event.text = "left";
         return true;
     }
-    if (type != MsgType::Input && type != MsgType::Checksum && type != MsgType::PeerDrop && type != MsgType::MatchAbort)
+    if (type != MsgType::Input && type != MsgType::Checksum && type != MsgType::PeerDrop && type != MsgType::MatchAbort &&
+        type != MsgType::PadState)
         return false;
     event = LobbyGameEvent();
     event.type = LobbyGameEvent::Type::Message;

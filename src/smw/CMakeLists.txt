@@ -42,6 +42,7 @@ add_executable(smw WIN32
 	GameplayEditScript.cpp
 	GameplayEditTools.cpp
 	GameplayPause.cpp
+	GameplayPads.cpp
 	NetOverlay.cpp
 	NetOverlay.h
 	GameplayScoreboard.cpp

@@ -271,6 +271,11 @@ public:
     // GameplayState left the match (back to the menus)
     void onMatchLeft();
     bool isLocalSlot(int slot) const;
+    // Controllers unplugged during the match, by slot (the score panels show it): ours, told to the
+    // others when it changes (and again every few seconds while one is out, for anyone who joined since);
+    // theirs as their machines said. Not part of the simulation: only shown.
+    void setLocalPadsMissing(uint8_t slotMask, uint32_t nowMs);
+    uint8_t padsMissing() const;
     // ---- joining a match in progress (RollbackSession's JOINING)
     // A joiner in the lobby while a match is played: catch up on it, then play a CPU's player (or
     // watch, if there's none)
@@ -428,6 +433,11 @@ private:
     uint8_t m_desyncMatch = 0;
     std::string m_hostSong;          // joiner: the song the host's match plays, and that match
     uint8_t m_hostSongMatch = 0xFF;
+    uint8_t m_localPads = 0;            // our slots' controllers unplugged (setLocalPadsMissing), that match
+    uint8_t m_localPadsMatch = 0xFF;
+    uint32_t m_padsSentMs = 0;
+    std::array<uint8_t, net::MAX_PEERS> m_peerPads {};    // each peer's said slots, and its match
+    std::array<uint8_t, net::MAX_PEERS> m_peerPadsMatch {};
     int m_matchesStarted = 0;
     // Host: the match being started
     uint8_t m_ackedMask = 0;

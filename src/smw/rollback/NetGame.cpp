@@ -57,6 +57,45 @@ bool NetGame::isLocalSlot(int slot) const
     return m_session && m_session->slotOwner(slot) == m_session->config().localPeer;
 }
 
+void NetGame::setLocalPadsMissing(uint8_t slotMask, uint32_t nowMs)
+{
+    if (!m_lobby || !inMatch())
+        return;
+    const bool changed = slotMask != m_localPads || m_localPadsMatch != m_matchId;
+    m_localPads = slotMask;
+    m_localPadsMatch = m_matchId;
+    //(on a change; while one is out, again every 2 seconds: someone who joined since learns it too)
+    if (!changed && !(slotMask && nowMs - m_padsSentMs >= 2000))
+        return;
+    m_padsSentMs = nowMs;
+    uint8_t buffer[3];
+    net::ByteWriter w(buffer, sizeof(buffer));
+    w.u8(static_cast<uint8_t>(net::MsgType::PadState));
+    w.u8(m_matchId);
+    w.u8(slotMask);
+    m_lobby->sendGameMessage(-1, w.data(), w.size());
+}
+
+uint8_t NetGame::padsMissing() const
+{
+    if (!m_session)
+        return 0;
+    uint8_t mask = 0;
+    for (int slot = 0; slot < INPUT_MAX_PLAYERS; slot++) {
+        const int peer = slotPeer(slot);
+        if (peer < 0 || peer >= net::MAX_PEERS)
+            continue;
+        const auto at = static_cast<size_t>(peer);
+        //(each machine says only for its own slots: the slot's present driver's word counts)
+        const bool out = peer == m_session->config().localPeer
+            ? m_localPadsMatch == m_matchId && (m_localPads & (1u << slot))
+            : m_peerPadsMatch[at] == m_matchId && (m_peerPads[at] & (1u << slot));
+        if (out)
+            mask |= static_cast<uint8_t>(1u << slot);
+    }
+    return mask;
+}
+
 int NetGame::slotPeer(int slot) const
 {
     return m_session ? m_session->slotOwner(slot) : -1;

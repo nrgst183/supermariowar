@@ -325,6 +325,7 @@ void GameplayState::onEnterState()
     }
     g_firstFrameLogged = false;
     matchedit::reset();
+    resetPadWatch();
     g_sim.countdownState = 0;
     g_sim.countdownTimer = 0;
 
@@ -608,6 +609,9 @@ bool shouldUpdate()
     //(the Discord Activity: the match goes on behind Quit the match?, as online)
     if (game_values.flags.pausegame || (game_values.flags.exitinggame && !platform::discordActivity))
         return false;
+    //(offline: a controller unplugged, the match waits for it)
+    if (padWaiting())
+        return false;
 
     return true;
 }
@@ -817,6 +821,8 @@ void GameplayState::update()
         return;
     }
 
+    updatePadWait();
+
     //While paused, no ticks run
     if (shouldUpdate()) {
         if (updateMatchTransition())
@@ -915,6 +921,7 @@ void GameplayState::updateNetplay()
     //the CPU players (their AI's buttons)
     InputFrame input;
     int device = 0;
+    uint8_t padsOut = 0;    //(our players' controllers unplugged: their portraits show it on every machine)
     for (int slot = 0; slot < INPUT_MAX_PLAYERS; slot++) {
         if (!net.isLocalSlot(slot))
             continue;
@@ -933,8 +940,11 @@ void GameplayState::updateNetplay()
             input.players[slot] = toInputByte(game_values.playerInput.outputControls[device]);
         if (!onlinePanelOpen())
             input.players[slot] = matchedit::inputByte(slot, device, input.players[slot]);    //(the Map Maker's builders)
+        if (JoystickManager::instance().padMissing(static_cast<short>(device)))
+            padsOut |= static_cast<uint8_t>(1u << slot);
         device++;
     }
+    net.setLocalPadsMissing(padsOut, static_cast<uint32_t>(SDL_GetTicks()));
 
     if (cmd::g_net.endAt > 0 && net.isHost() && g_sim.tick >= cmd::g_net.endAt)
         net.endMatchForEveryone();
@@ -1004,7 +1014,7 @@ void GameplayState::render(float alpha)
     //Paused (or the exit dialog up) on this machine: the match under the shade doesn't move, so it's
     //drawn and shaded once and that picture shown again, not the whole scene drawn and the screen
     //darkened pixel by pixel every frame (about 10 ms a frame on the Xbox: the pause dropped to 44 FPS)
-    const bool paused = game_values.flags.pausegame || game_values.flags.exitinggame;
+    const bool paused = game_values.flags.pausegame || game_values.flags.exitinggame || padWaiting();
     const bool frozen = paused && !rollback::NetGame::instance().inMatch() && !replay::playing() && !platform::discordActivity;
     static gfxSprite s_pausedPicture;
     static bool s_pausedPictureValid = false;

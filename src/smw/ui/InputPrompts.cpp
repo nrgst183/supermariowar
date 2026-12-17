@@ -198,12 +198,17 @@ void plot(const GlyphSheet::Glyph& glyph, int x, int y, int w, int h, SDL_Color 
     SDL_FillSurfaceRect(glyph.page, &rect, SDL_MapSurfaceRGBA(glyph.page, c.r, c.g, c.b, 255));
 }
 
-void blitGlyph(const GlyphSheet::Glyph& glyph, int x, int y)
+void blitGlyph(const GlyphSheet::Glyph& glyph, int x, int y, Uint8 alpha = 255)
 {
-    if (!blitdest)
+    if (!blitdest || alpha == 0)
         return;
     const SDL_Rect dst {x, y, glyph.rect.w, glyph.rect.h};
+    //(see-through: the sheet's page faded for this one blit)
+    if (alpha != 255)
+        SDL_SetSurfaceAlphaMod(glyph.page, alpha);
     SDL_BlitSurface(glyph.page, &glyph.rect, blitdest, &dst);
+    if (alpha != 255)
+        SDL_SetSurfaceAlphaMod(glyph.page, 255);
 }
 
 } // namespace
@@ -287,7 +292,7 @@ std::vector<Ink> gloveInks(SDL_Color cuff)
     return {{'#', {0, 0, 0, 255}}, {'w', {255, 255, 255, 255}}, {'g', {184, 184, 200, 255}}, {'c', cuff}, {'C', dark}};
 }
 
-void art(int x, int y, const std::vector<const char*>& rows, const std::vector<Ink>& inks, int scale)
+void art(int x, int y, const std::vector<const char*>& rows, const std::vector<Ink>& inks, int scale, Uint8 alpha)
 {
     if (rows.empty() || scale <= 0)
         return;
@@ -332,7 +337,7 @@ void art(int x, int y, const std::vector<const char*>& rows, const std::vector<I
             }
         }
     }
-    blitGlyph(*glyph, x, y);
+    blitGlyph(*glyph, x, y, alpha);
 }
 
 namespace {

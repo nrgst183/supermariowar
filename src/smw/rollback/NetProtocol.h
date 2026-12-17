@@ -106,6 +106,8 @@ enum class MsgType : uint8_t {
     RttReport = 54,
     HostGone = 55,      // joiner -> joiners: we lost the host (HOST MIGRATION in NetLobby.h)
     //(56: the rematch vote's, retired)
+    PadState = 57,      // any -> all, in a match: u8 match id, u8 the sender's slots whose controller is
+                        // unplugged (shown on the score panels; older versions ignore it)
 
     MapBegin = 64,
     MapChunk = 65,

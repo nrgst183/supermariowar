@@ -79,12 +79,13 @@ void disc(int cx, int cy, int r, SDL_Color c);
 void line(int x0, int y0, int x1, int y1, int thickness, SDL_Color c);
 
 // Pixel art: one string per row, one character per pixel (drawn `scale`
-// pixels wide); each character's color from `inks`, others are see-through.
+// pixels wide); each character's color from `inks`, others are see-through. `alpha`: the whole
+// picture faded (255: solid)
 struct Ink {
     char c;
     SDL_Color color;
 };
-void art(int x, int y, const std::vector<const char*>& rows, const std::vector<Ink>& inks, int scale = 2);
+void art(int x, int y, const std::vector<const char*>& rows, const std::vector<Ink>& inks, int scale = 2, Uint8 alpha = 255);
 // The editors' cursor (Mario Paint's): a white glove pointing up and left, 13 x 15, its cuff in a
 // player's color; the fingertip at (2, 0). `bent`: the finger bent down (a button held)
 const std::vector<const char*>& gloveArt(bool bent = false);

@@ -66,6 +66,9 @@ void drawExitPauseDialog()
             rm->menu_font_large.drawCentered(App::screenWidth/2, 264, szGoal.c_str());
     }
 
+    if (padWaiting() && !game_values.flags.pausegame && !game_values.flags.exitinggame)
+        drawPadWaitDialog();
+
     if (game_values.flags.exitinggame) {
         menupanel::dialogBox(170, 172, 300, 128);
         if (rollback::NetGame::instance().inMatch() && rollback::NetGame::instance().isHost()) {
@@ -198,7 +201,8 @@ bool IsPauseAllowed()
 {
     //Online, the match can't wait for one player; nor in the Discord Activity ( friends come
     //and go, the match goes on)
-    return !game_values.flags.noexit && !rollback::NetGame::instance().inMatch() && !platform::discordActivity;
+    //(nor while the match waits for a controller: its Start says the player's ready)
+    return !game_values.flags.noexit && !rollback::NetGame::instance().inMatch() && !platform::discordActivity && !padWaiting();
 }
 
 bool IsExitAllowed()

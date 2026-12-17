@@ -514,6 +514,11 @@ int SDL_XboxConnectedControllers(void)
     return count;
 }
 
+bool SDL_XboxControllerConnected(SDL_JoystickID instance_id)
+{
+    return validId(instance_id) && g_ports[portOf(instance_id)].connected;
+}
+
 SDL_JoystickID* SDL_GetJoysticks(int* count)
 {
     auto* ids = static_cast<SDL_JoystickID*>(malloc(sizeof(SDL_JoystickID) * (k_ports + 1)));

@@ -1,6 +1,7 @@
 #include "ui/SmwTheme.h"
 #include "NetOverlay.h"
 #include "GSGameplay.h"
+#include "GSGameplayInternal.h"
 
 #include "GameValues.h"
 #include "RenderFrame.h"
@@ -144,6 +145,9 @@ void GameplayState::drawScoreboard(short iScoreTextOffset[4])
 
                 //Online: their connection (NetOverlay.h), also while they respawn
                 drawPingMeter(globalID, g_sim.score[i].x + scoreoffsets[k], g_sim.score[i].y + 2);
+                //(a controller unplugged: the portrait fades to it and back; online on every machine)
+                if (!game_values.gamemode->gameover)
+                    drawPadMissing(globalID, g_sim.score[i].x + scoreoffsets[k], g_sim.score[i].y + 2);
 
                 short storedpowerupid = game_values.gamepowerups[globalID];
 

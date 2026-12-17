@@ -642,6 +642,16 @@ void NetGame::handleMessage(int peer, const uint8_t* data, size_t size, uint32_t
                 m_session->onMessage(peer, data, size, nowMs);
             break;
 
+        case net::MsgType::PadState: {
+            const uint8_t matchId = r.u8();
+            const uint8_t mask = r.u8();
+            if (r.ok() && peer >= 0 && peer < net::MAX_PEERS) {
+                m_peerPads[static_cast<size_t>(peer)] = mask;
+                m_peerPadsMatch[static_cast<size_t>(peer)] = matchId;
+            }
+            break;
+        }
+
         case net::MsgType::Music: {
             const uint8_t matchId = r.u8();
             std::string song = r.str();
