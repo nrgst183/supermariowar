@@ -1,4 +1,4 @@
-// The debug overlay (L3 + R3): where each frame's time goes, drawn over the picture in small text.
+// The debug overlay (Back + White + Black): where each frame's time goes, drawn over the picture in small text.
 //
 // - The frame rate, the longest frame and the frames shown late, the CPU clock and free memory
 // - A chart of the last 240 frames: each a bar, its parts stacked in colors (the game's own parts:

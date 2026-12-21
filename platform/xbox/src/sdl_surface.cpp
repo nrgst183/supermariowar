@@ -819,8 +819,13 @@ namespace {
 struct ProfileScope {
     volatile Uint64& counter;
     Uint64 start;
-    explicit ProfileScope(volatile Uint64& c) : counter(c), start(sdlx_cycles()) {}
-    ~ProfileScope() { counter = counter + (sdlx_cycles() - start); }
+    bool mine;
+    explicit ProfileScope(volatile Uint64& c) : counter(c), start(sdlx_cycles()), mine(sdlx_on_main_thread()) {}
+    ~ProfileScope()
+    {
+        if (mine)
+            counter = counter + (sdlx_cycles() - start);
+    }
 };
 
 // A blit's time and pixels, under the way it went (`kind`: set once it's known; -1: none, nothing drew)
@@ -862,7 +867,7 @@ struct BlitPathScope {
     explicit BlitPathScope(Uint32 px, const SDL_Surface* src = nullptr) : pixels(px), start(sdlx_cycles()), source(src) {}
     ~BlitPathScope()
     {
-        if (kind >= 0) {
+        if (kind >= 0 && sdlx_on_main_thread()) {
             const Uint64 cycles = sdlx_cycles() - start;
             g_sdlx_blit_path_cycles[kind] = g_sdlx_blit_path_cycles[kind] + cycles;
             g_sdlx_blit_path_px[kind] = g_sdlx_blit_path_px[kind] + pixels;
@@ -978,14 +983,16 @@ bool SDL_FillSurfaceRect(SDL_Surface* dst, const SDL_Rect* rect, Uint32 color)
 bool SDL_BlitSurface(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surface* dst, const SDL_Rect* dstrect)
 {
     ProfileScope profile(g_sdlx_profile.blit);
-    g_sdlx_profile.blits = g_sdlx_profile.blits + 1;
+    if (sdlx_on_main_thread())
+        g_sdlx_profile.blits = g_sdlx_profile.blits + 1;
     if (!checkSurface(src, "src") || !checkSurface(dst, "dst"))
         return false;
 
     BlitArea area;
     if (!clipBlit(src, srcrect, dst, dstrect, area))
         return true;
-    g_sdlx_profile.blit_pixels = g_sdlx_profile.blit_pixels + static_cast<Uint32>(area.w * area.h);
+    if (sdlx_on_main_thread())
+        g_sdlx_profile.blit_pixels = g_sdlx_profile.blit_pixels + static_cast<Uint32>(area.w * area.h);
     BlitPathScope path(static_cast<Uint32>(area.w * area.h), src);
 
     if (dst->format == SDL_PIXELFORMAT_ARGB4444)
@@ -1221,7 +1228,8 @@ bool SDL_BlitSurfaceScaled(SDL_Surface* src, const SDL_Rect* srcrect, SDL_Surfac
         return SDL_BlitSurface(src, &sr, dst, &dr);
 
     ProfileScope profile(g_sdlx_profile.blit);
-    g_sdlx_profile.blits = g_sdlx_profile.blits + 1;
+    if (sdlx_on_main_thread())
+        g_sdlx_profile.blits = g_sdlx_profile.blits + 1;
     BlitPathScope path(static_cast<Uint32>(dr.w * dr.h));
     path.kind = 7;
 

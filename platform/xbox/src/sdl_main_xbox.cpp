@@ -127,6 +127,7 @@ LONG __attribute__((__stdcall__)) onUnhandledException(EXCEPTION_POINTERS* info)
 int main(void)
 {
     SetUnhandledExceptionFilter(onUnhandledException);
+    sdlx_note_main_thread();
     std::set_terminate(onTerminate);
 
     static char arg0[] = "D:\\default.xbe";
@@ -147,6 +148,11 @@ int main(void)
         }
         if (fileArgs[k] == "--xbox-fresh-cache") {
             g_sdlx_fresh_cache = true;
+            continue;
+        }
+        //(the profiler overlay on from the start, as Back + White + Black turn it on: a test's)
+        if (fileArgs[k] == "--xbox-overlay") {
+            g_sdlx_overlay = true;
             continue;
         }
         if (fileArgs[k] == "--xbox-no-audio") {

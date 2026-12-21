@@ -128,7 +128,7 @@ void sdlx_report_page_draw(Uint8* pixels, int pitch, int bpp, const char* headin
 // sdlx_wait_for_button, giving up after this many milliseconds (false: no button)
 bool sdlx_wait_for_button_ms(int ms);
 
-// Profiler: where the frame time goes, shown on screen (L3 + R3 toggles it).
+// Profiler: where the frame time goes, shown on screen (Back + White + Black toggle it).
 // Times are CPU cycles (rdtsc), summed until the overlay takes them each second.
 struct SdlxProfile {
     volatile Uint64 blit = 0;      // SDL_BlitSurface / SDL_BlitSurfaceScaled
@@ -147,6 +147,12 @@ constexpr int k_blit_paths = 8;
 extern volatile Uint64 g_sdlx_blit_path_cycles[k_blit_paths];
 extern volatile Uint32 g_sdlx_blit_path_px[k_blit_paths];
 extern const char* const g_sdlx_blit_path_names[k_blit_paths];
+
+// The game's own thread (main's: sdlx_note_main_thread). The profile counts its blits and fills
+// only: the others' would mix in time that isn't the frame's, and adding to a 64-bit count from two
+// threads loses or garbles it (the overlay showed millions of ms)
+void sdlx_note_main_thread();
+bool sdlx_on_main_thread();
 
 inline Uint64 sdlx_cycles()
 {

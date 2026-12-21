@@ -362,6 +362,20 @@ Uint64 sdlx_ticks_ns()
     return (ticks / freq) * 1000000000ull + ((ticks % freq) * 1000000000ull) / freq;
 }
 
+namespace {
+DWORD g_main_thread = 0;
+}
+
+void sdlx_note_main_thread()
+{
+    g_main_thread = GetCurrentThreadId();
+}
+
+bool sdlx_on_main_thread()
+{
+    return GetCurrentThreadId() == g_main_thread;
+}
+
 Uint64 SDL_GetTicksNS(void)
 {
     return sdlx_ticks_ns();
