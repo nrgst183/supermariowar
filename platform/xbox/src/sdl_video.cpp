@@ -107,7 +107,7 @@ int videoModes(Mode* modes, int wanted)
     //The mode: a 4:3 TV gets 480 lines, the game's 640 x 480 picture on them pixel for pixel, unscaled
     //(progressive if the dashboard allows 480p). A widescreen one gets the highest HD mode the dashboard
     //allows, up to --xbox-video's (1080, 720 or 480): 1080i (the picture 2.25 times, 1440 x 1080) or
-    //720p (1.5 times, 960 x 720), area scaled (drawArea), square pixels, black bars at the sides.
+    //720p (1.5 times, 960 x 720), sharp scaled (drawQuad), square pixels, black bars at the sides.
     //(1080i's two 1920 x 1080 buffers are 8.3 MB of the 64, 4.6 more than 720p's: a console without
     //the room for them gets the next mode down)
     const DWORD videoFlags = XGetVideoFlags();
@@ -293,156 +293,36 @@ void setViewport(int w, int h)
     D3DDevice_SetViewport(&vp);
 }
 
-// An HD mode's scaling: area scaling, 1.5 times at 720 lines, 2.25 at 1080. At 1.5 every 2 of the
-// picture's pixels make 3 of the screen's: each its own, and the one between them half of each. The
-// strokes all as wide, the edges hard but for that one part pixel (point sampled, a pixel was 1 or 2 wide
-// in turn: small text came out uneven; filtered, all of it was soft). In two passes, each of strips
-// sampling a pixel's middle or the line between two (a linear filter there: each by how much of the
-// screen's pixel it covers): across into a texture as wide as the picture on the screen and 480 high
-// (960: 0.9 MB, 1440: 1.4 MB), then down onto the screen.
-constexpr int k_area_max_w = 1440;                // 1080 lines' picture: 1080 * 4 / 3
-constexpr int k_strips_max = k_area_max_w;        // the strips of a pass: up to 1440 across, 1080 down
-int g_area_w = 0;                                 // the texture's width: the picture's on this screen
-D3DTexture* g_area = nullptr;
-D3DSurface* g_areaSurface = nullptr;
-bool g_areaTried = false;
+// An HD mode's sharp scaling (v0.2's): the 640 x 480 picture doubled first, each pixel a 2 x 2 block
+// (point sampled: the pixels stay square and even), into this texture; then only the rest of the way
+// (720 lines: 0.75 of it, 1080: 1.125) filtered. Two plain quads. 2.4 MB; none (out of memory):
+// filtered all the way. (Area scaling in two passes of one-pixel strips replaced it for a while: on
+// the console it was far slower, 1080i no longer held 60, while xemu's GPU did either in no time)
+constexpr int k_sharp_w = k_screen_w * 2, k_sharp_h = k_screen_h * 2;
+D3DTexture* g_sharp = nullptr;
+D3DSurface* g_sharpSurface = nullptr;
+bool g_sharpTried = false;
 
-bool areaTarget()
+bool sharpTarget()
 {
-    if (!g_areaTried) {
-        g_areaTried = true;
-        g_area_w = SDL_min(g_out_h * 4 / 3, k_area_max_w);
-        g_area = D3DDevice_CreateTexture2(g_area_w, k_screen_h, 1, 1, D3DUSAGE_RENDERTARGET, D3DFMT_LIN_R5G6B5, D3DRTYPE_TEXTURE);
-        if (g_area)
-            g_areaSurface = D3DTexture_GetSurfaceLevel2(g_area, 0);
-        if (!g_areaSurface)
-            sdlx_log("[xbox] No room for the area scaling's texture: the picture point sampled\n");
+    if (!g_sharpTried) {
+        g_sharpTried = true;
+        g_sharp = D3DDevice_CreateTexture2(k_sharp_w, k_sharp_h, 1, 1, D3DUSAGE_RENDERTARGET, D3DFMT_LIN_R5G6B5, D3DRTYPE_TEXTURE);
+        if (g_sharp)
+            g_sharpSurface = D3DTexture_GetSurfaceLevel2(g_sharp, 0);
+        if (!g_sharpSurface)
+            sdlx_log("[xbox] No room for the sharp scaling's texture: the picture filtered all the way\n");
     }
-    return g_areaSurface != nullptr;
+    return g_sharpSurface != nullptr;
 }
 
-// Where output pixel `n` of `count` (the source's `sourceCount` pixels scaled to them: 1 times or more,
-// so that an output pixel covers at most two) samples the source, in texels: in one source pixel, its
-// middle; over the line between two, the point between their middles that weights each by how much of
-// the output pixel it covers (the linear filter's two texels). 1.5 times: a middle, the line, the next middle
-float areaSample(int n, int count, int sourceCount)
-{
-    const double scale = static_cast<double>(count) / sourceCount;
-    const double from = n / scale, to = (n + 1) / scale;    // the source span this output pixel covers
-    const double line = std::floor(from) + 1.0;              // the next line between source pixels
-    if (to <= line + 1e-9)
-        return static_cast<float>(std::floor(from) + 0.5);
-    const double right = (to - line) * scale;    // the part of it past the line
-    return static_cast<float>(line - 0.5 + right);
-}
-
-// The two passes' strips, made once in vertex buffers the GPU reads from (remade only when the
-// picture's place changes: the screen size). Made each frame and copied into the push buffer
-// (DrawVerticesUP: 160 KB a frame, 1,680 strips' sampling worked out in doubles) they took enough
-// of the frame's time to make a busy menu lag
-struct Strips {
-    D3DVertexBuffer* buffer = nullptr;
-    int quads = 0;
-    int x = -1, y = -1, w = -1, h = -1;    // what they were made for
-};
-Strips g_columns, g_rows;
-
-// `count` strips, across (columns: x varies, u fixed) or down (rows), each one output pixel wide,
-// from a source `sourceCount` pixels wide (or high); false if there's no room for them
-bool makeStrips(Strips& strips, bool columns, int count, int sourceCount, float x0, float y0, float length, float texLength)
-{
-    if (!strips.buffer) {
-        strips.buffer = D3DDevice_CreateVertexBuffer2(static_cast<UINT>(k_strips_max * 4 * sizeof(QuadVertex)));
-        if (!strips.buffer)
-            return false;
-    } else {
-        D3DDevice_BlockUntilIdle();    //(remade while the GPU might still draw from it: rare, a screen size change)
-    }
-    auto* quads = reinterpret_cast<QuadVertex*>(D3DVertexBuffer_Lock2(strips.buffer, 0));
-    int n = 0;
-    for (int k = 0; k < count && k < k_strips_max; k++) {
-        const float s = areaSample(k, count, sourceCount);
-        if (columns) {
-            const float x = x0 + static_cast<float>(k);
-            quads[n++] = {x, y0, 0.0f, 1.0f, s, 0.0f};
-            quads[n++] = {x + 1.0f, y0, 0.0f, 1.0f, s, 0.0f};
-            quads[n++] = {x + 1.0f, y0 + length, 0.0f, 1.0f, s, texLength};
-            quads[n++] = {x, y0 + length, 0.0f, 1.0f, s, texLength};
-        } else {
-            const float y = y0 + static_cast<float>(k);
-            quads[n++] = {x0, y, 0.0f, 1.0f, 0.0f, s};
-            quads[n++] = {x0 + length, y, 0.0f, 1.0f, texLength, s};
-            quads[n++] = {x0 + length, y + 1.0f, 0.0f, 1.0f, texLength, s};
-            quads[n++] = {x0, y + 1.0f, 0.0f, 1.0f, 0.0f, s};
-        }
-    }
-    strips.quads = n / 4;
-    return true;
-}
-
-void drawStrips(const Strips& strips, D3DTexture* texture)
-{
-    D3DDevice_SetTexture(0, reinterpret_cast<D3DBaseTexture*>(texture));
-    D3DDevice_SetStreamSource(0, strips.buffer, sizeof(QuadVertex));
-    D3DDevice_DrawVertices(D3DPT_QUADLIST, 0, static_cast<UINT>(strips.quads * 4));
-    D3DDevice_SetStreamSource(0, NULL, 0);
-    D3DDevice_SetTexture(0, NULL);
-}
-
-// The strips for the picture at (x, y), `w` x `h`, made if they aren't yet; false if there's no room
-bool areaStrips(int x, int y, int w, int h)
-{
-    if (g_columns.w != w) {
-        if (!makeStrips(g_columns, true, w, k_screen_w, -0.5f, -0.5f, static_cast<float>(k_screen_h), static_cast<float>(k_screen_h)))
-            return false;
-        g_columns.w = w;
-    }
-    if (g_rows.x != x || g_rows.y != y || g_rows.w != w || g_rows.h != h) {
-        if (!makeStrips(g_rows, false, h, k_screen_h, static_cast<float>(x) - 0.5f, static_cast<float>(y) - 0.5f, static_cast<float>(w),
-                static_cast<float>(w)))
-            return false;
-        g_rows.x = x, g_rows.y = y, g_rows.w = w, g_rows.h = h;
-    }
-    return true;
-}
-
-// The 640 x 480 picture onto the screen's `w` x `h` pixels at (x, y) (whole pixels, up to 960 x 720 or
-// 1440 x 1080: 1.5 or 2.25 times, or less with the screen size smaller for a TV's overscan)
-void drawArea(D3DTexture* texture)
-{
-    D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
-    D3DDevice_SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
-    //(across: 640 to w, into the texture, the lines as they are)
-    D3DSurface* screen = D3DDevice_GetRenderTarget2();
-    D3DDevice_SetRenderTarget(g_areaSurface, NULL);
-    setViewport(g_area_w, k_screen_h);
-    drawStrips(g_columns, texture);
-    D3DDevice_SetRenderTarget(screen, NULL);
-    if (screen)
-        D3DResource_Release(reinterpret_cast<D3DResource*>(screen));
-    setViewport(g_out_w, g_out_h);
-    //(down: 480 to h, onto the screen)
-    drawStrips(g_rows, g_area);
-}
-
-// The device reset into the best mode up to `wanted` lines (0: the best there is): the area scaling's
-// texture, sized for a mode, goes (made again when first drawn); no mode that can be had: the one it was
+// The device reset into the best mode up to `wanted` lines (0: the best there is); no mode that can be
+// had: the one it was
 bool resetVideo(int wanted)
 {
     if (!g_device_up)
         return false;
     D3DDevice_BlockUntilIdle();
-    if (g_areaSurface)
-        D3DResource_Release(reinterpret_cast<D3DResource*>(g_areaSurface));
-    if (g_area)
-        D3DResource_Release(reinterpret_cast<D3DResource*>(g_area));
-    g_areaSurface = nullptr;
-    g_area = nullptr;
-    g_areaTried = false;
-    g_area_w = 0;
-    g_columns.w = -1;
-    g_rows.x = g_rows.y = g_rows.w = g_rows.h = -1;
-
     Mode modes[3];
     const int count = videoModes(modes, wanted);
     for (int i = 0; i < count; i++) {
@@ -484,18 +364,21 @@ void drawQuad(D3DTexture* texture)
     const float u1 = static_cast<float>(k_screen_w), v1 = static_cast<float>(k_screen_h);
 
     D3DDevice_BeginScene();
-    //(720 or 1080 lines: the picture area scaled (drawArea): 1.5 or 2.25 times, or less with a smaller
-    //screen size (a TV's overscan: 95%, 90%), even and sharp either way. With no room for its texture:
-    //point sampled)
-    const int areaX = static_cast<int>(x0 + 1.0f), areaY = static_cast<int>(y0 + 1.0f);    //(x0, y0: a pixel's edge, -0.5)
-    const int areaW = static_cast<int>(x1 - x0 + 0.5f), areaH = static_cast<int>(y1 - y0 + 0.5f);
-    const bool areaFits = hd && areaW >= k_screen_w && areaW <= k_area_max_w && areaH >= k_screen_h && areaH <= g_out_h;
-    if (areaFits && areaTarget() && areaW <= g_area_w && areaStrips(areaX, areaY, areaW, areaH)) {
-        drawArea(texture);
-    } else if (hd) {
+    if (hd && sharpTarget()) {
+        //(doubled, point sampled, into the texture; then from it, filtered, onto the screen)
+        D3DSurface* screen = D3DDevice_GetRenderTarget2();
+        D3DDevice_SetRenderTarget(g_sharpSurface, NULL);
+        setViewport(k_sharp_w, k_sharp_h);
         D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_POINT);
         D3DDevice_SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_POINT);
-        drawTextured(texture, x0, y0, x1, y1, u1, v1);
+        drawTextured(texture, -0.5f, -0.5f, static_cast<float>(k_sharp_w) - 0.5f, static_cast<float>(k_sharp_h) - 0.5f, u1, v1);
+        D3DDevice_SetRenderTarget(screen, NULL);
+        if (screen)
+            D3DResource_Release(reinterpret_cast<D3DResource*>(screen));
+        setViewport(g_out_w, g_out_h);
+        D3DDevice_SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
+        D3DDevice_SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
+        drawTextured(g_sharp, x0, y0, x1, y1, static_cast<float>(k_sharp_w), static_cast<float>(k_sharp_h));
     } else {
         drawTextured(texture, x0, y0, x1, y1, u1, v1, scaled ? 0.5f : 0.0f);
     }
